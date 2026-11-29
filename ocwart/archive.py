@@ -31,9 +31,15 @@ def fetch(day: str):
         if r.returncode:
             log(f"{day}: no zip on the release")
             return
+    # a day over 2 GB keeps its videos in a zip of their own (publish.ASSET_MAX)
+    zv = C.HIST / f"ocw-build-history-{day}-videos.zip"
+    if not zv.exists():
+        run(["gh", "release", "download", RELEASE, "-R", ART_GH, "-D", C.HIST, "-p", zv.name], check=False)
     if not (C.HIST / day).exists():
         run(["unzip", "-q", "-n", z, "-d", C.HIST])
-    log(f"{day}: unpacked {z.name}")
+        if zv.exists():
+            run(["unzip", "-q", "-n", zv, "-d", C.HIST])
+    log(f"{day}: unpacked {z.name}" + (f" and {zv.name}" if zv.exists() else ""))
 
 
 TIME_RE = re.compile(r"^(\d{6})-")

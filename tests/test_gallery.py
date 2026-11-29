@@ -140,6 +140,9 @@ class BuildTest(GalleryFixture):
         data = json.loads(page.split('type="application/json">')[1].split("</script>")[0])
         self.assertEqual([i["k"] for i in data["items"]], ["image", "video", "image"])
         self.assertTrue(data["items"][0]["w"].startswith("w/"))
+        self.assertIsNone(data["vzip"])
+        self.assertEqual(gallery.day_links(DAY1, assets | {f"ocw-build-history-{DAY1}-videos.zip"})["vzip"],
+                         f"ocw-build-history-{DAY1}-videos.zip")  # a day over 2 GB: the videos apart
         for rel in ("t/090000-first-light.jpg.jpg", "w/090000-first-light.jpg.jpg", "t/100000-video-ride.mp4.jpg"):
             self.assertTrue((gallery.site_dir() / "days" / DAY1 / rel).is_file(), rel)
         # DAY2 is not published yet: no links, the buttons are off
@@ -193,6 +196,13 @@ class BuildTest(GalleryFixture):
             self.assertFalse((gallery.site_dir() / "days" / DAY1 / "w").exists())
             self.assertIn("thumbnails only", self.site(f"days/{DAY1}/index.html"))
             self.assertLessEqual(s["bytes"], full - 78_000)
+        # pages bigger than the planner's allowance: planned again with their
+        # real size, an older day steps down instead of the build failing
+        self.assertGreater(pages, 1000)  # so the first plan (no allowance) keeps every day full
+        with mock.patch.object(gallery, "PAGE_ALLOWANCE", 0):
+            s = self.build(max_mb=(full - 1000) / 1e6)
+            self.assertEqual(s["tiers"], {DAY1: "reduced", DAY2: "full"})
+            self.assertLessEqual(s["bytes"], full - 1000)
         with self.assertRaises(SystemExit):
             self.build(max_mb=0.001)
 

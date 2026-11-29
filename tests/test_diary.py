@@ -399,6 +399,33 @@ class GitHubTest(Fixture):
         self.assertEqual(gh[-1][:3], ["gh", "release", "upload"])
         self.assertTrue((self.hist / "SHA256SUMS").read_text().rstrip().endswith("  ocw-build-diary.mp4"))
 
+    def test_publish_splits_a_day_over_the_asset_limit(self):
+        day = self.hist / DAY
+        day.mkdir(parents=True, exist_ok=True)
+        (day / "120000-shot.png").write_bytes(os.urandom(3000))
+        (day / "120100-clip.mp4").write_bytes(os.urandom(5000))
+        uploads = []
+
+        def fake_run(cmd, **kw):
+            cmd = [str(c) for c in cmd]
+            if cmd[:1] == ["gh"]:
+                if cmd[:3] == ["gh", "release", "upload"]:
+                    uploads.extend(Path(c).name for c in cmd if c.endswith(".zip"))
+                return subprocess.CompletedProcess(cmd, 0, "", "")
+            return subprocess.run(cmd, check=True, **kw)
+        with mock.patch.object(publish, "run", side_effect=fake_run), \
+                mock.patch.object(publish, "ASSET_MAX", 6000):
+            publish.publish([DAY])
+        self.assertEqual(sorted(uploads), [f"ocw-build-history-{DAY}-videos.zip", f"ocw-build-history-{DAY}.zip"])
+        import zipfile
+        with zipfile.ZipFile(self.hist / f"ocw-build-history-{DAY}.zip") as z:
+            names = z.namelist()
+            self.assertIn(f"{DAY}/120000-shot.png", names)
+            self.assertNotIn(f"{DAY}/120100-clip.mp4", names)
+        with zipfile.ZipFile(self.hist / f"ocw-build-history-{DAY}-videos.zip") as z:
+            self.assertEqual(z.namelist(), [f"{DAY}/120100-clip.mp4"])
+        self.assertIn(f"ocw-build-history-{DAY}-videos.zip", (self.hist / "SHA256SUMS").read_text())
+
     def test_fetch_falls_back_to_the_ocw_release(self):
         repos = []
 

@@ -1,0 +1,176 @@
+# OCW Build Diary – day 18 (docs/ART-PROJECT.md §4 describes every field).
+# Shots are files in build-history/2026-11-28/ (or ../DAY/ for another day).
+# Spec rows 7.00–7.26; no release (the six rebuilt worlds published on 0.2.7).
+# Withheld: six pictures, all made from the user's own photos – the folding
+# bike's reference photo crop and its two side-by-sides (a real place, a tyre
+# brand), the "newk it" bike photo beside the studio render, and the two
+# jersey design sheets beside the render (build-history/withheld.txt). The
+# renders themselves stay: the "newk it" name and livery are the user's own
+# and may appear. The aircraft were modelled after the user's apron photos,
+# but no photo was gathered (renders only). Every other picture of the day
+# next to a "ref"/"photo"/"vs" name was checked: the in-game ride photos and
+# the folding bike's "photo angle" studio render. The web suite's pages show
+# the documentation address 192.0.2.10, made-up riders ("Ada Rider", Bot 1–5)
+# and the test world's coordinates; no desktop captures; no secrets, no tokens,
+# no ANT+ key anywhere.
+
+title = "Into the mountain"
+tagline = "In which the tunnels move inside the hills, trees leave the roads, the mountains cast their shadows, planes tuck their wheels away, the user's own bike joins the garage – and six worlds are rebuilt and published."
+hero = "182203-scenes-fix-after4-andorra-tunnel-arcalis-video.jpg"
+bpm = 84
+key = "A"
+style = "lofi"                     # day 16 synthwave, 17 funk: lofi, next in the rotation, has not played since day 3 – a calm groove for tunnels and faces
+mode = "major"
+outro = "27 spec versions, six worlds rebuilt, a tunnel in every hill. 2.76 billion tokens."
+teaser = "NEXT TIME: keep right, lamps in line?"
+# The test suites' screenshot sets would flicker through the time-lapse:
+timelapse_skip = ["*web-touch-*", "*-webkit-*", "*voice-hud-web*", "*voice-hud-marge-web*", "*merge-pair-web*",
+                  "*terrain-shadow-*-compare*", "*phone-gpu-*", "*web-marge-web-*", "*rebuild-2026-11-28-web-*",
+                  "*-studio-yaw*", "*hand-fix-v2-before-*"]
+
+[[chapter]]
+time = "06:24"
+title = "Planes from the apron"
+caption = "Airliners get detail after the user's apron photos: a second narrow-body with split winglets and a transport helicopter."
+shots = [
+  { file = "060809-527df1fc-dirty-shot-wayland-helicopter-medium-transport-day-wayland.jpg", seconds = 3.8, focus = [0.62, 0.55, 1.6], note = "the second helicopter" },
+  { file = "061511-aircraft-detail-before-after-airliner-twinjet.jpg", seconds = 4.6, note = "before | after" },
+  { file = "083451-aircraft-nose-nose-before-after-airliner-twinjet-front.jpg", seconds = 4.4, note = "six-pane cockpit glazing" },
+]
+
+[[chapter]]
+time = "08:01"
+title = "newk it"
+caption = "The user's own aero road bike joins the garage as a named bike – its livery a free paint for every road frame."
+prompt = "the font for newk.it is gobold uplow."
+shots = [
+  { file = "062718-newkit-studio-side.jpg", seconds = 4.0, focus = [0.6, 0.55, 1.4], note = "glitter flakes in the paint" },
+  { file = "090536-scenes-newkit-2-newkit-bf-ride.jpg", seconds = 4.0, focus = [0.62, 0.55, 1.4] },
+  { file = "102907-scenes-newkit-3-newkit-bf-ride-video.mp4", seconds = 5.0, start = 1.0 },
+]
+
+[[chapter]]
+time = "08:49"
+title = "Wheels up, rotors blurred"
+caption = "Airliners stow their gear after lift-off and lower it only on final; rotors turn at their real speed, as blur discs."
+prompt = "airplanes stoe their landing gear after take off and only put it out short before landing."
+shots = [
+  { file = "082200-scenes-gear-air-gear-tenerife-takeoff-video.mp4", seconds = 6.0, start = 8.0, speed = 2, note = "gear up after lift-off" },
+  { file = "082637-scenes-rotor-60fps-air-rotor-tenerife-helicopter-medium-spool-video.mp4", seconds = 5.0, start = 20.0 },
+]
+
+[[chapter]]
+time = "09:26"
+title = "Neck and hands"
+caption = "No more gap between jersey and neck, and hands that wrap the bars the way riders grip hoods, drops and tops."
+prompt = "also check images on hand position and how riders grab the handlabar ans improve"
+shots = [
+  { split = ["150508-hand-fix-v2-before-handfix-road-drops-out.jpg", "154521-754c7ab4-dirty-shot-wayland-handfix-road-drops-out.jpg"], seconds = 4.9, note = "in the drops: before | after" },
+  { file = "125057-c09a0af7-shot-wayland-neck-fix-ride.jpg", seconds = 3.8, focus = [0.56, 0.4, 1.8], note = "neck meets jersey" },
+]
+
+[[chapter]]
+time = "10:01"
+title = "Into the mountain"
+caption = "Andorra's tunnels stood beside the hills. Now every tunnel is measured and bored in – galleries, cuts and boxes too."
+prompt = "also in andorra, many tunnels that are not in the mountain but stand outside."
+shots = [
+  { file = "161017-scenes-tunnels-compare-andorra-tunnel-arcalis-entry.jpg", seconds = 4.6, note = "a portal, where the hill is" },
+  { file = "161017-scenes-tunnels-compare-tunnel-ceiling-day.jpg", seconds = 4.4, note = "a real tunnel ceiling" },
+  { file = "182326-scenes-fix-after4-andorra-tunnel-arcalis-video-1280.mp4", seconds = 7.0, start = 2.0, speed = 2, note = "in through the portal" },
+  { card = true, seconds = 3.8, text = "11:59: the tunnel lamps light the rider. 20:15: tunnels merged – bored, gallery, open and box, checked at build time." },
+]
+
+[[chapter]]
+time = "12:02"
+title = "No tree on the road"
+caption = "A tree on a road should never happen, in any world – now the world build fails if one does."
+prompt = "in the andorra map i noticed a couple of errors: tree on road - this should never happen, in no world."
+shots = [
+  { file = "120218-plants-check-compare-plants-road-escaldes-before-after.jpg", seconds = 4.4, note = "before | after" },
+  { file = "120218-plants-check-compare-plants-road-vella-fir-before-after.jpg", seconds = 4.4, note = "every world checked at build time" },
+]
+
+[[chapter]]
+time = "12:30"
+title = "Company, and a free downhill"
+caption = "The public Fly server gets riders to ride with, and wild mode lets you steer downhill wherever you lean."
+prompt = "add 10 bots that ride with different speeds through the fly.io world."
+shots = [
+  { card = true, seconds = 3.8, text = "12:30: ten server bots at different strengths ride Liechtenstein on Fly.io, with the Echo rider." },
+  { card = true, seconds = 3.8, text = "14:16: wild mode downhill – the rider goes where they lean, at any speed and slope (up to 40°)." },
+]
+
+[[chapter]]
+time = "12:35"
+title = "Mountains cast shadows"
+caption = "The far mountain sat in the sun and turned dark as you came close. Now the terrain shades the valleys at every distance."
+prompt = "there is some strange behavior when it comes to shadows, i see the background mountain is in the sunlight"
+shots = [
+  { file = "131041-terrain-shadow-merged-morning-2000-compare.jpg", seconds = 4.6, note = "2 km: before | after" },
+  { file = "131315-terrain-shadow-merged-approach-evening-compare.mp4", seconds = 6.0, start = 2.0, speed = 2, note = "the approach, no jump" },
+]
+
+[[chapter]]
+time = "13:04"
+title = "The folding bike"
+caption = "A fifth bike type after the user's photo – small wheels, a rack, a starter bike in every garage."
+prompt = "the folding bike speed is like a road bike"
+shots = [
+  { file = "095229-folding-bike-scenes-folding-freiburg-autumn.jpg", seconds = 4.0, focus = [0.55, 0.6, 1.5] },
+  { file = "095341-folding-bike-scenes-folding-freiburg-video.mp4", seconds = 5.0, start = 0.5, note = "as fast as a road bike" },
+]
+
+[[chapter]]
+time = "15:16"
+title = "No holes in the road"
+caption = "Hairpins and corners showed gaps you could see through. Mitred and round corners and joined folds close them."
+prompt = "in andorra, sometimes i see holes in the streed (gaps in meshes?) so i can see through. fix that."
+shots = [
+  { file = "150215-road-holes-a-vella-vsplit-compare.jpg", seconds = 4.4, note = "before | after" },
+  { file = "151612-road-holes-c-hairpin-apex-compare.jpg", seconds = 4.4, note = "the hairpin's apex" },
+]
+
+[[chapter]]
+time = "17:55"
+title = "Thumbs and voices"
+caption = "Phones get a menu and a hide button, faster or slower by the screen's top or bottom – and a voice panel top right."
+prompt = "on touch devices there is a butten needed to open the menu."
+shots = [
+  { file = "131044-voice-hud-desktop-speaking.jpg", seconds = 4.0, focus = [0.85, 0.2, 2.2], note = "who speaks, at a glance" },
+  { file = "170534-touch-controls-2026-11-28-web-touch-webkit-phone-landscape-controls-shown.png", seconds = 4.2, note = "no + / - buttons any more" },
+]
+
+[[chapter]]
+time = "17:58"
+title = "Beards, jaws and straps"
+caption = "Beards, lips and eyes rebuilt to look real; helmet straps refitted to the sloped jaw."
+prompt = "yes, refit the helmet straps for a sloped jaw"
+shots = [
+  { split = ["084734-faces-before-face-c-threeq.jpg", "182638-2c656420-shot-wayland-face-c-threeq.jpg"], seconds = 4.9, note = "the beard: before | after" },
+  { file = "194524-9a8f5d3d-shot-wayland-face-v3-helmet-road.jpg", seconds = 4.0, note = "straps along the jaw" },
+]
+
+[[chapter]]
+time = "22:44"
+title = "Six worlds, rebuilt"
+caption = "Andorra, Liechtenstein, Tenerife and three Black Forests: rebuilt with today's tunnels and clear roads, and published."
+prompt = "publish the six rebuilt worlds;"
+shots = [
+  { file = "195556-rebuild-2026-11-28-scenes-rebuild-andorra-arcalis-tunnel.jpg", seconds = 3.6 },
+  { file = "195609-rebuild-2026-11-28-scenes-rebuild-liechtenstein-steg-tunnel.jpg", seconds = 3.6 },
+  { file = "195644-rebuild-2026-11-28-scenes-rebuild-tenerife-canary-pines.jpg", seconds = 3.6 },
+  { file = "195838-rebuild-2026-11-28-scenes-rebuild-blackforest-middle-triberg.jpg", seconds = 3.6 },
+  { card = true, seconds = 3.8, text = "22:44: the world zips, the web preview, the Fly server and marge's kiosk ride Liechtenstein 14; Andorra 27 loads on the live page." },
+]
+
+[[chapter]]
+time = "23:11"
+title = "Keep right, lamps in line"
+caption = "Riders hold the middle of the right-hand lane on two-lane roads, and tunnel lamps hang centred over the lanes."
+prompt = "the lights in a tunnel should be centered over the road or centerd over lanes."
+shots = [
+  { file = "231028-02477ac6-shot-wayland-tunnel-lamps-arcalis.jpg", seconds = 4.0, note = "lamps over the lanes" },
+  { file = "231104-e87168a2-dirty-shot-wayland-line-twolane-chase.jpg", seconds = 4.0, note = "the right lane's middle" },
+  { file = "231631-scenes-line-overtake-traffic-1280.mp4", seconds = 6.0, start = 4.0, speed = 2 },
+]

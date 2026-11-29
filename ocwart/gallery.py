@@ -306,12 +306,15 @@ def day_links(day: str, assets: set[str] | None) -> dict:
     """The day's zip and video on the release, or None while not published
     (without the release's list: the local files that publish uploads)."""
     zip_name = f"ocw-build-history-{day}.zip"
+    vzip_name = f"ocw-build-history-{day}-videos.zip"  # a day over 2 GB keeps its videos apart
     if assets is None:
-        names = {p.name for p in C.HIST.glob(zip_name)} | {p.name for p in C.OUT.glob(f"ocw-diary-day-*-{day}.mp4")}
+        names = {p.name for p in C.HIST.glob(zip_name)} | {p.name for p in C.HIST.glob(vzip_name)} | \
+            {p.name for p in C.OUT.glob(f"ocw-diary-day-*-{day}.mp4")}
     else:
         names = assets
     video = next((n for n in sorted(names) if re.fullmatch(rf"ocw-diary-day-\d+-{day}\.mp4", n)), None)
     return {"zip": zip_name if zip_name in names else None, "video": video,
+            "vzip": vzip_name if zip_name in names and vzip_name in names else None,
             "diary": "ocw-build-diary.mp4" if assets is None or "ocw-build-diary.mp4" in assets else None}
 
 
@@ -403,7 +406,7 @@ def day_page(day: str, info: dict, items: list[dict], tier: str, links: dict, pr
         nav.append(f'<a href="../{prev_day}/" rel="prev">← {prev_day}</a>')
     if next_day:
         nav.append(f'<a href="../{next_day}/" rel="next">{next_day} →</a>')
-    payload = json.dumps({"day": day, "zip": links["zip"], "video": links["video"], "download": DOWNLOAD,
+    payload = json.dumps({"day": day, "zip": links["zip"], "vzip": links.get("vzip"), "video": links["video"], "download": DOWNLOAD,
                           "release": RELEASE_PAGE, "items": data}, ensure_ascii=False).replace("</", "<\\/")
     tier_note = ""
     if tier != "full":
@@ -496,53 +499,61 @@ def build(max_mb: float = DEFAULT_MAX_MB, jobs: int = DEFAULT_JOBS, assets: set[
     static = sum(p.stat().st_size for p in SITE_SRC.glob("*") if p.suffix in (".css", ".js")) + \
         (ASSETS / "logos" / "ocw.svg").stat().st_size
     budget = int(max_mb * 1e6)
-    tiers = plan_tiers(days, size, budget, static + PAGE_ALLOWANCE)
-
     out = site_dir()
-    new = out.with_name("site.new")
-    if new.exists():
+    # The planner keeps PAGE_ALLOWANCE free for the HTML; when the pages turn
+    # out bigger (about 0.7 KB per item), plan again with their real size, so
+    # one more old day steps down (§6.3) instead of the build failing.
+    pages_allow = PAGE_ALLOWANCE
+    for attempt in range(3):
+        tiers = plan_tiers(days, size, budget, static + pages_allow)
+        new = out.with_name("site.new")
+        if new.exists():
+            shutil.rmtree(new)
+        (new / "assets").mkdir(parents=True)
+        for p in SITE_SRC.glob("*"):
+            if p.suffix in (".css", ".js"):
+                shutil.copy2(p, new / "assets" / p.name)
+        shutil.copy2(ASSETS / "logos" / "ocw.svg", new / "assets" / "ocw.svg")
+        (new / ".nojekyll").write_text("")
+        cards, total = [], {"images": 0, "videos": 0}
+        for n, d in enumerate(days):
+            its = per_day[d]
+            web = variant_name(tiers[d])
+            for it in its:
+                if have(it, "t"):
+                    link_or_copy(out_path(it, "t"), new / "days" / d / "t" / (it["file"] + ".jpg"))
+                if web and have(it, web):
+                    link_or_copy(out_path(it, web), new / "days" / d / "w" / (it["file"] + ".jpg"))
+            info = day_info(d)
+            links = day_links(d, assets)
+            (new / "days" / d).mkdir(parents=True, exist_ok=True)
+            (new / "days" / d / "index.html").write_text(
+                day_page(d, info, its, tiers[d], links, days[n - 1] if n else None,
+                         days[n + 1] if n + 1 < len(days) else None, have))
+            imgs = sum(i["kind"] == "image" for i in its)
+            total["images"] += imgs
+            total["videos"] += len(its) - imgs
+            hero = hero_of(its, info["hero"], have)
+            cards.append({"day": d, "number": info["number"], "title": info["title"], "commits": info["commits"],
+                          "images": imgs, "videos": len(its) - imgs, "links": links, "hero": hero,
+                          "hero_dir": "w" if hero and web and have(hero, web) else "t"})
+        (new / "index.html").write_text(index_page(cards, total, day_links("", assets)))
+        # Every text on the pages passes the mask rules (§2.5): fail before anything is replaced.
+        found = []
+        for p in sorted(new.rglob("*.html")):
+            for line, kind in private_findings(p.read_text(), secrets):
+                found.append(f"{p.relative_to(new)}:{line}: {kind}")
+        if found:
+            shutil.rmtree(new)
+            raise SystemExit("gallery: private patterns on the pages (values not shown):\n  " + "\n  ".join(found))
+        size_b = sum(p.stat().st_size for p in new.rglob("*") if p.is_file())
+        if size_b <= budget:
+            break
+        html = sum(p.stat().st_size for p in new.rglob("*.html"))
         shutil.rmtree(new)
-    (new / "assets").mkdir(parents=True)
-    for p in SITE_SRC.glob("*"):
-        if p.suffix in (".css", ".js"):
-            shutil.copy2(p, new / "assets" / p.name)
-    shutil.copy2(ASSETS / "logos" / "ocw.svg", new / "assets" / "ocw.svg")
-    (new / ".nojekyll").write_text("")
-    cards, total = [], {"images": 0, "videos": 0}
-    for n, d in enumerate(days):
-        its = per_day[d]
-        web = variant_name(tiers[d])
-        for it in its:
-            if have(it, "t"):
-                link_or_copy(out_path(it, "t"), new / "days" / d / "t" / (it["file"] + ".jpg"))
-            if web and have(it, web):
-                link_or_copy(out_path(it, web), new / "days" / d / "w" / (it["file"] + ".jpg"))
-        info = day_info(d)
-        links = day_links(d, assets)
-        (new / "days" / d).mkdir(parents=True, exist_ok=True)
-        (new / "days" / d / "index.html").write_text(
-            day_page(d, info, its, tiers[d], links, days[n - 1] if n else None,
-                     days[n + 1] if n + 1 < len(days) else None, have))
-        imgs = sum(i["kind"] == "image" for i in its)
-        total["images"] += imgs
-        total["videos"] += len(its) - imgs
-        hero = hero_of(its, info["hero"], have)
-        cards.append({"day": d, "number": info["number"], "title": info["title"], "commits": info["commits"],
-                      "images": imgs, "videos": len(its) - imgs, "links": links, "hero": hero,
-                      "hero_dir": "w" if hero and web and have(hero, web) else "t"})
-    (new / "index.html").write_text(index_page(cards, total, day_links("", assets)))
-    # Every text on the pages passes the mask rules (§2.5): fail before anything is replaced.
-    found = []
-    for p in sorted(new.rglob("*.html")):
-        for line, kind in private_findings(p.read_text(), secrets):
-            found.append(f"{p.relative_to(new)}:{line}: {kind}")
-    if found:
-        shutil.rmtree(new)
-        raise SystemExit("gallery: private patterns on the pages (values not shown):\n  " + "\n  ".join(found))
-    size_b = sum(p.stat().st_size for p in new.rglob("*") if p.is_file())
-    if size_b > budget:
-        shutil.rmtree(new)
-        raise SystemExit(f"gallery: {size_b / 1e6:.0f} MB is over the budget of {max_mb:.0f} MB")
+        if attempt == 2 or html + max(2000, html // 50) <= pages_allow:
+            raise SystemExit(f"gallery: {size_b / 1e6:.0f} MB is over the budget of {max_mb:.0f} MB")
+        pages_allow = html + max(2000, html // 50)  # a margin for the tier notes
     if out.exists():
         shutil.rmtree(out)
     new.rename(out)

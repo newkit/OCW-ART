@@ -47,7 +47,8 @@ def release_sizes() -> dict[str, int] | None:
 
 def local_sizes(days: list[str]) -> dict[str, int]:
     out = {}
-    for p in [*(C.HIST / f"ocw-build-history-{d}.zip" for d in days), *C.OUT.glob("*.mp4")]:
+    for p in [*(C.HIST / f"ocw-build-history-{d}{x}.zip" for d in days for x in ("", "-videos")),
+              *C.OUT.glob("*.mp4")]:
         if p.is_file():
             out[p.name] = p.stat().st_size
     return out
@@ -227,6 +228,9 @@ def day_section(day: str, site: Site, sizes: dict[str, int]) -> str:
         links.append(f"[▶ Day video]({G.DOWNLOAD}{G.q(video)})")
     if zip_name in sizes:
         links.append(f"[⇩ Day zip]({G.DOWNLOAD}{G.q(zip_name)}) ({human(sizes[zip_name])})")
+        vzip = f"ocw-build-history-{day}-videos.zip"  # a day over 2 GB keeps its videos apart
+        if vzip in sizes:
+            links.append(f"[⇩ Videos zip]({G.DOWNLOAD}{G.q(vzip)}) ({human(sizes[vzip])})")
     else:
         links.append("day zip and video: at the end of the day")
     lines += [" · ".join(links), ""]

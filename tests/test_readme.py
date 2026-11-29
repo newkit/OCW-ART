@@ -110,6 +110,11 @@ class ReadmeTest(Fixture):
                       "**2.50 billion** tokens · music: synthwave", text)
         # day 2: not published yet
         self.assertIn("day zip and video: at the end of the day", text)
+        self.assertNotIn("Videos zip", text)
+        # a day over 2 GB: its videos in a zip of their own, linked next to the day zip
+        text = self.build({**sizes, f"ocw-build-history-{D1}-videos.zip": 1_400_000_000})
+        self.assertIn(f"[⇩ Day zip]({DL}ocw-build-history-{D1}.zip) (1.3 GB) · "
+                      f"[⇩ Videos zip]({DL}ocw-build-history-{D1}-videos.zip) (1.4 GB)", text)
         self.assertIn("spec 1.5", text)
         self.assertIn("music: funk", text)
         # evolution: the built picture with its caption; the missing one left out

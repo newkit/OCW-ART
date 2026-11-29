@@ -8,7 +8,11 @@ import shutil
 from pathlib import Path
 
 from . import core as C
-from .core import ART_GH, log, LOGS, RELEASE, run, sha, TEXT
+from .core import ART_GH, log, LOGS, RELEASE, run, sha, TEXT, VIDEO
+
+# GitHub refuses release assets of 2 GiB or more: a bigger day zip is split
+# into the day zip without the videos and ocw-build-history-DAY-videos.zip.
+ASSET_MAX = 2_000_000_000
 from .mask import _secrets, mask, write_tracked
 
 def masked_copy(day: str) -> Path:
@@ -47,8 +51,23 @@ def publish(days: list[str]):
         z = C.HIST / f"ocw-build-history-{d}.zip"
         if z.exists():
             z.unlink()
+        zv = C.HIST / f"ocw-build-history-{d}-videos.zip"
+        if zv.exists():
+            zv.unlink()
         stage = masked_copy(d)
         run(["zip", "-q", "-r", z, d], cwd=stage)
+        if z.stat().st_size >= ASSET_MAX:
+            # too big for one release asset: the videos go into their own zip
+            z.unlink()
+            videos = sorted(str(f.relative_to(stage)) for f in (stage / d).rglob("*")
+                            if f.is_file() and f.suffix.lower() in VIDEO)
+            run(["zip", "-q", "-r", z, d, "-x", *videos], cwd=stage)
+            run(["zip", "-q", zv, *videos], cwd=stage)
+            for f in (z, zv):
+                if f.stat().st_size >= ASSET_MAX:
+                    raise SystemExit(f"publish: {f.name} is {f.stat().st_size / 1e9:.2f} GB, over "
+                                     f"the release's 2 GiB per file")
+            files.append(zv)
         shutil.rmtree(stage / d)
         files.append(z)
     files += sorted(C.OUT.glob("*.mp4"))
@@ -67,7 +86,7 @@ RELEASE_NOTES = (
     "The OCW Build Diary (https://github.com/newkit/OCW-ART): a video per build day of Open Cycling World "
     "(`ocw-diary-day-NN-YYYY-MM-DD.mp4`), the growing diary (`ocw-build-diary.mp4`), and the day's archive, "
     "one zip per day (`ocw-build-history-YYYY-MM-DD.zip`: screenshots, videos, sounds, logs, journal; text "
-    "masked). `SHA256SUMS` lists the zips and videos; `index.md` describes the test-output files. "
+    "masked; a day over 2 GB keeps its videos in `ocw-build-history-YYYY-MM-DD-videos.zip`). `SHA256SUMS` lists the zips and videos; `index.md` describes the test-output files. "
     "`gallery-pages.zip` and `gallery-YYYY-MM-DD.zip` are the web gallery (thumbnails, web copies, pages), "
     "deployed to https://newkit.github.io/OCW-ART/.\n\n"
     "Not a software release. Map renders contain OpenStreetMap-derived data: © OpenStreetMap contributors "

@@ -41,10 +41,11 @@
       media.href = it.w || it.t || "#";
     }
     if (day.zip) {
-      links.appendChild(el("a", {"class": "btn", href: day.download + encodeURIComponent(day.zip)},
-        "⇩ Full size: day zip"));
+      var vz = video && day.vzip;  // a day over 2 GB keeps its videos in a zip of their own
+      links.appendChild(el("a", {"class": "btn", href: day.download + encodeURIComponent(vz ? day.vzip : day.zip)},
+        vz ? "⇩ Full size: videos zip" : "⇩ Full size: day zip"));
       links.appendChild(el("small", {}, (video ? "The clip " : "The file ") + day.day + "/" + it.f +
-        " is in the day zip."));
+        (vz ? " is in the day's videos zip." : " is in the day zip.")));
     } else {
       links.appendChild(el("small", {}, "Full size: " + it.f + " goes into the day zip when the day is published (" +
         "release build-history)."));

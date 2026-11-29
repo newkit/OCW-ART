@@ -93,3 +93,9 @@
 2026-11-26/234258-web-log-web-log-iphone-ride.png
 2026-11-26/234258-web-log-web-log-iphone-taps.png
 2026-11-26/234258-web-log-web-log-iphone-too-old-log.png
+2026-11-28/055412-folding-bike-reference-photo-crop.jpg  # the user's own photo (a real place, a tyre brand): not published
+2026-11-28/100524-folding-bike-side-by-side.jpg  # the user's own photo (a real place, a tyre brand): not published
+2026-11-28/130400-folding-bike-side-by-side.jpg  # the user's own photo (a real place, a tyre brand): not published
+2026-11-28/063147-newkit-compare-photo1-vs-studio-side.jpg  # the user's own photo of the "newk it" bike beside the render: not published
+2026-11-28/090613-2026-11-28-newkit-compare-back-sheet-vs-render.jpg  # the user's own jersey design sheet beside the render: not published
+2026-11-28/090613-2026-11-28-newkit-compare-front-jersey-vs-render.jpg  # the user's own jersey design sheet beside the render: not published

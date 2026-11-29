@@ -1,6 +1,6 @@
 # OCW Build Diary – Art Project Specification
 
-Version 3.3 – 25 November 2026
+Version 3.6 – 29 November 2026
 
 | Version | Change |
 |---|---|
@@ -29,6 +29,8 @@ Version 3.3 – 25 November 2026
 | 3.2 | **`garage`** (day 13, 2026-11-23, the day the riders left the road; a style unlike days 6–12): UK garage, 2-step, minor with 7th and 9th chords (e.g. C minor), 130–134 bpm with heavily swung 16ths, the 2-step beat (the kick on the one and skipping past the third beat, the snare on 2 and 4, shuffled hats with ghosts), a drum style per chapter in turn (2-step, 2-step with a rim, speed garage – four on the floor with the open hat off the beat –, half-time), a bouncing sub bass that skips with the kick and leaves gaps, chopped Rhodes-like chord stabs, a plucked lead with an echo like a cut-up vocal; hats and rim in the breakdown (§3.2). Feature titles of "Built: …" / "Fixed: …" rows keep an acronym's case ("Built: OCW Studio edits model files", not "oCW") |
 | 3.3 | **`acid`** (day 14, 2026-11-24, the day of smooth road sides and the first WebXR build for a headset; a style unlike days 6–13): acid house / acid techno, minor with 7th chords (e.g. F minor), 126–130 bpm, a squelching 303-like bass – a saw through a resonant low-pass whose cutoff snaps open on every note and closes again – in 16ths with octave jumps, a 909-like kit with a drum style per chapter in turn (four on the floor with the open hat off the beat, a jacking variant with a 16th ride and an extra kick, a broken break, a half-time stomp), dry minor stabs off the beat, a hollow square lead with an echo; open hats and hats in the breakdown (§3.2). **Decision rows that start with the decision** (OCW's rule since 2026-11-16: "**The browser app is built with WebAssembly SIMD …** (decision by the user, 2026-11-24; Phase 10 Q10 (a); …)") get "Decided: Phase 10 Q10 – the browser app is built with …" too (§2.7); the question is the one named after the parenthesis' first ";", none when it names only sections. A name with inner capitals keeps its case ("WebXR", not "webXR") |
 | 3.4 | **Gathered every 5 minutes** (user 2026-11-28: "make sure we collect such images earlier on automatically too"): a second systemd user timer, `ocw-art-gather.timer`, runs `diary.py gather` for today every 5 minutes – only the copy into `build-history/DAY/`, no sheets, gallery or LFS –, so the pictures of an agent whose worktree is removed minutes after it finished are kept; it skips a round while the hourly collector holds the lock; `make install-timer` installs both timers (§5.1) |
+| 3.5 | **The gallery plans with its real page size** (2026-11-29; the publish of day 17 stopped with "901 MB is over the budget of 900 MB": the planner kept 200 KB for the HTML, the 18 days' pages take 9.7 MB): when the built site is over the budget, the tiers are planned again with the pages' real size, so one more old day steps down (reduced, then thumbnails only) within the same 900 MB budget (§6.3) |
+| 3.6 | **A day zip over 2 GB is split** (2026-11-29: day 18's zip, 2.17 GB, was refused by GitHub – "size must be less than 2147483648" – and `gh release upload --clobber` had already removed some of the old videos, uploaded again at once): `publish` puts a day whose zip reaches 2 GB into `ocw-build-history-DAY.zip` without its videos and `ocw-build-history-DAY-videos.zip` with them; `SHA256SUMS` lists both, the README links "⇩ Videos zip" next to the day zip, the gallery's lightbox points a video's full size to the videos zip, `fetch` downloads and unpacks both |
 
 ## 1. The brief
 
@@ -1021,6 +1023,10 @@ at full size), so the budget lasts about 10 more days at full size. Then:
 
 A stepped-down day says so on its page. The plan is computed fresh on every
 build from the real file sizes, so the tiers move as days are added. The
+plan keeps room for the pages (HTML); when the built pages turn out bigger
+than that (about 0.7 KB per item, 9.7 MB for 18 days), it is planned again
+with their real size, so one more old day steps down instead of the build
+failing (2026-11-29: "901 MB is over the budget of 900 MB"). The
 workflow refuses to deploy a site of 1 GB or more.
 
 ## 7. Future elements (ideas, not built yet)
