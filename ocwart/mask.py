@@ -108,6 +108,18 @@ def main_checkout() -> Path | None:
     return Path(common).parent if r.returncode == 0 and common else None
 
 
+_PLACEHOLDER = re.compile(r"(?i)todo|\.invalid$|(^|\.)example\.(org|com|net)$|^(192\.0\.2|198\.51\.100|203\.0\.113)\.")
+
+
+def placeholder(value: str) -> bool:
+    """A machines.toml value that is not a real host or user yet (TODO,
+    *.invalid, *.example.org, documentation addresses): never a mask word –
+    such words would match all over the archive (2026-11-29: a placeholder
+    user of the deploy server's entry made 1,435 false findings). A machine
+    with `enabled = false` but real values is still masked."""
+    return bool(_PLACEHOLDER.search(value))
+
+
 def _secrets() -> list[tuple[str, str]]:
     """(text, replacement) pairs: every build machine's host (replaced by the
     machine's name) and user ("user"; asked from scripts/remote.sh, which
@@ -130,7 +142,7 @@ def _secrets() -> list[tuple[str, str]]:
         for k in ("host", "user"):
             v = run([C.ROOT / "scripts" / "remote.sh", name, "field", k], capture_output=True,
                     text=True, check=False).stdout.strip()
-            if len(v) >= 3:
+            if len(v) >= 3 and not placeholder(v):
                 out.append((v, name if k == "host" else "user"))
     out.append((str(Path.home()), "~"))
     out += _private_words()

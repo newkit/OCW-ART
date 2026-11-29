@@ -233,6 +233,28 @@ class MachinesConfTest(Fixture):
             self.assertEqual(mask.mask("Kitmakers bikitmaker", secrets), "Kitmakers bikitmaker")
             self.assertEqual([k for _, k in mask.private_findings("Kitmaker", secrets)], ["another company's brand"])
 
+    def test_placeholder_machines_are_not_masked(self):
+        """Placeholder values of a machine not set up yet (TODO, *.invalid,
+        *.example.org) give no mask words; real values are masked even when
+        the machine is disabled."""
+        conf = self.tmp / "machines.toml"
+        conf.write_text('[[machine]]\nname = "marge"\n[[machine]]\nname = "deploy"\n[[machine]]\nname = "later"\n')
+        values = {("marge", "host"): "marge-real.lan", ("marge", "user"): "builder",
+                  ("deploy", "host"): "deploy-real.lan", ("deploy", "user"): "ocwsvc",
+                  ("later", "host"): "TODO.invalid", ("later", "user"): "todo-user"}
+
+        def fake_run(argv, **kw):
+            return mock.Mock(stdout=values.get((argv[1], argv[3]), "") + "\n", returncode=0)
+        with mock.patch.object(mask, "machines_conf", return_value=conf), mock.patch.object(mask, "_SECRETS", None), \
+                mock.patch.object(mask, "run", fake_run), mock.patch.object(core, "CONFIG", self.tmp / "none.toml"):
+            got = {v for v, _ in mask._secrets()}
+        for v in ("marge-real.lan", "builder", "deploy-real.lan", "ocwsvc"):
+            self.assertIn(v, got)
+        for v in ("TODO.invalid", "todo-user"):
+            self.assertNotIn(v, got)
+        self.assertTrue(mask.placeholder("deploy.example.org"))
+        self.assertFalse(mask.placeholder("marge.lan"))
+
     def test_tokens_and_keys(self):
         """API tokens pasted into a prompt (a Vercel and a Fly.io token,
         2026-11-26) and mask_secrets (a hex key in any spelling); commit and
