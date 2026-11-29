@@ -115,6 +115,14 @@
    "removed": 230
   },
   {
+   "sha": "aeb50f01",
+   "time": "06:37:49",
+   "merge": false,
+   "subject": "Fixed: the neck no longer comes off the jersey – a ball joint at the neck (4N Fixed; 7.04)",
+   "added": 627,
+   "removed": 12
+  },
+  {
    "sha": "dfdc7e21",
    "time": "07:13:10",
    "merge": false,
@@ -153,6 +161,14 @@
    "subject": "ocw.toml and secrets.toml carry every known key as a commented-out example; a test fails for a key without one (spec 3.2.4, v7.04)",
    "added": 1578,
    "removed": 34
+  },
+  {
+   "sha": "9410348a",
+   "time": "07:37:58",
+   "merge": true,
+   "subject": "Merge origin/neck-fix into the faces branch (the neck's ball joint before the face work; its version row as 7.08 until renumbered)",
+   "added": 0,
+   "removed": 0
   },
   {
    "sha": "796b5f84",
@@ -291,6 +307,14 @@
    "removed": 6
   },
   {
+   "sha": "c09a0af7",
+   "time": "10:21:05",
+   "merge": false,
+   "subject": "The neck from riders' side views, in one skin; the fingers curl round the hoods (4N Fixed; 7.04)",
+   "added": 770,
+   "removed": 270
+  },
+  {
    "sha": "85a3a4c8",
    "time": "10:43:15",
    "merge": false,
@@ -371,6 +395,14 @@
    "removed": 9
   },
   {
+   "sha": "a44804ed",
+   "time": "12:35:36",
+   "merge": false,
+   "subject": "Riders' faces read as real up close: sculpted skin, eyes with iris in the rider's eye colour, lips coloured from the skin, beards and stubble that thin into the skin (4N Faces; 7.09)",
+   "added": 2916,
+   "removed": 865
+  },
+  {
    "sha": "8f606f61",
    "time": "12:36:20",
    "merge": true,
@@ -379,10 +411,26 @@
    "removed": 0
   },
   {
+   "sha": "8ddf672f",
+   "time": "12:36:32",
+   "merge": true,
+   "subject": "Merge origin/neck-fix (the neck as its own joint, hands on the hoods) into the faces branch; models re-exported after the merges",
+   "added": 0,
+   "removed": 0
+  },
+  {
    "sha": "2aba03fb",
    "time": "12:36:54",
    "merge": true,
    "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-a5d8a6e96d1785f46",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "c0c36ab6",
+   "time": "12:36:55",
+   "merge": true,
+   "subject": "Merge origin/main into the faces branch (faces as 7.16, the neck as 7.15 until renumbered)",
    "added": 0,
    "removed": 0
   },
@@ -419,12 +467,28 @@
    "removed": 1
   },
   {
+   "sha": "754c7ab4",
+   "time": "13:00:19",
+   "merge": false,
+   "subject": "Hands on the hoods: the middle and outer joints bend on after the base joint follows the hood (hand::HOODS_CURL), the little finger most; hand-hoods files re-exported (4N Fixed; 7.04)",
+   "added": 43,
+   "removed": 18
+  },
+  {
    "sha": "d689a2a6",
    "time": "13:04:13",
    "merge": false,
    "subject": "A folding bike as the fifth bike type, after the user's photo (spec 2.5.1, v7.04)",
    "added": 1051,
    "removed": 160
+  },
+  {
+   "sha": "8125e837",
+   "time": "13:11:17",
+   "merge": false,
+   "subject": "Faces: rider-body.glb and the beard and moustache files re-exported from the merged generator (the neck's joint and the sculpted face); the bikes left for the merge",
+   "added": 24,
+   "removed": 24
   },
   {
    "sha": "ac06d938",
@@ -459,6 +523,14 @@
    "removed": 3
   },
   {
+   "sha": "57d3c6e2",
+   "time": "13:49:27",
+   "merge": false,
+   "subject": "Faces: the triangle counts after the merge with the neck fix (near file 4,794)",
+   "added": 2,
+   "removed": 2
+  },
+  {
    "sha": "702fcb0e",
    "time": "13:56:44",
    "merge": false,
@@ -467,12 +539,28 @@
    "removed": 2
   },
   {
+   "sha": "5adabb4e",
+   "time": "14:05:08",
+   "merge": false,
+   "subject": "Faces: cargo fmt",
+   "added": 383,
+   "removed": 73
+  },
+  {
    "sha": "1b3f94f6",
    "time": "14:16:17",
    "merge": false,
    "subject": "Fix wild mode steering downhill: the rider goes where they lean (spec 7.09, 5.2.1)",
    "added": 606,
    "removed": 37
+  },
+  {
+   "sha": "7996d5d2",
+   "time": "14:32:30",
+   "merge": false,
+   "subject": "Faces: the profile key eyes gets its commented example (3.2.4 Commented examples)",
+   "added": 14,
+   "removed": 0
   },
   {
    "sha": "0df662a4",
@@ -499,6 +587,14 @@
    "removed": 27
   },
   {
+   "sha": "4676b593",
+   "time": "15:21:08",
+   "merge": false,
+   "subject": "Faces: the glint gets white vertex colours so the face node survives the Blender round trip (Blender colours every part of a mesh with a colour attribute); rider-body.glb re-exported",
+   "added": 29,
+   "removed": 2
+  },
+  {
    "sha": "521be8e1",
    "time": "15:22:30",
    "merge": false,
@@ -512,6 +608,38 @@
    "merge": false,
    "subject": "Spec 7.15: the tunnel sections per world after the rebuild",
    "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "39d3683f",
+   "time": "15:26:41",
+   "merge": false,
+   "subject": "Faces: the Blender round trip finding and the eyes example in the spec",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "91df5dbe",
+   "time": "15:27:06",
+   "merge": true,
+   "subject": "Merge origin/neck-fix again (the fingers' joints on the hoods)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "0f512513",
+   "time": "15:27:52",
+   "merge": true,
+   "subject": "Merge origin/main again (the newk it bike's flake material as gear kind 11, the hair as 12; faces as 7.18, the neck as 7.17 until renumbered)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "ae17a564",
+   "time": "15:28:54",
+   "merge": false,
+   "subject": "Merge fix: one Plastic arm in kind_of",
+   "added": 0,
    "removed": 1
   },
   {
@@ -547,6 +675,14 @@
    "removed": 0
   },
   {
+   "sha": "a8eb658e",
+   "time": "16:16:21",
+   "merge": false,
+   "subject": "Faces v2: a nose that reads from the front, beard edges without steps, the long beard in front of the chin, a rounder chin",
+   "added": 128,
+   "removed": 45
+  },
+  {
    "sha": "a14b1def",
    "time": "16:17:38",
    "merge": false,
@@ -571,12 +707,28 @@
    "removed": 1
   },
   {
+   "sha": "c893e30f",
+   "time": "16:45:06",
+   "merge": false,
+   "subject": "Faces v2: rider-body.glb and the beard and moustache files re-exported on leela; the spec's v2 notes and budgets",
+   "added": 24,
+   "removed": 23
+  },
+  {
    "sha": "7b638dbf",
    "time": "16:54:12",
    "merge": false,
    "subject": "Tunnels: lit faces wound along their normals (the dark gallery roofs, decks and portals), the blending camera keeps a clear view of the rider past the portal mound",
    "added": 120,
    "removed": 34
+  },
+  {
+   "sha": "a0064106",
+   "time": "17:05:30",
+   "merge": false,
+   "subject": "Faces v2: the chin's fillet 20 mm",
+   "added": 2,
+   "removed": 2
   },
   {
    "sha": "105bf3d4",
@@ -593,6 +745,14 @@
    "subject": "Merge origin/main into the touch controls branch (the touch controls' row renumbered 7.18)",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "29f371be",
+   "time": "17:19:34",
+   "merge": false,
+   "subject": "Faces v2: rider-body.glb, beards and moustaches re-exported on leela (the chin's fillet)",
+   "added": 16,
+   "removed": 16
   },
   {
    "sha": "1858a406",
@@ -635,6 +795,30 @@
    "removed": 0
   },
   {
+   "sha": "2159aade",
+   "time": "18:04:25",
+   "merge": false,
+   "subject": "Faces v3: the jaw's underside slopes into the throat; the helmets' straps follow the skin and the buckle lies under the chin (user's decision 2026-11-28)",
+   "added": 112,
+   "removed": 63
+  },
+  {
+   "sha": "1c74b9bf",
+   "time": "18:04:57",
+   "merge": false,
+   "subject": "Faces v3: scenes of each helmet from the side",
+   "added": 39,
+   "removed": 0
+  },
+  {
+   "sha": "2c656420",
+   "time": "18:08:34",
+   "merge": false,
+   "subject": "Faces v3: rider-body.glb, the four helmets, the beards and the horseshoe moustache re-exported on leela (the sloped jaw, the refitted straps)",
+   "added": 20,
+   "removed": 20
+  },
+  {
    "sha": "f89847b9",
    "time": "18:19:21",
    "merge": false,
@@ -657,6 +841,70 @@
    "subject": "No plant on a tunnel's open road: road_clear counts the open and gallery stretches as road surface (7.22)",
    "added": 193,
    "removed": 8
+  },
+  {
+   "sha": "b118dac4",
+   "time": "18:37:03",
+   "merge": false,
+   "subject": "Faces v3: the face ends near the head's joint (a deeper throat stood out of the neck while riding), straps at their distance along the skin's normal, the buckle as close as its corners allow, the softer jaw deeper",
+   "added": 65,
+   "removed": 26
+  },
+  {
+   "sha": "8fc44989",
+   "time": "18:37:30",
+   "merge": false,
+   "subject": "Faces v3: rider-body.glb, the four helmets and the beards re-exported on leela",
+   "added": 21,
+   "removed": 21
+  },
+  {
+   "sha": "86ef76f6",
+   "time": "18:58:04",
+   "merge": false,
+   "subject": "Hands round the bar: an oblique power grip turned towards the forearm keeps the wrists straight in the drops and on the TT bars; glove cuffs hug the forearm; hoods fingers curl further (4N Fixed; 7.04)",
+   "added": 790,
+   "removed": 115
+  },
+  {
+   "sha": "e80013b9",
+   "time": "19:19:11",
+   "merge": true,
+   "subject": "Merge origin/neck-fix again (hands round the bar, glove cuffs); rider-body.glb re-exported from the merged generator next",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "f0c0a687",
+   "time": "19:19:20",
+   "merge": false,
+   "subject": "Merge fix: the spec's conflict in 4N resolved (the neck fix's bullet from neck-fix, the faces from this branch)",
+   "added": 1,
+   "removed": 5
+  },
+  {
+   "sha": "5ab7e9c7",
+   "time": "19:20:04",
+   "merge": false,
+   "subject": "Faces v3: rider-body.glb re-exported on leela from the generator merged with neck-fix",
+   "added": 2,
+   "removed": 2
+  },
+  {
+   "sha": "8ce99861",
+   "time": "19:42:07",
+   "merge": false,
+   "subject": "Faces v3: two grid columns fewer on each side, the top forehead row and two segments of the irises dropped, so the heaviest look (with neck-fix's glove cuffs) stays at 7,970 of 8,000; beard budget back to 600",
+   "added": 7,
+   "removed": 7
+  },
+  {
+   "sha": "9a8f5d3d",
+   "time": "19:43:33",
+   "merge": false,
+   "subject": "Faces v3: rider-body.glb, helmets, beards and moustaches re-exported on leela (the coarser grid); spec budgets",
+   "added": 30,
+   "removed": 30
   },
   {
    "sha": "d5e6dc1d",
@@ -729,11 +977,19 @@
    "subject": "Merge branch 'worktree-agent-a9619aaa1d682d342': Spec 7.27 tunnel lamps over the road's centre / lanes",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "7559b3f9",
+   "time": "23:56:14",
+   "merge": false,
+   "subject": "Riders ride on the driving side: the middle of the right lane on two-lane roads, a bit right of centre on smaller ones (spec 5.2.1 Riding line, v7.26)",
+   "added": 1671,
+   "removed": 123
   }
  ],
- "merges": 27,
- "lines_added": 40101,
- "lines_removed": 3109,
+ "merges": 33,
+ "lines_added": 47838,
+ "lines_removed": 4875,
  "spec_versions": [
   "7.04",
   "7.05",
@@ -755,7 +1011,8 @@
   "7.1",
   "7.26",
   "7.27",
-  "7.27"
+  "7.27",
+  "5.2"
  ],
  "tests": null,
  "media": [
@@ -10904,7 +11161,7 @@
   {
    "time": "06:04:13",
    "iso": "2026-11-28T06:04:13+01:00",
-   "text": "do not use the name gobik and replace nick withthe riders name"
+   "text": "do not use the name <brand> and replace nick withthe riders name"
   },
   {
    "time": "06:11:20",

@@ -1,6 +1,6 @@
 # OCW build diary – day 18, 2026-11-28
 
-91 commits (27 merges), +40101 / −3109 lines, 1810 images, 64 videos, 1 sounds.
+123 commits (33 merges), +47838 / −4875 lines, 1810 images, 64 videos, 1 sounds.
 
 ## Commits
 
@@ -20,11 +20,13 @@
 | 05:18 | `cff2a207` | The first world tiles take a quarter of the GPU memory on iPhones: near tiles within reach and the route corridor, packed vertex formats (10G The first tiles' GPU memory; 7.02) |
 | 05:27 | `527df1fc` | CLAUDE.md: the unicorn and another subject never in one line of sight in pictures (user rule, 2026-11-28) |
 | 06:24 | `8de40937` | More detailed aircraft from the user's apron photos, a second narrow-body and a medium transport helicopter (spec 18G, 18C; v7.04) |
+| 06:37 | `aeb50f01` | Fixed: the neck no longer comes off the jersey – a ball joint at the neck (4N Fixed; 7.04) |
 | 07:13 | `dfdc7e21` | Spec 7.04: Phase 11 Q16 decided (a) – the PC VR monitor mirrors the left eye by default |
 | 07:13 | `536681e8` | Spec 7.05: Phase 11 Q17 decided (a) – PC VR on Weela keeps the v4.71 defaults |
 | 07:15 | `10ea2dc9` | Spec 7.06: Phase 18 Q13 decided (c) – live aircraft mixed with the simulated quiet kinds |
 | 07:21 | `3a984fa5` (merge) | Merge aircraft detail: detailed airliner, split-winglet variant, medium transport helicopter (7.07) |
 | 07:27 | `0fb33818` | ocw.toml and secrets.toml carry every known key as a commented-out example; a test fails for a key without one (spec 3.2.4, v7.04) |
+| 07:37 | `9410348a` (merge) | Merge origin/neck-fix into the faces branch (the neck's ball joint before the face work; its version row as 7.08 until renumbered) |
 | 07:45 | `796b5f84` | Spec 7.08: marge's kiosk on again, riding Andorra locally (11.3 Q2, dashboard) |
 | 07:47 | `9590e8f3` | Stale build data on the build machines is removed automatically: one rule set for every checkout class, run daily by the janitor and by hand with remote-gc.sh (11.2; 7.04) |
 | 07:51 | `4ab5c4ab` (merge) | Merge config examples: commented examples in ocw.toml / secrets.toml, the rule and its tests, the ANT+ key how-to (7.09) |
@@ -42,6 +44,7 @@
 | 10:02 | `56d32911` | Touch controls reworked: a menu button, a hide button with live touch areas, faster / slower by the top / bottom of the screen instead of + / - buttons, no stop button (spec 3.2.3 The on-screen controls) |
 | 10:03 | `4827660b` (merge) | Merge origin/main into the touch controls branch (the touch controls' row renumbered 7.13) |
 | 10:16 | `c2ad4bd5` | newk it bike: the workshop tests count the new frameset, the livery paint row and the numbered name (spec 15Q) |
+| 10:21 | `c09a0af7` | The neck from riders' side views, in one skin; the fingers curl round the hoods (4N Fixed; 7.04) |
 | 10:43 | `85a3a4c8` | Tunnels: boxes under streets, underpasses and cuttings where no mound fits, galleries first, legacy mode for before pictures, scenes (work in progress) |
 | 10:50 | `33850a11` | newk it bike: the wallet test grants hearts for both aero framesets (spec 15Q) |
 | 11:06 | `23561a05` (merge) | Merge aircraft follow-up: gear stowed in flight, six-pane cockpit glazing, real rotor speeds with blur discs (7.13) |
@@ -52,42 +55,70 @@
 | 12:02 | `a97f8526` | Rule: no tree or plant on a road surface in any world – the build fails if one does (7.14) |
 | 12:30 | `9e72842f` | Fly server: 10 server bots at different strengths and the Echo rider (7.14) |
 | 12:35 | `7c2756e5` | Terrain shadows: the mountains shade the valleys at every distance (spec 4.5, 7.09) |
+| 12:35 | `a44804ed` | Riders' faces read as real up close: sculpted skin, eyes with iris in the rider's eye colour, lips coloured from the skin, beards and stubble that thin into the skin (4N Faces; 7.09) |
 | 12:36 | `8f606f61` (merge) | Merge origin/main into terrain shadows (spec 7.15) |
+| 12:36 | `8ddf672f` (merge) | Merge origin/neck-fix (the neck as its own joint, hands on the hoods) into the faces branch; models re-exported after the merges |
 | 12:36 | `2aba03fb` (merge) | Merge remote-tracking branch 'origin/main' into worktree-agent-a5d8a6e96d1785f46 |
+| 12:36 | `c0c36ab6` (merge) | Merge origin/main into the faces branch (faces as 7.16, the neck as 7.15 until renumbered) |
 | 12:38 | `018fdde1` | Two flaky tests wait for exactly what they assert (v7.14, spec 11.4) |
 | 12:38 | `99266e00` | Fly server with 10 bots deployed: memory, tick and the bots' speeds measured (7.14) |
 | 12:39 | `cb9f0efe` | Terrain shadows: the cascades' shadows fade out over their last 20 % (spec 4.5) |
 | 12:52 | `7128a183` | Spec 7.14: the pilot package's count (39 placeholder trees on roads before, 0 now; no rebuild needed) |
+| 13:00 | `754c7ab4` | Hands on the hoods: the middle and outer joints bend on after the base joint follows the hood (hand::HOODS_CURL), the little finger most; hand-hoods files re-exported (4N Fixed; 7.04) |
 | 13:04 | `d689a2a6` | A folding bike as the fifth bike type, after the user's photo (spec 2.5.1, v7.04) |
+| 13:11 | `8125e837` | Faces: rider-body.glb and the beard and moustache files re-exported from the merged generator (the neck's joint and the sculpted face); the bikes left for the merge |
 | 13:13 | `ac06d938` | Tunnels: open stretches in the light asphalt of the roads, surface spans for the no-plant rule, outside before / after scenes, world-builder help for tunnels / smooth-terrain |
 | 13:23 | `c69e4055` (merge) | Merge the "newk it" bike: the user's aero road bike and livery, glitter flake material (7.15) |
 | 13:23 | `d33b1170` (merge) | Merge test fixes: the world-switch and teleport tests wait for exactly what they assert (7.16) |
 | 13:47 | `dfae610f` | Tunnels: clippy (lamp neighbours by slice, contains) |
+| 13:49 | `57d3c6e2` | Faces: the triangle counts after the merge with the neck fix (near file 4,794) |
 | 13:56 | `702fcb0e` | Tunnels report: the road's height at the worst point (cameras for the outside pictures) |
+| 14:05 | `5adabb4e` | Faces: cargo fmt |
 | 14:16 | `1b3f94f6` | Fix wild mode steering downhill: the rider goes where they lean (spec 7.09, 5.2.1) |
+| 14:32 | `7996d5d2` | Faces: the profile key eyes gets its commented example (3.2.4 Commented examples) |
 | 14:47 | `0df662a4` | Tunnels: short shallow bores are open underpasses (no portal hoods alone in a meadow); the sunlit road without vault joints; outside scenes with cameras from the report |
 | 15:05 | `a55dd228` | Tunnels: fmt |
 | 15:16 | `08d0582f` | Road surface without holes: mitred and round outer corners, fans between strips meeting at an angle, inner folds joined into a pivot, shaped strips keep their corner rows; hole detector and tests (7.17) |
+| 15:21 | `4676b593` | Faces: the glint gets white vertex colours so the face node survives the Blender round trip (Blender colours every part of a mesh with a colour attribute); rider-body.glb re-exported |
 | 15:22 | `521be8e1` | Tunnels: the open road as light as the package's roads in the sun (0.5 was still darker) |
 | 15:26 | `abf9b861` | Spec 7.15: the tunnel sections per world after the rebuild |
+| 15:26 | `39d3683f` | Faces: the Blender round trip finding and the eyes example in the spec |
+| 15:27 | `91df5dbe` (merge) | Merge origin/neck-fix again (the fingers' joints on the hoods) |
+| 15:27 | `0f512513` (merge) | Merge origin/main again (the newk it bike's flake material as gear kind 11, the hair as 12; faces as 7.18, the neck as 7.17 until renumbered) |
+| 15:28 | `ae17a564` | Merge fix: one Plastic arm in kind_of |
 | 15:57 | `2ea7a589` (merge) | Merge the folding bike: a fifth bike type after the user's photo, a starter bike in every garage (7.17) |
 | 15:59 | `3bd2ab2f` (merge) | Merge wild mode steering: the rider goes where they lean downhill too, max lean 40° (7.18) |
 | 16:00 | `68cf9d47` (merge) | Merge terrain shadows: the height field shades far terrain and iOS, the cascades fade out at their end (7.19) |
 | 16:00 | `79a773dc` (merge) | Merge no plant on any road: shared road_clear, world-builder plants-check in check/verify/publish (7.20) |
+| 16:16 | `a8eb658e` | Faces v2: a nose that reads from the front, beard edges without steps, the long beard in front of the chin, a rounder chin |
 | 16:17 | `a14b1def` | Tunnels: open and gallery stretches drawn as the package's road strips (same meshes and materials, seamless), light gallery concrete with soot at the edges, decks under roads crossing a cutting, the blending camera kept out of the hill |
 | 16:17 | `9bd25ab2` | Spec: tunnel open stretches as road strips, gallery concrete, decks, camera envelope (version row follows with the main merge) |
 | 16:34 | `1dc7c0a0` | README: the browser link's public server is the Fly.io server – name it and link its status page |
+| 16:45 | `c893e30f` | Faces v2: rider-body.glb and the beard and moustache files re-exported on leela; the spec's v2 notes and budgets |
 | 16:54 | `7b638dbf` | Tunnels: lit faces wound along their normals (the dark gallery roofs, decks and portals), the blending camera keeps a clear view of the rider past the portal mound |
+| 17:05 | `a0064106` | Faces v2: the chin's fillet 20 mm |
 | 17:19 | `105bf3d4` | Touch controls: the menu fits a phone in portrait (scaled to the width), the two buttons keep their place under the open menu, the page keeps its banner off the zone marks; tests green in WebKit and Chromium (spec 3.2.3) |
 | 17:19 | `f26dda96` (merge) | Merge origin/main into the touch controls branch (the touch controls' row renumbered 7.18) |
+| 17:19 | `29f371be` | Faces v2: rider-body.glb, beards and moustaches re-exported on leela (the chin's fillet) |
 | 17:31 | `1858a406` | Tunnels: the mound in front of a portal cut out of the tube's profile where the camera follows the rider in |
 | 17:31 | `5bc38bc5` (merge) | Merge remote-tracking branch 'origin/main' into worktree-agent-a5d8a6e96d1785f46 |
 | 17:38 | `51de83bd` (merge) | Merge origin/main (README: the Fly.io public server) into the trio merge |
 | 17:55 | `10d9f9f4` (merge) | Merge touch controls: menu button, hide toggle, faster/slower screen zones, phone menu layout, keyboard bar (7.21) |
 | 17:59 | `8451b142` | Tunnels: wing walls along the cut in front of a portal (no slope seen through the cut) |
+| 18:04 | `2159aade` | Faces v3: the jaw's underside slopes into the throat; the helmets' straps follow the skin and the buckle lies under the chin (user's decision 2026-11-28) |
+| 18:04 | `1c74b9bf` | Faces v3: scenes of each helmet from the side |
+| 18:08 | `2c656420` | Faces v3: rider-body.glb, the four helmets, the beards and the horseshoe moustache re-exported on leela (the sloped jaw, the refitted straps) |
 | 18:19 | `f89847b9` | A compact voice status panel in the HUD, top right under the printed lines: the call, my microphone, I hear, who speaks (spec 7.1.13; 7.21) |
 | 18:26 | `7e2133c3` | Road holes: clippy (fan corners as a pair, as_chunks), the CI sample on Andorra and Liechtenstein with town-sized limits (7.17) |
 | 18:35 | `d8512ee6` | No plant on a tunnel's open road: road_clear counts the open and gallery stretches as road surface (7.22) |
+| 18:37 | `b118dac4` | Faces v3: the face ends near the head's joint (a deeper throat stood out of the neck while riding), straps at their distance along the skin's normal, the buckle as close as its corners allow, the softer jaw deeper |
+| 18:37 | `8fc44989` | Faces v3: rider-body.glb, the four helmets and the beards re-exported on leela |
+| 18:58 | `86ef76f6` | Hands round the bar: an oblique power grip turned towards the forearm keeps the wrists straight in the drops and on the TT bars; glove cuffs hug the forearm; hoods fingers curl further (4N Fixed; 7.04) |
+| 19:19 | `e80013b9` (merge) | Merge origin/neck-fix again (hands round the bar, glove cuffs); rider-body.glb re-exported from the merged generator next |
+| 19:19 | `f0c0a687` | Merge fix: the spec's conflict in 4N resolved (the neck fix's bullet from neck-fix, the faces from this branch) |
+| 19:20 | `5ab7e9c7` | Faces v3: rider-body.glb re-exported on leela from the generator merged with neck-fix |
+| 19:42 | `8ce99861` | Faces v3: two grid columns fewer on each side, the top forehead row and two segments of the irises dropped, so the heaviest look (with neck-fix's glove cuffs) stays at 7,970 of 8,000; beard budget back to 600 |
+| 19:43 | `9a8f5d3d` | Faces v3: rider-body.glb, helmets, beards and moustaches re-exported on leela (the coarser grid); spec budgets |
 | 20:15 | `d5e6dc1d` (merge) | Merge tunnels: bored / gallery / open / box sections, shaped into the terrain, checked at build time (7.22) |
 | 20:38 | `f50fd2fc` | Voice-HUD browser test: the panel stays clear of the touch menu / hide buttons and chevrons; on phones the buttons show |
 | 20:45 | `53ba89c0` (merge) | Merge the compact voice status panel: HUD top right, Devices panel collapse, VR bike-computer line (7.23) |
@@ -97,6 +128,7 @@
 | 22:44 | `129019a9` | Spec 7.26: the six rebuilt worlds published – v0.2.7 world zips, web-preview-worlds, Fly server and kiosk on Liechtenstein 14 |
 | 22:59 | `34090d86` | Spec 7.27: tunnel lamps hang on the ceiling over the road's centre, or one row over each lane |
 | 23:52 | `14501c4c` (merge) | Merge branch 'worktree-agent-a9619aaa1d682d342': Spec 7.27 tunnel lamps over the road's centre / lanes |
+| 23:56 | `7559b3f9` | Riders ride on the driving side: the middle of the right lane on two-lane roads, a bit right of centre on smaller ones (spec 5.2.1 Riding line, v7.26) |
 
 ## Builds and build servers
 
@@ -233,7 +265,7 @@ Longest runs:
 | 05:50 | where is the settings file on windows and where should the ant key go there? |
 | 05:53 | do the settings and secret files already hold commented out examples? if not, add that (and make it a rule for new added stuff). |
 | 05:54 | also add information about the ant key, how to add (for all platforms) to the readme. |
-| 06:04 | do not use the name gobik and replace nick withthe riders name |
+| 06:04 | do not use the name <brand> and replace nick withthe riders name |
 | 06:11 | the font for newk.it is gobold uplow. let me know if you have trouble finding it. it should be fine to use it from a license prospective. |
 | 06:58 | run a disk cleanup on w11 builder |
 | 06:59 | schedule some build jobs on mac/win/leela |
