@@ -1,6 +1,6 @@
 # OCW Build Diary – Art Project Specification
 
-Version 3.6 – 29 November 2026
+Version 3.7 – 29 November 2026
 
 | Version | Change |
 |---|---|
@@ -31,6 +31,7 @@ Version 3.6 – 29 November 2026
 | 3.4 | **Gathered every 5 minutes** (user 2026-11-28: "make sure we collect such images earlier on automatically too"): a second systemd user timer, `ocw-art-gather.timer`, runs `diary.py gather` for today every 5 minutes – only the copy into `build-history/DAY/`, no sheets, gallery or LFS –, so the pictures of an agent whose worktree is removed minutes after it finished are kept; it skips a round while the hourly collector holds the lock; `make install-timer` installs both timers (§5.1) |
 | 3.5 | **The gallery plans with its real page size** (2026-11-29; the publish of day 17 stopped with "901 MB is over the budget of 900 MB": the planner kept 200 KB for the HTML, the 18 days' pages take 9.7 MB): when the built site is over the budget, the tiers are planned again with the pages' real size, so one more old day steps down (reduced, then thumbnails only) within the same 900 MB budget (§6.3) |
 | 3.6 | **A day zip over 2 GB is split** (2026-11-29: day 18's zip, 2.17 GB, was refused by GitHub – "size must be less than 2147483648" – and `gh release upload --clobber` had already removed some of the old videos, uploaded again at once): `publish` puts a day whose zip reaches 2 GB into `ocw-build-history-DAY.zip` without its videos and `ocw-build-history-DAY-videos.zip` with them; `SHA256SUMS` lists both, the README links "⇩ Videos zip" next to the day zip, the gallery's lightbox points a video's full size to the videos zip, `fetch` downloads and unpacks both |
+| 3.7 | **Other companies' brands are masked** (user 2026-11-29: "mask the name <brand> (as \"<brand>\")"; a prompt of day 18 named a kit maker the user had asked to leave out, and it showed in the day video's prompt bubble and the journal): `mask_brands` in the git-ignored `ocw-art.toml` → `<brand>`, in any case, as a word of its own; day 18's journal, video and zips were made again with it (§2.5) |
 
 ## 1. The brief
 
@@ -267,7 +268,8 @@ plain git (since v2.0 the day folders' pictures and videos are in Git LFS, §2.8
   coordinator's former user on deb; `mask_names` → `<name>`, a real person's
   name that reached a prompt; `mask_secrets` → `<secret>`, a key that may
   never be published, such as the ANT+ network key, a hex key also written
-  byte by byte), API tokens (Vercel `vck_…`, Fly.io `FlyV1 fm2_…`, GitHub,
+  byte by byte; `mask_brands` → `<brand>`, another company's brand name
+  that reached a prompt, in any case), API tokens (Vercel `vck_…`, Fly.io `FlyV1 fm2_…`, GitHub,
   `sk-…`, Slack, AWS key ids) with `<token>` (2026-11-27: two tokens had
   reached day 16's prompts), e-mail addresses
   with `<e-mail>` and private IP addresses with `<ip>`. A user name is masked

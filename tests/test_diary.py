@@ -219,6 +219,20 @@ class MachinesConfTest(Fixture):
             self.assertEqual(mask.mask("~/olduser-notes", secrets), "~/olduser-notes")
             self.assertEqual([k for _, k in mask.private_findings("Ada Realname", secrets)], ["a real person's name"])
 
+    def test_brands_from_the_config(self):
+        """mask_brands of ocw-art.toml: another company's brand in a prompt
+        (a kit maker the user asked to leave out, 2026-11-28) becomes <brand>
+        in any case, only as a word of its own."""
+        conf = self.tmp / "ocw-art.toml"
+        conf.write_text('mask_brands = ["Kitmaker"]\n')
+        with mock.patch.object(mask, "machines_conf", return_value=None), mock.patch.object(mask, "_SECRETS", None), \
+                mock.patch.object(core, "CONFIG", conf), mock.patch.dict(os.environ, {"OCW_ART_NO_MACHINES": "1"}):
+            secrets = mask._secrets()
+            self.assertEqual(mask.mask("do not use the name kitmaker; KITMAKER-kit", secrets),
+                             "do not use the name <brand>; <brand>-kit")
+            self.assertEqual(mask.mask("Kitmakers bikitmaker", secrets), "Kitmakers bikitmaker")
+            self.assertEqual([k for _, k in mask.private_findings("Kitmaker", secrets)], ["another company's brand"])
+
     def test_tokens_and_keys(self):
         """API tokens pasted into a prompt (a Vercel and a Fly.io token,
         2026-11-26) and mask_secrets (a hex key in any spelling); commit and

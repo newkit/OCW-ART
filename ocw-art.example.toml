@@ -21,3 +21,7 @@ ocw_repo = "../OCW"
 # mask_users = ["oldname"]
 # mask_names = ["First Last"]
 # mask_secrets = ["0011223344556677"]
+# Other companies' brand names that reached a prompt and must not appear in
+# the archive (masked as "<brand>", any case, as a word of its own; at least
+# 3 letters). Default: none.
+# mask_brands = ["Examplebrand"]

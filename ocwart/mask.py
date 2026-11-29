@@ -143,6 +143,7 @@ def _secrets() -> list[tuple[str, str]]:
 
 
 NAME_REP = "<name>"
+BRAND_REP = "<brand>"
 
 
 def _private_words() -> list[tuple[str, str]]:
@@ -153,7 +154,9 @@ def _private_words() -> list[tuple[str, str]]:
     (test data uses only made-up names, §2.5); `mask_secrets`, keys that
     must never be published (e.g. the ANT+ network key, which may not be
     published under its terms), masked as "<secret>" – a hex key also when
-    written with spaces, colons, commas or 0x between its bytes."""
+    written with spaces, colons, commas or 0x between its bytes; `mask_brands`,
+    other companies' brand names that reached a prompt (e.g. a kit maker the
+    user asked to leave out), masked as "<brand>" in any case."""
     if not C.CONFIG.is_file():
         return []
     try:
@@ -162,7 +165,8 @@ def _private_words() -> list[tuple[str, str]]:
         raise SystemExit(f"{C.CONFIG.name}: {e}") from None
     return ([(u, "user") for u in conf.get("mask_users", []) if len(u) >= 3]
             + [(n, NAME_REP) for n in conf.get("mask_names", []) if len(n) >= 3]
-            + [(k, SECRET_REP) for k in conf.get("mask_secrets", []) if len(k) >= 8])
+            + [(k, SECRET_REP) for k in conf.get("mask_secrets", []) if len(k) >= 8]
+            + [(b, BRAND_REP) for b in conf.get("mask_brands", []) if len(b) >= 3])
 
 
 def _secret_re(value: str) -> re.Pattern:
@@ -193,17 +197,19 @@ def _mask_steps(secrets):
     directories first (a user name is part of both), then the users, then
     the generic patterns."""
     hosts = [("build-machine host", lambda t, v=v, r=r: t.replace(v, r))
-             for v, r in secrets if r not in ("user", "~", NAME_REP, SECRET_REP)]
+             for v, r in secrets if r not in ("user", "~", NAME_REP, SECRET_REP, BRAND_REP)]
     keys = [("a token or key", lambda t, rx=_secret_re(v): rx.sub(SECRET_REP, t))
             for v, r in secrets if r == SECRET_REP]
     keys.append(("a token or key", lambda t: TOKEN_RE.sub(TOKEN_REP, t)))
     names = [("a real person's name", lambda t, v=v: re.sub(re.escape(v), NAME_REP, t, flags=re.I))
              for v, r in secrets if r == NAME_REP]
+    brands = [("another company's brand", lambda t, v=v: re.sub(r"(?<![A-Za-z])" + re.escape(v) + r"(?![A-Za-z])", BRAND_REP, t, flags=re.I))
+              for v, r in secrets if r == BRAND_REP]
     homes = [("home directory", lambda t, v=v: t.replace(v, "~")) for v, r in secrets if r == "~"]
     homes.append(("home directory", lambda t: HOME_RE.sub("~", t)))
     users = [("build-machine user", lambda t, rx=_user_re(v): rx.sub("user", t))
              for v, r in secrets if r == "user"]
-    return [*keys, *hosts, *homes, *users, *names,
+    return [*keys, *hosts, *homes, *users, *names, *brands,
             ("e-mail address", lambda t: EMAIL_RE.sub("<e-mail>", t)),
             ("private IP address", lambda t: PRIVATE_IP_RE.sub("<ip>", t))]
 
