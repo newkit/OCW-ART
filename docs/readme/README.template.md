@@ -141,7 +141,7 @@ make gather DAY=2026-11-13    # collect the day's media and logs, write the jour
 make sheets DAY=2026-11-13    # contact sheets for writing days/DAY.toml
 make render DAY=2026-11-13    # the day video
 make diary                    # the diary video
-make publish DAY=2026-11-13   # day zip, videos, pictures → files server, the site, this README
+make publish DAY=2026-11-13   # day zip, videos, pictures → files server, the site, this README (ALL=1: every day)
 make gallery                  # the site locally (make gallery-preview)
 make readme                   # regenerate this README
 make sync                     # resume an interrupted publish (files and site)

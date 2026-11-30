@@ -1,6 +1,6 @@
 # OCW Build Diary – Art Project Specification
 
-Version 3.9 – 30 November 2026
+Version 3.10 – 30 November 2026
 
 | Version | Change |
 |---|---|
@@ -34,6 +34,7 @@ Version 3.9 – 30 November 2026
 | 3.7 | **Other companies' brands are masked** (user 2026-11-29: "mask the name <brand> (as \"<brand>\")"; a prompt of day 18 named a kit maker the user had asked to leave out, and it showed in the day video's prompt bubble and the journal): `mask_brands` in the git-ignored `ocw-art.toml` → `<brand>`, in any case, as a word of its own; day 18's journal, video and zips were made again with it (§2.5) |
 | 3.9 | **The artwork and files moved to OCW's deploy server; the art project has its own site** (user 2026-11-30: "move all artwork and files to ocw-files. make sure nothing gets lost. update the readme and everything else. leave the ocw-art readme file linking the new file locations. create a standalone site for the artproject served on ocw-art.newk.it"; OCW spec 11.6 Q4, before "(c) for now, later move everything"; §6.4): every file is on <https://ocw-files.newk.it:44433/art/> – `days/` (the day zips, `index.md`), `videos/` (the day videos, the diary), `gallery/` (the gallery zips), `media/DAY/` (every published picture, video and sound), each folder with its `SHA256SUMS` and a plain index – and the site, the former gallery with a home page (what the diary is, the diary video, the days) and a page per day (its video, its pictures and clips playing from the files server, its journal, its zips), on <https://ocw-art.newk.it:44433/>; no cookies, no tracking, nothing from other sites (a Content-Security-Policy says so). Moved on 2026-11-30: the release's 63 assets (13.1 GB) and the 17,179 published media (10.5 GB: the 12,775 Git LFS files and the media of days 18 and 19 that the LFS budget had left local), each checked by SHA-256 on the server against the release's `SHA256SUMS` and sizes and the LFS oids; `build-history/MANIFEST.tsv` (tracked) lists every file with its size, SHA-256, source and URL. `publish_target = "server"` (default; `files_base_url`, `site_base_url`, `deploy_machine`): `make publish` sends the files and the site through OCW's `scripts/deploy-server.sh art-sync`, the collector no longer commits to Git LFS, the README links the new places. Only days that passed the end-of-day check go out; withheld files stay on the dev machine. Nothing on GitHub is deleted (the release, LFS and Pages stay until the user decides) |
 | 3.8 | **A deploy server's public domains stay, its address is masked** (2026-11-30, day 19: the public game server moved to the self-hosted deploy server, whose host in `config/machines.toml` is its game domain ocw.newk.it, so the mask had turned every "ocw.newk.it" into "ocw" – the user: the domains ocw.newk.it, ocw-art.newk.it and ocw-files.newk.it may appear, its IP address never): a host that is one of the machine's `game_domain` / `art_domain` / `files_domain` is no mask word, the machine's `public_host` is masked as `<ip>` (§2.5) |
+| 3.10 | **Every command answers `--help` and does nothing else; `publish` needs DAY or `--all`** (2026-11-30: `diary.py publish --help` was taken as a publish of every day and deleted and rebuilt day zips before it was stopped): each `diary.py` command parses its arguments before it reads or writes anything; `-h`/`--help` prints its usage and exits 0, an unknown option, a stray argument or a malformed DAY exits 2 (never taken as a day or ignored); `publish` without DAY refuses unless `--all` (every day with commits) or `--videos` is given, `make publish` passes `ALL=1` as `--all`; `bin/collect.sh --help` prints the usage before it takes the lock (§5) |
 
 ## 1. The brief
 
@@ -772,7 +773,7 @@ make sheets DAY=2026-11-13    # contact sheets: build-history/.work/DAY/sheets/
 # write days/2026-11-13.toml (story, shots, jokes)
 make render DAY=2026-11-13    # → build-history/diary/ocw-diary-day-NN-DAY.mp4
 make diary                    # → build-history/diary/ocw-build-diary.mp4
-make publish DAY=2026-11-13   # day zip + all videos → release build-history, then the gallery (§6)
+make publish DAY=2026-11-13   # day zip + all videos → the files server, then the site (§6.4); ALL=1: every day
 make gallery                  # the gallery, locally (make gallery-preview: http://127.0.0.1:8000/)
 make lfs-check                # the LFS total, the budget, the days left (§2.8)
 make lfs-commit DAY=2026-11-13 && make lfs-push   # the day's media → Git LFS
@@ -783,6 +784,9 @@ make test                     # unit tests of the tool, the gallery, LFS and the
 ```
 
 or directly `diary.py gather|journal|sheet|render|diary|publish|all|collect|crab|gallery|lfs-budget|lfs-commit|lfs-push|check-masked [DAY…]`.
+`diary.py COMMAND --help` prints a command's usage and does nothing else; an
+unknown option is an error (exit 2). `diary.py publish` needs the DAY(s) or
+`--all` (every day with commits; `make publish ALL=1`), or `--videos`.
 
 **At the end of every build day** (or when asked): the hourly collector (§5.1)
 has already gathered the day and written its journal. The coordinator:

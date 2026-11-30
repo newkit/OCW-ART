@@ -1,5 +1,6 @@
 # OCW Build Diary (docs/ART-PROJECT.md). DAY=YYYY-MM-DD (several: DAY="D1 D2");
-# without DAY the tool picks its default days. The OCW checkout it reads:
+# without DAY the tool picks its default days (publish: none, it needs DAY or
+# ALL=1). The OCW checkout it reads:
 # OCW_REPO, else `ocw_repo` in ocw-art.toml, else ../OCW.
 
 # Python 3.11+ (tomllib): the system one, never the pyenv default (3.8).
@@ -56,8 +57,8 @@ diary: ## Join all day videos into the diary video
 # Publishing (docs/ART-PROJECT.md §6.4): publish_target "server" (default) sends
 # the files to the deploy server's files domain and the site to its art domain
 # through OCW's scripts/deploy-server.sh art-sync; "github": the release + Pages.
-publish: ## Day zips, videos and the day's pictures → files server, then the site (GALLERY=0: not) and README.md
-	$(DIARY) publish $(DAY)
+publish: ## Day zips, videos and the day's pictures → files server (DAY=..., or ALL=1: every day), then the site (GALLERY=0: not) and README.md
+	$(DIARY) publish $(if $(ALL),--all) $(DAY)
 	$(if $(filter 0,$(GALLERY)),,$(DIARY) gallery publish --wait)
 	$(DIARY) readme
 
@@ -71,7 +72,7 @@ stage: ## Write the publish plan and build-history/MANIFEST.tsv (what goes to th
 	$(DIARY) stage
 
 sync: ## Send the staged files and the built site to the deploy server again (resumes; SITE=1 / FILES=1: only that)
-	$(DIARY) sync $(if $(SITE),--site)$(if $(FILES),--files)
+	$(DIARY) sync $(if $(SITE),--site) $(if $(FILES),--files)
 
 collect: ## One run of the hourly collector now (yesterday and today; DAY=... for other days)
 	bin/collect.sh $(DAY)

@@ -49,6 +49,11 @@ if [ -z "$py" ]; then
   exit 1
 fi
 
+# -h/--help: the usage, before the lock, the folders or the status file.
+for a in "$@"; do
+  case $a in -h | --help) exec "$py" diary.py collect --help ;; esac
+done
+
 ocw=$("$py" diary.py ocw-repo) || exit 1
 if [ "${OCW_ART_LFS:-1}" != 0 ] && ! git lfs version >/dev/null 2>&1; then
   # (the run still gathers; its status is "failed" with the same message)

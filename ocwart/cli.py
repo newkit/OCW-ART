@@ -16,13 +16,15 @@
                                 writing the day's script)
     diary.py render  [DAY...]   render the day video(s) from days/DAY.toml
     diary.py diary              chain all day videos into the diary video
-    diary.py publish [DAY...]   zip the day folders (masked) and publish
+    diary.py publish DAY...|--all|--videos
+                                zip the day folders (masked) and publish
                                 zips, videos and the day's pictures and
                                 videos: to the deploy server's files
                                 (publish_target "server", the default:
                                 https://ocw-files.newk.it:44433/art/), else
-                                to the release `build-history` (--videos:
-                                only the videos and SHA256SUMS)
+                                to the release `build-history` (--all:
+                                every day with commits, never by default;
+                                --videos: only the videos and SHA256SUMS)
     diary.py stage              write the publish plan (build-history/
                                 .work/server/publish.json) and the tracked
                                 build-history/MANIFEST.tsv (§6.4)
@@ -79,7 +81,11 @@
                                 --fix masks the text files in place
     diary.py ocw-repo           print the OCW checkout the tool reads
 
-DAY is YYYY-MM-DD; without DAY: every day that has a script in days/.
+DAY is YYYY-MM-DD; without DAY: every day that has a script in days/
+(fetch, gather, stamp, prompts, tokens, journal: every day with commits;
+publish: none, it needs DAY or --all). `diary.py COMMAND --help` prints a
+command's usage and does nothing else; an unknown option is an error
+(exit 2), never taken as a day or ignored.
 The OCW checkout (git log, SPECIFICATION.md, test-output/, config/
 machines.toml for the mask): OCW_REPO, else `ocw_repo` in ocw-art.toml,
 else ../OCW next to this checkout.
@@ -118,11 +124,126 @@ from .publish import publish
 from .render import diary, render, sheet
 
 
-def main():
-    if len(sys.argv) < 2 or sys.argv[1] in {"-h", "--help", "help"}:
+
+# Every command and its description (`diary.py CMD --help`).
+COMMANDS = {
+    "fetch": "Download and unpack the day zips from the release build-history.",
+    "gather": "Collect every image, video, sound, text and log of the day into build-history/DAY/.",
+    "stamp": "Write the ISO 8601 capture time into every archived PNG/MP4 that has none.",
+    "prompts": "The user's prompts of the day (masked).",
+    "tokens": "The day's token counts.",
+    "journal": "Write DAY/journal.md + journal.json (masked).",
+    "sheet": "Contact sheets of the day's media.",
+    "render": "Render the day video(s) from days/DAY.toml.",
+    "diary": "Chain all day videos into the diary video.",
+    "publish": "Zip the named days (masked) and publish the zips, the videos and the days' pictures and "
+               "videos. Without DAY only with --all (every day with commits) or --videos (only the videos "
+               "and SHA256SUMS).",
+    "stage": "Write the publish plan and build-history/MANIFEST.tsv.",
+    "sync": "Send the staged files and/or the built site to the deploy server (resumes).",
+    "all": "gather + journal + render + diary.",
+    "crab": "A day without tokens: the ASCII crab clip and stills.",
+    "collect": "The hourly collector: gather + journal of yesterday and today, the mask check, the local "
+               "gallery; in the 23:xx run the contact sheets and the LFS commit.",
+    "gallery": "The site: build, publish, deploy or serve it.",
+    "readme": "Regenerate README.md.",
+    "lfs-budget": "The Git LFS total, the budget and the days left.",
+    "lfs-commit": "Commit the days' media to Git LFS, one commit per day, within the budget.",
+    "lfs-push": "Push the archive commits (LFS objects first) and verify the LFS file list.",
+    "agent-event": "Append an agent job event to OCW's test-output/build-log/DAY/agents.jsonl (masked).",
+    "agent-backfill": "The day's agent jobs from git and the incident log.",
+    "check-masked": "Fail if a tracked text file or a media file name holds a private pattern.",
+    "ocw-repo": "Print the OCW checkout the tool reads.",
+}
+# The commands that take DAYs, and those whose default is every day with
+# commits (the others: every day with a script in days/; collect: yesterday
+# and today; lfs-commit: every finished day with new media).
+DAY_COMMANDS = {"fetch", "gather", "stamp", "prompts", "tokens", "journal", "sheet", "render", "publish", "all",
+                "crab", "collect", "agent-backfill", "lfs-commit"}
+ALL_DAYS_DEFAULT = {"fetch", "gather", "journal", "stamp", "prompts", "tokens"}
+
+
+def build_parser(cmd: str) -> argparse.ArgumentParser | None:
+    """The command's parser (None: no such command)."""
+    if cmd not in COMMANDS:
+        return None
+    ap = argparse.ArgumentParser(prog=f"diary.py {cmd}", description=COMMANDS[cmd], allow_abbrev=False)
+    if cmd in DAY_COMMANDS:
+        ap.add_argument("days", nargs="*", metavar="DAY", help="YYYY-MM-DD")
+    if cmd == "publish":
+        ap.add_argument("--all", action="store_true", help="every day with commits (needed when no DAY is named)")
+        ap.add_argument("--videos", action="store_true", help="only the videos and SHA256SUMS, no day zips")
+    elif cmd == "sync":
+        g = ap.add_mutually_exclusive_group()
+        g.add_argument("--files", action="store_true", help="only the staged files")
+        g.add_argument("--site", action="store_true", help="only the built site")
+        ap.add_argument("--dry-run", action="store_true", help="show what would be sent, send nothing")
+    elif cmd == "collect":
+        g = ap.add_mutually_exclusive_group()
+        g.add_argument("--sheets", action="store_const", const=True, dest="sheets", default=None,
+                       help="make the contact sheets (default: in the 23:xx run)")
+        g.add_argument("--no-sheets", action="store_const", const=False, dest="sheets")
+        ap.add_argument("--no-gallery", action="store_true", help="no local gallery build")
+        g = ap.add_mutually_exclusive_group()
+        g.add_argument("--lfs", action="store_const", const=True, dest="lfs", default=None,
+                       help="commit the finished days to Git LFS (default: in the 23:xx run)")
+        g.add_argument("--no-lfs", action="store_const", const=False, dest="lfs")
+    elif cmd == "check-masked":
+        ap.add_argument("--fix", action="store_true", help="mask the tracked text files in place")
+    elif cmd == "agent-event":
+        ap.add_argument("--task", required=True)
+        ap.add_argument("--branch", required=True)
+        ap.add_argument("--event", required=True, choices=F.EVENTS)
+        ap.add_argument("--agent", help="agent id (default: from the branch name)")
+        ap.add_argument("--commits", default="")
+        ap.add_argument("--note", default="")
+        ap.add_argument("--time", help="ISO 8601 time (default: now)")
+        ap.add_argument("--day", help="YYYY-MM-DD (default: the time's day)")
+    elif cmd == "gallery":
+        ap.add_argument("action", choices=["build", "publish", "deploy", "serve"])
+        ap.add_argument("--max-mb", type=float, default=None,
+                        help=f"size budget of the site (default: {gallery.DEFAULT_MAX_MB} for GitHub Pages, "
+                             f"which allows 1000; none on the deploy server)")
+        ap.add_argument("--jobs", type=int, default=gallery.DEFAULT_JOBS,
+                        help=f"ffmpeg processes at once (1-{gallery.MAX_JOBS})")
+        ap.add_argument("--wait", action="store_true", help="publish/deploy: wait for the Pages deployment")
+        ap.add_argument("--port", type=int, default=8000, help="serve: the local port")
+    elif cmd == "lfs-commit":
+        ap.add_argument("--dry-run", action="store_true")
+        ap.add_argument("--trailer", action="append", default=[], help="a line appended to each commit message")
+    return ap
+
+
+def parse(argv: list[str]) -> tuple[str, argparse.Namespace]:
+    """The command and its arguments, parsed before anything is read or
+    written: -h/--help prints the usage and exits 0; an unknown command or
+    option, a stray argument or a malformed DAY exits 2."""
+    if not argv or argv[0] in {"-h", "--help", "help"}:
         print(__doc__)
-        return
-    cmd, args = sys.argv[1], sys.argv[2:]
+        raise SystemExit(0)
+    cmd, args = argv[0], argv[1:]
+    ap = build_parser(cmd)
+    if ap is None:
+        print(f"diary.py: unknown command {cmd!r}; see diary.py --help", file=sys.stderr)
+        raise SystemExit(2)
+    a = ap.parse_args(args)
+    days = getattr(a, "days", [])
+    for d in days:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+            ap.error(f"not a day: {d} (YYYY-MM-DD)")
+    if cmd == "publish":
+        if a.videos and (days or a.all):
+            ap.error("--videos publishes only the videos: no DAY, no --all")
+        if a.all and days:
+            ap.error("either DAYs or --all")
+        if not (days or a.all or a.videos):
+            ap.error("name the DAY(s) to publish, or --all for every day")
+    return cmd, a
+
+
+def main(argv: list[str] | None = None):
+    argv = sys.argv[1:] if argv is None else argv
+    cmd, a = parse(argv)
     if cmd == "ocw-repo":  # for collect.sh and the Makefile
         print(C.ROOT)
         return
@@ -137,22 +258,12 @@ def main():
                          final=True)
         raise
     if cmd == "agent-event":
-        ap = argparse.ArgumentParser(prog="diary.py agent-event")
-        ap.add_argument("--task", required=True)
-        ap.add_argument("--branch", required=True)
-        ap.add_argument("--event", required=True, choices=F.EVENTS)
-        ap.add_argument("--agent", help="agent id (default: from the branch name)")
-        ap.add_argument("--commits", default="")
-        ap.add_argument("--note", default="")
-        ap.add_argument("--time", help="ISO 8601 time (default: now)")
-        ap.add_argument("--day", help="YYYY-MM-DD (default: the time's day)")
-        a = ap.parse_args(args)
         t = a.time or dt.datetime.now().astimezone().isoformat(timespec="seconds")
         e = agent_event(a.day or t[:10], a.task, a.branch, a.event, a.agent, a.commits, a.note, t)
         print(json.dumps(e, ensure_ascii=False))
         return
     if cmd == "gallery":
-        gallery_command(args)
+        gallery_command(a)
         return
     if cmd == "readme":
         with art_lock("readme"):
@@ -165,18 +276,14 @@ def main():
             with art_lock("stage"):
                 files.stage()
         else:
-            what = "files" if "--files" in args else "site" if "--site" in args else "all"
-            files.sync(what, dry_run="--dry-run" in args)
+            files.sync("files" if a.files else "site" if a.site else "all", dry_run=a.dry_run)
         return
     if cmd in ("lfs-budget", "lfs-commit", "lfs-push"):
-        lfs_command(cmd, args)
+        lfs_command(cmd, a)
         return
-    flags = {a for a in args if a.startswith("--")}
-    days = [a for a in args if not a.startswith("--")]
     if cmd == "check-masked":
-        fix = "--fix" in flags
-        with art_lock(cmd) if fix else contextlib.nullcontext():
-            found = check_masked(fix=fix)
+        with art_lock(cmd) if a.fix else contextlib.nullcontext():
+            found = check_masked(fix=a.fix)
         for f in found:
             print(f)
         n = len(tracked_files())
@@ -185,28 +292,11 @@ def main():
                              f"names (values not shown); `diary.py check-masked --fix` masks the text files")
         log(f"check-masked: {n} tracked text files and the media names, no private patterns")
         return
-    check_days(days)
-    with art_lock(" ".join(sys.argv[1:])):
-        run_command(cmd, days, flags)
+    with art_lock(" ".join(argv)):
+        run_command(cmd, a)
 
 
-def check_days(days):
-    for d in days:
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
-            raise SystemExit(f"not a day: {d}")
-
-
-def gallery_command(args):
-    ap = argparse.ArgumentParser(prog="diary.py gallery")
-    ap.add_argument("action", choices=["build", "publish", "deploy", "serve"])
-    ap.add_argument("--max-mb", type=float, default=None,
-                    help=f"size budget of the site (default: {gallery.DEFAULT_MAX_MB} for GitHub Pages, which "
-                         f"allows 1000; none on the deploy server)")
-    ap.add_argument("--jobs", type=int, default=gallery.DEFAULT_JOBS,
-                    help=f"ffmpeg processes at once (1-{gallery.MAX_JOBS})")
-    ap.add_argument("--wait", action="store_true", help="publish/deploy: wait for the Pages deployment")
-    ap.add_argument("--port", type=int, default=8000, help="serve: the local port")
-    a = ap.parse_args(args)
+def gallery_command(a):
     if a.max_mb is None:
         a.max_mb = gallery.default_max_mb()
     elif not files.on_server() and not 0 < a.max_mb < 1000:
@@ -223,7 +313,7 @@ def gallery_command(args):
                 gallery.publish(a.max_mb, a.jobs, a.wait)
 
 
-def lfs_command(cmd, args):
+def lfs_command(cmd, a):
     if cmd == "lfs-budget":
         why = lfs.lfs_available()
         if why:
@@ -235,12 +325,6 @@ def lfs_command(cmd, args):
         if not r["ok"]:
             raise SystemExit(f"lfs-push: {r['lfs_files']} LFS files but {r['committed_media']} committed media")
         return
-    ap = argparse.ArgumentParser(prog="diary.py lfs-commit")
-    ap.add_argument("days", nargs="*")
-    ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--trailer", action="append", default=[], help="a line appended to each commit message")
-    a = ap.parse_args(args)
-    check_days(a.days)
     with art_lock("lfs-commit"):
         r = lfs.commit_days(a.days or None, a.dry_run, trailers=a.trailer)
     for c in r["committed"]:
@@ -262,23 +346,21 @@ def crab(day: str):
     render_crab(day, int(total))
 
 
-def run_command(cmd: str, days: list[str], flags: set[str] = frozenset()):
+def run_command(cmd: str, a: argparse.Namespace):
+    days = list(getattr(a, "days", []))
     if cmd == "diary":
         diary()
         return
     if cmd == "collect":
-        sheets = True if "--sheets" in flags else False if "--no-sheets" in flags else None
-        lfs_ = True if "--lfs" in flags else False if "--no-lfs" in flags else None
-        st = collect(days or None, sheets, gallery_=("--no-gallery" not in flags), lfs_=lfs_)
+        st = collect(days or None, a.sheets, gallery_=not a.no_gallery, lfs_=a.lfs)
         if st["status"] != "ok":
             raise SystemExit("collect failed: " + "; ".join(st["errors"]))
         return
-    if cmd == "publish" and "--videos" in flags:  # only the videos (+ SHA256SUMS), no day zips
-        publish([])
+    if cmd == "publish":  # parse(): DAYs, --all, or --videos (only the videos + SHA256SUMS, no day zips)
+        publish([] if a.videos else days or all_days())
         return
     if not days:
-        days = all_days() if cmd in {"fetch", "gather", "journal", "publish", "stamp", "prompts", "tokens"} \
-            else days_with_scripts()
+        days = all_days() if cmd in ALL_DAYS_DEFAULT else days_with_scripts()
     if cmd == "all":
         for d in days:
             gather(d)
@@ -288,14 +370,9 @@ def run_command(cmd: str, days: list[str], flags: set[str] = frozenset()):
         return
     fn = {"fetch": fetch, "gather": gather, "journal": journal, "sheet": sheet,
           "render": render, "stamp": stamp, "prompts": prompts,
-          "tokens": tokens, "agent-backfill": agent_backfill, "crab": crab}.get(cmd)
-    if cmd == "publish":
-        publish(days)
-    elif fn:
-        for d in days:
-            fn(d)
-    else:
-        raise SystemExit(f"unknown command {cmd}; see diary.py --help")
+          "tokens": tokens, "agent-backfill": agent_backfill, "crab": crab}[cmd]
+    for d in days:
+        fn(d)
 
 
 if __name__ == "__main__":
