@@ -17,9 +17,47 @@ from .core import ART_GH, AUDIO, COLLECTOR_FILES, ffmpeg, IMAGE, log, LOGS, OCW_
 # ------------------------------------------------------------------ gather
 
 
+def download(name: str) -> bool:
+    """A day zip from the files server (§6.4), checked against its folder's
+    SHA256SUMS there; False when it is not there."""
+    import hashlib
+    import urllib.error
+    import urllib.request
+    from . import files as F
+    try:
+        with urllib.request.urlopen(F.folder_url("days") + "SHA256SUMS", timeout=30) as r:
+            sums = {}
+            for line in r.read().decode().splitlines():
+                m = re.match(r"^([0-9a-f]{64}) [ *](.+)$", line.strip())
+                if m:
+                    sums[m.group(2)] = m.group(1)
+        if name not in sums:
+            return False
+        tmp = C.HIST / (name + ".part")
+        h = hashlib.sha256()
+        with urllib.request.urlopen(F.url(name, "days"), timeout=60) as r, open(tmp, "wb") as f:
+            for b in iter(lambda: r.read(1 << 20), b""):
+                h.update(b)
+                f.write(b)
+    except (urllib.error.URLError, OSError) as e:
+        log(f"{name}: not from the files server ({e})")
+        return False
+    if h.hexdigest() != sums[name]:
+        tmp.unlink(missing_ok=True)
+        log(f"{name}: the download does not match SHA256SUMS")
+        return False
+    tmp.replace(C.HIST / name)
+    return True
+
+
 def fetch(day: str):
+    """The day zip (and its videos zip) from the files server, else the
+    GitHub release (OCW-ART's, then OCW's for days 1-4), unpacked."""
+    from . import files as F
     C.HIST.mkdir(parents=True, exist_ok=True)
     z = C.HIST / f"ocw-build-history-{day}.zip"
+    if F.on_server() and not z.exists() and download(z.name):
+        download(f"ocw-build-history-{day}-videos.zip")
     if not z.exists():
         r = run(
             ["gh", "release", "download", RELEASE, "-R", ART_GH, "-D", C.HIST, "-p", z.name],

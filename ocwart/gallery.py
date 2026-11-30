@@ -1,5 +1,8 @@
 """The gallery (ART-PROJECT §6): a static web site of the archive's pictures
-and videos, published on GitHub Pages of newkit/OCW-ART.
+and videos – since 2026-11-30 the art project's standalone site on the
+deploy server (publish_target "server", §6.4: https://ocw-art.newk.it:44433/,
+its full-size files on https://ocw-files.newk.it:44433/art/), before on
+GitHub Pages of newkit/OCW-ART (publish_target "github").
 
     build    thumbnails (320 px), web copies (1280 px) and video poster frames
              of every day, incremental (keyed on each source's size and
@@ -34,6 +37,8 @@ from pathlib import Path
 from string import Template
 
 from . import core as C
+from . import files as F
+from . import mdhtml
 from .core import ART, ART_GH, ASSETS, DAYS, IMAGE, RELEASE, VIDEO, log, run
 from .mask import mask, private_findings
 
@@ -48,10 +53,29 @@ THUMB_W, THUMB_Q = 320, 4  # JPEG -q:v (2 best … 31): about 10-15 KB at 320 px
 # Web copies per tier (§6.3): (width, -q:v); "thumbs" has none.
 TIERS = {"full": (1280, 3), "reduced": (960, 6), "thumbs": None}
 TIER_ORDER = ["full", "reduced", "thumbs"]
-DEFAULT_MAX_MB = 900
+DEFAULT_MAX_MB = 900  # GitHub Pages: 1 GB per site
+SERVER_MAX_MB = 200_000  # the deploy server: every day full size
 MAX_JOBS = 4  # deb: at most 4 ffmpeg processes, niced
 DEFAULT_JOBS = 3
 PAGE_ALLOWANCE = 200_000  # bytes kept free for the pages when planning tiers
+
+
+def site_url() -> str:
+    """Where the site is published: the deploy server, else GitHub Pages."""
+    return F.site_url() if F.on_server() else PAGES_URL
+
+
+def file_url(name: str) -> str:
+    """A day zip's, video's or gallery zip's public URL (the files server or the release)."""
+    return F.url(name)
+
+
+def files_home() -> str:
+    return F.files_url() if F.on_server() else RELEASE_PAGE
+
+
+def default_max_mb() -> float:
+    return SERVER_MAX_MB if F.on_server() else DEFAULT_MAX_MB
 
 
 def gallery_dir() -> Path:
@@ -313,7 +337,9 @@ def day_links(day: str, assets: set[str] | None) -> dict:
     else:
         names = assets
     video = next((n for n in sorted(names) if re.fullmatch(rf"ocw-diary-day-\d+-{day}\.mp4", n)), None)
-    return {"zip": zip_name if zip_name in names else None, "video": video,
+    gz = f"gallery-{day}.zip"
+    has_gz = gz in names if assets is not None else (gallery_dir() / "release" / gz).is_file()
+    return {"zip": zip_name if zip_name in names else None, "video": video, "gallery": gz if has_gz else None,
             "vzip": vzip_name if zip_name in names and vzip_name in names else None,
             "diary": "ocw-build-diary.mp4" if assets is None or "ocw-build-diary.mp4" in assets else None}
 
@@ -336,10 +362,12 @@ def page(title: str, body: str, root: str, description: str = "") -> str:
 
 
 def footer(root: str) -> str:
+    where = (f'on <a href="{esc(F.files_url())}">{esc(F.files_url())}</a> (every folder with its SHA256SUMS)'
+             if F.on_server() else f'the day zips and videos on the release <a href="{RELEASE_PAGE}">build-history</a>')
     return (f'<p>The <a href="{REPO_URL}">OCW Build Diary</a> is the art project of '
             f'<a href="https://github.com/newkit/OCW">Open Cycling World</a>: every picture and video made '
-            f'while building it, day by day. Full-size files: the day zips and videos on the release '
-            f'<a href="{RELEASE_PAGE}">build-history</a>.</p>'
+            f'while building it, day by day. Full-size files: {where}.'
+            + (' No cookies, no tracking, nothing loaded from other sites.' if F.on_server() else "") + '</p>'
             f'<p>Code: MIT OR Apache-2.0 (<a href="{REPO_URL}/blob/main/LICENSE-MIT">MIT</a>, '
             f'<a href="{REPO_URL}/blob/main/LICENSE-APACHE">Apache-2.0</a>). The pictures are OCW renders; '
             f'map and world renders contain OpenStreetMap-derived data: © '
@@ -375,21 +403,50 @@ def hero_of(items: list[dict], hero: str | None, have) -> dict | None:
 
 def release_link(name: str | None, label: str, missing: str) -> str:
     if name:
-        return f'<a class="btn" href="{DOWNLOAD}{q(name)}">{esc(label)}</a>'
+        return f'<a class="btn" href="{esc(file_url(name))}">{esc(label)}</a>'
     return f'<span class="btn off" title="{esc(missing)}">{esc(label)}</span>'
 
 
+JOURNAL_TRACKED = ("journal.md", "journal.json", "tokens.json", "incidents.md")
+
+
+def journal_html(day: str, media_urls: dict[str, str]) -> str:
+    """The day's journal.md (masked, tracked) as HTML for its page, without
+    the Media table (the gallery shows the media): the tracked files link to
+    GitHub, the media to their full size on the files server."""
+    p = C.HIST / day / "journal.md"
+    if not p.is_file():
+        return ""
+
+    def link(target: str):
+        if re.match(r"^https://", target):
+            return target
+        if target in JOURNAL_TRACKED and (C.HIST / day / target).is_file():
+            return f"{REPO_URL}/blob/main/build-history/{day}/{q(target)}"
+        return media_urls.get(target)
+    text = mask(p.read_text())
+    text = re.sub(r"\A# [^\n]*\n", "", text)  # the page has its own title
+    return mdhtml.render(text, link, shift=1, skip_sections=("Media",))
+
+
 def day_page(day: str, info: dict, items: list[dict], tier: str, links: dict, prev_day, next_day,
-             have) -> str:
+             have, published: bool = False) -> str:
+    """The day's page; `published`: the day passed its end-of-day check, so
+    every item links its full size on the files server (§6.4)."""
     web = variant_name(tier)
+    server = F.on_server()
     rows, data = [], []
+    media_urls = {}
     for n, it in enumerate(items):
         t_ok = have(it, "t")
         w_ok = bool(web) and have(it, web)
         thumb = f"t/{q(it['file'])}.jpg" if t_ok else None
         big = f"w/{q(it['file'])}.jpg" if w_ok else thumb
+        full = F.url(f"{day}/{it['file']}", "media") if server and published else None
+        if full:
+            media_urls[it["file"]] = full
         data.append({"t": thumb, "w": big, "f": it["file"], "k": it["kind"], "time": it["time"],
-                     "c": it["caption"], "n": it["note"], "s": it.get("seconds")})
+                     "c": it["caption"], "n": it["note"], "s": it.get("seconds"), "u": full})
         cls = "item video" if it["kind"] == "video" else "item"
         img = (f'<img loading="lazy" src="{thumb}" alt="{esc(it["caption"])}">' if thumb
                else '<span class="noimg">no preview</span>')
@@ -406,22 +463,44 @@ def day_page(day: str, info: dict, items: list[dict], tier: str, links: dict, pr
         nav.append(f'<a href="../{prev_day}/" rel="prev">← {prev_day}</a>')
     if next_day:
         nav.append(f'<a href="../{next_day}/" rel="next">{next_day} →</a>')
-    payload = json.dumps({"day": day, "zip": links["zip"], "vzip": links.get("vzip"), "video": links["video"], "download": DOWNLOAD,
-                          "release": RELEASE_PAGE, "items": data}, ensure_ascii=False).replace("</", "<\\/")
+    payload = json.dumps({"day": day, "zip": links["zip"] and file_url(links["zip"]),
+                          "vzip": links.get("vzip") and file_url(links["vzip"]),
+                          "video": links["video"] and file_url(links["video"]), "server": server,
+                          "items": data}, ensure_ascii=False).replace("</", "<\\/")
     tier_note = ""
     if tier != "full":
         tier_note = (f'<p class="note">To keep the gallery under its size budget this day shows '
                      f'{"smaller web copies" if tier == "reduced" else "thumbnails only"}; every file is '
                      f'full size in the day zip.</p>')
+    extra, player, journal = "", "", ""
+    if server:
+        if links.get("vzip"):
+            extra += " " + release_link(links["vzip"], "⇩ Videos zip", "")
+        if links.get("gallery"):
+            extra += " " + release_link(links["gallery"], "⇩ Gallery zip", "")
+        if published:
+            extra += f' <a class="btn" href="{esc(F.folder_url("media", day))}">All files of the day</a>'
+        if links["video"]:
+            hero = hero_of(items, info.get("hero"), have)
+            poster = (f' poster="{"w" if web and hero and have(hero, web) else "t"}/{q(hero["file"])}.jpg"'
+                      if hero else "")
+            player = (f'<section class="player"><video controls preload="none" playsinline{poster} '
+                      f'src="{esc(file_url(links["video"]))}"></video></section>')
+        jh = journal_html(day, media_urls)
+        if jh:
+            journal = (f'<section class="journal" id="journal"><details><summary>The day\'s journal: commits, '
+                       f'builds, tokens, prompts, features</summary>{jh}</details></section>')
     body = (f'<header class="day"><nav>{" ".join(nav)}</nav>'
             f'<h1>{esc(title)}</h1>'
             + (f'<p class="lead">{esc(mask(info["title"]))}</p>' if info.get("title") else "")
+            + (f'<p class="tagline">{esc(mask(info["tagline"]))}</p>' if server and info.get("tagline") else "")
             + f'<p class="meta">{n_img} pictures · {n_vid} videos'
             + (f' · {info["commits"]} commits' if info.get("commits") else "") + '</p>'
             f'<p class="links">{release_link(links["video"], "▶ Day video", "rendered at the end of the day")} '
-            f'{release_link(links["zip"], "⇩ Day zip (full size)", "published at the end of the day")}</p>'
-            f'{tier_note}</header>'
-            f'<main class="grid">{"".join(rows)}</main>'
+            f'{release_link(links["zip"], "⇩ Day zip (full size)", "published at the end of the day")}{extra}'
+            + (' <a class="btn" href="#journal">Journal</a>' if journal else "") + '</p>'
+            f'{tier_note}</header>{player}'
+            f'<main class="grid">{"".join(rows)}</main>{journal}'
             f'<script id="items" type="application/json">{payload}</script>')
     return page(f"{title} – OCW Build Diary", body, "../../",
                 f"{n_img} pictures and {n_vid} videos of {day}, building Open Cycling World")
@@ -433,7 +512,7 @@ def index_page(cards: list[dict], total: dict, links: dict) -> str:
         img = (f'<img loading="lazy" src="days/{c["day"]}/{c["hero_dir"]}/{q(c["hero"]["file"])}.jpg" alt="">'
                if c["hero"] else '<span class="noimg"></span>')
         title = f"Day {c['number']}" if c.get("number") else c["day"]
-        vid = (f' <a class="btn" href="{DOWNLOAD}{q(c["links"]["video"])}">▶ Day video</a>'
+        vid = (f' <a class="btn" href="{esc(file_url(c["links"]["video"]))}">▶ Day video</a>'
                if c["links"]["video"] else "")
         rows.append(f'<article class="card"><a class="hero" href="days/{c["day"]}/">{img}</a>'
                     f'<div class="txt"><h2><a href="days/{c["day"]}/">{esc(title)} · {c["day"]}</a></h2>'
@@ -442,8 +521,29 @@ def index_page(cards: list[dict], total: dict, links: dict) -> str:
                     + (f' · {c["commits"]} commits' if c.get("commits") else "")
                     + f'</p><p class="links"><a class="btn" href="days/{c["day"]}/">Gallery</a>{vid}</p>'
                     f'</div></article>')
-    diary = (f'<a class="btn" href="{DOWNLOAD}{links["diary"]}">▶ The whole diary</a> ' if links.get("diary")
-             else "")
+    diary = (f'<a class="btn" href="{esc(file_url(links["diary"]))}">▶ The whole diary</a> '
+             if links.get("diary") else "")
+    if F.on_server():
+        newest = next((c for c in reversed(cards) if c["hero"]), None)
+        poster = (f' poster="days/{newest["day"]}/{newest["hero_dir"]}/{q(newest["hero"]["file"])}.jpg"'
+                  if newest else "")
+        player = (f'<section class="player"><video controls preload="none" playsinline{poster} '
+                  f'src="{esc(file_url(links["diary"]))}"></video><p class="meta">The whole diary: every day\'s '
+                  f'video, one after the other.</p></section>' if links.get("diary") else "")
+        body = (f'<header class="top"><img class="logo" src="assets/ocw.svg" alt="">'
+                f'<h1>OCW Build Diary</h1><p class="lead">How Open Cycling World – an open-source indoor cycling '
+                f'world – was built, one day at a time.</p>'
+                f'<p class="intro">Every screenshot, video, sound, test run, commit and prompt made while building '
+                f'the game is kept. Each build day becomes a short video with its own music; the days add up to '
+                f'the diary. Below: one card per day with its video, its pictures in the order they were made, '
+                f'and its journal. Every file is downloadable at full size.</p>'
+                f'<p class="meta">{len(cards)} days · {total["images"]} pictures · {total["videos"]} videos</p>'
+                f'<p class="links">{diary}<a class="btn" href="{esc(F.files_url())}">All files</a> '
+                f'<a class="btn" href="{REPO_URL}">The tool and the day scripts</a></p></header>{player}'
+                f'<main class="days">{"".join(rows)}</main>')
+        return page("OCW Build Diary", body, "./",
+                    "How Open Cycling World was built, day by day: the day videos, every picture and video, "
+                    "the journals")
     body = (f'<header class="top"><img class="logo" src="assets/ocw.svg" alt="">'
             f'<h1>OCW Build Diary</h1><p class="lead">How Open Cycling World was built, one day at a time: '
             f'every screenshot and video of the build, in the order they were made.</p>'
@@ -465,14 +565,15 @@ def link_or_copy(src: Path, dest: Path):
         shutil.copy2(src, dest)
 
 
-def build(max_mb: float = DEFAULT_MAX_MB, jobs: int = DEFAULT_JOBS, assets: set[str] | None | bool = False,
+def build(max_mb: float | None = None, jobs: int = DEFAULT_JOBS, assets: set[str] | None | bool = False,
           secrets=None, encoder=None, days: list[str] | None = None) -> dict:
     """Builds the site into build-history/.work/gallery/site/ (atomically
     replaced). Returns a summary: days, items, bytes, tiers, ffmpeg runs,
     failures, skipped names."""
     if assets is False:
-        assets = release_assets()
+        assets = None if F.on_server() else release_assets()
     days = days or gallery_days()
+    published = set(F.published_days(F.sums_file(C.HIST / "SHA256SUMS")))
     cache = Cache()
     per_day, skipped = {}, []
     for d in days:
@@ -482,6 +583,12 @@ def build(max_mb: float = DEFAULT_MAX_MB, jobs: int = DEFAULT_JOBS, assets: set[
     days = [d for d in days if per_day[d]]
     all_items = [i for d in days for i in per_day[d]]
     runs = ensure(cache, all_items, lambda it: ["t", variant_name("full")], jobs, encoder)
+    if F.on_server() and not os.environ.get("OCW_ART_SITE_ALL_DAYS"):
+        # The public site shows only the days that passed their end-of-day
+        # privacy check (their day zip is published, §2.5, §6.4); the
+        # thumbnails of today are made above all the same (the cache).
+        days = [d for d in days if d in published]
+        all_items = [i for d in days for i in per_day[d]]
 
     def have(it, v):
         e = cache.data.get(f"{it['day']}/{it['file']}", {})
@@ -498,6 +605,7 @@ def build(max_mb: float = DEFAULT_MAX_MB, jobs: int = DEFAULT_JOBS, assets: set[
                    for i in per_day[d] for x in ("t", v) if x and have(i, x))
     static = sum(p.stat().st_size for p in SITE_SRC.glob("*") if p.suffix in (".css", ".js")) + \
         (ASSETS / "logos" / "ocw.svg").stat().st_size
+    max_mb = max_mb or default_max_mb()
     budget = int(max_mb * 1e6)
     out = site_dir()
     # The planner keeps PAGE_ALLOWANCE free for the HTML; when the pages turn
@@ -529,7 +637,7 @@ def build(max_mb: float = DEFAULT_MAX_MB, jobs: int = DEFAULT_JOBS, assets: set[
             (new / "days" / d).mkdir(parents=True, exist_ok=True)
             (new / "days" / d / "index.html").write_text(
                 day_page(d, info, its, tiers[d], links, days[n - 1] if n else None,
-                         days[n + 1] if n + 1 < len(days) else None, have))
+                         days[n + 1] if n + 1 < len(days) else None, have, d in published))
             imgs = sum(i["kind"] == "image" for i in its)
             total["images"] += imgs
             total["videos"] += len(its) - imgs
@@ -621,8 +729,18 @@ def release_files(assets: set[str] | None) -> list[Path]:
     return out
 
 
-def publish(max_mb: float = DEFAULT_MAX_MB, jobs: int = DEFAULT_JOBS, wait: bool = False, build_first=True):
-    """Build, upload the changed gallery zips to the release, start the Pages workflow."""
+def publish(max_mb: float | None = None, jobs: int = DEFAULT_JOBS, wait: bool = False, build_first=True):
+    """Build, then (server) the gallery zips, the plan and art-sync of the
+    files and the site; (github) upload the changed gallery zips to the
+    release, start the Pages workflow."""
+    if F.on_server():
+        if build_first:
+            build(max_mb, jobs)
+        release_files(None)
+        F.stage()
+        F.sync("all")
+        log(f"gallery: published → {site_url()}")
+        return
     assets = release_assets()
     if build_first:
         build(max_mb, jobs, assets)
@@ -634,7 +752,11 @@ def publish(max_mb: float = DEFAULT_MAX_MB, jobs: int = DEFAULT_JOBS, wait: bool
 
 
 def deploy(wait: bool = False):
-    """Starts the workflow that deploys the release's gallery zips to Pages."""
+    """Starts the workflow that deploys the release's gallery zips to Pages
+    (server: syncs the built site)."""
+    if F.on_server():
+        F.sync("site")
+        return
     t0 = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     run(["gh", "workflow", "run", WORKFLOW, "-R", ART_GH, "--ref", "main"])
     log(f"gallery: deploy started ({REPO_URL}/actions/workflows/{WORKFLOW}) → {PAGES_URL}")

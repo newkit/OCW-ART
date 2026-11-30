@@ -12,7 +12,7 @@ from pathlib import Path
 from . import core as C
 from .core import log, run
 
-TRACKED_TOP = ("index.md", "SHA256SUMS")
+TRACKED_TOP = ("index.md", "SHA256SUMS", "MANIFEST.tsv")
 TRACKED_DAY = ("journal.md", "journal.json", "tokens.json", "incidents.md")
 
 

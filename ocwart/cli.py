@@ -16,10 +16,20 @@
                                 writing the day's script)
     diary.py render  [DAY...]   render the day video(s) from days/DAY.toml
     diary.py diary              chain all day videos into the diary video
-    diary.py publish [DAY...]   zip the day folders and upload zips and
-                                videos to the release `build-history` of
-                                newkit/OCW-ART (--videos: only the videos
-                                and SHA256SUMS)
+    diary.py publish [DAY...]   zip the day folders (masked) and publish
+                                zips, videos and the day's pictures and
+                                videos: to the deploy server's files
+                                (publish_target "server", the default:
+                                https://ocw-files.newk.it:44433/art/), else
+                                to the release `build-history` (--videos:
+                                only the videos and SHA256SUMS)
+    diary.py stage              write the publish plan (build-history/
+                                .work/server/publish.json) and the tracked
+                                build-history/MANIFEST.tsv (§6.4)
+    diary.py sync [--files|--site] [--dry-run]
+                                send the staged files and/or the built site
+                                to the deploy server (OCW's deploy-server.sh
+                                art-sync); resumes an interrupted publish
     diary.py all     [DAY...]   gather + journal + render + diary
     diary.py crab    DAY        a day without tokens (§4.1): the ASCII crab
                                 turning its pockets out, a clip and three
@@ -36,10 +46,12 @@
                                 (the build dashboard reads it)
     diary.py gallery build|publish|deploy|serve [--max-mb N] [--jobs N]
                  [--wait] [--port P]
-                                the web gallery (§6): build it locally
-                                (build-history/.work/gallery/site/), upload
-                                its zips to the release and deploy it to
-                                GitHub Pages, deploy only, or preview it
+                                the site (§6, §6.4): build it locally
+                                (build-history/.work/gallery/site/), publish
+                                it with the files (server: art-sync to
+                                https://ocw-art.newk.it:44433/; github: the
+                                release's gallery zips and Pages), deploy
+                                only the built site, or preview it
     diary.py readme             regenerate README.md (the visual overview:
                                 hero, evolution, one section per day) from
                                 docs/readme/, the day scripts and journals
@@ -93,7 +105,7 @@ import sys
 
 from . import core as C
 from . import features as F
-from . import gallery, lfs, readme
+from . import files, gallery, lfs, readme
 from .agents import agent_backfill, agent_event
 from .archive import fetch, gather, stamp
 from .collect import collect, iso_now, write_status
@@ -146,6 +158,16 @@ def main():
         with art_lock("readme"):
             readme.build()
         return
+    if cmd in ("stage", "sync"):
+        if not files.on_server():
+            raise SystemExit(f"{cmd}: publish_target is not \"server\" (ocw-art.toml)")
+        if cmd == "stage":
+            with art_lock("stage"):
+                files.stage()
+        else:
+            what = "files" if "--files" in args else "site" if "--site" in args else "all"
+            files.sync(what, dry_run="--dry-run" in args)
+        return
     if cmd in ("lfs-budget", "lfs-commit", "lfs-push"):
         lfs_command(cmd, args)
         return
@@ -177,14 +199,17 @@ def check_days(days):
 def gallery_command(args):
     ap = argparse.ArgumentParser(prog="diary.py gallery")
     ap.add_argument("action", choices=["build", "publish", "deploy", "serve"])
-    ap.add_argument("--max-mb", type=float, default=gallery.DEFAULT_MAX_MB,
-                    help=f"size budget of the site (default {gallery.DEFAULT_MAX_MB}; Pages allows 1000)")
+    ap.add_argument("--max-mb", type=float, default=None,
+                    help=f"size budget of the site (default: {gallery.DEFAULT_MAX_MB} for GitHub Pages, which "
+                         f"allows 1000; none on the deploy server)")
     ap.add_argument("--jobs", type=int, default=gallery.DEFAULT_JOBS,
                     help=f"ffmpeg processes at once (1-{gallery.MAX_JOBS})")
     ap.add_argument("--wait", action="store_true", help="publish/deploy: wait for the Pages deployment")
     ap.add_argument("--port", type=int, default=8000, help="serve: the local port")
     a = ap.parse_args(args)
-    if not 0 < a.max_mb < 1000:
+    if a.max_mb is None:
+        a.max_mb = gallery.default_max_mb()
+    elif not files.on_server() and not 0 < a.max_mb < 1000:
         raise SystemExit("--max-mb: above 0 and below 1000 (GitHub Pages allows 1 GB per site)")
     if a.action == "serve":
         gallery.serve(a.port)

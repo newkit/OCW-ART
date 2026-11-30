@@ -1,5 +1,7 @@
-// The OCW Build Diary gallery (docs/ART-PROJECT.md §6): the lightbox of a
-// day page. Without JavaScript every thumbnail still links to its web copy.
+// The OCW Build Diary gallery (docs/ART-PROJECT.md §6, §6.4): the lightbox of
+// a day page. Without JavaScript every thumbnail still links to its web copy.
+// On the art site a video plays in the lightbox and every item links its
+// full-size file on the files server (it.u).
 (function () {
   "use strict";
   var data = document.getElementById("items");
@@ -8,6 +10,7 @@
   var day = JSON.parse(data.textContent);
   var items = day.items;
   var img = box.querySelector("img");
+  var vid = box.querySelector("video");
   var media = box.querySelector(".lb-media");
   var cap = box.querySelector(".lb-cap");
   var links = box.querySelector(".lb-links");
@@ -25,30 +28,48 @@
     cur = i;
     var it = items[i];
     var video = it.k === "video";
-    box.classList.toggle("video", video);
-    img.src = it.w || it.t || "";
-    img.alt = it.c;
+    var plays = video && it.u && vid;  // the clip itself, from the files server
+    box.classList.toggle("video", video && !plays);
+    box.classList.toggle("playing", !!plays);
+    if (vid) { vid.pause(); vid.removeAttribute("src"); vid.load(); vid.hidden = !plays; }
+    img.hidden = !!plays;
+    if (plays) {
+      vid.poster = it.w || it.t || "";
+      vid.src = it.u;
+    } else {
+      img.src = it.w || it.t || "";
+      img.alt = it.c;
+    }
     cap.textContent = "";
     cap.appendChild(el("time", {}, it.time));
     cap.appendChild(document.createTextNode(" " + it.c + (it.s ? " · " + Math.round(it.s) + " s" : "") +
       "  (" + (i + 1) + " / " + items.length + ")"));
     if (it.n) { cap.appendChild(el("br", {})); cap.appendChild(document.createTextNode(it.n)); }
     links.textContent = "";
-    if (video && day.video) {
-      media.href = day.download + encodeURIComponent(day.video);
+    if (it.u) {  // the art site: the file itself on the files server
+      media.removeAttribute("href");
+      if (!plays) media.href = it.u;
+      links.appendChild(el("a", {"class": "btn", href: it.u}, video ? "⇩ The clip, full size" : "⇩ Full size"));
+      if (video && day.video) links.appendChild(el("a", {"class": "btn", href: day.video}, "▶ Day video"));
+      if (day.zip) links.appendChild(el("a", {"class": "btn", href: video && day.vzip ? day.vzip : day.zip},
+        video && day.vzip ? "⇩ Videos zip" : "⇩ Day zip"));
+    } else if (video && day.video) {
+      media.href = day.video;
       links.appendChild(el("a", {"class": "btn", href: media.href}, "▶ Day video"));
     } else {
       media.href = it.w || it.t || "#";
     }
-    if (day.zip) {
+    if (it.u) {
+      // done above
+    } else if (day.zip) {
       var vz = video && day.vzip;  // a day over 2 GB keeps its videos in a zip of their own
-      links.appendChild(el("a", {"class": "btn", href: day.download + encodeURIComponent(vz ? day.vzip : day.zip)},
+      links.appendChild(el("a", {"class": "btn", href: vz ? day.vzip : day.zip},
         vz ? "⇩ Full size: videos zip" : "⇩ Full size: day zip"));
       links.appendChild(el("small", {}, (video ? "The clip " : "The file ") + day.day + "/" + it.f +
         (vz ? " is in the day's videos zip." : " is in the day zip.")));
     } else {
-      links.appendChild(el("small", {}, "Full size: " + it.f + " goes into the day zip when the day is published (" +
-        "release build-history)."));
+      links.appendChild(el("small", {}, "Full size: " + it.f + " is published with the day, at the end of " +
+        "the day."));
     }
     box.hidden = false;
     if (location.hash !== "#" + (i + 1)) history.replaceState(null, "", "#" + (i + 1));
@@ -60,6 +81,7 @@
   function close() {
     box.hidden = true;
     img.removeAttribute("src");
+    if (vid) { vid.pause(); vid.removeAttribute("src"); vid.load(); }
     cur = -1;
     history.replaceState(null, "", location.pathname);
   }

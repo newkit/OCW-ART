@@ -25,3 +25,22 @@ ocw_repo = "../OCW"
 # the archive (masked as "<brand>", any case, as a word of its own; at least
 # 3 letters). Default: none.
 # mask_brands = ["Examplebrand"]
+
+# Where the diary is published (docs/ART-PROJECT.md §6.4; decided by the user
+# 2026-11-30): "server" (default) – the files to the deploy server's files
+# domain, the site to its art domain, sent by OCW's
+# `scripts/deploy-server.sh art-sync MACHINE`; "github" – the former way: the
+# release `build-history`, Git LFS and GitHub Pages.
+# Environment: OCW_ART_PUBLISH_TARGET.
+# publish_target = "server"
+# The public folder of the files (day zips in days/, videos in videos/,
+# gallery zips in gallery/, every picture and video in media/DAY/), a URL
+# ending in "/". Default below. Environment: OCW_ART_FILES_URL.
+# files_base_url = "https://ocw-files.newk.it:44433/art/"
+# The art site's address (the pages, thumbnails and web copies), a URL ending
+# in "/". Default below. Environment: OCW_ART_SITE_URL.
+# site_base_url = "https://ocw-art.newk.it:44433/"
+# The deploy server's entry in OCW's config/machines.toml that art-sync sends
+# to (its host and users stay there, never here). Default "ocw".
+# Environment: OCW_ART_DEPLOY_MACHINE.
+# deploy_machine = "ocw"

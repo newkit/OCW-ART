@@ -110,3 +110,22 @@ footer .gen { opacity: 0.7; }
   #lightbox { grid-template-columns: 32px 1fr 32px; }
   #lightbox button { font-size: 32px; }
 }
+
+/* The art site (§6.4): the video players, the intro, the journal. */
+.intro { max-width: 760px; margin: 8px auto; color: var(--muted); }
+.tagline { font-style: italic; color: var(--muted); margin: 2px 0 6px; }
+.player { max-width: 1100px; margin: 0 auto 18px; padding: 0 16px; }
+.player video { display: block; width: 100%; max-height: 70vh; background: #000; border-radius: 10px; }
+.player .meta { text-align: center; }
+#lightbox video { display: block; max-width: 100%; max-height: calc(100vh - 140px); margin: 0 auto; border-radius: 4px; background: #000; }
+#lightbox video[hidden], #lightbox img[hidden] { display: none; }
+.journal { max-width: 1100px; margin: 0 auto; padding: 0 16px 24px; }
+.journal summary { cursor: pointer; font-weight: 700; font-size: 18px; padding: 10px 0; }
+.journal h2 { font-size: 20px; margin: 22px 0 6px; }
+.journal h3 { font-size: 17px; margin: 18px 0 6px; }
+.journal p, .journal li { overflow-wrap: anywhere; }
+.journal code { font-family: "Fira Mono", ui-monospace, monospace; font-size: 0.9em; }
+.journal .tbl { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.journal table { border-collapse: collapse; font-size: 13.5px; min-width: 100%; }
+.journal th, .journal td { border-top: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+.journal th { color: var(--muted); }
