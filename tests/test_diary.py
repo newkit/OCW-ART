@@ -255,6 +255,27 @@ class MachinesConfTest(Fixture):
         self.assertTrue(mask.placeholder("deploy.example.org"))
         self.assertFalse(mask.placeholder("marge.lan"))
 
+    def test_deploy_server_domains_public_address_masked(self):
+        """A deploy server whose host is one of its public domains (game,
+        art, files) keeps that domain in the text; its public address is
+        masked as <ip> (2026-11-30: the deploy server ocw.newk.it)."""
+        conf = self.tmp / "machines.toml"
+        conf.write_text('[[machine]]\nname = "marge"\n[[machine]]\nname = "ocw"\n')
+        values = {("marge", "host"): "marge.home.example", ("marge", "user"): "builder",
+                  ("ocw", "host"): "game.public.example", ("ocw", "user"): "ocwsvc",
+                  ("ocw", "public_host"): "100.1.2.3", ("ocw", "game_domain"): "game.public.example",
+                  ("ocw", "art_domain"): "art.public.example", ("ocw", "files_domain"): "files.public.example"}
+
+        def fake_run(argv, **kw):
+            return mock.Mock(stdout=values.get((argv[1], argv[3]), "") + "\n", returncode=0)
+        with mock.patch.object(mask, "machines_conf", return_value=conf), mock.patch.object(mask, "_SECRETS", None), \
+                mock.patch.object(mask, "run", fake_run), mock.patch.object(core, "CONFIG", self.tmp / "none.toml"):
+            secrets = mask._secrets()
+        self.assertEqual(mask.mask("https://game.public.example:44433 at 100.1.2.3 by ocwsvc on marge.home.example",
+                                   secrets),
+                         "https://game.public.example:44433 at <ip> by user on marge")
+        self.assertEqual([k for _, k in mask.private_findings("ssh 100.1.2.3", secrets)], ["build-machine host"])
+
     def test_tokens_and_keys(self):
         """API tokens pasted into a prompt (a Vercel and a Fly.io token,
         2026-11-26) and mask_secrets (a hex key in any spelling); commit and

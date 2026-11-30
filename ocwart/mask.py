@@ -138,12 +138,20 @@ def _secrets() -> list[tuple[str, str]]:
         names = []
     else:
         names = re.findall(r'^\s*name\s*=\s*"([^"]+)"', conf.read_text(), re.M)
+    def field(name, k):
+        return run([C.ROOT / "scripts" / "remote.sh", name, "field", k], capture_output=True,
+                   text=True, check=False).stdout.strip()
+
     for name in names:
-        for k in ("host", "user"):
-            v = run([C.ROOT / "scripts" / "remote.sh", name, "field", k], capture_output=True,
-                    text=True, check=False).stdout.strip()
-            if len(v) >= 3 and not placeholder(v):
-                out.append((v, name if k == "host" else "user"))
+        # A deploy server (OCW spec 11.6) names its public domains (the game
+        # server, the art site, the downloads): they are on the public web and
+        # may appear (user, 2026-11-30), so a host that is one of them is no
+        # mask word. Its address (`public_host`) is masked as <ip>.
+        public = {field(name, k) for k in PUBLIC_DOMAIN_FIELDS} - {""}
+        for k in ("host", "user", "public_host"):
+            v = field(name, k)
+            if len(v) >= 3 and not placeholder(v) and not (k == "host" and v in public):
+                out.append((v, {"host": name, "user": "user"}.get(k, IP_REP)))
     out.append((str(Path.home()), "~"))
     out += _private_words()
     # A value that is part of a replacement (a host named like its machine)
@@ -156,6 +164,9 @@ def _secrets() -> list[tuple[str, str]]:
 
 NAME_REP = "<name>"
 BRAND_REP = "<brand>"
+IP_REP = "<ip>"
+# A deploy server's public domains in config/machines.toml (OCW spec 11.6).
+PUBLIC_DOMAIN_FIELDS = ("game_domain", "art_domain", "files_domain")
 
 
 def _private_words() -> list[tuple[str, str]]:

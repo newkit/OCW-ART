@@ -1,0 +1,136 @@
+# OCW Build Diary – day 19 (docs/ART-PROJECT.md §4 describes every field).
+# Shots are files in build-history/2026-11-29/ (or ../DAY/ for another day).
+# Spec rows 7.28–7.42; no release; three deploys to marge; the public game
+# server moved from Fly.io to the self-hosted deploy server ocw.newk.it.
+# Withheld: nothing – no user photo was gathered today. Checked: the deploy
+# server's pages (remote-web, voice) show only the game world's HUD, the
+# made-up riders (Bea Climber, Bots) and the domain, never an address; the web
+# suite's join page shows the documentation address 192.0.2.10; the two
+# .mic.wav files are the web test's synthesised tone (no voice); the
+# heart-rate pages show made-up sensors and no ANT+ key; no desktop captures;
+# the journal holds no secrets, no tokens, no ANT+ key, no netcup or LiveKit
+# credentials and not the deploy server's address (mask check ok).
+
+title = "A home for the server"
+tagline = "In which the public server runs out of memory, learns to live on less and moves to a home of its own at ocw.newk.it – while riders keep right, grow real hairlines, pick one of five faces, blink, and find their own way back after a lost connection."
+hero = "220949-deploy-ocw-voice-remote-web-end.jpg"
+bpm = 122
+key = "G"
+style = "house"                    # day 16 synthwave, 17 funk, 18 lofi: house – four on the floor for a day of moving house (not heard since day 5)
+mode = "mixolydian"
+outro = "15 spec versions, five faces that blink, a server of our own. 1.50 billion tokens."
+teaser = "NEXT TIME: seven days of watching the new server?"
+# The test suites' screenshot sets would flicker through the time-lapse:
+timelapse_skip = ["*marge-web-web-*", "*merge-rejoin-web-web-*", "*web-web-touch-*", "*web-web-strava-*",
+                  "*web-web-input-mapping-*", "*-c698eeab-dirty-shot-wayland-hairline-*", "*hand-fix-v2-before-*",
+                  "*hair-2026-11-29-preview-*", "*face-shapes-preview-*"]
+
+[[chapter]]
+time = "00:39"
+title = "Lamps centred, keep right"
+caption = "Tunnel lamps hang over the road's centre or each lane, and riders keep to the middle of the right-hand lane."
+shots = [
+  { file = "../2026-11-28/231028-02477ac6-shot-wayland-tunnel-lamps-arcalis.jpg", seconds = 3.8, note = "lamps over the lanes" },
+  { file = "004707-92a821ea-shot-wayland-line-twolane-chase.jpg", seconds = 4.0, note = "two lanes: the right one" },
+  { file = "005206-92a821ea-video-wayland-line-overtake-traffic.mp4", seconds = 6.0, start = 4.0, speed = 2, note = "overtaking, then back right" },
+]
+
+[[chapter]]
+time = "01:54"
+title = "Hands, cuffs and a neck"
+caption = "Hands wrap the drops from the side, glove cuffs sit on the forearm, and the neck meets the jersey without a gap."
+shots = [
+  { split = ["015137-hand-fix-v2-before-handv2-road-drops-side.jpg", "015017-86ef76f6-dirty-shot-wayland-handv2-road-drops-side.jpg"], seconds = 4.9, note = "in the drops: before | after" },
+  { file = "020540-merge-riders-2026-11-29-995032ba-shot-wayland-handv2-cuff-full-hoods.jpg", seconds = 4.0, focus = [0.6, 0.55, 1.5], note = "a cuff, not a gap" },
+]
+
+[[chapter]]
+time = "06:38"
+title = "Hairlines, and hair that ages"
+caption = "Every haircut gets a soft hairline of fine single hairs – and the hairline thins and recedes with the rider's age."
+shots = [
+  { split = ["063511-hair-2026-11-29-scenes-before-hair-line-crew-forehead.jpg", "063511-hair-2026-11-29-scenes-after-hair-line-crew-forehead.jpg"], seconds = 4.9, note = "a band of dots | single hairs" },
+  { file = "150107-c698eeab-dirty-shot-wayland-hairline-editor-page.jpg", seconds = 4.0, focus = [0.3, 0.45, 1.4], note = "Hairline: by age" },
+  { file = "235543-bfe46c00-shot-wayland-hairline-zoe70-by-age-front.jpg", seconds = 4.0, focus = [0.5, 0.4, 1.4], note = "seventy, thinning crown" },
+]
+
+[[chapter]]
+time = "13:48"
+title = "Echo, echo"
+caption = "An echo test shows the microphone's level and plays you back – and an Echo rider rides beside you, heard by you alone."
+prompt = "create a dedicated echo test. show the microphone input levels and amplitude when spoken."
+shots = [
+  { file = "153535-c2c6d550-video-wayland-menu-echo-test-video.mp4", seconds = 5.0, start = 2.0, note = "speak into the green" },
+  { file = "225643-4aa99ab5-dirty-shot-wayland-echo-beside-chase.jpg", seconds = 4.0, note = "your Echo, 1 m behind" },
+]
+
+[[chapter]]
+time = "13:59"
+title = "Find your heart"
+caption = "A heart-rate sensor page: discover ANT+ and Bluetooth straps at once, pair one, and it comes back at every start."
+prompt = "In menu -> Settings add an item for the HR sensor. Make sure there is a discover and pairing entry."
+shots = [
+  { file = "150813-hr-sensor-A-3-discover-mixed.png", seconds = 4.4, note = "made-up straps only" },
+  { file = "150824-hr-sensor-A-6-ride-hud.png", seconds = 3.8 },
+]
+
+[[chapter]]
+time = "14:48"
+title = "A quieter menu, and P for photo"
+caption = "The menu's top page drops the ride status line; P (or RB on a pad) takes a photo."
+prompt = "is there a hotkey for taking a photo?"
+shots = [
+  { file = "141226-53c16741-shot-wayland-menu-main.jpg", seconds = 3.8, focus = [0.5, 0.4, 1.3] },
+  { file = "230640-a6429e7c-shot-wayland-menu-bindings-photo.jpg", seconds = 4.0, focus = [0.35, 0.3, 1.5], note = "Take a photo: P | RB" },
+]
+
+[[chapter]]
+time = "16:05"
+title = "Out of memory"
+caption = "The public Fly server kept crashing: out of memory with bots, and Tenerife would not even start in 2 GB."
+prompt = "the https://ocw-server.fly.dev/ server seems down?"
+shots = [
+  { card = true, seconds = 3.8, text = "16:13: rolled back to the last stable image, no server bots – only Echo. 18:31: Tenerife out of memory at start, even with 2 GB." },
+  { card = true, seconds = 3.8, text = "21:26: jemalloc for the server, a world switch keeps its roads. A 52-minute ride ended at 98 MB." },
+]
+
+[[chapter]]
+time = "17:23"
+title = "Five faces, and a blink"
+caption = "Riders pick one of five face shapes – classic, fine, square, round, long – and riders near you blink."
+shots = [
+  { file = "162747-08059e10-dirty-shot-wayland-fshape-tiles.jpg", seconds = 4.4, focus = [0.22, 0.48, 1.6], note = "five shapes" },
+  { file = "162856-08059e10-dirty-video-wayland-fshape-blink-video.mp4", seconds = 5.0, start = 3.0, note = "blink and you miss it" },
+]
+
+[[chapter]]
+time = "18:09"
+title = "A home of our own"
+caption = "The game server moves to the self-hosted deploy server ocw.newk.it: HTTPS on 44433, its own LiveKit for voice."
+prompt = "no, stop fly.io server completely and switch to ocw.newk.it."
+shots = [
+  { file = "200901-deploy-ocw-remote-web-joined.jpg", seconds = 4.0, note = "riding Tenerife on ocw.newk.it" },
+  { card = true, seconds = 3.8, text = "Let's Encrypt by the DNS challenge (no port 80 needed), voice on a LiveKit of its own. 22:19: Fly stopped, not deleted." },
+  { file = "220949-deploy-ocw-voice-remote-web-riding.jpg", seconds = 4.0, focus = [0.88, 0.1, 1.8], note = "two browsers, heard" },
+]
+
+[[chapter]]
+time = "18:38"
+title = "The trainer listens again"
+caption = "Bluetooth trainer control sends one command at a time, newest wins; after braking, the trainer's power counts again."
+prompt = "another thing that needs to be fixed is that once the cursor keys are used to accelerate and break, the trainer does not work properly."
+shots = [
+  { file = "215438-relaunch-marge-relaunch-after-adapter-and-reset.jpg", seconds = 4.4, focus = [0.2, 0.2, 1.6], note = "the real trainer, after a reset" },
+  { card = true, seconds = 3.6, text = "19:01: braked to 0 W with the keys? Pedalling over 20 W for a second hands the ride back to the trainer." },
+]
+
+[[chapter]]
+time = "19:41"
+title = "Back on by itself"
+caption = "A lost connection no longer ends a shared ride: it rides on offline and rejoins as the same rider."
+prompt = "is there a timeout or something blociking the rejoin on the server? after i was in successfuly, i cannot reconnect."
+shots = [
+  { file = "202310-rejoin-rejoin-reconnecting.jpg", seconds = 4.0, focus = [0.5, 0.18, 1.6], note = "try 2, riding on" },
+  { file = "205905-web-rejoin-web-rejoin-1280x720-rejoined.jpg", seconds = 4.0, note = "the browser too" },
+  { card = true, seconds = 3.6, text = "net check [HOST]: is a server there? Join info, QUIC, WebTransport and voice – without joining." },
+]

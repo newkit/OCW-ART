@@ -1,6 +1,6 @@
 # OCW Build Diary – Art Project Specification
 
-Version 3.7 – 29 November 2026
+Version 3.8 – 30 November 2026
 
 | Version | Change |
 |---|---|
@@ -32,6 +32,7 @@ Version 3.7 – 29 November 2026
 | 3.5 | **The gallery plans with its real page size** (2026-11-29; the publish of day 17 stopped with "901 MB is over the budget of 900 MB": the planner kept 200 KB for the HTML, the 18 days' pages take 9.7 MB): when the built site is over the budget, the tiers are planned again with the pages' real size, so one more old day steps down (reduced, then thumbnails only) within the same 900 MB budget (§6.3) |
 | 3.6 | **A day zip over 2 GB is split** (2026-11-29: day 18's zip, 2.17 GB, was refused by GitHub – "size must be less than 2147483648" – and `gh release upload --clobber` had already removed some of the old videos, uploaded again at once): `publish` puts a day whose zip reaches 2 GB into `ocw-build-history-DAY.zip` without its videos and `ocw-build-history-DAY-videos.zip` with them; `SHA256SUMS` lists both, the README links "⇩ Videos zip" next to the day zip, the gallery's lightbox points a video's full size to the videos zip, `fetch` downloads and unpacks both |
 | 3.7 | **Other companies' brands are masked** (user 2026-11-29: "mask the name <brand> (as \"<brand>\")"; a prompt of day 18 named a kit maker the user had asked to leave out, and it showed in the day video's prompt bubble and the journal): `mask_brands` in the git-ignored `ocw-art.toml` → `<brand>`, in any case, as a word of its own; day 18's journal, video and zips were made again with it (§2.5) |
+| 3.8 | **A deploy server's public domains stay, its address is masked** (2026-11-30, day 19: the public game server moved to the self-hosted deploy server, whose host in `config/machines.toml` is its game domain ocw.newk.it, so the mask had turned every "ocw.newk.it" into "ocw" – the user: the domains ocw.newk.it, ocw-art.newk.it and ocw-files.newk.it may appear, its IP address never): a host that is one of the machine's `game_domain` / `art_domain` / `files_domain` is no mask word, the machine's `public_host` is masked as `<ip>` (§2.5) |
 
 ## 1. The brief
 
@@ -260,7 +261,9 @@ plain git (since v2.0 the day folders' pictures and videos are in Git LFS, §2.8
 - **Masked:** the tracked files are written masked by `diary.py`
   (`journal`, `tokens`, `publish`'s `SHA256SUMS`), with the same mask as the
   zip's text (§2.3). The mask replaces each build machine's host with the
-  machine's name and its user with `user`. The host and user list comes from
+  machine's name and its user with `user`; a deploy server's public address
+  (`public_host`) with `<ip>`, while a host that is one of its public domains
+  (`game_domain`, `art_domain`, `files_domain`, e.g. ocw.newk.it) stays. The host and user list comes from
   `config/machines.toml`, read through `scripts/remote.sh … field`; its
   values are never printed. The mask also replaces any home directory
   (`/home/NAME`, `/Users/NAME`, `C:\Users\NAME`) with `~`, the private
