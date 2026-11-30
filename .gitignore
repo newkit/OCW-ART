@@ -2,7 +2,8 @@
 # videos, logs/ (unmasked originals), prompts.* and the work files (.work/:
 # renders, contact sheets, the gallery) are not in git; the zips and videos
 # are on the GitHub release "build-history" of newkit/OCW-ART. Tracked: the
-# masked text files index.md, SHA256SUMS and per day journal.md,
+# masked text files index.md, SHA256SUMS, MANIFEST.tsv (every file published on
+# the deploy server, §6.4) and per day journal.md,
 # journal.json, tokens.json, incidents.md (the root-cause notes, §2.6), and,
 # through Git LFS (.gitattributes), the pictures and videos of the days in
 # the managed `lfs-days` block at the end (`diary.py lfs-commit`, within the
@@ -11,6 +12,7 @@
 !/build-history/????-??-??/
 !/build-history/index.md
 !/build-history/SHA256SUMS
+!/build-history/MANIFEST.tsv
 !/build-history/withheld.txt
 !/build-history/????-??-??/journal.md
 !/build-history/????-??-??/journal.json

@@ -67,7 +67,10 @@ def collect(days: list[str] | None = None, sheets: bool | None = None,
         sheets = now.hour == 23
     lfs_on = os.environ.get("OCW_ART_LFS") != "0"
     if lfs_ is None:
-        lfs_ = now.hour == 23
+        # The 23:xx LFS commit; not with publish_target "server" (§6.4): the
+        # media go to the deploy server with the day's publish instead.
+        from . import files
+        lfs_ = now.hour == 23 and not files.on_server()
     gallery_ = gallery_ and os.environ.get("OCW_ART_GALLERY") != "0"
     st = {"start": iso_now(), "end": None, "status": "running", "run_day": now.strftime("%Y-%m-%d"),
           "days": {}, "new_files": 0, "media": 0, "mask_check": None, "sheets": bool(sheets),

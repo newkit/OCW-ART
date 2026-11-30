@@ -1,5 +1,7 @@
-"""Publishing to the GitHub release build-history (ART-PROJECT §2): masked day
-zips, videos, SHA256SUMS."""
+"""Publishing (ART-PROJECT §2, §6.4): masked day zips, videos, SHA256SUMS –
+to the deploy server's files (publish_target "server", the default since
+2026-11-30: ocwart/files.py stages them and OCW's deploy-server.sh art-sync
+sends them), else to the GitHub release build-history."""
 
 from __future__ import annotations
 
@@ -8,6 +10,7 @@ import shutil
 from pathlib import Path
 
 from . import core as C
+from . import files as F
 from .core import ART_GH, log, LOGS, RELEASE, run, sha, TEXT, VIDEO
 
 # GitHub refuses release assets of 2 GiB or more: a bigger day zip is split
@@ -56,7 +59,7 @@ def publish(days: list[str]):
             zv.unlink()
         stage = masked_copy(d)
         run(["zip", "-q", "-r", z, d], cwd=stage)
-        if z.stat().st_size >= ASSET_MAX:
+        if z.stat().st_size >= ASSET_MAX and not F.on_server():  # the server takes any size
             # too big for one release asset: the videos go into their own zip
             z.unlink()
             videos = sorted(str(f.relative_to(stage)) for f in (stage / d).rglob("*")
@@ -76,6 +79,12 @@ def publish(days: list[str]):
     write_tracked(sums, "".join(f"{sha(f)}  {f.name}\n" for f in
                                 [*sorted(C.HIST.glob("ocw-build-history-*.zip")), *sorted(C.OUT.glob("*.mp4"))]))
     files.append(sums)
+    if F.on_server():
+        # The day's zip, the videos and SHA256SUMS go to the files server; the
+        # site follows with `diary.py gallery publish` (make publish).
+        F.stage()
+        F.sync("files")
+        return
     for f in files:
         log(f"upload {f.name} ({f.stat().st_size / 1e6:.1f} MB)")
     ensure_release()

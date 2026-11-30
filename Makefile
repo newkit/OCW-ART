@@ -6,7 +6,7 @@
 PYTHON ?= $(firstword $(wildcard /usr/bin/python3.13 /usr/bin/python3.12 /usr/bin/python3.11 /usr/bin/python3) python3)
 DIARY = $(PYTHON) diary.py
 
-.PHONY: help deps ocw-repo fetch gather journal sheets render diary publish publish-videos collect check test \
+.PHONY: help deps ocw-repo fetch gather journal sheets render diary publish publish-videos stage sync collect check test \
 	gallery gallery-preview gallery-publish gallery-deploy lfs-check lfs-budget lfs-commit lfs-push readme \
 	install-timer uninstall-timer timer-status
 .DEFAULT_GOAL := help
@@ -53,7 +53,10 @@ render: ## Render the day video(s) from days/*.toml
 diary: ## Join all day videos into the diary video
 	$(DIARY) diary
 
-publish: ## Upload day zips, videos and SHA256SUMS to the release, then the gallery (GALLERY=0: not) and README.md
+# Publishing (docs/ART-PROJECT.md §6.4): publish_target "server" (default) sends
+# the files to the deploy server's files domain and the site to its art domain
+# through OCW's scripts/deploy-server.sh art-sync; "github": the release + Pages.
+publish: ## Day zips, videos and the day's pictures → files server, then the site (GALLERY=0: not) and README.md
 	$(DIARY) publish $(DAY)
 	$(if $(filter 0,$(GALLERY)),,$(DIARY) gallery publish --wait)
 	$(DIARY) readme
@@ -61,8 +64,14 @@ publish: ## Upload day zips, videos and SHA256SUMS to the release, then the gall
 readme: ## Regenerate README.md (hero, evolution strip, one section per build day) from docs/readme/ and the journals
 	$(DIARY) readme
 
-publish-videos: ## Upload only the videos and SHA256SUMS
+publish-videos: ## Publish only the videos and SHA256SUMS
 	$(DIARY) publish --videos
+
+stage: ## Write the publish plan and build-history/MANIFEST.tsv (what goes to the deploy server)
+	$(DIARY) stage
+
+sync: ## Send the staged files and the built site to the deploy server again (resumes; SITE=1 / FILES=1: only that)
+	$(DIARY) sync $(if $(SITE),--site)$(if $(FILES),--files)
 
 collect: ## One run of the hourly collector now (yesterday and today; DAY=... for other days)
 	bin/collect.sh $(DAY)
@@ -73,20 +82,21 @@ check: ## Fail if a tracked text file or a media name of build-history/ holds a 
 test: ## Unit tests (tests/: fixture archives and repositories, hermetic)
 	$(PYTHON) -m unittest discover -s tests -p 'test_*.py'
 
-# The gallery (§6): build-history/.work/gallery/site/, on GitHub Pages via the release.
-MAX_MB ?= 900
+# The site (§6, §6.4): build-history/.work/gallery/site/, on the deploy server's art
+# domain (publish_target "server"), else on GitHub Pages via the release.
+MAX_MB ?=
 PORT ?= 8000
-gallery: ## Build the gallery locally (incremental; MAX_MB=900), then: make gallery-preview
-	$(DIARY) gallery build --max-mb $(MAX_MB)
+gallery: ## Build the site locally (incremental; MAX_MB=900 for Pages), then: make gallery-preview
+	$(DIARY) gallery build $(if $(MAX_MB),--max-mb $(MAX_MB))
 	@echo "Preview: make gallery-preview (http://127.0.0.1:$(PORT)/)"
 
 gallery-preview: ## Serve the built gallery on http://127.0.0.1:8000/ (PORT=...)
 	$(DIARY) gallery serve --port $(PORT)
 
-gallery-publish: ## Build, upload the changed gallery zips to the release and deploy to GitHub Pages
-	$(DIARY) gallery publish --max-mb $(MAX_MB) --wait
+gallery-publish: ## Build the site and publish it with the files (server), or the gallery zips + Pages (github)
+	$(DIARY) gallery publish $(if $(MAX_MB),--max-mb $(MAX_MB)) --wait
 
-gallery-deploy: ## Only redeploy GitHub Pages from the gallery zips on the release
+gallery-deploy: ## Only send the built site again (server), or redeploy Pages from the release (github)
 	$(DIARY) gallery deploy --wait
 
 # Git LFS (§2.8): the day folders' pictures and videos, within the budget.

@@ -17,9 +17,9 @@ growing diary video.
 
 {{hero}}
 
-**▶ [Watch the whole diary](https://github.com/newkit/OCW-ART/releases/download/build-history/ocw-build-diary.mp4)** ·
-**[Browse the gallery](https://newkit.github.io/OCW-ART/)** (every picture and video, day by day) ·
-[Day zips and videos](https://github.com/newkit/OCW-ART/releases/tag/build-history) ·
+**[The OCW Build Diary's site](https://ocw-art.newk.it:44433/)** (the diary video, a page per day with its video, pictures and journal) ·
+**▶ [Watch the whole diary](https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4)** ·
+[All files](https://ocw-files.newk.it:44433/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
 {{totals}}
@@ -41,10 +41,12 @@ flowchart LR
   C --> D[build-history day folders]
   D --> E[day script]
   E --> F[render: ffmpeg and synthesised music]
-  F --> G[release: day video, diary, day zip]
-  D --> H[gallery: thumbnails, web copies]
-  H --> I[GitHub Pages]
-  D --> J[Git LFS: pictures and videos]
+  F --> G[files: day video, diary, day zip]
+  D --> H[site: pages, thumbnails, web copies]
+  H --> I[ocw-art.newk.it]
+  G --> K[ocw-files.newk.it/art]
+  D --> J[files: every picture and video]
+  J --> K
 ```
 
 1. **Collect** (every hour, a systemd timer): every picture, video, sound and
@@ -58,9 +60,10 @@ flowchart LR
    sticker notes, a time-lapse with a running clock and the commit log, the
    features roll and the end card; music and sound effects are synthesised
    by the tool (a style per day). Then the diary is rebuilt.
-4. **Publish**: the day zip and the videos go to the release, the gallery to
-   GitHub Pages, the pictures and videos into Git LFS, and this README is
-   regenerated.
+4. **Publish** (to OCW's self-hosted deploy server since 2026-11-30): the
+   day zip, the videos and every picture and video of the day go to
+   [ocw-files.newk.it](https://ocw-files.newk.it:44433/art/), the site to [ocw-art.newk.it](https://ocw-art.newk.it:44433/), and
+   this README is regenerated.
 
 ## Layout
 
@@ -69,24 +72,28 @@ OCW-ART/
 ├── diary.py               # the command line (diary.py --help)
 ├── ocwart/                # the Python package: core, mask, archive, prompts, incidents,
 │                          # agents, features, journal, render, subtitles, music, sfx,
-│                          # publish, gallery, lfs, readme, collect, cli
+│                          # publish, files, gallery, mdhtml, lfs, readme, collect, cli
 ├── bin/collect.sh         # the hourly collector (run by the systemd user timer)
 ├── systemd/               # ocw-art-collect.service / .timer
-├── site/                  # the gallery's templates (page, CSS, lightbox script)
-├── .github/workflows/     # gallery.yml: deploys the gallery to GitHub Pages
+├── site/                  # the site's templates (page, CSS, lightbox script)
+├── .github/workflows/     # gallery.yml: the former GitHub Pages deploy (publish_target "github")
 ├── days/YYYY-MM-DD.toml   # the day scripts (story, shots, jokes)
 ├── assets/                # the OCW logo and Fira Mono (copies from OCW)
 ├── docs/ART-PROJECT.md    # the specification; docs/readme/ this README's template
 ├── tests/                 # unit tests (hermetic: fixture archives and repositories)
-└── build-history/         # the archive (masked text tracked, media in LFS or local)
+└── build-history/         # the archive (masked text tracked; MANIFEST.tsv lists every published file)
 ```
 
 ## All the data
 
 | What | Where |
 |---|---|
-| Every picture and video, day by day | [the gallery](https://newkit.github.io/OCW-ART/) · in Git LFS under [`build-history/`](build-history/) |
-| The diary video, the day videos, the day zips (full size) and the gallery zips | the release [`build-history`](https://github.com/newkit/OCW-ART/releases/tag/build-history) (checksums: [SHA256SUMS](https://github.com/newkit/OCW-ART/releases/download/build-history/SHA256SUMS)) |
+| The site: the diary video, a page per day (its video, every picture and video, its journal) | [https://ocw-art.newk.it:44433/](https://ocw-art.newk.it:44433/) |
+| Every picture and video, full size, day by day | [`media/`](https://ocw-files.newk.it:44433/art/media/) – one folder per day with its `SHA256SUMS` |
+| The day zips (full size, text masked) and the archive's index | [`days/`](https://ocw-files.newk.it:44433/art/days/) ([SHA256SUMS](https://ocw-files.newk.it:44433/art/days/SHA256SUMS)) |
+| The day videos and the whole diary | [`videos/`](https://ocw-files.newk.it:44433/art/videos/) ([SHA256SUMS](https://ocw-files.newk.it:44433/art/videos/SHA256SUMS)) |
+| The gallery zips (thumbnails and web copies per day) | [`gallery/`](https://ocw-files.newk.it:44433/art/gallery/) |
+| Every published file with its size, SHA-256, source and URL | [`build-history/MANIFEST.tsv`](build-history/MANIFEST.tsv) (also [on the server](https://ocw-files.newk.it:44433/art/MANIFEST.tsv)) |
 | Each day's story: chapters, shots, captions | [`days/`](days/) – one `DAY.toml` per day |
 | Each day's journal: commits, merges, spec versions, builds, prompts, incidents, features | `build-history/DAY/journal.md` and `journal.json` (linked under each day above) |
 | Token usage per day and agent | `build-history/DAY/tokens.json` (linked under each day above) |
@@ -98,14 +105,14 @@ OCW-ART/
 | Where | What |
 |---|---|
 | `build-history/` on the dev machine | the archive: everything, full size |
-| Git LFS of this repository | the day folders' pictures and videos, one commit per day, within a 9 GiB budget of the free plan's 10 GiB ([§2.8](docs/ART-PROJECT.md#28-pictures-and-videos-in-git-lfs-decided-by-the-user-2026-11-15)) |
-| the release [`build-history`](https://github.com/newkit/OCW-ART/releases/tag/build-history) | one zip per finished day (full size, text masked), the day videos, the diary, the gallery's zips |
-| [GitHub Pages](https://newkit.github.io/OCW-ART/) | the gallery: thumbnails, web copies and poster frames, under 900 MB ([§6](docs/ART-PROJECT.md#6-the-gallery-decided-by-the-user-2026-11-15)) |
+| [ocw-files.newk.it/art/](https://ocw-files.newk.it:44433/art/) (OCW's deploy server) | **since 2026-11-30:** the day zips, the videos, the gallery zips and every published picture and video, each folder with its `SHA256SUMS` ([§6.4](docs/ART-PROJECT.md#64-the-site-and-the-files-on-the-deploy-server-decided-by-the-user-2026-11-30)) |
+| [ocw-art.newk.it](https://ocw-art.newk.it:44433/) (OCW's deploy server) | **since 2026-11-30:** the site – pages, thumbnails, web copies |
+| Git LFS of this repository | until 2026-11-27: the day folders' pictures and videos (all of them are on the files server too) |
+| the release [`build-history`](https://github.com/newkit/OCW-ART/releases/tag/build-history) and [GitHub Pages](https://newkit.github.io/OCW-ART/) | until 2026-11-30: the day zips, videos and gallery (copied to the server, checked by SHA-256; removing them is a later decision) |
 
-Git tracks the archive's masked text (`index.md`, `SHA256SUMS`, per day
-`journal.md`, `journal.json`, `tokens.json`, `incidents.md`); the media go
-only into LFS. Never in git or LFS: the day zips, the diary videos and the
-work files (`.work/`).
+Git tracks the archive's masked text (`index.md`, `SHA256SUMS`,
+`MANIFEST.tsv`, per day `journal.md`, `journal.json`, `tokens.json`,
+`incidents.md`); new media go to the files server, not into git or LFS.
 
 **Clone without the media** (the code, the day scripts, the journals) – this
 saves the free LFS bandwidth of 10 GiB a month:
@@ -119,7 +126,8 @@ git lfs pull --include "build-history/2026-11-14/*"   # later: one day's media
 ## Setup and commands
 
 Needs Python 3.11+, ffmpeg with libass, git-lfs, `zip`, the Lato font and
-`gh` (logged in). `make deps` checks them, installs ffmpeg, git-lfs and zip
+`gh` (logged in); publishing needs the OCW checkout's deploy kit with the
+deploy server's entry (`scripts/deploy-server.sh`, OCW's spec 11.6). `make deps` checks them, installs ffmpeg, git-lfs and zip
 (apt or dnf; on macOS it prints the `brew` line) and runs `git lfs install`.
 The tool reads OCW from a checkout next to this one (`../OCW`; `OCW_REPO` or
 `ocw_repo` in a git-ignored `ocw-art.toml` point elsewhere).
@@ -133,11 +141,10 @@ make gather DAY=2026-11-13    # collect the day's media and logs, write the jour
 make sheets DAY=2026-11-13    # contact sheets for writing days/DAY.toml
 make render DAY=2026-11-13    # the day video
 make diary                    # the diary video
-make publish DAY=2026-11-13   # day zip + videos → release, the gallery, this README
-make gallery                  # the gallery locally (make gallery-preview)
+make publish DAY=2026-11-13   # day zip, videos, pictures → files server, the site, this README
+make gallery                  # the site locally (make gallery-preview)
 make readme                   # regenerate this README
-make lfs-check                # the LFS total, the budget, the days left
-make lfs-commit DAY=2026-11-13 && make lfs-push   # the day's media → Git LFS
+make sync                     # resume an interrupted publish (files and site)
 make check                    # tracked text, README and media names masked?
 make test                     # unit tests
 make install-timer            # the hourly collector (systemd user timer)

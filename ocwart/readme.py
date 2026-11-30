@@ -3,10 +3,11 @@ from docs/readme/README.template.md, docs/readme/evolution.toml, the day
 scripts and the journals by `diary.py readme` (make readme; make publish runs
 it after the gallery).
 
-Pictures are the gallery's thumbnails on GitHub Pages (320 px; the hero one
-web copy), each linking to its place in the gallery; videos are poster
-thumbnails linking to the release assets (GitHub does not play embedded
-release videos). Only pictures the built gallery holds are used, so every
+Pictures are the site's thumbnails (320 px; the hero one web copy) – on the
+art site of the deploy server (publish_target "server", §6.4), else on
+GitHub Pages – each linking to its place in the gallery; videos are poster
+thumbnails linking to the video files (on the files server, else the
+release assets; GitHub does not play embedded videos). Only pictures the built gallery holds are used, so every
 link works once the gallery is published. The text passes the mask check
 before it is written."""
 
@@ -18,6 +19,7 @@ import tomllib
 from pathlib import Path
 
 from . import core as C
+from . import files as F
 from . import gallery as G
 from .core import ART, ART_GH, DAYS, RELEASE, log, run
 from .mask import mask, private_findings
@@ -31,8 +33,12 @@ THUMB_W = 200
 
 
 def release_sizes() -> dict[str, int] | None:
-    """{asset: bytes} of the release build-history (None: unknown)."""
+    """{file: bytes} of what is published: the files server's MANIFEST.tsv
+    (publish_target "server"), else the release build-history's assets
+    (None: unknown)."""
     import os
+    if F.on_server():
+        return F.published_sizes() or None
     if os.environ.get("OCW_ART_GH") == "0":
         return None
     r = run(["gh", "release", "view", RELEASE, "-R", ART_GH, "--json", "assets"],
@@ -88,13 +94,13 @@ class Site:
         return (self.root / "days" / day / kind / (name + ".jpg")).is_file()
 
     def thumb(self, day: str, name: str, kind: str = "t") -> str:
-        return f"{G.PAGES_URL}days/{day}/{kind}/{G.q(name)}.jpg"
+        return f"{G.site_url()}days/{day}/{kind}/{G.q(name)}.jpg"
 
     def link(self, day: str, name: str) -> str:
         """The picture in the gallery's lightbox (#N), else the day page."""
         names = self.items(day)
         n = names.index(name) + 1 if name in names else 0
-        return f"{G.PAGES_URL}days/{day}/" + (f"#{n}" if n else "")
+        return f"{G.site_url()}days/{day}/" + (f"#{n}" if n else "")
 
 
 def img(src: str, alt: str, width: int = THUMB_W) -> str:
@@ -165,7 +171,7 @@ def spec_range(j: dict) -> str:
 
 
 def release_link(name: str | None, sizes: dict[str, int]) -> str | None:
-    return f"{G.DOWNLOAD}{G.q(name)}" if name and name in sizes else None
+    return G.file_url(name) if name and name in sizes else None
 
 
 # The day's data the README links (ART-PROJECT §5.3): the masked text git tracks in the day folder.
@@ -185,7 +191,7 @@ def tracked(path: Path) -> bool:
 
 def data_links(day: str, sizes: dict[str, int]) -> list[str]:
     """Every piece of the day's data: the day script, the tracked journal files, the media folder
-    (Git LFS) and the gallery zip of the release."""
+    (on the files server; Git LFS for publish_target "github") and the gallery zip."""
     out = []
     script = DAYS / f"{day}.toml"
     if script.is_file() and tracked(script):
@@ -194,11 +200,14 @@ def data_links(day: str, sizes: dict[str, int]) -> list[str]:
     for name, label in DAY_DATA:
         if (folder / name).is_file() and tracked(folder / name):
             out.append(f"[{label}](build-history/{day}/{name})")
-    if folder.is_dir() and tracked(folder / "journal.json"):
+    if F.on_server():
+        if any(n.startswith(f"ocw-build-history-{day}") for n in sizes):  # published: its media are on the server
+            out.append(f"[pictures and videos]({F.folder_url('media', day)})")
+    elif folder.is_dir() and tracked(folder / "journal.json"):
         out.append(f"[pictures and videos](build-history/{day}/) (Git LFS)")
     gz = f"gallery-{day}.zip"
     if gz in sizes:
-        out.append(f"[⇩ gallery zip]({G.DOWNLOAD}{G.q(gz)}) ({human(sizes[gz])})")
+        out.append(f"[⇩ gallery zip]({G.file_url(gz)}) ({human(sizes[gz])})")
     return out
 
 
@@ -216,21 +225,22 @@ def day_section(day: str, site: Site, sizes: dict[str, int]) -> str:
     cells = []
     for i, f in enumerate(pics):
         if i == 0 and video:
-            cells.append(f'<a href="{G.DOWNLOAD}{G.q(video)}">{img(site.thumb(day, f), "the day video")}</a><br>'
-                         f'▶ <a href="{G.DOWNLOAD}{G.q(video)}">day video</a> ({human(sizes[video])})')
+            cells.append(f'<a href="{G.file_url(video)}">{img(site.thumb(day, f), "the day video")}</a><br>'
+                         f'▶ <a href="{G.file_url(video)}">day video</a> ({human(sizes[video])})')
         else:
             cells.append(f'<a href="{site.link(day, f)}">{img(site.thumb(day, f), G.caption_of(f))}</a>')
     if cells:
         lines += ["<table><tr>" + "".join(f'<td align="center" valign="top">{c}</td>' for c in cells)
                   + "</tr></table>", ""]
-    links = [f"[Gallery]({G.PAGES_URL}days/{day}/)"]
+    # The day page exists once the site holds the day (on the server: after the day passed its check).
+    links = [f"[Gallery]({G.site_url()}days/{day}/)"] if (site.root / "days" / day / "index.html").is_file() else []
     if video:
-        links.append(f"[▶ Day video]({G.DOWNLOAD}{G.q(video)})")
+        links.append(f"[▶ Day video]({G.file_url(video)})")
     if zip_name in sizes:
-        links.append(f"[⇩ Day zip]({G.DOWNLOAD}{G.q(zip_name)}) ({human(sizes[zip_name])})")
+        links.append(f"[⇩ Day zip]({G.file_url(zip_name)}) ({human(sizes[zip_name])})")
         vzip = f"ocw-build-history-{day}-videos.zip"  # a day over 2 GB keeps its videos apart
         if vzip in sizes:
-            links.append(f"[⇩ Videos zip]({G.DOWNLOAD}{G.q(vzip)}) ({human(sizes[vzip])})")
+            links.append(f"[⇩ Videos zip]({G.file_url(vzip)}) ({human(sizes[vzip])})")
     else:
         links.append("day zip and video: at the end of the day")
     lines += [" · ".join(links), ""]
@@ -279,7 +289,7 @@ def hero(site: Site, sizes: dict[str, int], days: list[str]) -> str:
     for d in reversed(days):
         h = script_of(d).get("hero")
         if h and site.has(d, h, "w"):
-            target = f"{G.DOWNLOAD}{diary}" if diary in sizes else f"{G.PAGES_URL}days/{d}/"
+            target = G.file_url(diary) if diary in sizes else f"{G.site_url()}days/{d}/"
             return (f'<p align="center"><a href="{target}">{img(site.thumb(d, h, "w"), "The OCW Build Diary", 860)}'
                     f'</a></p>')
     return ""

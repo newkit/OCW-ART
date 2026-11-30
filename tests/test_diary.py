@@ -105,7 +105,9 @@ class Fixture(unittest.TestCase):
                                                   "OCW_ART_JOURNAL": "0",  # never the live journal
                                                   "OCW_ART_NO_MACHINES": "1", "OCW_ART_GH": "0",
                                                   # the gallery and LFS have their own tests
-                                                  "OCW_ART_GALLERY": "0", "OCW_ART_LFS": "0"})
+                                                  "OCW_ART_GALLERY": "0", "OCW_ART_LFS": "0",
+                                                  # the GitHub way; the deploy server's in test_files.py
+                                                  "OCW_ART_PUBLISH_TARGET": "github"})
         self.env.start()
         os.environ.pop("OCW_ART_LOCK_HELD", None)
 
