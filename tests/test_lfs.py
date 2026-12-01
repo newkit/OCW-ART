@@ -214,7 +214,7 @@ class LfsRepoTest(Fixture):
 class CollectLfsTest(Fixture):
     """The collector's LFS step, with lfs.* mocked."""
 
-    def run_collect(self, hour, **env):
+    def run_collect(self, hour, days_left=4.2, **env):
         with mock.patch.dict(os.environ, {"OCW_ART_LFS": "1", **env}), \
                 mock.patch.object(collect, "gather", return_value=0), mock.patch.object(collect, "journal"), \
                 mock.patch.object(collect, "sheet"), \
@@ -223,7 +223,7 @@ class CollectLfsTest(Fixture):
                                                                      "warnings": ["LFS budget reached: x"]}) as c, \
                 mock.patch.object(lfs, "status", return_value={"policy": "all", "stored_bytes": 3 * lfs.GIB,
                                                                "pending_bytes": 0, "budget": 9 * lfs.GIB,
-                                                               "days_left": 4.2}):
+                                                               "days_left": days_left}):
             st = collect.collect(now=dt.datetime(2026, 10, 4, hour, 5))
         return st, c
 
@@ -239,6 +239,32 @@ class CollectLfsTest(Fixture):
         self.assertEqual(st["status"], "ok")  # a warning, not a failure
         status = json.loads((self.out / "build-log" / "2026-10-04" / "art.json").read_text())
         self.assertIs(status["lfs_push"], True)
+
+    def test_budget_warning_only_with_lfs_publishing(self):
+        """The 'LFS budget (nearly) reached' warning only while the media go to
+        Git LFS (publish_target "github"); never with the deploy server
+        (ART-PROJECT 3.11), and lfs-budget's report says there is nothing to do."""
+        st, c = self.run_collect(14, days_left=0.5, OCW_ART_PUBLISH_TARGET="github")
+        self.assertTrue(any("LFS budget (nearly) reached" in w for w in st["warnings"]))
+        self.assertIs(st["lfs"]["in_use"], True)
+        logs = []
+        with mock.patch.object(collect, "log", logs.append):
+            st, c = self.run_collect(14, days_left=0.5, OCW_ART_PUBLISH_TARGET="server")
+        self.assertEqual(st["warnings"], [])
+        self.assertIs(st["lfs"]["in_use"], False)
+        self.assertFalse(any("LFS" in m or "lfs_policy" in m for m in logs))
+        status = json.loads((self.out / "build-log" / "2026-10-04" / "art.json").read_text())
+        self.assertEqual(status["warnings"], [])
+        rep = {"policy": "all", "budget": 9 * lfs.GIB, "quota": 10 * lfs.GIB, "stored_bytes": 9 * lfs.GIB,
+               "stored_objects": 1, "tracked_files": 1, "pending_bytes": lfs.GIB, "pending_files": 1,
+               "rate_per_day": lfs.GIB, "days_left": -1.0, "largest_day": lfs.GIB, "days_left_largest": -1.0,
+               "over_budget": True, "days": {}}
+        self.assertIn("lfs_policy", lfs.report(rep))
+        self.assertIn("WARNING", lfs.report(rep))
+        quiet = lfs.report(rep, in_use=False)
+        self.assertIn("budget is reached", quiet)
+        self.assertNotIn("lfs_policy", quiet)
+        self.assertNotIn("WARNING", quiet)
 
     def test_missing_git_lfs_fails_with_the_hint(self):
         with mock.patch.dict(os.environ, {"OCW_ART_LFS": "1"}), \

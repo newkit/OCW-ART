@@ -318,7 +318,8 @@ def lfs_command(cmd, a):
         why = lfs.lfs_available()
         if why:
             raise SystemExit(why)
-        print(lfs.report(lfs.status()))
+        from . import files
+        print(lfs.report(lfs.status(), in_use=not files.on_server()))
         return
     if cmd == "lfs-push":
         r = lfs.push()

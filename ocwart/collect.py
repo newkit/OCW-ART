@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 
 from . import core as C
-from . import gallery, lfs
+from . import files, gallery, lfs
 from .archive import gather
 from .core import log, STATUS_NAME
 from .incidents import incidents
@@ -69,7 +69,6 @@ def collect(days: list[str] | None = None, sheets: bool | None = None,
     if lfs_ is None:
         # The 23:xx LFS commit; not with publish_target "server" (§6.4): the
         # media go to the deploy server with the day's publish instead.
-        from . import files
         lfs_ = now.hour == 23 and not files.on_server()
     gallery_ = gallery_ and os.environ.get("OCW_ART_GALLERY") != "0"
     st = {"start": iso_now(), "end": None, "status": "running", "run_day": now.strftime("%Y-%m-%d"),
@@ -128,7 +127,11 @@ def collect(days: list[str] | None = None, sheets: bool | None = None,
                          "days_left": None if b["days_left"] is None else round(b["days_left"], 1),
                          "days_left_largest": None if b.get("days_left_largest") is None
                          else round(b["days_left_largest"], 1)}
-            if b["days_left"] is not None and b["days_left"] < 1:
+            # The budget only matters while the media go to Git LFS
+            # (publish_target "github"); with "server" nothing new goes there,
+            # so no warning (ART-PROJECT 3.11; `diary.py lfs-budget` still reports).
+            st["lfs"]["in_use"] = not files.on_server()
+            if st["lfs"]["in_use"] and b["days_left"] is not None and b["days_left"] < 1:
                 st["warnings"].append("LFS budget (nearly) reached: " + lfs.budget_advice())
         except (Exception, SystemExit) as e:
             st["errors"].append(f"lfs: {type(e).__name__}: {mask(str(e))[:300]}")

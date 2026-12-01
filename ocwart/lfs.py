@@ -210,7 +210,9 @@ def status(secrets=None, today: str | None = None) -> dict:
             "over_budget": stored + pend > budget, "days": days}
 
 
-def report(st: dict) -> str:
+def report(st: dict, in_use: bool = True) -> str:
+    """in_use False (publish_target "server", §6.4): nothing new goes to Git
+    LFS, so a reached budget is a fact, not a call to act."""
     g = lambda n: f"{n / GIB:.2f} GiB"  # noqa: E731
     lines = [f"Git LFS (policy {st['policy']}): {g(st['stored_bytes'])} stored in {st['stored_objects']} objects "
              f"({st['tracked_files']} files at HEAD), {g(st['pending_bytes'])} about to be added "
@@ -228,8 +230,10 @@ def report(st: dict) -> str:
         left = st["days_left"]
         lines.append(f"Rate: {g(st['rate_per_day'])} per build day (largest day {g(st['largest_day'])}); "
                      + (f"{left:.1f} days left in the budget ({st['days_left_largest']:.1f} at the largest "
-                        f"day's size)" if left > 0 else "the budget is reached: " + budget_advice()))
-    if st["over_budget"]:
+                        f"day's size)" if left > 0 else "the budget is reached" + (
+                            ": " + budget_advice() if in_use else
+                            " (publish_target \"server\": nothing new goes to Git LFS, nothing to do)")))
+    if st["over_budget"] and in_use:
         lines.append("WARNING: the pending media do not all fit the budget; lfs-commit adds whole days while "
                      "they fit and leaves the rest local (git-ignored).")
     return "\n".join(lines)
