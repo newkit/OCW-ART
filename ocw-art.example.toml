@@ -40,6 +40,14 @@ ocw_repo = "../OCW"
 # The art site's address (the pages, thumbnails and web copies), a URL ending
 # in "/". Default below. Environment: OCW_ART_SITE_URL.
 # site_base_url = "https://ocw-art.newk.it:44433/"
+# The brand font's private folder (OCW spec 3.2.7 *Brand font*): where this
+# machine keeps gobold-uplow.otf (the videos' titles) and the
+# gobold-uplow*.woff2 web files (the site on the deploy server), made by
+# OCW's `scripts/brand-font.sh build`. Licensed, not open: never in git or
+# on GitHub. Without it the titles and headings use Oswald (assets/fonts/).
+# A path; relative to this checkout. Default: the OCW checkout's
+# config/fonts/brand. Environment: OCW_ART_BRAND_FONTS.
+# brand_fonts = "../OCW/config/fonts/brand"
 # The deploy server's entry in OCW's config/machines.toml that art-sync sends
 # to (its host and users stay there, never here). Default "ocw".
 # Environment: OCW_ART_DEPLOY_MACHINE.

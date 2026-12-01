@@ -24,7 +24,8 @@ import random
 from pathlib import Path
 
 from . import core as C
-from .core import ffmpeg, FONTS, FPS, H, log, now_meta, W
+from .core import ffmpeg, FPS, H, log, now_meta, W
+from .fonts import render_fonts_dir
 from .subtitles import ass_header, col, num_fmt, Subs, ts
 
 ORANGE = "D97757"  # the terminal's orange
@@ -252,7 +253,7 @@ def render_crab(day: str, start_tokens: int) -> list[Path]:
     out = dest / f"{NAME}.mp4"
     ffmpeg("-f", "lavfi", "-i", f"color=c=0x{BG}:s={W}x{H}:r={FPS}", "-f", "lavfi", "-i",
            "anullsrc=r=48000:cl=stereo", "-filter_complex",
-           f"[0:v]vignette=PI/5,ass={ass}:fontsdir={FONTS},format=yuv420p[v]",
+           f"[0:v]vignette=PI/5,ass={ass}:fontsdir={render_fonts_dir()},format=yuv420p[v]",
            "-map", "[v]", "-map", "1:a", "-t", f"{SECONDS}", "-c:v", "libx264", "-preset", "medium",
            "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "128k",
            *now_meta(), "-metadata", f"title=OCW Build Diary – {day}: no tokens left",
@@ -263,7 +264,7 @@ def render_crab(day: str, start_tokens: int) -> list[Path]:
     bare.write_text(_header() + "\n" + "\n".join(x for x in sub.lines if not x.startswith("Dialogue: 2,")) + "\n")
     still = dest / f"{NAME}-0-terminal.jpg"
     ffmpeg("-f", "lavfi", "-i", f"color=c=0x{BG}:s={W}x{H}:r={FPS}", "-filter_complex",
-           f"[0:v]vignette=PI/5,ass={bare}:fontsdir={FONTS},trim=start=8,setpts=PTS-STARTPTS[v]",
+           f"[0:v]vignette=PI/5,ass={bare}:fontsdir={render_fonts_dir()},trim=start=8,setpts=PTS-STARTPTS[v]",
            "-map", "[v]", "-frames:v", "1", "-q:v", "2", still)
     made.append(still)
     for k, (at, label) in enumerate(((4.0, "limit"), (9.6, "pockets"), (12.6, "moth")), 1):

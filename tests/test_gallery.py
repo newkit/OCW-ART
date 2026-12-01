@@ -182,7 +182,7 @@ class BuildTest(GalleryFixture):
         full = self.build()["bytes"]
         media = 2 * 5 * (SIZES["t"] + SIZES["w1280"])  # 110 KB; day 1 reduced: 25 + 55 = 80 KB
         static = sum(p.stat().st_size for p in gallery.SITE_SRC.glob("*") if p.suffix in (".css", ".js")) + \
-            (gallery.ASSETS / "logos" / "ocw.svg").stat().st_size
+            (gallery.ASSETS / "logos" / "ocw.svg").stat().st_size + gallery.site_fonts_bytes()
         pages = full - media - static  # the HTML, as the planner's allowance
         with mock.patch.object(gallery, "PAGE_ALLOWANCE", pages + 2000):
             s = self.build(max_mb=(full - 20_000) / 1e6)

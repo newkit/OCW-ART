@@ -49,6 +49,11 @@ def prompt_lines(text: str, width: int = 52, lines: int = 3) -> str:
 
 
 def ass_header() -> str:
+    # The titles in the brand font where this machine has it, else Oswald
+    # (OCW spec 3.2.7 *Brand font*; ocwart/fonts.py).
+    from .fonts import heading_family
+    head = heading_family()
+
     def style(name, font, size, fg, bold=0, italic=0, border=1, outline=0.0, shadow=0.0,
               back="000000", back_a=255, outline_c="000000", align=7, spacing=0.0, ml=0, mr=0, mv=0):
         return (f"Style: {name},{font},{size},{col(fg)},{col(fg, 255)},{col(outline_c)},"
@@ -58,13 +63,13 @@ def ass_header() -> str:
     styles = [
         style("Kicker", "Fira Mono", 32, "FFFFFF", bold=1, spacing=6, border=3, outline=10,
               back=PINK, back_a=0, outline_c=PINK, align=5),
-        style("Title", "Lato Black", 168, "FFFFFF", shadow=7, back=VIOLET, back_a=0, align=5),
+        style("Title", head, 168, "FFFFFF", shadow=7, back=VIOLET, back_a=0, align=5),
         style("Date", "Fira Mono", 40, "FFFFFF", spacing=4, align=5),
         style("Tag", "Lato Medium", 54, "FFFFFF", italic=1, shadow=3, back="000000", back_a=96,
               align=5),
         style("ChTime", "Fira Mono", 40, "1A1A1A", bold=1, border=3, outline=10, back=GOLD,
               back_a=0, outline_c=GOLD, align=1),
-        style("ChTitle", "Lato Black", 82, "FFFFFF", border=3, outline=16, back=VIOLET,
+        style("ChTitle", head, 88, "FFFFFF", border=3, outline=16, back=VIOLET,
               back_a=40, outline_c=VIOLET, align=1),
         style("Caption", "Lato Semibold", 50, "FFFFFF", border=3, outline=14, back="101018",
               back_a=70, outline_c="101018", align=2, ml=140, mr=140),
@@ -82,7 +87,7 @@ def ass_header() -> str:
               back_a=60, outline_c="0B0B12", align=7),
         style("StatNum", "Lato Black", 124, PINK, shadow=4, back="000000", back_a=80, align=5),
         style("StatLabel", "Fira Mono", 30, "FFFFFF", spacing=3, align=5),
-        style("Outro", "Lato Heavy", 64, "FFFFFF", shadow=4, back="000000", back_a=80, align=5),
+        style("Outro", head, 72, "FFFFFF", shadow=4, back="000000", back_a=80, align=5),
         style("Teaser", "Fira Mono", 38, "FFE45C", spacing=2, align=5),
         style("Prompt", "Lato Semibold", 38, "1A1A2E", border=3, outline=16, back="FFFFFF",
               back_a=10, outline_c="FFFFFF", align=7),

@@ -15,6 +15,7 @@ from pathlib import Path
 from . import core as C
 from . import features as F
 from .core import ART, DAYS, ffmpeg, FONTS, FPS, H, log, LOGO, now_meta, PINK, probe_duration, RATE, VIDEO, VIOLET, W
+from .fonts import render_fonts_dir
 from .journal import incident_text, journal, media_of
 from .mask import mask
 from .music import Music
@@ -519,7 +520,7 @@ def render(day: str) -> Path:
         tr = TRANSITIONS[(i + num) % len(TRANSITIONS)]
         filt.append(f"{prev}[n{i}]xfade=transition={tr}:duration={XF}:offset={off:.3f}[x{i}]")
         prev = f"[x{i}]"
-    filt.append(f"{prev}ass={ass}:fontsdir={FONTS},format=yuv420p[v]")
+    filt.append(f"{prev}ass={ass}:fontsdir={render_fonts_dir()},format=yuv420p[v]")
     audio_in = len(segs)
     inputs += ["-i", track]
     amix = [f"[{audio_in}:a]volume=1.0[m]"]
@@ -573,7 +574,7 @@ def diary() -> Path:
            "-f", "lavfi", "-i", f"anullsrc=r=48000:cl=stereo",
            "-filter_complex",
            f"[1:v]scale=230:-1[l];[0:v][l]overlay=(W-w)/2:40,vignette=PI/4,"
-           f"ass={ass}:fontsdir={FONTS},format=yuv420p[v]",
+           f"ass={ass}:fontsdir={render_fonts_dir()},format=yuv420p[v]",
            "-map", "[v]", "-map", "2:a", "-t", f"{sec}", "-c:v", "libx264", "-preset", "medium",
            "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k",
            "-ar", "48000", "-ac", "2", opener)

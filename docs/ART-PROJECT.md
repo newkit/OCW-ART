@@ -1,6 +1,6 @@
 # OCW Build Diary – Art Project Specification
 
-Version 3.11 – 1 December 2026
+Version 3.12 – 2 December 2026
 
 | Version | Change |
 |---|---|
@@ -36,6 +36,7 @@ Version 3.11 – 1 December 2026
 | 3.8 | **A deploy server's public domains stay, its address is masked** (2026-11-30, day 19: the public game server moved to the self-hosted deploy server, whose host in `config/machines.toml` is its game domain ocw.newk.it, so the mask had turned every "ocw.newk.it" into "ocw" – the user: the domains ocw.newk.it, ocw-art.newk.it and ocw-files.newk.it may appear, its IP address never): a host that is one of the machine's `game_domain` / `art_domain` / `files_domain` is no mask word, the machine's `public_host` is masked as `<ip>` (§2.5) |
 | 3.10 | **Every command answers `--help` and does nothing else; `publish` needs DAY or `--all`** (2026-11-30: `diary.py publish --help` was taken as a publish of every day and deleted and rebuilt day zips before it was stopped): each `diary.py` command parses its arguments before it reads or writes anything; `-h`/`--help` prints its usage and exits 0, an unknown option, a stray argument or a malformed DAY exits 2 (never taken as a day or ignored); `publish` without DAY refuses unless `--all` (every day with commits) or `--videos` is given, `make publish` passes `ALL=1` as `--all`; `bin/collect.sh --help` prints the usage before it takes the lock (§5) |
 | 3.11 | **The LFS budget warning only while the media go to Git LFS** (2026-12-01: since 3.9 the collector no longer commits to Git LFS, yet every `diary.py collect` – and the `art.json` status on OCW's build dashboard – still warned "LFS budget (nearly) reached … lfs_policy = \"pictures\" … or more LFS storage"): the collector warns only with `publish_target = "github"`; with `"server"` it says nothing (`art.json`'s `lfs` gains `in_use: false`). `diary.py lfs-budget` still reports the budget, and with `"server"` says a reached budget needs nothing done instead of the advice. `lfs_policy` and `lfs_budget_gib` are unchanged (§2.8, §6.4) |
+| 3.12 | **The titles in the brand font Gobold Uplow, Oswald Bold as the open fallback** (OCW spec 3.2.7; the user, 2026-12-01: "use it everywhere possible … newk.it uses gobold uplow"): the videos' *Title*, *ChTitle* and *Outro* and the site's headings use Gobold Uplow where this machine has it (`brand_fonts`, default the OCW checkout's private `config/fonts/brand/`; `ocwart/fonts.py`), else Oswald Bold (`assets/fonts/`, SIL OFL 1.1). The font is licensed, not open: never in this repository or on GitHub – libass reads it through a link in `build-history/.work/fonts/`, the site gets its web files only for the deploy server; `tests/test_fonts.py` fails if a Gobold file is ever tracked (§3.1) |
 
 ## 1. The brief
 
@@ -517,7 +518,9 @@ day is the same as appending the new day to the previous diary.
 
 - Colours from the logo (`assets/logos/ocw.svg`, a copy of OCW's `artwork/logos/`): rider pink `#FF1472`, deep
   violet `#3A2F55`, gold `#C98A00`; sticker yellow `#FFE45C`.
-- Type: **Lato** (Black, Heavy, Semibold, Medium Italic) for titles and captions,
+- Type: the titles (*Title*, *ChTitle*, *Outro*) and the site's headings in the brand font
+  **Gobold Uplow** where this machine has it, else **Oswald Bold** (`assets/fonts/`; OCW spec 3.2.7,
+  `ocwart/fonts.py`); **Lato** (Semibold, Medium Italic) for captions and tags,
   **Fira Mono** (the app's UI font, `assets/fonts/`, copied from OCW's `crates/ocw-render/assets/fonts/`) for clocks,
   counters, the commit log and badges.
 - Pictures that are not 16:9 sit on a blurred, darkened copy of themselves (no

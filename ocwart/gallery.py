@@ -40,6 +40,7 @@ from . import core as C
 from . import files as F
 from . import mdhtml
 from .core import ART, ART_GH, ASSETS, DAYS, IMAGE, RELEASE, VIDEO, log, run
+from .fonts import site_fonts, site_fonts_bytes
 from .mask import mask, private_findings
 
 SITE_SRC = ART / "site"  # the templates: page.html, gallery.css, gallery.js
@@ -604,7 +605,7 @@ def build(max_mb: float | None = None, jobs: int = DEFAULT_JOBS, assets: set[str
         return sum(cache.data[f"{d}/{i['file']}"]["variants"].get(x, 0)
                    for i in per_day[d] for x in ("t", v) if x and have(i, x))
     static = sum(p.stat().st_size for p in SITE_SRC.glob("*") if p.suffix in (".css", ".js")) + \
-        (ASSETS / "logos" / "ocw.svg").stat().st_size
+        (ASSETS / "logos" / "ocw.svg").stat().st_size + site_fonts_bytes()
     max_mb = max_mb or default_max_mb()
     budget = int(max_mb * 1e6)
     out = site_dir()
@@ -622,6 +623,9 @@ def build(max_mb: float | None = None, jobs: int = DEFAULT_JOBS, assets: set[str
             if p.suffix in (".css", ".js"):
                 shutil.copy2(p, new / "assets" / p.name)
         shutil.copy2(ASSETS / "logos" / "ocw.svg", new / "assets" / "ocw.svg")
+        # The headings' fonts (OCW spec 3.2.7): Oswald; the brand font only
+        # for the deploy server, never into the GitHub Pages zip.
+        site_fonts(new / "assets" / "fonts")
         (new / ".nojekyll").write_text("")
         cards, total = [], {"images": 0, "videos": 0}
         for n, d in enumerate(days):

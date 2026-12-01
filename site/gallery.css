@@ -26,6 +26,16 @@
     color-scheme: light;
   }
 }
+/* Headings (OCW spec 3.2.7 *Brand font*): the brand font Gobold Uplow
+   where the site has it (the deploy server's copy only), else Oswald Bold
+   (SIL OFL 1.1); both from this site's assets/fonts/. */
+@font-face { font-family: "Gobold Uplow"; src: url(fonts/gobold-uplow.woff2) format("woff2");
+  font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Gobold Uplow"; font-style: italic; src: url(fonts/gobold-uplow-italic.woff2) format("woff2");
+  font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "OCW Heading"; src: url(fonts/Oswald-Bold.ttf) format("truetype");
+  font-weight: 400 900; font-display: swap; }
+h1, h2, .card h2 { font-family: "Gobold Uplow", "OCW Heading", Lato, "Helvetica Neue", Arial, system-ui, sans-serif; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -40,7 +50,7 @@ header, main, footer { max-width: 1400px; margin: 0 auto; padding: 0 16px; }
 header { padding-top: 28px; padding-bottom: 12px; }
 header.top { text-align: center; }
 .logo { width: 88px; height: 88px; }
-h1 { margin: 6px 0 4px; font-size: clamp(28px, 5vw, 44px); font-weight: 900; letter-spacing: -0.5px; }
+h1 { margin: 6px 0 4px; font-size: clamp(32px, 5.6vw, 52px); font-weight: 700; letter-spacing: 0.01em; }
 h1::after { content: ""; display: block; width: 56px; height: 4px; background: var(--pink); margin: 10px auto 0; border-radius: 2px; }
 header.day h1::after { margin-left: 0; }
 .lead { font-size: 18px; margin: 6px 0; }
