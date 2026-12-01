@@ -1,6 +1,6 @@
 # OCW build diary – day 19, 2026-11-29
 
-38 commits (13 merges), +13751 / −789 lines, 1375 images, 10 videos, 2 sounds.
+59 commits (16 merges), +22622 / −1652 lines, 1535 images, 12 videos, 2 sounds.
 
 ## Commits
 
@@ -22,41 +22,62 @@
 | 14:04 | `1ec68122` | Menu top page without the ride status line (spec 3.2.1, v7.34) |
 | 14:05 | `08059e10` | Spec: 4N Q32 decided (a) – the glasses keep three choices, no lens row |
 | 14:48 | `3bd08b58` (merge) | Merge: the menu's top page no longer shows the ride status line (v7.35) |
+| 15:35 | `c80b81d0` | Settings -> Heart-rate sensor in both apps: discover ANT+ and Bluetooth at once, pair one sensor (kept, reconnected at start, wins over a trainer's heart rate), forget, pair a different one (spec 3.4.2) |
 | 16:13 | `0458314d` | Fly: no server bots for now, only Echo (--bots 0 --echo-bot); server rolled back to image main-9e72842f after an out-of-memory restart |
+| 16:54 | `eef8af8f` | Hairline thins with age: a Hairline row on the hair page, proposed by the age per base body until picked by hand (spec 7.34, 4N Q36 (c)) |
 | 16:59 | `5488a790` | Spec 11.6: a new machine category, the deploy server – role deploy never builds, tests or gets cleaned; deploy/server/ kit sets a Debian 13 machine up as public game server, art site and downloads |
 | 17:23 | `05546e24` | Five face shapes in their own part files, and near riders blink (spec 7.35; 4N Q35 (b), Q33 (b)) |
+| 17:24 | `b4a88029` | Hairline on the wire as field 37 (36 goes to face_shape) |
 | 18:03 | `38aac048` | Fly: ride Tenerife on the route Puerto de la Cruz – Teide (OCW_ROUTE: a package route by its exact name, spaces allowed) |
 | 18:12 | `d7211df4` | Releases move the tag latest: README links the latest release (0.2.7), make release-publish force-moves latest and updates that link; rule in CLAUDE.md |
 | 18:31 | `a5d36aa8` | Fly: back to Liechtenstein, free ride (Tenerife ran out of memory at start even with 2 GB) |
+| 18:33 | `881e93d1` (merge) | Merge remote-tracking branch 'origin/worktree-agent-a7ab62841bdf8ed39' into worktree-agent-a90e80243b1138570 |
 | 18:38 | `66afa5e0` | Bluetooth trainer control: one control-point write in flight at a time, newest target wins, busy retry, lost control re-requested (spec 3.4, v7.36) |
 | 18:49 | `f3f0ede4` | Fly: Liechtenstein on the route Vaduz – Malbun |
 | 19:01 | `4b581549` | A trainer's measured power always counts: the power keys no longer override it – braked at 0 W, pedalling starts the ride (spec 3.2, v7.36) |
+| 19:11 | `c4e4b7b2` | One start place per server, and Restart works on a server (spec 6.1, v7.36) |
 | 19:27 | `c0980838` (merge) | Merge: five face shapes as part files, blinking near riders (v7.36) |
 | 19:41 | `30fbeebd` (merge) | Merge: a new machine category, the deploy server – role deploy never builds, tests or gets cleaned; deploy/server/ kit, scripts/deploy-server.sh, dashboard 1.11.0 (spec 11.6, v7.37) |
 | 19:41 | `8e859ce4` | A shared ride rejoins its server by itself after a lost connection (spec 6.2 Rejoin, v7.36) |
+| 19:43 | `ceab3e0a` | poll_server: the inboxes as one type (clippy type_complexity) |
 | 20:03 | `99480793` | Join test: the busy message names the server it still joins |
+| 20:15 | `ad918156` | The first deploy server runs the Tenerife game server behind a router: HTTPS on outside port 44433, certificates by the DNS challenge (spec 11.6, v7.37) |
 | 20:22 | `708e56aa` | Server: the accept path's health in the log (every new handshake, endpoint counters every minute, a self-check every 5 min) and a regression test that new riders keep being accepted |
+| 20:23 | `7513a968` | A restart asked for before the first snapshot is noticed too (the own count starts at 0 with the Welcome) |
+| 20:23 | `9a0ca125` | Spec 6.1: the restart regression test listed |
 | 21:00 | `ec58ab31` | Rejoin: short HUD notices (at most 36 characters, one line on a phone, clear of the browser's Devices panel) |
+| 21:02 | `43e8c7ea` | deploy kit: a netcup key with an API password is a legacy CCP key – sent as NC_Apikey and NC_Apikey_Legacy (acme.sh 3.1.6 reads both); ocw-acme accepts either. First Let's Encrypt certificate for ocw.newk.it, ocw-art.newk.it, ocw-files.newk.it issued by DNS-01 |
+| 21:26 | `d4770377` | Server memory: jemalloc with background thread and no THP, world switch to the same package keeps its network, memory log line (spec 11.5 Memory, v7.36) |
+| 21:31 | `4e8e80b4` | Spec 7.36: the 52-minute show-mode ride ended at 98 MB |
 | 22:09 | `4bc78a59` | Spec: Phase 18 Q12 on hold – no adsb.lol key for now, live aircraft stay keyless |
+| 22:13 | `f9a18d16` | The deploy server is the public server: PUBLIC_JOIN_INFO = https://ocw.newk.it:44433/join.json, Fly retired (spec 11.6 Q1 (b), v7.38) |
+| 22:13 | `71d0cf14` | The deploy server's voice is a LiveKit of its own with fixed keys; downloads mirrored, art later, reboots at 04:30 (spec 11.6 Q2 (b), Q3 (a), Q4 (c)/(d), Q5 (a), Q6 (b); v7.39) |
 | 22:19 | `04306887` (merge) | Merge worktree-agent-a9b3987ec19797e91: BLE trainer control writes (spec 3.4, v7.39) |
+| 22:20 | `2f9391ec` | Fly stopped on 2026-11-29 (not deleted): docs, spec 11.5/11.6, headers say so (spec 11.6 Q1, v7.38) |
 | 22:21 | `a86e0588` | Spec: planned on-the-fly world downloads from the files site (4.7.1, v7.39) |
+| 22:22 | `a6429e7c` | A photo key: P (gamepad RB) takes a photo as `screenshot` does; unicorn pin moves to B (spec 3.2.5, v7.38) |
 | 22:22 | `d768e1ef` (merge) | Merge: planning – on-the-fly world downloads from the files site (spec 4.7.1, v7.40; 4.7.1 Q1–Q11 open) |
 | 22:23 | `9ca8cabf` (merge) | Merge power source rule (v7.41): trainer power counts after up/down, brake released by pedalling >20 W for 1 s |
+| 22:25 | `4aa99ab5` | Voice Echo rider per rider: only with the echo test on, beside its rider, seen and heard by it alone, distinct look, 2 s delay |
 | 22:27 | `3ab98ffe` | README: a contents index of all chapters and sections; the VR chapter links the headset build https://newkit.github.io/OCW/xr/ at its top |
+| 22:28 | `7cde903c` (merge) | Merge main into the public-server switch: spec row renumbered 7.41, Appendix C regenerated, README contents index entry, rustfmt of host_of |
 | 23:02 | `0456fede` (merge) | Merge worktree-agent-a8b22edd15250bb05: automatic rejoin after a lost connection (spec 6.2 Rejoin, v7.42) |
+| 23:07 | `769f6f20` | The HUD's key line names the photo key: "P: photo" on the desktop and in the browser (spec 3.2.5, v7.38) |
+| 23:30 | `bfe46c00` (merge) | Merge origin/main (face shapes, blinking, v7.36) into the hairline branch; hairline now v7.37, after Grey hair with age on the hair page |
+| 23:57 | `3825abd4` | Hair page subtitle on one line, so the panel fits Grey hair with age and Hairline |
 
 ## Builds and build servers
 
-278 build/test runs on the build machines, 126.9 h in total, 15 failed; 1433 server samples; cargo compiled 45829 crates in 18.5 h, 72.3 h waiting for build slots.
+287 build/test runs on the build machines, 142.3 h in total, 20 failed; 1433 server samples; cargo compiled 50418 crates in 22.6 h, 81.6 h waiting for build slots.
 
 | Machine | Runs | Hours | Cargo h | Crates | Waited h | Failed | Online |
 |---|---|---|---|---|---|---|---|
 | Weela | 0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 0% |
-| Win11Builder | 7 | 2.8 | 0.5 | 1 | 0.1 | 4 | 90% |
+| Win11Builder | 10 | 9.6 | 3.8 | 2517 | 2.7 | 7 | 90% |
 | deploy | 0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 0% |
 | leela | 108 | 54.0 | 14.5 | 36666 | 25.0 | 5 | 100% |
-| macos | 43 | 9.6 | 1.5 | 3122 | 3.0 | 0 | 100% |
-| marge | 120 | 60.5 | 2.0 | 6040 | 44.3 | 6 | 100% |
+| macos | 47 | 14.3 | 2.2 | 4660 | 6.4 | 1 | 100% |
+| marge | 122 | 64.4 | 2.2 | 6575 | 47.5 | 7 | 100% |
 | ocw | 0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 91% |
 
 Failed runs:
@@ -76,14 +97,19 @@ Failed runs:
 - 23:44 leela: `target/release/ocw-bot --server marge:47800 --server-cert 83813e2cb4ef7a` (exit 1, log `build-log/234400-leela-3902546.log`)
 - 23:45 marge: `target/release/ocw-bot verdict --server-stats target/mp/stats.json --processes 2` (exit 1, log `build-log/234530-marge-3905824.log`)
 - 21:56 marge: `make test-smoke && make test-web` (exit 2, log `build-log/215648-marge-3447260.log`)
+- 22:32 marge: `make test-web` (exit 2, log `build-log/223220-marge-3600585.log`)
+- 22:44 Win11Builder: `cargo test -p ocw-client -p ocw-web -p ocw-server --lib 2>&1 | Select-String -Pa` (exit 101, log `build-log/224402-Win11Builder-3664885.log`)
+- 23:47 macos: `make check` (exit 2, log `build-log/234756-macos-3911917.log`)
+- 23:47 Win11Builder: `cargo clippy --workspace --all-targets -- -D warnings; if ($LASTEXITCODE -ne 0) ` (exit 1, log `build-log/234756-Win11Builder-3911944.log`)
+- 22:43 Win11Builder: `cargo clippy --workspace --all-targets -- -D warnings; if ($LASTEXITCODE -ne 0) ` (exit 1, log `build-log/224344-Win11Builder-3663715.log`)
 
 Longest runs:
 
+- 183 min on Win11Builder: `cargo clippy --workspace --all-targets -- -D warnings; if ($LASTEXITCODE -ne 0) `
 - 132 min on marge: `make test-smoke > /tmp/echo-agent-smoke.log 2>&1; echo "SMOKE-RC $?"; tail -15 /`
 - 130 min on marge: `make test-smoke`
 - 127 min on marge: `cargo build --release -p ocw-server -p ocw-bot`
 - 127 min on marge: `make test-smoke && make test-web && make test-web-hr`
-- 125 min on marge: `make test-smoke && make test-web`
 
 ## Token usage
 
@@ -371,7 +397,7 @@ Deploys:
 | 21:04 | machine-offline | Win11Builder | Win11Builder unreachable (timeout) |
 | 21:07 | machine-online | Win11Builder | Win11Builder back online |
 | 21:30 | janitor-delete | marge | janitor delete OCW/target (1.5 GB) |
-| 21:56 | runs-failed | Win11Builder, leela, marge | 15 failed remote.sh runs (Win11Builder 4, leela 5, marge 6) |
+| 21:59 | janitor-delete | leela | janitor delete OCW-worktree-agent-a5253d313ebe20123/target (43.4 GB) |
 
 ## Media
 
@@ -1633,6 +1659,44 @@ Deploys:
 | 22:43:40 | [224340-web-rejoin-web-rejoin-1280x720-rejoined.jpg](224340-web-rejoin-web-rejoin-1280x720-rejoined.jpg) |
 | 22:43:40 | [224340-web-rejoin-web-rejoin-430x932-reconnecting.jpg](224340-web-rejoin-web-rejoin-430x932-reconnecting.jpg) |
 | 22:43:40 | [224340-web-rejoin-web-rejoin-430x932-rejoined.jpg](224340-web-rejoin-web-rejoin-430x932-rejoined.jpg) |
+| 22:44:27 | [224427-web-web-calendar-select.jpg](224427-web-web-calendar-select.jpg) |
+| 22:44:27 | [224427-web-web-calendar.jpg](224427-web-web-calendar.jpg) |
+| 22:44:27 | [224427-web-web-console.jpg](224427-web-web-console.jpg) |
+| 22:44:27 | [224427-web-web-damage-crash.jpg](224427-web-web-damage-crash.jpg) |
+| 22:44:27 | [224427-web-web-damage-fresh.jpg](224427-web-web-damage-fresh.jpg) |
+| 22:44:27 | [224427-web-web-devices-collapsed.jpg](224427-web-web-devices-collapsed.jpg) |
+| 22:44:27 | [224427-web-web-devices-expanded.jpg](224427-web-web-devices-expanded.jpg) |
+| 22:44:27 | [224427-web-web-downloads-OCW-2026-11-29-22-46-04.jpg](224427-web-web-downloads-OCW-2026-11-29-22-46-04.jpg) |
+| 22:44:27 | [224427-web-web-downloads-ocw-2026-11-29-22-46-34.webm](224427-web-web-downloads-ocw-2026-11-29-22-46-34.webm) |
+| 22:44:27 | [224427-web-web-gamepad.jpg](224427-web-web-gamepad.jpg) |
+| 22:44:27 | [224427-web-web-gps.jpg](224427-web-web-gps.jpg) |
+| 22:44:27 | [224427-web-web-history-delete.jpg](224427-web-web-history-delete.jpg) |
+| 22:44:27 | [224427-web-web-history-ride-file.jpg](224427-web-web-history-ride-file.jpg) |
+| 22:44:27 | [224427-web-web-history-ride-map.jpg](224427-web-web-history-ride-map.jpg) |
+| 22:44:27 | [224427-web-web-hud.jpg](224427-web-web-hud.jpg) |
+| 22:44:27 | [224427-web-web-input-mapping-capture.jpg](224427-web-web-input-mapping-capture.jpg) |
+| 22:44:27 | [224427-web-web-input-mapping-junctions.jpg](224427-web-web-input-mapping-junctions.jpg) |
+| 22:44:27 | [224427-web-web-input-mapping-swapped.jpg](224427-web-web-input-mapping-swapped.jpg) |
+| 22:44:27 | [224427-web-web-input-mapping.jpg](224427-web-web-input-mapping.jpg) |
+| 22:44:27 | [224427-web-web-join.jpg](224427-web-web-join.jpg) |
+| 22:44:27 | [224427-web-web-menu.jpg](224427-web-web-menu.jpg) |
+| 22:44:27 | [224427-web-web-photo-preview.jpg](224427-web-web-photo-preview.jpg) |
+| 22:44:27 | [224427-web-web-ride.jpg](224427-web-web-ride.jpg) |
+| 22:44:27 | [224427-web-web-riders.jpg](224427-web-web-riders.jpg) |
+| 22:44:27 | [224427-web-web-settings.jpg](224427-web-web-settings.jpg) |
+| 22:44:27 | [224427-web-web-strava-recording-downloaded.jpg](224427-web-web-strava-recording-downloaded.jpg) |
+| 22:44:27 | [224427-web-web-strava-recording-saved-to-folder.jpg](224427-web-web-strava-recording-saved-to-folder.jpg) |
+| 22:44:27 | [224427-web-web-strava-recording.jpg](224427-web-web-strava-recording.jpg) |
+| 22:44:27 | [224427-web-web-strava-row.jpg](224427-web-web-strava-row.jpg) |
+| 22:44:27 | [224427-web-web-strava-steps.jpg](224427-web-web-strava-steps.jpg) |
+| 22:44:27 | [224427-web-web-touch-hints.jpg](224427-web-web-touch-hints.jpg) |
+| 22:44:27 | [224427-web-web-touch-hold.jpg](224427-web-web-touch-hold.jpg) |
+| 22:44:27 | [224427-web-web-unicorn-flight.jpg](224427-web-web-unicorn-flight.jpg) |
+| 22:44:27 | [224427-web-web-unicorn-inspect.jpg](224427-web-web-unicorn-inspect.jpg) |
+| 22:44:27 | [224427-web-web-unicorn-menu.jpg](224427-web-web-unicorn-menu.jpg) |
+| 22:44:27 | [224427-web-web-weather.jpg](224427-web-web-weather.jpg) |
+| 22:44:27 | [224427-web-web-workout-map.jpg](224427-web-web-workout-map.jpg) |
+| 22:44:27 | [224427-web-web.jpg](224427-web-web.jpg) |
 | 22:53:55 | [225355-f3f0ede4-dirty-shot-wayland-menu-audio-voice.jpg](225355-f3f0ede4-dirty-shot-wayland-menu-audio-voice.jpg) |
 | 22:54:09 | [225409-f3f0ede4-dirty-shot-wayland-echo-beside-chase.jpg](225409-f3f0ede4-dirty-shot-wayland-echo-beside-chase.jpg) |
 | 22:54:22 | [225422-f3f0ede4-dirty-shot-wayland-echo-beside-side.jpg](225422-f3f0ede4-dirty-shot-wayland-echo-beside-side.jpg) |
@@ -1683,6 +1747,8 @@ Deploys:
 | 23:18:30 | [231830-web-web-weather.jpg](231830-web-web-weather.jpg) |
 | 23:18:30 | [231830-web-web-workout-map.jpg](231830-web-web-workout-map.jpg) |
 | 23:18:30 | [231830-web-web.jpg](231830-web-web.jpg) |
+| 23:21:46 | [232146-e53c2aa8-shot-ocw.jpg](232146-e53c2aa8-shot-ocw.jpg) |
+| 23:21:55 | [232155-e53c2aa8-shot-wayland-ocw-wayland.jpg](232155-e53c2aa8-shot-wayland-ocw-wayland.jpg) |
 | 23:26:39 | [232639-merge-rejoin-web-web-calendar-select.jpg](232639-merge-rejoin-web-web-calendar-select.jpg) |
 | 23:26:39 | [232639-merge-rejoin-web-web-calendar.jpg](232639-merge-rejoin-web-web-calendar.jpg) |
 | 23:26:39 | [232639-merge-rejoin-web-web-console.jpg](232639-merge-rejoin-web-web-console.jpg) |
@@ -1722,11 +1788,59 @@ Deploys:
 | 23:26:39 | [232639-merge-rejoin-web-web-workout-map.jpg](232639-merge-rejoin-web-web-workout-map.jpg) |
 | 23:26:39 | [232639-merge-rejoin-web.jpg](232639-merge-rejoin-web.jpg) |
 | 23:33:23 | [233323-relaunch-marge-virtual-relaunch-after-adapter-and-reset.jpg](233323-relaunch-marge-virtual-relaunch-after-adapter-and-reset.jpg) |
+| 23:34:46 | [233446-web-web-calendar-select.jpg](233446-web-web-calendar-select.jpg) |
+| 23:34:46 | [233446-web-web-calendar.jpg](233446-web-web-calendar.jpg) |
+| 23:34:46 | [233446-web-web-console.jpg](233446-web-web-console.jpg) |
+| 23:34:46 | [233446-web-web-damage-crash.jpg](233446-web-web-damage-crash.jpg) |
+| 23:34:46 | [233446-web-web-damage-fresh.jpg](233446-web-web-damage-fresh.jpg) |
+| 23:34:46 | [233446-web-web-devices-collapsed.jpg](233446-web-web-devices-collapsed.jpg) |
+| 23:34:46 | [233446-web-web-devices-expanded.jpg](233446-web-web-devices-expanded.jpg) |
+| 23:34:46 | [233446-web-web-gamepad.jpg](233446-web-web-gamepad.jpg) |
+| 23:34:46 | [233446-web-web-gps.jpg](233446-web-web-gps.jpg) |
+| 23:34:46 | [233446-web-web-history-delete.jpg](233446-web-web-history-delete.jpg) |
+| 23:34:46 | [233446-web-web-history-ride-file.jpg](233446-web-web-history-ride-file.jpg) |
+| 23:34:46 | [233446-web-web-history-ride-map.jpg](233446-web-web-history-ride-map.jpg) |
+| 23:34:46 | [233446-web-web-hud.jpg](233446-web-web-hud.jpg) |
+| 23:34:46 | [233446-web-web-input-mapping-capture.jpg](233446-web-web-input-mapping-capture.jpg) |
+| 23:34:46 | [233446-web-web-input-mapping-junctions.jpg](233446-web-web-input-mapping-junctions.jpg) |
+| 23:34:46 | [233446-web-web-input-mapping-swapped.jpg](233446-web-web-input-mapping-swapped.jpg) |
+| 23:34:46 | [233446-web-web-input-mapping.jpg](233446-web-web-input-mapping.jpg) |
+| 23:34:46 | [233446-web-web-join.jpg](233446-web-web-join.jpg) |
+| 23:34:46 | [233446-web-web-menu.jpg](233446-web-web-menu.jpg) |
+| 23:34:46 | [233446-web-web-photo-preview.jpg](233446-web-web-photo-preview.jpg) |
+| 23:34:46 | [233446-web-web-ride.jpg](233446-web-web-ride.jpg) |
+| 23:34:46 | [233446-web-web-riders.jpg](233446-web-web-riders.jpg) |
+| 23:34:46 | [233446-web-web-settings.jpg](233446-web-web-settings.jpg) |
+| 23:34:46 | [233446-web-web-strava-recording-downloaded.jpg](233446-web-web-strava-recording-downloaded.jpg) |
+| 23:34:46 | [233446-web-web-strava-recording-saved-to-folder.jpg](233446-web-web-strava-recording-saved-to-folder.jpg) |
+| 23:34:46 | [233446-web-web-strava-recording.jpg](233446-web-web-strava-recording.jpg) |
+| 23:34:46 | [233446-web-web-strava-row.jpg](233446-web-web-strava-row.jpg) |
+| 23:34:46 | [233446-web-web-strava-steps.jpg](233446-web-web-strava-steps.jpg) |
+| 23:34:46 | [233446-web-web-touch-hints.jpg](233446-web-web-touch-hints.jpg) |
+| 23:34:46 | [233446-web-web-touch-hold.jpg](233446-web-web-touch-hold.jpg) |
+| 23:34:46 | [233446-web-web-unicorn-flight.jpg](233446-web-web-unicorn-flight.jpg) |
+| 23:34:46 | [233446-web-web-unicorn-inspect.jpg](233446-web-web-unicorn-inspect.jpg) |
+| 23:34:46 | [233446-web-web-unicorn-menu.jpg](233446-web-web-unicorn-menu.jpg) |
+| 23:34:46 | [233446-web-web-weather.jpg](233446-web-web-weather.jpg) |
+| 23:34:46 | [233446-web-web-workout-map.jpg](233446-web-web-workout-map.jpg) |
+| 23:34:46 | [233446-web-web.jpg](233446-web-web.jpg) |
 | 23:40:31 | [234031-merge-rejoin-web-rejoin-web-rejoin-1280x720-reconnecting.jpg](234031-merge-rejoin-web-rejoin-web-rejoin-1280x720-reconnecting.jpg) |
 | 23:40:31 | [234031-merge-rejoin-web-rejoin-web-rejoin-1280x720-rejoined.jpg](234031-merge-rejoin-web-rejoin-web-rejoin-1280x720-rejoined.jpg) |
 | 23:40:31 | [234031-merge-rejoin-web-rejoin-web-rejoin-430x932-reconnecting.jpg](234031-merge-rejoin-web-rejoin-web-rejoin-430x932-reconnecting.jpg) |
 | 23:40:31 | [234031-merge-rejoin-web-rejoin-web-rejoin-430x932-rejoined.jpg](234031-merge-rejoin-web-rejoin-web-rejoin-430x932-rejoined.jpg) |
+| 23:43:19 | [234319-aeae77a2-shot-ocw.jpg](234319-aeae77a2-shot-ocw.jpg) |
+| 23:43:29 | [234329-aeae77a2-shot-wayland-ocw-wayland.jpg](234329-aeae77a2-shot-wayland-ocw-wayland.jpg) |
+| 23:46:34 | [234634-web-web-ble-hr-hr-discover-phone.jpg](234634-web-web-ble-hr-hr-discover-phone.jpg) |
+| 23:46:34 | [234634-web-web-ble-hr-hr-discover.jpg](234634-web-web-ble-hr-hr-discover.jpg) |
+| 23:46:34 | [234634-web-web-ble-hr-hr-nobt-phone.jpg](234634-web-web-ble-hr-hr-nobt-phone.jpg) |
+| 23:46:34 | [234634-web-web-ble-hr-hr-nobt.jpg](234634-web-web-ble-hr-hr-nobt.jpg) |
+| 23:46:34 | [234634-web-web-ble-hr-hr-paired-phone.jpg](234634-web-web-ble-hr-hr-paired-phone.jpg) |
+| 23:46:34 | [234634-web-web-ble-hr-hr-paired.jpg](234634-web-web-ble-hr-hr-paired.jpg) |
+| 23:46:34 | [234634-web-web-ble-hr-hr-settings.jpg](234634-web-web-ble-hr-hr-settings.jpg) |
+| 23:46:34 | [234634-web-web-ble-hr-hr-unpaired.jpg](234634-web-web-ble-hr-hr-unpaired.jpg) |
+| 23:49:20 | [234920-7327f7cf-shot-ocw.jpg](234920-7327f7cf-shot-ocw.jpg) |
 | 23:49:21 | [234921-bfe46c00-shot-wayland-hairline-v30-full-front.jpg](234921-bfe46c00-shot-wayland-hairline-v30-full-front.jpg) |
+| 23:49:30 | [234930-7327f7cf-shot-wayland-ocw-wayland.jpg](234930-7327f7cf-shot-wayland-ocw-wayland.jpg) |
 | 23:49:33 | [234933-bfe46c00-shot-wayland-hairline-v30-full-top.jpg](234933-bfe46c00-shot-wayland-hairline-v30-full-top.jpg) |
 | 23:49:45 | [234945-bfe46c00-shot-wayland-hairline-v30-receding-front.jpg](234945-bfe46c00-shot-wayland-hairline-v30-receding-front.jpg) |
 | 23:49:57 | [234957-bfe46c00-shot-wayland-hairline-v30-receding-top.jpg](234957-bfe46c00-shot-wayland-hairline-v30-receding-top.jpg) |
@@ -1764,3 +1878,77 @@ Deploys:
 | 23:56:43 | [235643-bfe46c00-shot-ocw.jpg](235643-bfe46c00-shot-ocw.jpg) |
 | 23:56:52 | [235652-bfe46c00-shot-wayland-ocw-wayland.jpg](235652-bfe46c00-shot-wayland-ocw-wayland.jpg) |
 | 23:57:32 | [235732-3825abd4-shot-wayland-hairline-editor-page.jpg](235732-3825abd4-shot-wayland-hairline-editor-page.jpg) |
+| 23:57:33 | [235733-web-web-calendar-select.jpg](235733-web-web-calendar-select.jpg) |
+| 23:57:33 | [235733-web-web-calendar.jpg](235733-web-web-calendar.jpg) |
+| 23:57:33 | [235733-web-web-console.jpg](235733-web-web-console.jpg) |
+| 23:57:33 | [235733-web-web-damage-crash.jpg](235733-web-web-damage-crash.jpg) |
+| 23:57:33 | [235733-web-web-damage-fresh.jpg](235733-web-web-damage-fresh.jpg) |
+| 23:57:33 | [235733-web-web-devices-collapsed.jpg](235733-web-web-devices-collapsed.jpg) |
+| 23:57:33 | [235733-web-web-devices-expanded.jpg](235733-web-web-devices-expanded.jpg) |
+| 23:57:33 | [235733-web-web-gamepad.jpg](235733-web-web-gamepad.jpg) |
+| 23:57:33 | [235733-web-web-gps.jpg](235733-web-web-gps.jpg) |
+| 23:57:33 | [235733-web-web-history-delete.jpg](235733-web-web-history-delete.jpg) |
+| 23:57:33 | [235733-web-web-history-ride-file.jpg](235733-web-web-history-ride-file.jpg) |
+| 23:57:33 | [235733-web-web-history-ride-map.jpg](235733-web-web-history-ride-map.jpg) |
+| 23:57:33 | [235733-web-web-hud.jpg](235733-web-web-hud.jpg) |
+| 23:57:33 | [235733-web-web-input-mapping-capture.jpg](235733-web-web-input-mapping-capture.jpg) |
+| 23:57:33 | [235733-web-web-input-mapping-junctions.jpg](235733-web-web-input-mapping-junctions.jpg) |
+| 23:57:33 | [235733-web-web-input-mapping-swapped.jpg](235733-web-web-input-mapping-swapped.jpg) |
+| 23:57:33 | [235733-web-web-input-mapping.jpg](235733-web-web-input-mapping.jpg) |
+| 23:57:33 | [235733-web-web-join.jpg](235733-web-web-join.jpg) |
+| 23:57:33 | [235733-web-web-menu.jpg](235733-web-web-menu.jpg) |
+| 23:57:33 | [235733-web-web-photo-preview.jpg](235733-web-web-photo-preview.jpg) |
+| 23:57:33 | [235733-web-web-ride.jpg](235733-web-web-ride.jpg) |
+| 23:57:33 | [235733-web-web-riders.jpg](235733-web-web-riders.jpg) |
+| 23:57:33 | [235733-web-web-settings.jpg](235733-web-web-settings.jpg) |
+| 23:57:33 | [235733-web-web-strava-recording-downloaded.jpg](235733-web-web-strava-recording-downloaded.jpg) |
+| 23:57:33 | [235733-web-web-strava-recording-saved-to-folder.jpg](235733-web-web-strava-recording-saved-to-folder.jpg) |
+| 23:57:33 | [235733-web-web-strava-recording.jpg](235733-web-web-strava-recording.jpg) |
+| 23:57:33 | [235733-web-web-strava-row.jpg](235733-web-web-strava-row.jpg) |
+| 23:57:33 | [235733-web-web-strava-steps.jpg](235733-web-web-strava-steps.jpg) |
+| 23:57:33 | [235733-web-web-touch-hints.jpg](235733-web-web-touch-hints.jpg) |
+| 23:57:33 | [235733-web-web-touch-hold.jpg](235733-web-web-touch-hold.jpg) |
+| 23:57:33 | [235733-web-web-unicorn-flight.jpg](235733-web-web-unicorn-flight.jpg) |
+| 23:57:33 | [235733-web-web-unicorn-inspect.jpg](235733-web-web-unicorn-inspect.jpg) |
+| 23:57:33 | [235733-web-web-unicorn-menu.jpg](235733-web-web-unicorn-menu.jpg) |
+| 23:57:33 | [235733-web-web-weather.jpg](235733-web-web-weather.jpg) |
+| 23:57:33 | [235733-web-web-workout-map.jpg](235733-web-web-workout-map.jpg) |
+| 23:57:33 | [235733-web-web.jpg](235733-web-web.jpg) |
+| 23:59:01 | [235901-web-web-calendar-select.jpg](235901-web-web-calendar-select.jpg) |
+| 23:59:01 | [235901-web-web-calendar.jpg](235901-web-web-calendar.jpg) |
+| 23:59:01 | [235901-web-web-console.jpg](235901-web-web-console.jpg) |
+| 23:59:01 | [235901-web-web-damage-crash.jpg](235901-web-web-damage-crash.jpg) |
+| 23:59:01 | [235901-web-web-damage-fresh.jpg](235901-web-web-damage-fresh.jpg) |
+| 23:59:01 | [235901-web-web-devices-collapsed.jpg](235901-web-web-devices-collapsed.jpg) |
+| 23:59:01 | [235901-web-web-devices-expanded.jpg](235901-web-web-devices-expanded.jpg) |
+| 23:59:01 | [235901-web-web-downloads-OCW-2026-11-30-00-00-34.jpg](235901-web-web-downloads-OCW-2026-11-30-00-00-34.jpg) |
+| 23:59:01 | [235901-web-web-downloads-ocw-2026-11-30-00-01-02.webm](235901-web-web-downloads-ocw-2026-11-30-00-01-02.webm) |
+| 23:59:01 | [235901-web-web-gamepad.jpg](235901-web-web-gamepad.jpg) |
+| 23:59:01 | [235901-web-web-gps.jpg](235901-web-web-gps.jpg) |
+| 23:59:01 | [235901-web-web-history-delete.jpg](235901-web-web-history-delete.jpg) |
+| 23:59:01 | [235901-web-web-history-ride-file.jpg](235901-web-web-history-ride-file.jpg) |
+| 23:59:01 | [235901-web-web-history-ride-map.jpg](235901-web-web-history-ride-map.jpg) |
+| 23:59:01 | [235901-web-web-hud.jpg](235901-web-web-hud.jpg) |
+| 23:59:01 | [235901-web-web-input-mapping-capture.jpg](235901-web-web-input-mapping-capture.jpg) |
+| 23:59:01 | [235901-web-web-input-mapping-junctions.jpg](235901-web-web-input-mapping-junctions.jpg) |
+| 23:59:01 | [235901-web-web-input-mapping-swapped.jpg](235901-web-web-input-mapping-swapped.jpg) |
+| 23:59:01 | [235901-web-web-input-mapping.jpg](235901-web-web-input-mapping.jpg) |
+| 23:59:01 | [235901-web-web-join.jpg](235901-web-web-join.jpg) |
+| 23:59:01 | [235901-web-web-menu.jpg](235901-web-web-menu.jpg) |
+| 23:59:01 | [235901-web-web-photo-preview.jpg](235901-web-web-photo-preview.jpg) |
+| 23:59:01 | [235901-web-web-ride.jpg](235901-web-web-ride.jpg) |
+| 23:59:01 | [235901-web-web-riders.jpg](235901-web-web-riders.jpg) |
+| 23:59:01 | [235901-web-web-settings.jpg](235901-web-web-settings.jpg) |
+| 23:59:01 | [235901-web-web-strava-recording-downloaded.jpg](235901-web-web-strava-recording-downloaded.jpg) |
+| 23:59:01 | [235901-web-web-strava-recording-saved-to-folder.jpg](235901-web-web-strava-recording-saved-to-folder.jpg) |
+| 23:59:01 | [235901-web-web-strava-recording.jpg](235901-web-web-strava-recording.jpg) |
+| 23:59:01 | [235901-web-web-strava-row.jpg](235901-web-web-strava-row.jpg) |
+| 23:59:01 | [235901-web-web-strava-steps.jpg](235901-web-web-strava-steps.jpg) |
+| 23:59:01 | [235901-web-web-touch-hints.jpg](235901-web-web-touch-hints.jpg) |
+| 23:59:01 | [235901-web-web-touch-hold.jpg](235901-web-web-touch-hold.jpg) |
+| 23:59:01 | [235901-web-web-unicorn-flight.jpg](235901-web-web-unicorn-flight.jpg) |
+| 23:59:01 | [235901-web-web-unicorn-inspect.jpg](235901-web-web-unicorn-inspect.jpg) |
+| 23:59:01 | [235901-web-web-unicorn-menu.jpg](235901-web-web-unicorn-menu.jpg) |
+| 23:59:01 | [235901-web-web-weather.jpg](235901-web-web-weather.jpg) |
+| 23:59:01 | [235901-web-web-workout-map.jpg](235901-web-web-workout-map.jpg) |
+| 23:59:01 | [235901-web-web.jpg](235901-web-web.jpg) |

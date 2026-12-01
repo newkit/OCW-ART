@@ -99,3 +99,7 @@
 2026-11-28/063147-newkit-compare-photo1-vs-studio-side.jpg  # the user's own photo of the "newk it" bike beside the render: not published
 2026-11-28/090613-2026-11-28-newkit-compare-back-sheet-vs-render.jpg  # the user's own jersey design sheet beside the render: not published
 2026-11-28/090613-2026-11-28-newkit-compare-front-jersey-vs-render.jpg  # the user's own jersey design sheet beside the render: not published
+2026-11-30/152356-home-2026-11-30-03-imprint-desktop.png  # the imprint: the company's postal address – withheld to be safe
+2026-11-30/152421-home-2026-11-30-04-privacy-desktop.png  # the privacy policy: the company's postal address – withheld to be safe
+2026-11-30/152439-home-2026-11-30-05-datenschutz-phone.png  # the German privacy policy: the company's postal address – withheld to be safe
+2026-11-30/152504-home-2026-11-30-06-status-desktop.png  # the status page: the deploy server's public address in its join link

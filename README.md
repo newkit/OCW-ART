@@ -15,14 +15,14 @@ day becomes a short video (title, a time-lapse of the whole day, the story in
 chapters, today's features, the numbers), and the days are joined into one
 growing diary video.
 
-<p align="center"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-11-29/w/220949-deploy-ocw-voice-remote-web-end.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
+<p align="center"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-11-30/w/152332-2026-11-30-closure-gap-closure-gap-tf82-west-through-gap.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
 
 **[The OCW Build Diary's site](https://ocw-art.newk.it:44433/)** (the diary video, a page per day with its video, pictures and journal) ·
 **▶ [Watch the whole diary](https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4)** ·
 [All files](https://ocw-files.newk.it:44433/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**20 build days** · **1735** commits · **17401** pictures · **462** videos · **27.32 billion** tokens · the diary video: 1.2 GB
+**21 build days** · **1786** commits · **18013** pictures · **479** videos · **28.47 billion** tokens · the diary video: 1.2 GB
 
 ## How the game grew
 
@@ -34,17 +34,28 @@ growing diary video.
 <table><tr><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-22/#19"><img src="https://ocw-art.newk.it:44433/days/2026-11-22/t/104431-q24-lips-lips-speaking.jpg.jpg" width="200" alt="Day 12 – lips that move while a rider is heard"></a><br><sub>Day 12 – lips that move while a rider is heard</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-23/#400"><img src="https://ocw-art.newk.it:44433/days/2026-11-23/t/152043-13a-meadow-to-road.jpg.jpg" width="200" alt="Day 13 – off the road: across a meadow, back to the road"></a><br><sub>Day 13 – off the road: across a meadow, back to the road</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-23/#149"><img src="https://ocw-art.newk.it:44433/days/2026-11-23/t/114628-models-e4-bike-node-gizmo-wayland.jpg.jpg" width="200" alt="Day 13 – OCW Studio edits model files: a gizmo on the saddle"></a><br><sub>Day 13 – OCW Studio edits model files: a gizmo on the saddle</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-24/#3474"><img src="https://ocw-art.newk.it:44433/days/2026-11-24/t/192134-web-xr-web-xr-xr-computer.jpg.jpg" width="200" alt="Day 14 – into the headset: a bike computer on the bars, in WebXR"></a><br><sub>Day 14 – into the headset: a bike computer on the bars, in WebXR</sub></td></tr></table>
 <table><tr><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-24/#2948"><img src="https://ocw-art.newk.it:44433/days/2026-11-24/t/133158-bridge-bridge-browser-riding.jpg.jpg" width="200" alt="Day 14 – the sensor bridge: a browser rides on the desktop&#x27;s trainer"></a><br><sub>Day 14 – the sensor bridge: a browser rides on the desktop&#x27;s trainer</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-25/#180"><img src="https://ocw-art.newk.it:44433/days/2026-11-25/t/093744-9b0e9139-dirty-shot-wayland-q31-sprint-drops-side.jpg.jpg" width="200" alt="Day 15 – the sprint: out of the saddle, in the drops"></a><br><sub>Day 15 – the sprint: out of the saddle, in the drops</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-25/#335"><img src="https://ocw-art.newk.it:44433/days/2026-11-25/t/203837-7d97fded-dirty-shot-wayland-chin-a-side.jpg.jpg" width="200" alt="Day 15 – chin up: the bubble under every rider&#x27;s chin is gone"></a><br><sub>Day 15 – chin up: the bubble under every rider&#x27;s chin is gone</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-26/#179"><img src="https://ocw-art.newk.it:44433/days/2026-11-26/t/185510-scenes-andorra-r1-readme-andorra-vella.jpg.jpg" width="200" alt="Day 16 – the fifth world: Andorra la Vella, stone and slate"></a><br><sub>Day 16 – the fifth world: Andorra la Vella, stone and slate</sub></td></tr></table>
 <table><tr><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-26/#159"><img src="https://ocw-art.newk.it:44433/days/2026-11-26/t/165347-scenes-unicorn-hornisgrinde-final-unicorn-hornisgrinde-tower.jpg.jpg" width="200" alt="Day 16 – the unicorn over the Hornisgrinde at golden hour"></a><br><sub>Day 16 – the unicorn over the Hornisgrinde at golden hour</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-27/#421"><img src="https://ocw-art.newk.it:44433/days/2026-11-27/t/132621-2026-11-27-aircraft-flyby-airliner-still-7-s.jpg.jpg" width="200" alt="Day 17 – traffic in the sky: the unicorn flies wing to wing with an airliner"></a><br><sub>Day 17 – traffic in the sky: the unicorn flies wing to wing with an airliner</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-27/#665"><img src="https://ocw-art.newk.it:44433/days/2026-11-27/t/182830-bus18b-bus-stop-doors-day-wayland.jpg.jpg" width="200" alt="Day 17 – traffic on the road: a bus at its stop in Liechtenstein, doors open"></a><br><sub>Day 17 – traffic on the road: a bus at its stop in Liechtenstein, doors open</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-28/#1600"><img src="https://ocw-art.newk.it:44433/days/2026-11-28/t/182203-scenes-fix-after4-andorra-tunnel-arcalis-video.jpg.jpg" width="200" alt="Day 18 – into the mountain: a road tunnel bored into the hill in Andorra"></a><br><sub>Day 18 – into the mountain: a road tunnel bored into the hill in Andorra</sub></td></tr></table>
-<table><tr><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-28/#246"><img src="https://ocw-art.newk.it:44433/days/2026-11-28/t/090536-scenes-newkit-2-newkit-bf-ride.jpg.jpg" width="200" alt="Day 18 – the user&#x27;s own &quot;newk it&quot; bike and livery join the garage"></a><br><sub>Day 18 – the user&#x27;s own &quot;newk it&quot; bike and livery join the garage</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-29/#1201"><img src="https://ocw-art.newk.it:44433/days/2026-11-29/t/220949-deploy-ocw-voice-remote-web-end.jpg.jpg" width="200" alt="Day 19 – a home of our own: two browser riders on ocw.newk.it, hearing each other"></a><br><sub>Day 19 – a home of our own: two browser riders on ocw.newk.it, hearing each other</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-29/#1000"><img src="https://ocw-art.newk.it:44433/days/2026-11-29/t/162747-08059e10-dirty-shot-wayland-fshape-tiles.jpg.jpg" width="200" alt="Day 19 – five face shapes to choose from: classic, fine, square, round, long"></a><br><sub>Day 19 – five face shapes to choose from: classic, fine, square, round, long</sub></td></tr></table>
+<table><tr><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-28/#246"><img src="https://ocw-art.newk.it:44433/days/2026-11-28/t/090536-scenes-newkit-2-newkit-bf-ride.jpg.jpg" width="200" alt="Day 18 – the user&#x27;s own &quot;newk it&quot; bike and livery join the garage"></a><br><sub>Day 18 – the user&#x27;s own &quot;newk it&quot; bike and livery join the garage</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-29/#1201"><img src="https://ocw-art.newk.it:44433/days/2026-11-29/t/220949-deploy-ocw-voice-remote-web-end.jpg.jpg" width="200" alt="Day 19 – a home of our own: two browser riders on ocw.newk.it, hearing each other"></a><br><sub>Day 19 – a home of our own: two browser riders on ocw.newk.it, hearing each other</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-29/#1000"><img src="https://ocw-art.newk.it:44433/days/2026-11-29/t/162747-08059e10-dirty-shot-wayland-fshape-tiles.jpg.jpg" width="200" alt="Day 19 – five face shapes to choose from: classic, fine, square, round, long"></a><br><sub>Day 19 – five face shapes to choose from: classic, fine, square, round, long</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-30/#868"><img src="https://ocw-art.newk.it:44433/days/2026-11-30/t/152332-2026-11-30-closure-gap-closure-gap-tf82-west-through-gap.jpg.jpg" width="200" alt="Day 20 – road closed, but with a gap: the barrier stands on the road and you can ride around it"></a><br><sub>Day 20 – road closed, but with a gap: the barrier stands on the road and you can ride around it</sub></td></tr></table>
+<table><tr><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it:44433/days/2026-11-30/#1063"><img src="https://ocw-art.newk.it:44433/days/2026-11-30/t/205740-web-web-account-signed-in.jpg.jpg" width="200" alt="Day 20 – accounts: the made-up Ada Rider signed in with Google"></a><br><sub>Day 20 – accounts: the made-up Ada Rider signed in with Google</sub></td></tr></table>
 
 ## The build days
 
-### Day 20 · 2026-11-30 — (the day's story is written at the end of the day)
+### Day 21 · 2026-12-01 — (the day's story is written at the end of the day)
 
 day zip and video: at the end of the day
 
-Data: [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-30.zip) (887 kB)
+**0** commits · **0** merges · **0** pictures · **0** videos · **7 million** tokens · music: synthwave
 
-**34** commits · **18** merges · spec 7.43 → 7.55 · **692** pictures · **11** videos · **325 million** tokens · music: house
+### Day 20 · 2026-11-30 — Moving in, opening the door
+
+*In which Fly.io is deleted for good, release 0.2.8 lands on ocw.newk.it, the diary gets a site of its own, the server learns to send mail, and the game opens its front door: a home page, an imprint and accounts.*
+
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-20-2026-11-30.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-11-30/t/152332-2026-11-30-closure-gap-closure-gap-tf82-west-through-gap.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-20-2026-11-30.mp4">day video</a> (72.1 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-11-30/#62"><img src="https://ocw-art.newk.it:44433/days/2026-11-30/t/002741-remote-server-remote-web-riding.jpg.jpg" width="200" alt="remote server remote web riding"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-11-30/#840"><img src="https://ocw-art.newk.it:44433/days/2026-11-30/t/123048-art-site-2026-11-30-01-home-desktop.png.jpg" width="200" alt="art site 2026 11 30 01 home desktop"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-11-30/#1090"><img src="https://ocw-art.newk.it:44433/days/2026-11-30/t/215522-climbing-2026-11-30-desktop-malbun-after.jpg.jpg" width="200" alt="climbing 2026 11 30 desktop malbun after"></a></td></tr></table>
+
+[Gallery](https://ocw-art.newk.it:44433/days/2026-11-30/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-20-2026-11-30.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-30.zip) (1.3 GB)
+
+Data: [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-30/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-30.zip) (189.7 MB)
+
+**85** commits · **38** merges · spec 7.43 → 7.75 · **1304** pictures · **28** videos · **1.48 billion** tokens · music: chiptune
 
 ### Day 19 · 2026-11-29 — A home for the server
 
@@ -54,7 +65,7 @@ Data: [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-29/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-19-2026-11-29.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-29.zip) (329.4 MB)
 
-Data: [day script](days/2026-11-29.toml) · [journal](build-history/2026-11-29/journal.md) · [journal (JSON)](build-history/2026-11-29/journal.json) · [tokens](build-history/2026-11-29/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-29/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-29.zip) (70.5 MB)
+Data: [day script](days/2026-11-29.toml) · [journal](build-history/2026-11-29/journal.md) · [journal (JSON)](build-history/2026-11-29/journal.json) · [tokens](build-history/2026-11-29/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-29/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-29.zip) (138.3 MB)
 
 **59** commits · **16** merges · spec 7.28 → 7.42 · **1535** pictures · **12** videos · **1.50 billion** tokens · music: house
 
@@ -66,7 +77,7 @@ Data: [day script](days/2026-11-29.toml) · [journal](build-history/2026-11-29/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-28/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-18-2026-11-28.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-28.zip) (705.7 MB) · [⇩ Videos zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-28-videos.zip) (1.5 GB)
 
-Data: [day script](days/2026-11-28.toml) · [journal](build-history/2026-11-28/journal.md) · [journal (JSON)](build-history/2026-11-28/journal.json) · [tokens](build-history/2026-11-28/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-28/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-28.zip) (141.3 MB)
+Data: [day script](days/2026-11-28.toml) · [journal](build-history/2026-11-28/journal.md) · [journal (JSON)](build-history/2026-11-28/journal.json) · [tokens](build-history/2026-11-28/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-28/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-28.zip) (264.8 MB)
 
 **126** commits · **34** merges · spec 7.00 → 7.27 · **2782** pictures · **64** videos · **2.76 billion** tokens · music: lofi
 
@@ -78,7 +89,7 @@ Data: [day script](days/2026-11-28.toml) · [journal](build-history/2026-11-28/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-27/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-17-2026-11-27.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-27.zip) (593.4 MB)
 
-Data: [day script](days/2026-11-27.toml) · [journal](build-history/2026-11-27/journal.md) · [journal (JSON)](build-history/2026-11-27/journal.json) · [tokens](build-history/2026-11-27/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-27/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-27.zip) (89 MB)
+Data: [day script](days/2026-11-27.toml) · [journal](build-history/2026-11-27/journal.md) · [journal (JSON)](build-history/2026-11-27/journal.json) · [tokens](build-history/2026-11-27/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-27/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-27.zip) (158.7 MB)
 
 **82** commits · **36** merges · spec 6.67 → 6.99 · **675** pictures · **43** videos · **1.81 billion** tokens · music: funk
 
@@ -90,7 +101,7 @@ Data: [day script](days/2026-11-27.toml) · [journal](build-history/2026-11-27/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-26/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-16-2026-11-26.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-26.zip) (256.5 MB)
 
-Data: [day script](days/2026-11-26.toml) · [journal](build-history/2026-11-26/journal.md) · [journal (JSON)](build-history/2026-11-26/journal.json) · [tokens](build-history/2026-11-26/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-26/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-26.zip) (18.5 MB)
+Data: [day script](days/2026-11-26.toml) · [journal](build-history/2026-11-26/journal.md) · [journal (JSON)](build-history/2026-11-26/journal.json) · [tokens](build-history/2026-11-26/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-26/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-26.zip) (39.2 MB)
 
 **113** commits · **36** merges · spec 6.03 → 6.66 · **247** pictures · **6** videos · **1.71 billion** tokens · music: synthwave
 
@@ -102,7 +113,7 @@ Data: [day script](days/2026-11-26.toml) · [journal](build-history/2026-11-26/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-25/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-15-2026-11-25.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-25.zip) (127 MB)
 
-Data: [day script](days/2026-11-25.toml) · [journal](build-history/2026-11-25/journal.md) · [journal (JSON)](build-history/2026-11-25/journal.json) · [tokens](build-history/2026-11-25/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-25/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-25.zip) (21.4 MB)
+Data: [day script](days/2026-11-25.toml) · [journal](build-history/2026-11-25/journal.md) · [journal (JSON)](build-history/2026-11-25/journal.json) · [tokens](build-history/2026-11-25/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-25/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-25.zip) (40.5 MB)
 
 **48** commits · **10** merges · spec 5.81 → 6.02 · **367** pictures · **6** videos · **863 million** tokens · music: house
 
@@ -114,7 +125,7 @@ Data: [day script](days/2026-11-25.toml) · [journal](build-history/2026-11-25/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-24/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-14-2026-11-24.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-24.zip) (862.4 MB)
 
-Data: [day script](days/2026-11-24.toml) · [journal](build-history/2026-11-24/journal.md) · [journal (JSON)](build-history/2026-11-24/journal.json) · [tokens](build-history/2026-11-24/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-24/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-24.zip) (228.1 MB)
+Data: [day script](days/2026-11-24.toml) · [journal](build-history/2026-11-24/journal.md) · [journal (JSON)](build-history/2026-11-24/journal.json) · [tokens](build-history/2026-11-24/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-24/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-24.zip) (419 MB)
 
 **51** commits · **13** merges · spec 5.65 → 5.80 · **3429** pictures · **73** videos · **960 million** tokens · music: acid
 
@@ -126,7 +137,7 @@ Data: [day script](days/2026-11-24.toml) · [journal](build-history/2026-11-24/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-23/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-13-2026-11-23.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-23.zip) (557.5 MB)
 
-Data: [day script](days/2026-11-23.toml) · [journal](build-history/2026-11-23/journal.md) · [journal (JSON)](build-history/2026-11-23/journal.json) · [tokens](build-history/2026-11-23/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-23/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-23.zip) (69.7 MB)
+Data: [day script](days/2026-11-23.toml) · [journal](build-history/2026-11-23/journal.md) · [journal (JSON)](build-history/2026-11-23/journal.json) · [tokens](build-history/2026-11-23/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-23/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-23.zip) (132.2 MB)
 
 **64** commits · **17** merges · spec 5.41 → 5.64 · **827** pictures · **11** videos · **1.36 billion** tokens · music: garage
 
@@ -138,7 +149,7 @@ Data: [day script](days/2026-11-23.toml) · [journal](build-history/2026-11-23/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-22/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-12-2026-11-22.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-22.zip) (335.8 MB)
 
-Data: [day script](days/2026-11-22.toml) · [journal](build-history/2026-11-22/journal.md) · [journal (JSON)](build-history/2026-11-22/journal.json) · [tokens](build-history/2026-11-22/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-22/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-22.zip) (28 MB)
+Data: [day script](days/2026-11-22.toml) · [journal](build-history/2026-11-22/journal.md) · [journal (JSON)](build-history/2026-11-22/journal.json) · [tokens](build-history/2026-11-22/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-22/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-22.zip) (55 MB)
 
 **46** commits · **12** merges · spec 5.24 → 5.40 · **377** pictures · **10** videos · **761 million** tokens · music: dub
 
@@ -150,7 +161,7 @@ Data: [day script](days/2026-11-22.toml) · [journal](build-history/2026-11-22/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-21/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-11-2026-11-21.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-21.zip) (56.3 MB)
 
-Data: [day script](days/2026-11-21.toml) · [journal](build-history/2026-11-21/journal.md) · [journal (JSON)](build-history/2026-11-21/journal.json) · [tokens](build-history/2026-11-21/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-21/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-21.zip) (11.9 MB)
+Data: [day script](days/2026-11-21.toml) · [journal](build-history/2026-11-21/journal.md) · [journal (JSON)](build-history/2026-11-21/journal.json) · [tokens](build-history/2026-11-21/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-21/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-21.zip) (22.8 MB)
 
 **15** commits · **5** merges · spec 5.18 → 5.23 · **180** pictures · **3** videos · **321 million** tokens · music: trance
 
@@ -162,7 +173,7 @@ Data: [day script](days/2026-11-21.toml) · [journal](build-history/2026-11-21/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-20/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-10-2026-11-20.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-20.zip) (4.1 MB)
 
-Data: [day script](days/2026-11-20.toml) · [journal](build-history/2026-11-20/journal.md) · [journal (JSON)](build-history/2026-11-20/journal.json) · [tokens](build-history/2026-11-20/tokens.json) · [incidents](build-history/2026-11-20/incidents.md) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-20/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-20.zip) (100.3 kB)
+Data: [day script](days/2026-11-20.toml) · [journal](build-history/2026-11-20/journal.md) · [journal (JSON)](build-history/2026-11-20/journal.json) · [tokens](build-history/2026-11-20/tokens.json) · [incidents](build-history/2026-11-20/incidents.md) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-20/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-20.zip) (181.6 kB)
 
 **0** commits · **0** merges · **4** pictures · **1** videos · music: ambient
 
@@ -174,7 +185,7 @@ Data: [day script](days/2026-11-20.toml) · [journal](build-history/2026-11-20/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-19/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-09-2026-11-19.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-19.zip) (793.8 MB)
 
-Data: [day script](days/2026-11-19.toml) · [journal](build-history/2026-11-19/journal.md) · [journal (JSON)](build-history/2026-11-19/journal.json) · [tokens](build-history/2026-11-19/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-19/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-19.zip) (84.6 MB)
+Data: [day script](days/2026-11-19.toml) · [journal](build-history/2026-11-19/journal.md) · [journal (JSON)](build-history/2026-11-19/journal.json) · [tokens](build-history/2026-11-19/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-19/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-19.zip) (168.6 MB)
 
 **95** commits · **33** merges · spec 4.88 → 5.17 · **1380** pictures · **15** videos · **1.59 billion** tokens · music: electro
 
@@ -186,7 +197,7 @@ Data: [day script](days/2026-11-19.toml) · [journal](build-history/2026-11-19/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-18/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-08-2026-11-18.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-18.zip) (236.4 MB)
 
-Data: [day script](days/2026-11-18.toml) · [journal](build-history/2026-11-18/journal.md) · [journal (JSON)](build-history/2026-11-18/journal.json) · [tokens](build-history/2026-11-18/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-18/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-18.zip) (52.8 MB)
+Data: [day script](days/2026-11-18.toml) · [journal](build-history/2026-11-18/journal.md) · [journal (JSON)](build-history/2026-11-18/journal.json) · [tokens](build-history/2026-11-18/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-18/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-18.zip) (114.6 MB)
 
 **75** commits · **28** merges · spec 4.67 → 4.87 · **942** pictures · **9** videos · **883 million** tokens · music: liquid-dnb
 
@@ -198,7 +209,7 @@ Data: [day script](days/2026-11-18.toml) · [journal](build-history/2026-11-18/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-17/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-07-2026-11-17.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-17.zip) (336.3 MB)
 
-Data: [day script](days/2026-11-17.toml) · [journal](build-history/2026-11-17/journal.md) · [journal (JSON)](build-history/2026-11-17/journal.json) · [tokens](build-history/2026-11-17/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-17/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-17.zip) (44.8 MB)
+Data: [day script](days/2026-11-17.toml) · [journal](build-history/2026-11-17/journal.md) · [journal (JSON)](build-history/2026-11-17/journal.json) · [tokens](build-history/2026-11-17/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-17/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-17.zip) (87.5 MB)
 
 **78** commits · **23** merges · spec 4.39 → 4.68 · **1039** pictures · **8** videos · **2.07 billion** tokens · music: melodic-deep-house
 
@@ -210,7 +221,7 @@ Data: [day script](days/2026-11-17.toml) · [journal](build-history/2026-11-17/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-16/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-06-2026-11-16.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-16.zip) (462.4 MB)
 
-Data: [day script](days/2026-11-16.toml) · [journal](build-history/2026-11-16/journal.md) · [journal (JSON)](build-history/2026-11-16/journal.json) · [tokens](build-history/2026-11-16/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-16/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-16.zip) (7.7 MB)
+Data: [day script](days/2026-11-16.toml) · [journal](build-history/2026-11-16/journal.md) · [journal (JSON)](build-history/2026-11-16/journal.json) · [tokens](build-history/2026-11-16/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-16/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-16.zip) (89.3 MB)
 
 **129** commits · **30** merges · spec 3.75 → 4.38 · **667** pictures · **1** videos · **1.74 billion** tokens · music: darkchip
 
@@ -222,7 +233,7 @@ Data: [day script](days/2026-11-16.toml) · [journal](build-history/2026-11-16/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-15/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-05-2026-11-15.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-15.zip) (502.8 MB)
 
-Data: [day script](days/2026-11-15.toml) · [journal](build-history/2026-11-15/journal.md) · [journal (JSON)](build-history/2026-11-15/journal.json) · [tokens](build-history/2026-11-15/tokens.json) · [incidents](build-history/2026-11-15/incidents.md) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-15/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-15.zip) (8.4 MB)
+Data: [day script](days/2026-11-15.toml) · [journal](build-history/2026-11-15/journal.md) · [journal (JSON)](build-history/2026-11-15/journal.json) · [tokens](build-history/2026-11-15/tokens.json) · [incidents](build-history/2026-11-15/incidents.md) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-15/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-15.zip) (86.4 MB)
 
 **149** commits · **39** merges · spec 3.36 → 3.74 · **731** pictures · **9** videos · **1.66 billion** tokens · music: chiptune
 
@@ -234,7 +245,7 @@ Data: [day script](days/2026-11-15.toml) · [journal](build-history/2026-11-15/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-14/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-04-2026-11-14.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-14.zip) (1.3 GB)
 
-Data: [day script](days/2026-11-14.toml) · [journal](build-history/2026-11-14/journal.md) · [journal (JSON)](build-history/2026-11-14/journal.json) · [tokens](build-history/2026-11-14/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-14/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-14.zip) (6.2 MB)
+Data: [day script](days/2026-11-14.toml) · [journal](build-history/2026-11-14/journal.md) · [journal (JSON)](build-history/2026-11-14/journal.json) · [tokens](build-history/2026-11-14/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-14/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-14.zip) (71.9 MB)
 
 **160** commits · **49** merges · spec 2.66 → 3.35 · **535** pictures · **39** videos · **3.18 billion** tokens · music: chiptune
 
@@ -246,7 +257,7 @@ Data: [day script](days/2026-11-14.toml) · [journal](build-history/2026-11-14/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-13/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-03-2026-11-13.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-13.zip) (472.5 MB)
 
-Data: [day script](days/2026-11-13.toml) · [journal](build-history/2026-11-13/journal.md) · [journal (JSON)](build-history/2026-11-13/journal.json) · [tokens](build-history/2026-11-13/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-13/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-13.zip) (4.5 MB)
+Data: [day script](days/2026-11-13.toml) · [journal](build-history/2026-11-13/journal.md) · [journal (JSON)](build-history/2026-11-13/journal.json) · [tokens](build-history/2026-11-13/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-13/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-13.zip) (50.9 MB)
 
 **143** commits · **43** merges · spec 2.30 → 2.64 · **449** pictures · **29** videos · **1.97 billion** tokens · music: lofi
 
@@ -258,7 +269,7 @@ Data: [day script](days/2026-11-13.toml) · [journal](build-history/2026-11-13/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-12/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-02-2026-11-12.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-12.zip) (311.9 MB)
 
-Data: [day script](days/2026-11-12.toml) · [journal](build-history/2026-11-12/journal.md) · [journal (JSON)](build-history/2026-11-12/journal.json) · [tokens](build-history/2026-11-12/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-12/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-12.zip) (4.8 MB)
+Data: [day script](days/2026-11-12.toml) · [journal](build-history/2026-11-12/journal.md) · [journal (JSON)](build-history/2026-11-12/journal.json) · [tokens](build-history/2026-11-12/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-12/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-12.zip) (46.4 MB)
 
 **113** commits · **27** merges · spec 2.8 → 2.29 · **383** pictures · **63** videos · **873 million** tokens · music: funk
 
@@ -270,7 +281,7 @@ Data: [day script](days/2026-11-12.toml) · [journal](build-history/2026-11-12/j
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-11-11/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-01-2026-11-11.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-11-11.zip) (138.1 MB)
 
-Data: [day script](days/2026-11-11.toml) · [journal](build-history/2026-11-11/journal.md) · [journal (JSON)](build-history/2026-11-11/journal.json) · [tokens](build-history/2026-11-11/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-11/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-11.zip) (1.9 MB)
+Data: [day script](days/2026-11-11.toml) · [journal](build-history/2026-11-11/journal.md) · [journal (JSON)](build-history/2026-11-11/journal.json) · [tokens](build-history/2026-11-11/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-11/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-11.zip) (17.3 MB)
 
 **155** commits · **35** merges · spec 1.3 → 2.6 · **160** pictures · **49** videos · **971 million** tokens · music: synthwave
 

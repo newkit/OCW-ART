@@ -131,12 +131,28 @@
    "removed": 0
   },
   {
+   "sha": "c80b81d0",
+   "time": "15:35:20",
+   "merge": false,
+   "subject": "Settings -> Heart-rate sensor in both apps: discover ANT+ and Bluetooth at once, pair one sensor (kept, reconnected at start, wins over a trainer's heart rate), forget, pair a different one (spec 3.4.2)",
+   "added": 2699,
+   "removed": 57
+  },
+  {
    "sha": "0458314d",
    "time": "16:13:34",
    "merge": false,
    "subject": "Fly: no server bots for now, only Echo (--bots 0 --echo-bot); server rolled back to image main-9e72842f after an out-of-memory restart",
    "added": 7,
    "removed": 4
+  },
+  {
+   "sha": "eef8af8f",
+   "time": "16:54:58",
+   "merge": false,
+   "subject": "Hairline thins with age: a Hairline row on the hair page, proposed by the age per base body until picked by hand (spec 7.34, 4N Q36 (c))",
+   "added": 1313,
+   "removed": 98
   },
   {
    "sha": "5488a790",
@@ -153,6 +169,14 @@
    "subject": "Five face shapes in their own part files, and near riders blink (spec 7.35; 4N Q35 (b), Q33 (b))",
    "added": 2610,
    "removed": 322
+  },
+  {
+   "sha": "b4a88029",
+   "time": "17:24:54",
+   "merge": false,
+   "subject": "Hairline on the wire as field 37 (36 goes to face_shape)",
+   "added": 4,
+   "removed": 4
   },
   {
    "sha": "38aac048",
@@ -179,6 +203,14 @@
    "removed": 4
   },
   {
+   "sha": "881e93d1",
+   "time": "18:33:15",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/worktree-agent-a7ab62841bdf8ed39' into worktree-agent-a90e80243b1138570",
+   "added": 0,
+   "removed": 0
+  },
+  {
    "sha": "66afa5e0",
    "time": "18:38:30",
    "merge": false,
@@ -201,6 +233,14 @@
    "subject": "A trainer's measured power always counts: the power keys no longer override it – braked at 0 W, pedalling starts the ride (spec 3.2, v7.36)",
    "added": 617,
    "removed": 44
+  },
+  {
+   "sha": "c4e4b7b2",
+   "time": "19:11:07",
+   "merge": false,
+   "subject": "One start place per server, and Restart works on a server (spec 6.1, v7.36)",
+   "added": 1432,
+   "removed": 32
   },
   {
    "sha": "c0980838",
@@ -227,6 +267,14 @@
    "removed": 134
   },
   {
+   "sha": "ceab3e0a",
+   "time": "19:43:59",
+   "merge": false,
+   "subject": "poll_server: the inboxes as one type (clippy type_complexity)",
+   "added": 9,
+   "removed": 5
+  },
+  {
    "sha": "99480793",
    "time": "20:03:14",
    "merge": false,
@@ -235,11 +283,35 @@
    "removed": 1
   },
   {
+   "sha": "ad918156",
+   "time": "20:15:04",
+   "merge": false,
+   "subject": "The first deploy server runs the Tenerife game server behind a router: HTTPS on outside port 44433, certificates by the DNS challenge (spec 11.6, v7.37)",
+   "added": 730,
+   "removed": 68
+  },
+  {
    "sha": "708e56aa",
    "time": "20:22:07",
    "merge": false,
    "subject": "Server: the accept path's health in the log (every new handshake, endpoint counters every minute, a self-check every 5 min) and a regression test that new riders keep being accepted",
    "added": 442,
+   "removed": 1
+  },
+  {
+   "sha": "7513a968",
+   "time": "20:23:14",
+   "merge": false,
+   "subject": "A restart asked for before the first snapshot is noticed too (the own count starts at 0 with the Welcome)",
+   "added": 21,
+   "removed": 0
+  },
+  {
+   "sha": "9a0ca125",
+   "time": "20:23:30",
+   "merge": false,
+   "subject": "Spec 6.1: the restart regression test listed",
+   "added": 1,
    "removed": 1
   },
   {
@@ -251,12 +323,52 @@
    "removed": 22
   },
   {
+   "sha": "43e8c7ea",
+   "time": "21:02:32",
+   "merge": false,
+   "subject": "deploy kit: a netcup key with an API password is a legacy CCP key – sent as NC_Apikey and NC_Apikey_Legacy (acme.sh 3.1.6 reads both); ocw-acme accepts either. First Let's Encrypt certificate for ocw.newk.it, ocw-art.newk.it, ocw-files.newk.it issued by DNS-01",
+   "added": 17,
+   "removed": 2
+  },
+  {
+   "sha": "d4770377",
+   "time": "21:26:46",
+   "merge": false,
+   "subject": "Server memory: jemalloc with background thread and no THP, world switch to the same package keeps its network, memory log line (spec 11.5 Memory, v7.36)",
+   "added": 423,
+   "removed": 15
+  },
+  {
+   "sha": "4e8e80b4",
+   "time": "21:31:49",
+   "merge": false,
+   "subject": "Spec 7.36: the 52-minute show-mode ride ended at 98 MB",
+   "added": 1,
+   "removed": 1
+  },
+  {
    "sha": "4bc78a59",
    "time": "22:09:30",
    "merge": false,
    "subject": "Spec: Phase 18 Q12 on hold – no adsb.lol key for now, live aircraft stay keyless",
    "added": 4,
    "removed": 7
+  },
+  {
+   "sha": "f9a18d16",
+   "time": "22:13:12",
+   "merge": false,
+   "subject": "The deploy server is the public server: PUBLIC_JOIN_INFO = https://ocw.newk.it:44433/join.json, Fly retired (spec 11.6 Q1 (b), v7.38)",
+   "added": 335,
+   "removed": 106
+  },
+  {
+   "sha": "71d0cf14",
+   "time": "22:13:27",
+   "merge": false,
+   "subject": "The deploy server's voice is a LiveKit of its own with fixed keys; downloads mirrored, art later, reboots at 04:30 (spec 11.6 Q2 (b), Q3 (a), Q4 (c)/(d), Q5 (a), Q6 (b); v7.39)",
+   "added": 161,
+   "removed": 32
   },
   {
    "sha": "04306887",
@@ -267,12 +379,28 @@
    "removed": 0
   },
   {
+   "sha": "2f9391ec",
+   "time": "22:20:40",
+   "merge": false,
+   "subject": "Fly stopped on 2026-11-29 (not deleted): docs, spec 11.5/11.6, headers say so (spec 11.6 Q1, v7.38)",
+   "added": 31,
+   "removed": 27
+  },
+  {
    "sha": "a86e0588",
    "time": "22:21:35",
    "merge": false,
    "subject": "Spec: planned on-the-fly world downloads from the files site (4.7.1, v7.39)",
    "added": 151,
    "removed": 3
+  },
+  {
+   "sha": "a6429e7c",
+   "time": "22:22:20",
+   "merge": false,
+   "subject": "A photo key: P (gamepad RB) takes a photo as `screenshot` does; unicorn pin moves to B (spec 3.2.5, v7.38)",
+   "added": 230,
+   "removed": 34
   },
   {
    "sha": "d768e1ef",
@@ -291,11 +419,27 @@
    "removed": 0
   },
   {
+   "sha": "4aa99ab5",
+   "time": "22:25:12",
+   "merge": false,
+   "subject": "Voice Echo rider per rider: only with the echo test on, beside its rider, seen and heard by it alone, distinct look, 2 s delay",
+   "added": 1453,
+   "removed": 371
+  },
+  {
    "sha": "3ab98ffe",
    "time": "22:27:04",
    "merge": false,
    "subject": "README: a contents index of all chapters and sections; the VR chapter links the headset build https://newkit.github.io/OCW/xr/ at its top",
    "added": 56,
+   "removed": 0
+  },
+  {
+   "sha": "7cde903c",
+   "time": "22:28:02",
+   "merge": true,
+   "subject": "Merge main into the public-server switch: spec row renumbered 7.41, Appendix C regenerated, README contents index entry, rustfmt of host_of",
+   "added": 0,
    "removed": 0
   },
   {
@@ -305,11 +449,35 @@
    "subject": "Merge worktree-agent-a8b22edd15250bb05: automatic rejoin after a lost connection (spec 6.2 Rejoin, v7.42)",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "769f6f20",
+   "time": "23:07:58",
+   "merge": false,
+   "subject": "The HUD's key line names the photo key: \"P: photo\" on the desktop and in the browser (spec 3.2.5, v7.38)",
+   "added": 10,
+   "removed": 7
+  },
+  {
+   "sha": "bfe46c00",
+   "time": "23:30:23",
+   "merge": true,
+   "subject": "Merge origin/main (face shapes, blinking, v7.36) into the hairline branch; hairline now v7.37, after Grey hair with age on the hair page",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "3825abd4",
+   "time": "23:57:01",
+   "merge": false,
+   "subject": "Hair page subtitle on one line, so the panel fits Grey hair with age and Hairline",
+   "added": 1,
+   "removed": 3
   }
  ],
- "merges": 13,
- "lines_added": 13751,
- "lines_removed": 789,
+ "merges": 16,
+ "lines_added": 22622,
+ "lines_removed": 1652,
  "spec_versions": [
   "7.28",
   "7.29",
@@ -319,15 +487,27 @@
   "7.32",
   "7.33",
   "3.2",
+  "3.4",
+  "7.34",
   "11.6",
   "7.35",
   "3.4",
   "3.2",
+  "6.1",
   "11.6",
   "6.2",
+  "11.6",
+  "6.1",
+  "11.5",
+  "7.36",
+  "11.6",
+  "11.6",
   "3.4",
+  "11.5",
+  "3.2",
   "4.7",
-  "6.2"
+  "6.2",
+  "3.2"
  ],
  "tests": null,
  "media": [
@@ -6612,6 +6792,196 @@
    "kind": "image"
   },
   {
+   "file": "224427-web-web-calendar-select.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-calendar.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-console.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-damage-crash.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-damage-fresh.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-devices-collapsed.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-devices-expanded.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-downloads-OCW-2026-11-29-22-46-04.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-downloads-ocw-2026-11-29-22-46-34.webm",
+   "time": "22:44:27",
+   "kind": "video"
+  },
+  {
+   "file": "224427-web-web-gamepad.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-gps.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-history-delete.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-history-ride-file.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-history-ride-map.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-hud.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-input-mapping-capture.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-input-mapping-junctions.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-input-mapping-swapped.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-input-mapping.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-join.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-menu.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-photo-preview.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-ride.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-riders.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-settings.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-strava-recording-downloaded.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-strava-recording-saved-to-folder.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-strava-recording.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-strava-row.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-strava-steps.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-touch-hints.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-touch-hold.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-unicorn-flight.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-unicorn-inspect.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-unicorn-menu.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-weather.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web-workout-map.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224427-web-web.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
    "file": "225355-f3f0ede4-dirty-shot-wayland-menu-audio-voice.jpg",
    "time": "22:53:55",
    "kind": "image"
@@ -6862,6 +7232,16 @@
    "kind": "image"
   },
   {
+   "file": "232146-e53c2aa8-shot-ocw.jpg",
+   "time": "23:21:46",
+   "kind": "image"
+  },
+  {
+   "file": "232155-e53c2aa8-shot-wayland-ocw-wayland.jpg",
+   "time": "23:21:55",
+   "kind": "image"
+  },
+  {
    "file": "232639-merge-rejoin-web-web-calendar-select.jpg",
    "time": "23:26:39",
    "kind": "image"
@@ -7057,6 +7437,186 @@
    "kind": "image"
   },
   {
+   "file": "233446-web-web-calendar-select.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-calendar.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-console.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-damage-crash.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-damage-fresh.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-devices-collapsed.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-devices-expanded.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-gamepad.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-gps.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-history-delete.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-history-ride-file.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-history-ride-map.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-hud.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-input-mapping-capture.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-input-mapping-junctions.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-input-mapping-swapped.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-input-mapping.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-join.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-menu.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-photo-preview.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-ride.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-riders.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-settings.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-strava-recording-downloaded.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-strava-recording-saved-to-folder.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-strava-recording.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-strava-row.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-strava-steps.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-touch-hints.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-touch-hold.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-unicorn-flight.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-unicorn-inspect.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-unicorn-menu.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-weather.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web-workout-map.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
+   "file": "233446-web-web.jpg",
+   "time": "23:34:46",
+   "kind": "image"
+  },
+  {
    "file": "234031-merge-rejoin-web-rejoin-web-rejoin-1280x720-reconnecting.jpg",
    "time": "23:40:31",
    "kind": "image"
@@ -7077,8 +7637,68 @@
    "kind": "image"
   },
   {
+   "file": "234319-aeae77a2-shot-ocw.jpg",
+   "time": "23:43:19",
+   "kind": "image"
+  },
+  {
+   "file": "234329-aeae77a2-shot-wayland-ocw-wayland.jpg",
+   "time": "23:43:29",
+   "kind": "image"
+  },
+  {
+   "file": "234634-web-web-ble-hr-hr-discover-phone.jpg",
+   "time": "23:46:34",
+   "kind": "image"
+  },
+  {
+   "file": "234634-web-web-ble-hr-hr-discover.jpg",
+   "time": "23:46:34",
+   "kind": "image"
+  },
+  {
+   "file": "234634-web-web-ble-hr-hr-nobt-phone.jpg",
+   "time": "23:46:34",
+   "kind": "image"
+  },
+  {
+   "file": "234634-web-web-ble-hr-hr-nobt.jpg",
+   "time": "23:46:34",
+   "kind": "image"
+  },
+  {
+   "file": "234634-web-web-ble-hr-hr-paired-phone.jpg",
+   "time": "23:46:34",
+   "kind": "image"
+  },
+  {
+   "file": "234634-web-web-ble-hr-hr-paired.jpg",
+   "time": "23:46:34",
+   "kind": "image"
+  },
+  {
+   "file": "234634-web-web-ble-hr-hr-settings.jpg",
+   "time": "23:46:34",
+   "kind": "image"
+  },
+  {
+   "file": "234634-web-web-ble-hr-hr-unpaired.jpg",
+   "time": "23:46:34",
+   "kind": "image"
+  },
+  {
+   "file": "234920-7327f7cf-shot-ocw.jpg",
+   "time": "23:49:20",
+   "kind": "image"
+  },
+  {
    "file": "234921-bfe46c00-shot-wayland-hairline-v30-full-front.jpg",
    "time": "23:49:21",
+   "kind": "image"
+  },
+  {
+   "file": "234930-7327f7cf-shot-wayland-ocw-wayland.jpg",
+   "time": "23:49:30",
    "kind": "image"
   },
   {
@@ -7265,17 +7885,387 @@
    "file": "235732-3825abd4-shot-wayland-hairline-editor-page.jpg",
    "time": "23:57:32",
    "kind": "image"
+  },
+  {
+   "file": "235733-web-web-calendar-select.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-calendar.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-console.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-damage-crash.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-damage-fresh.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-devices-collapsed.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-devices-expanded.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-gamepad.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-gps.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-history-delete.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-history-ride-file.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-history-ride-map.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-hud.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-input-mapping-capture.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-input-mapping-junctions.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-input-mapping-swapped.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-input-mapping.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-join.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-menu.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-photo-preview.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-ride.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-riders.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-settings.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-strava-recording-downloaded.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-strava-recording-saved-to-folder.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-strava-recording.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-strava-row.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-strava-steps.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-touch-hints.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-touch-hold.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-unicorn-flight.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-unicorn-inspect.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-unicorn-menu.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-weather.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web-workout-map.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235733-web-web.jpg",
+   "time": "23:57:33",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-calendar-select.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-calendar.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-console.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-damage-crash.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-damage-fresh.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-devices-collapsed.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-devices-expanded.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-downloads-OCW-2026-11-30-00-00-34.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-downloads-ocw-2026-11-30-00-01-02.webm",
+   "time": "23:59:01",
+   "kind": "video"
+  },
+  {
+   "file": "235901-web-web-gamepad.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-gps.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-history-delete.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-history-ride-file.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-history-ride-map.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-hud.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-input-mapping-capture.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-input-mapping-junctions.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-input-mapping-swapped.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-input-mapping.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-join.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-menu.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-photo-preview.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-ride.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-riders.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-settings.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-strava-recording-downloaded.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-strava-recording-saved-to-folder.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-strava-recording.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-strava-row.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-strava-steps.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-touch-hints.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-touch-hold.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-unicorn-flight.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-unicorn-inspect.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-unicorn-menu.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-weather.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web-workout-map.jpg",
+   "time": "23:59:01",
+   "kind": "image"
+  },
+  {
+   "file": "235901-web-web.jpg",
+   "time": "23:59:01",
+   "kind": "image"
   }
  ],
- "images": 1375,
- "videos": 10,
+ "images": 1535,
+ "videos": 12,
  "sounds": 2,
  "builds": {
-  "runs": 278,
-  "seconds": 456867.6,
-  "cargo_s": 66753.5,
-  "compiled": 45829,
-  "wait_s": 260452.0,
+  "runs": 287,
+  "seconds": 512181.9,
+  "cargo_s": 81386.5,
+  "compiled": 50418,
+  "wait_s": 293728.0,
   "failed": [
    {
     "start": "2026-11-29T13:59:49+01:00",
@@ -7531,16 +8521,101 @@
     "cargo_builds": 2,
     "compiled": 535,
     "wait_s": 5822
+   },
+   {
+    "start": "2026-11-29T22:32:20+01:00",
+    "seconds": 6731.7,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a8d6b3b5c99ee0645",
+    "branch": "worktree-agent-a8d6b3b5c99ee0645",
+    "commit": "a6429e7c",
+    "command": "make test-web",
+    "exit": 2,
+    "log": "223220-marge-3600585.log",
+    "sync_s": 1.8,
+    "cargo_s": 611.0,
+    "cargo_builds": 2,
+    "compiled": 535,
+    "wait_s": 5514
+   },
+   {
+    "start": "2026-11-29T22:44:02+01:00",
+    "seconds": 6341.6,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-abac871c119309631",
+    "branch": "worktree-agent-abac871c119309631",
+    "commit": "7cde903c",
+    "command": "cargo test -p ocw-client -p ocw-web -p ocw-server --lib 2>&1 | Select-String -Pattern \"^test result|FAILED|panicked\"; \"WIN-DONE\"",
+    "exit": 101,
+    "log": "224402-Win11Builder-3664885.log",
+    "sync_s": 44.4,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 3503
+   },
+   {
+    "start": "2026-11-29T23:47:56+01:00",
+    "seconds": 4662.2,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "merge-hr",
+    "branch": "merge/hr",
+    "commit": "7327f7cf",
+    "command": "make check",
+    "exit": 2,
+    "log": "234756-macos-3911917.log",
+    "sync_s": 8.6,
+    "cargo_s": 1607.0,
+    "cargo_builds": 2,
+    "compiled": 1280,
+    "wait_s": 2597
+   },
+   {
+    "start": "2026-11-29T23:47:56+01:00",
+    "seconds": 7028.6,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "merge-hr",
+    "branch": "merge/hr",
+    "commit": "7327f7cf",
+    "command": "cargo clippy --workspace --all-targets -- -D warnings; if ($LASTEXITCODE -ne 0) { exit 1 }; cargo test --workspace; if ($LASTEXITCODE -ne 0) { exit 1 }",
+    "exit": 1,
+    "log": "234756-Win11Builder-3911944.log",
+    "sync_s": 48.7,
+    "cargo_s": 4373.0,
+    "cargo_builds": 2,
+    "compiled": 1258,
+    "wait_s": 2516
+   },
+   {
+    "start": "2026-11-29T22:43:44+01:00",
+    "seconds": 10982.0,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "merge-mem",
+    "branch": "merge/mem",
+    "commit": "298fe7da",
+    "command": "cargo clippy --workspace --all-targets -- -D warnings; if ($LASTEXITCODE -ne 0) { exit 1 }; cargo test --workspace; if ($LASTEXITCODE -ne 0) { exit 1 }",
+    "exit": 1,
+    "log": "224344-Win11Builder-3663715.log",
+    "sync_s": 21.6,
+    "cargo_s": 7345.0,
+    "cargo_builds": 2,
+    "compiled": 1258,
+    "wait_s": 3538
    }
   ],
   "machines": {
    "marge": {
-    "runs": 120,
-    "seconds": 217701.79999999996,
-    "failed": 6,
-    "cargo_s": 7340.1,
-    "compiled": 6040,
-    "wait_s": 159650.0
+    "runs": 122,
+    "seconds": 231853.49999999997,
+    "failed": 7,
+    "cargo_s": 7951.1,
+    "compiled": 6575,
+    "wait_s": 171073.0
    },
    "leela": {
     "runs": 108,
@@ -7551,20 +8626,20 @@
     "wait_s": 89885.0
    },
    "macos": {
-    "runs": 43,
-    "seconds": 34597.30000000001,
-    "failed": 0,
-    "cargo_s": 5555.6,
-    "compiled": 3122,
-    "wait_s": 10689.0
+    "runs": 47,
+    "seconds": 51407.700000000004,
+    "failed": 1,
+    "cargo_s": 7859.6,
+    "compiled": 4660,
+    "wait_s": 22985.0
    },
    "Win11Builder": {
-    "runs": 7,
-    "seconds": 10070.8,
-    "failed": 4,
-    "cargo_s": 1791.0,
-    "compiled": 1,
-    "wait_s": 228.0
+    "runs": 10,
+    "seconds": 34423.0,
+    "failed": 7,
+    "cargo_s": 13509.0,
+    "compiled": 2517,
+    "wait_s": 9785.0
    }
   },
   "online": {
@@ -8488,13 +9563,6 @@
     "text": "janitor delete OCW/target (1.5 GB)"
    },
    {
-    "time": "21:56:48",
-    "kind": "runs-failed",
-    "source": "remote.sh",
-    "machine": "Win11Builder, leela, marge",
-    "text": "15 failed remote.sh runs (Win11Builder 4, leela 5, marge 6)"
-   },
-   {
     "time": "21:59:46",
     "kind": "janitor-delete",
     "source": "janitor",
@@ -8563,6 +9631,13 @@
     "source": "janitor",
     "machine": "leela",
     "text": "janitor delete OCW-merge-power/target (42.9 GB)"
+   },
+   {
+    "time": "22:43:44",
+    "kind": "runs-failed",
+    "source": "remote.sh",
+    "machine": "Win11Builder, leela, macos, marge",
+    "text": "20 failed remote.sh runs (Win11Builder 7, leela 5, macos 1, marge 7)"
    },
    {
     "time": "23:18:16",

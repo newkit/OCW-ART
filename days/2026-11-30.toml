@@ -1,0 +1,143 @@
+# OCW Build Diary – day 20 (docs/ART-PROJECT.md §4 describes every field).
+# Shots are files in build-history/2026-11-30/ (or ../DAY/ for another day).
+# Spec rows 7.43–7.74; release 0.2.8, deployed to ocw.newk.it; Fly.io and
+# Vercel deleted; the art project's files and site moved to the deploy server.
+# Withheld (build-history/withheld.txt): the home page's imprint, privacy and
+# Datenschutz screenshots (the company's postal address – to be safe) and the
+# status page (the deploy server's public address in its join link). Checked
+# and kept: the account and sign-in pages show only the made-up Ada Rider
+# (ada.rider@example.org) and Google's own sign-in box with the domain; the web
+# suites' join pages show 192.0.2.10; the home page shows only the game. The
+# prompts' company address is masked (mask_names); the journal holds no real
+# e-mail address, no server address, no netcup, relay, IMAP or Google secrets
+# (mask check ok). Not on main by midnight (on their branches): the junction
+# choice fix (23:44), the climbing next to the distance and every rider's
+# bike lights – shown as such.
+
+title = "Moving in, opening the door"
+tagline = "In which Fly.io is deleted for good, release 0.2.8 lands on ocw.newk.it, the diary gets a site of its own, the server learns to send mail, and the game opens its front door: a home page, an imprint and accounts."
+hero = "152332-2026-11-30-closure-gap-closure-gap-tf82-west-through-gap.jpg"
+bpm = 140
+key = "C"
+style = "chiptune"                 # day 16 synthwave, 17 funk, 18 lofi, 19 house: chiptune – 8-bit level-up music for a day of new doors (not heard since day 5)
+mode = "major"
+outro = "A deleted cloud, a release, a home page, accounts and mail. 1.48 billion tokens."
+teaser = "NEXT TIME: release 0.2.9 – signing in from the app?"
+# The test suites' screenshot sets would flicker through the time-lapse:
+timelapse_skip = ["*marge-web-web-*", "*merge-*-web-web-*", "*web-web-strava-*", "*web-web-input-mapping-*",
+                  "*web-web-unicorn-*", "*web-touch-*-tablet*", "*-phone-landscape-*", "*email-pages-*-phone*",
+                  "*h5-confirm-click-*-phone*", "*rider-lights-*-8s*", "*rider-lights-*-13s*"]
+
+[[chapter]]
+time = "04:19"
+title = "Goodbye, Fly"
+caption = "The stopped Fly.io app is deleted and Vercel removed: no more cloud bills, the public server lives at ocw.newk.it."
+prompt = "yes, delete stopped fly app and remove the server instance. remove everything regarding fly so that we have no cost."
+shots = [
+  { file = "002741-remote-server-remote-web-riding.jpg", seconds = 4.0, note = "Tenerife on our own server" },
+  { card = true, seconds = 3.8, text = "04:26: the Fly app deleted, deploy/fly/, vercel.json and the README's Fly section gone. Nothing left to pay." },
+]
+
+[[chapter]]
+time = "04:50"
+title = "Release 0.2.8"
+caption = "Version 0.2.8 is released and deployed to ocw.newk.it – two browsers join the public ride on Tenerife."
+prompt = "bump version and build a new release. drploy this release also to ocw.newk.it"
+shots = [
+  { file = "045837-2026-11-30-release-028-remote-web-ada-remote-web-joined.jpg", seconds = 4.0, focus = [0.5, 0.55, 1.4], note = "Ada and Bea, riding 0.2.8" },
+  { file = "051031-2026-11-30-release-028-web-webgpu-web-world.jpg", seconds = 3.8 },
+]
+
+[[chapter]]
+time = "08:08"
+title = "Left hands, buzzing thumbs"
+caption = "Touch for the left-handed (buttons move to the right), a 10 ms buzz on every tap step, and menu rows a finger high."
+shots = [
+  { file = "081427-web-touch-web-touch-webkit-phone-left-handed.png", seconds = 4.0, note = "☰ and the eye: top right" },
+  { file = "102218-1943aae0-dirty-shot-wayland-menu-touch-haptics.jpg", seconds = 4.2, focus = [0.62, 0.45, 1.4], note = "Haptics: on" },
+  { file = "191340-touch-menu-2026-11-30-web-touch-webkit-phone-landscape-menu-settings.png", seconds = 4.0, note = "48 px rows, paged" },
+]
+
+[[chapter]]
+time = "11:03"
+title = "You've got mail"
+caption = "The deploy server sends its own mail: Postfix with DKIM, SPF and DMARC set through the DNS provider's API."
+prompt = "Lets sent email from ocw.newk.it. You can do the required domain settings for dmarc, spf and dkim yourself"
+shots = [
+  { card = true, seconds = 3.8, text = "11:03: send-only Postfix, signed with DKIM. Real sending needs a dedicated address with reverse DNS…" },
+  { card = true, seconds = 3.8, text = "14:40: …so until then it goes through an authenticated relay. 21:19: replies and bounces come back over IMAP, read-only." },
+]
+
+[[chapter]]
+time = "11:40"
+title = "The diary moves out"
+caption = "Every day zip, video and picture moves from GitHub to the deploy server – and the diary gets its own site."
+prompt = "move all artwork and files to ocw-files. make sure nothing gets lost."
+shots = [
+  { file = "123048-art-site-2026-11-30-01-home-desktop.png", seconds = 4.2, note = "ocw-art.newk.it" },
+  { file = "123142-art-site-2026-11-30-03-day-desktop.png", seconds = 4.0, focus = [0.3, 0.2, 1.4], note = "a page per day" },
+]
+
+[[chapter]]
+time = "14:04"
+title = "Road closed – mind the gap"
+caption = "Live road closures get a red-ringed sign and a striped barrier – which then moves onto the road, with a gap to ride around."
+prompt = "the road closed barrier should be placed on the road, but such that you can ride around if you want."
+shots = [
+  { split = ["133803-scenes-closure-signs-closure-sign-tf82-after.jpg", "152332-2026-11-30-closure-gap-closure-gap-tf82-west-through-gap.jpg"], seconds = 4.9, note = "on the verge | on the road" },
+  { file = "152328-2026-11-30-closure-gap-closure-gap-tf82-ride.mp4", seconds = 5.0, start = 1.0, note = "1.6 m to squeeze through" },
+]
+
+[[chapter]]
+time = "15:19"
+title = "A front door"
+caption = "ocw.newk.it gets a home page: the worlds, what you can do, who is riding right now – plus an imprint and a privacy page."
+shots = [
+  { file = "152304-home-2026-11-30-01-home-desktop.png", seconds = 4.4, focus = [0.5, 0.08, 1.5], note = "Ride now in your browser" },
+  { file = "152330-home-2026-11-30-02-home-phone.png", seconds = 3.8 },
+  { card = true, seconds = 3.6, text = "20:26: the imprint's contact address only as a picture, no telephone line – no scraper food." },
+]
+
+[[chapter]]
+time = "15:41"
+title = "Sign in, Ada"
+caption = "Accounts go live at /id: sign in with Google or with e-mail and password – and riding without one still works."
+prompt = "use the gmail address from before. You can also setup IMAP on ocw to receive the mails"
+shots = [
+  { file = "205740-web-web-account-signed-in.jpg", seconds = 4.0, focus = [0.45, 0.25, 1.5], note = "a made-up rider, of course" },
+  { file = "205751-email-pages-signup-desktop.png", seconds = 3.8 },
+  { file = "205759-email-pages-sent-desktop.png", seconds = 3.6, note = "check your mail" },
+  { card = true, seconds = 3.8, text = "21:43: the mailed link's button answered \"The page expired\". The cause: Origin: null under no-referrer." },
+  { file = "212956-h3-account-live-google.jpg", seconds = 3.8, note = "the live sign-in" },
+  { file = "233549-h3-account-live-form.jpg", seconds = 3.8, note = "a wrong password: 401, not expired" },
+]
+
+[[chapter]]
+time = "21:19"
+title = "Five plans before bed"
+caption = "Plans, all accepted at 22:38: smoothness tests, smooth network riders, test gaps, a right-stick camera, an account portrait."
+prompt = "plan for a solution to avoid rider jumping in network multiplayer if packets are lost/delayed/reordered"
+shots = [
+  { card = true, seconds = 4.0, text = "Smoothness and frame-rate tests (S1–S11). Riders that glide over lost, late and shuffled packets (N1–N13)." },
+  { card = true, seconds = 4.0, text = "Test coverage measured: 86.7 % of lines; 75 use cases mapped. A camera on the right stick. Workshop and portrait in the account." },
+]
+
+[[chapter]]
+time = "22:29"
+title = "On the workbench"
+caption = "Not merged by midnight: the climbing next to the distance, and every rider's bike lights on every screen."
+prompt = "bug: i noticed that a network rider does not show his light in my screen and vice-versa"
+shots = [
+  { file = "215522-climbing-2026-11-30-desktop-malbun-after.jpg", seconds = 4.0, focus = [0.12, 0.06, 2.6], note = "3.41 km ↑ 37 m" },
+  { split = ["223056-rider-lights-before-chase.jpg", "223327-rider-lights-after-chase.jpg"], seconds = 4.9, note = "lights: before | after" },
+]
+
+[[chapter]]
+time = "23:44"
+title = "Left means left"
+caption = "Bug fixed: the exit you choose at a junction is taken again – the server keeps one choice per junction."
+prompt = "bug: i noticed the junction choises did not have an effect. fix that and create a unit test for that usecase."
+shots = [
+  { file = "223438-8e214ba2-video-wayland-freeride-junction-left-right.mp4", seconds = 6.0, start = 4.0, speed = 2, note = "left, then right" },
+  { card = true, seconds = 3.4, text = "A regression test rides the desktop's own steering through both exits. On its way to main." },
+]
