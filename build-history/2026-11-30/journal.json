@@ -499,6 +499,30 @@
    "removed": 0
   },
   {
+   "sha": "8a337bff",
+   "time": "20:33:21",
+   "merge": false,
+   "subject": "WIP H3",
+   "added": 1181,
+   "removed": 123
+  },
+  {
+   "sha": "b1389ae5",
+   "time": "20:41:09",
+   "merge": true,
+   "subject": "Merge origin/main",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "4bcf0f82",
+   "time": "20:48:28",
+   "merge": false,
+   "subject": "WIP H3 test fix",
+   "added": 1,
+   "removed": 1
+  },
+  {
    "sha": "d27b4110",
    "time": "20:53:31",
    "merge": false,
@@ -539,6 +563,22 @@
    "removed": 1
   },
   {
+   "sha": "fc0b0978",
+   "time": "21:07:26",
+   "merge": false,
+   "subject": "WIP H3 lenient providers",
+   "added": 26,
+   "removed": 2
+  },
+  {
+   "sha": "df4847a5",
+   "time": "21:08:35",
+   "merge": true,
+   "subject": "Merge the H5 branch (e-mail accounts) into H3",
+   "added": 0,
+   "removed": 0
+  },
+  {
    "sha": "b0d3206c",
    "time": "21:19:33",
    "merge": false,
@@ -561,6 +601,14 @@
    "subject": "Merge: planned automated smoothness and frame-rate tests – new 11.4.2 (planning) with Q1–Q8, 11.4 Performance row fix (spec 11.4, 11.4.2, v7.67)",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "3da71cc3",
+   "time": "21:31:00",
+   "merge": false,
+   "subject": "Spec 9.2 H3: the apps sign in at the public accounts server by default – live on ocw (bundle 0.2.8-df4847a5 with H5: ocw-accounts with the clients and CORS for the live page, ocw-server checking the tokens with keys read on 127.0.0.1:8480), scripts/test-account-live.py (v7.68)",
+   "added": 3,
+   "removed": 3
   },
   {
    "sha": "8af8c991",
@@ -611,12 +659,44 @@
    "removed": 0
   },
   {
+   "sha": "1e7cb235",
+   "time": "22:03:46",
+   "merge": false,
+   "subject": "Fixed: the exit chosen at a junction is taken again – the server keeps one choice per junction, the client no longer wipes the current junction's choice with a \"no choice\" for the next one (spec 2.2.1, 6.5, v7.70)",
+   "added": 595,
+   "removed": 25
+  },
+  {
+   "sha": "c58e1941",
+   "time": "22:03:58",
+   "merge": true,
+   "subject": "Merge origin/main into the junction choice fix (the version row renumbered 7.70)",
+   "added": 0,
+   "removed": 0
+  },
+  {
    "sha": "695320d4",
    "time": "22:04:03",
    "merge": false,
    "subject": "cargo fmt (spec 9.2 H5 fix)",
    "added": 12,
    "removed": 20
+  },
+  {
+   "sha": "e72d2882",
+   "time": "22:04:08",
+   "merge": false,
+   "subject": "Spec 6.2.1 P1: the junction choices are kept per junction since v7.70",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "66d4ac6d",
+   "time": "22:05:20",
+   "merge": false,
+   "subject": "Junction choice fix: god mode clears the pending choices too; rustfmt",
+   "added": 50,
+   "removed": 18
   },
   {
    "sha": "c7d3c60e",
@@ -635,6 +715,14 @@
    "removed": 0
   },
   {
+   "sha": "82d9d3bc",
+   "time": "22:15:30",
+   "merge": false,
+   "subject": "Junction choice regression test through the desktop's own glue: the exit key via the steer system, send_steer to the stepped local server, the rider takes the exit on both sides",
+   "added": 130,
+   "removed": 0
+  },
+  {
    "sha": "cac224d2",
    "time": "22:17:30",
    "merge": false,
@@ -649,6 +737,62 @@
    "subject": "Merge: planned workshop, dressing room and a character portrait in the account – new 9.2.1 (planning) with Q1–Q6 (spec 9.2.1, v7.71)",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "ffda0af2",
+   "time": "22:27:58",
+   "merge": false,
+   "subject": "Junction choice tests: ride just past the junction (the crossroads' arms end in U-turns)",
+   "added": 18,
+   "removed": 2
+  },
+  {
+   "sha": "86d61f85",
+   "time": "22:29:16",
+   "merge": false,
+   "subject": "The ride's climbing next to the distance ridden: \"12.34 km ↑ 1234 m\" in the bike computer's place line (ft in imperial), also in Unicorn flight; one hysteresis count (ocw_fit::Ascent) for the HUD and the FIT file's total ascent (spec 3.2, v7.68)",
+   "added": 469,
+   "removed": 19
+  },
+  {
+   "sha": "cdb4e3fc",
+   "time": "22:29:59",
+   "merge": true,
+   "subject": "Merge origin/main into the climbing branch: the climbing next to the distance renumbered to v7.72 (spec 3.2), Appendix C regenerated",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "8e214ba2",
+   "time": "22:31:24",
+   "merge": false,
+   "subject": "Scene freeride-junction-left-right: 50 s, a second chosen exit, probes for the next junctions",
+   "added": 4,
+   "removed": 4
+  },
+  {
+   "sha": "59b5365e",
+   "time": "22:34:43",
+   "merge": false,
+   "subject": "Junction choice tests: clippy (no to_ method name, a type for the cases)",
+   "added": 11,
+   "removed": 4
+  },
+  {
+   "sha": "3338be47",
+   "time": "22:38:23",
+   "merge": true,
+   "subject": "Merge fix/h5-confirm-click (forms with Origin: null) and main into H3",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "43d82a5b",
+   "time": "22:38:39",
+   "merge": false,
+   "subject": "Junction choice fix: a choice the prediction used up at the lock is never taken back (a short dead end's U-turn brings the same junction back as the next one)",
+   "added": 7,
+   "removed": 1
   },
   {
    "sha": "cd39d61c",
@@ -675,17 +819,153 @@
    "removed": 0
   },
   {
+   "sha": "b283b329",
+   "time": "23:13:22",
+   "merge": false,
+   "subject": "Input → effect table through both apps' glue (spec 11.4.3 T2, work in progress)",
+   "added": 1569,
+   "removed": 0
+  },
+  {
+   "sha": "5228b4e9",
+   "time": "23:14:09",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-a4e49f8e614cce755",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "7ff844a9",
+   "time": "23:14:38",
+   "merge": false,
+   "subject": "Menu and console walk (spec 11.4.3 T6, work in progress) and the matrix's input rows (T2)",
+   "added": 1413,
+   "removed": 5
+  },
+  {
+   "sha": "fbf7f924",
+   "time": "23:29:39",
+   "merge": false,
+   "subject": "Spec 2.2.1 / 7.70: where the junction choice bug showed (every time in the browser, by timing on the desktop and over a network)",
+   "added": 2,
+   "removed": 2
+  },
+  {
+   "sha": "8ebf3f47",
+   "time": "23:29:54",
+   "merge": false,
+   "subject": "Spec: the junction choice fix renumbered 7.75 (main is at 7.74)",
+   "added": 5,
+   "removed": 5
+  },
+  {
+   "sha": "ff88fc55",
+   "time": "23:30:01",
+   "merge": true,
+   "subject": "Merge origin/main into the junction choice fix (the version row renumbered 7.75)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "f2ec9227",
+   "time": "23:30:14",
+   "merge": false,
+   "subject": "Use-case matrix: the junction exit row covered (v7.75)",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "f1f81377",
+   "time": "23:33:40",
+   "merge": false,
+   "subject": "scripts/test-account-live.py --form: a real browser's e-mail sign-in post with a wrong password must answer 401, never \"The page expired\" (spec 9.2 H3/H5 live check)",
+   "added": 70,
+   "removed": 1
+  },
+  {
    "sha": "da6aaedc",
    "time": "23:37:05",
    "merge": false,
    "subject": "test_home: test_sync_fill_resync no longer flaky – age the first sync's files before the second",
    "added": 6,
    "removed": 0
+  },
+  {
+   "sha": "be49522f",
+   "time": "23:38:06",
+   "merge": true,
+   "subject": "The apps sign in at the public accounts server on ocw.newk.it by default; the public game server checks the tokens (spec 9.2 H3, v7.76)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "bcf880a5",
+   "time": "23:39:06",
+   "merge": false,
+   "subject": "Built: the other riders never stop or jump because of the network – 6.2.1 N1 – N5 (spec 6.2.1, v7.76)",
+   "added": 2643,
+   "removed": 104
+  },
+  {
+   "sha": "8dc6e0f9",
+   "time": "23:39:07",
+   "merge": false,
+   "subject": "Every rider's bike lights on every screen, with a light budget (spec 9I-S2, Q3, v7.76)",
+   "added": 978,
+   "removed": 84
+  },
+  {
+   "sha": "11c00db1",
+   "time": "23:39:10",
+   "merge": false,
+   "subject": "Smoothness tests S1 – S4 built: ride measures, ride tests through the simulated network, camera and streaming budget (spec 11.4.2, v7.73)",
+   "added": 3054,
+   "removed": 9
+  },
+  {
+   "sha": "3a53dfa0",
+   "time": "23:39:51",
+   "merge": false,
+   "subject": "Test gaps T3, T4, T7, T8: free-ride scenarios on real roads, fix commits on the dashboard, whole rides, every setting through a restart (spec 11.4.3)",
+   "added": 1726,
+   "removed": 1
+  },
+  {
+   "sha": "1f339589",
+   "time": "23:43:55",
+   "merge": false,
+   "subject": "Accounts: userinfo skips unknown provider names like discovery; the Account page's note names only the providers shown (spec 9.2 H3)",
+   "added": 138,
+   "removed": 10
+  },
+  {
+   "sha": "f182ba06",
+   "time": "23:44:16",
+   "merge": true,
+   "subject": "The exit chosen at a junction is taken again: the server keeps one choice per junction, and a \"no choice\" for the next junction no longer wipes the current one (spec 2.2.1, 6.5, v7.77)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "79fc0fd5",
+   "time": "23:47:25",
+   "merge": false,
+   "subject": "Menu and console walk: final files from the walk (spec 11.4.3 T6), mod order",
+   "added": 62,
+   "removed": 25
+  },
+  {
+   "sha": "5adee197",
+   "time": "23:47:25",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-a4e49f8e614cce755",
+   "added": 0,
+   "removed": 0
   }
  ],
- "merges": 38,
- "lines_added": 52134,
- "lines_removed": 1992,
+ "merges": 48,
+ "lines_added": 66291,
+ "lines_removed": 2442,
  "spec_versions": [
   "11.5",
   "3.2",
@@ -726,20 +1006,36 @@
   "9.2",
   "11.4",
   "11.4",
+  "9.2",
   "6.2",
   "6.2",
   "3.2",
   "3.2",
   "9.2",
   "9.2",
+  "2.2",
   "9.2",
+  "6.2",
   "11.4",
   "11.4",
   "9.2",
   "9.2",
+  "3.2",
+  "3.2",
   "11.4",
   "9.2",
-  "9.2"
+  "9.2",
+  "11.4",
+  "11.4",
+  "2.2",
+  "9.2",
+  "9.2",
+  "6.2",
+  "11.4",
+  "11.4",
+  "9.2",
+  "2.2",
+  "11.4"
  ],
  "tests": null,
  "media": [
@@ -7413,11 +7709,11 @@
  "videos": 28,
  "sounds": 1,
  "builds": {
-  "runs": 386,
-  "seconds": 264327.5,
-  "cargo_s": 74506.8,
-  "compiled": 37203,
-  "wait_s": 46692.0,
+  "runs": 393,
+  "seconds": 293839.6,
+  "cargo_s": 75668.8,
+  "compiled": 37967,
+  "wait_s": 56519.0,
   "failed": [
    {
     "start": "2026-11-30T00:10:03+01:00",
@@ -8013,6 +8309,40 @@
     "cargo_builds": 0,
     "compiled": 0,
     "wait_s": null
+   },
+   {
+    "start": "2026-11-30T23:16:19+01:00",
+    "seconds": 4152.5,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-afac738c1cc6b8d2a",
+    "branch": "worktree-agent-afac738c1cc6b8d2a",
+    "commit": "6e2e7e65-dirty",
+    "command": "cargo test --workspace 2>&1 | Select-String -Pattern \"test result|FAILED|panicked|^error|failures:\" | Select-Object -Last 120",
+    "exit": 101,
+    "log": "231619-Win11Builder-889585.log",
+    "sync_s": 25.4,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 552
+   },
+   {
+    "start": "2026-11-30T22:42:00+01:00",
+    "seconds": 7166.4,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-ad99af926a4978a87",
+    "branch": "worktree-agent-ad99af926a4978a87",
+    "commit": "44f49979",
+    "command": "cargo test --workspace *> $env:TEMP\\ocw-test.log; \"test rc=$LASTEXITCODE\"; Select-String -Path $env:TEMP\\ocw-test.log -Pattern \"FAILED|panicked|^error\" | Select-Object -First 30; (Select-String -Pa...",
+    "exit": 101,
+    "log": "224200-Win11Builder-678467.log",
+    "sync_s": 23.5,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 822
    }
   ],
   "machines": {
@@ -8025,28 +8355,28 @@
     "wait_s": 7250.0
    },
    "marge": {
-    "runs": 162,
-    "seconds": 86548.50000000001,
+    "runs": 165,
+    "seconds": 95629.10000000002,
     "failed": 15,
-    "cargo_s": 13107.600000000004,
-    "compiled": 9735,
-    "wait_s": 15421.0
+    "cargo_s": 14269.600000000004,
+    "compiled": 10499,
+    "wait_s": 20810.0
    },
    "macos": {
-    "runs": 90,
-    "seconds": 63490.89999999998,
+    "runs": 91,
+    "seconds": 65460.39999999998,
     "failed": 8,
     "cargo_s": 13541.500000000002,
     "compiled": 11221,
-    "wait_s": 23673.0
+    "wait_s": 24024.0
    },
    "Win11Builder": {
-    "runs": 20,
-    "seconds": 59727.299999999996,
-    "failed": 5,
+    "runs": 23,
+    "seconds": 78189.3,
+    "failed": 7,
     "cargo_s": 30045.4,
     "compiled": 6880,
-    "wait_s": 348.0
+    "wait_s": 4435.0
    }
   },
   "online": {
@@ -9295,6 +9625,13 @@
     "text": "janitor delete OCW-worktree-agent-aa118e9087c455860/target (19.5 GB)"
    },
    {
+    "time": "22:42:00",
+    "kind": "runs-failed",
+    "source": "remote.sh",
+    "machine": "Win11Builder, leela, macos, marge",
+    "text": "37 failed remote.sh runs (Win11Builder 7, leela 7, macos 8, marge 15)"
+   },
+   {
     "time": "22:58:15",
     "kind": "disk-full",
     "source": "dashboard",
@@ -9377,13 +9714,6 @@
     "source": "janitor",
     "machine": "Win11Builder",
     "text": "janitor delete OCW-merge-h5/target (17.5 GB)"
-   },
-   {
-    "time": "23:39:34",
-    "kind": "runs-failed",
-    "source": "remote.sh",
-    "machine": "Win11Builder, leela, macos, marge",
-    "text": "35 failed remote.sh runs (Win11Builder 5, leela 7, macos 8, marge 15)"
    }
   ],
   "notes": "",
@@ -9962,6 +10292,40 @@
    "subject": "Merge: the deploy server receives mail – ocw_mail_fetch.py fetches <e-mail> over IMAP read-only into a local Maildir, bounces as JSON lines, mail-inbox, mail_imap / imap_* settings, the [mail_imap] secret example (spec 9.2 H4, 11.6, v7.75)",
    "branch": null,
    "check": null
+  },
+  {
+   "version": "7.76",
+   "title": "The apps sign in at the public accounts server on ocw.newk.it by default, and the public…",
+   "commit": "be49522f",
+   "sha": "be49522f630f8bfd553f0dffb9bc7cf42d6af14e",
+   "time": "2026-11-30T23:38:06+01:00",
+   "merge": true,
+   "subject": "The apps sign in at the public accounts server on ocw.newk.it by default; the public game server checks the tokens (spec 9.2 H3, v7.76)",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "7.77",
+   "title": "Fixed: the exit chosen at a junction is taken again",
+   "commit": "f182ba06",
+   "sha": "f182ba061d8cace9639c2c7098f1c9a5521ef912",
+   "time": "2026-11-30T23:44:16+01:00",
+   "merge": true,
+   "subject": "The exit chosen at a junction is taken again: the server keeps one choice per junction, and a \"no choice\" for the next junction no longer wipes the current one (spec 2.2.1, 6.5, v7.77)",
+   "branch": null,
+   "check": {
+    "machine": "marge",
+    "time": "2026-11-30T23:44:24+01:00",
+    "exit": 0,
+    "branch": "merge/h3",
+    "command": "make test-accounts; a=$?; scripts/test-deploy-server.sh; d=$?; make test-web; w=$?; echo \"RESULT accounts=$a deploy=$d w",
+    "log": "234424-marge-1012705.log",
+    "how": "commit",
+    "suites": 8,
+    "passed": 112,
+    "failed": 0,
+    "failed_suites": 0
+   }
   }
  ],
  "deploys": [

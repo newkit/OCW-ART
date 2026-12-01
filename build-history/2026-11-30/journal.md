@@ -1,6 +1,6 @@
 # OCW build diary – day 20, 2026-11-30
 
-85 commits (38 merges), +52134 / −1992 lines, 1304 images, 28 videos, 1 sounds.
+120 commits (48 merges), +66291 / −2442 lines, 1304 images, 28 videos, 1 sounds.
 
 ## Commits
 
@@ -68,41 +68,76 @@
 | 20:12 | `f2a0f713` | Google's OAuth client from config/secrets.toml [google_oauth], pushed by accounts-setup – the client id into accounts.toml (over the entry's google_client_id), the secret only on ssh's stdin into accounts-secrets.env, ocw-accounts restarted only when it changed; placeholders keep Google "not available yet" (spec 9.2 H2, v7.64) |
 | 20:26 | `004b132e` | The imprint's contact e-mail only as an image, no telephone line: home-imprint renders the address with ffmpeg drawtext into imprint-contact.png / -dark.png (2x, the page's colours, <picture> for dark mode), the legal pages show it with an alt text without the address (no text, no mailto), refused without drawtext; phone = "none" leaves the Telefon / Telephone line out (spec 9.2 H1, Q7, v7.65) |
 | 20:30 | `df16ee3f` (merge) | Merge: touch mode for the menu – controls.touch auto/on/off, rows a finger high (48 px) on a touch device, menu paging by measured room, new "Hand and haptics" page, safe-area fix (spec 3.2.2, 3.2.3, v7.66) |
+| 20:33 | `8a337bff` | WIP H3 |
+| 20:41 | `b1389ae5` (merge) | Merge origin/main |
+| 20:48 | `4bcf0f82` | WIP H3 test fix |
 | 20:53 | `d27b4110` | E-mail accounts and the accounts service's mail: sign-up with address, password and rider name (the account exists once the mailed link is opened), sign-in with e-mail on the sign-in and device pages, forgot password, a password added to a Google account; Argon2id, 12+ characters, a bundled leaked-password list, no enumeration, honeypot, signed form time, limits; a PostgreSQL outbox sent to the local Postfix on 127.0.0.1:25 with retries, English and German mails (spec 9.2 H4, H5) |
 | 20:53 | `7359da54` (merge) | Merge origin/main into the H4/H5 branch |
 | 20:55 | `f5db2e80` | Spec 9.2 H4 / H5 built: the accounts service's mail (outbox, 127.0.0.1:25, EN/DE templates, limits, masked addresses) and e-mail accounts (sign-up, confirm, sign-in on the choice and device pages, reset, a password added to Google, Argon2id, leaked-password list, no enumeration), v7.67; Appendix C regenerated |
 | 21:00 | `c4e035de` | E-mail accounts: screenshots of the pages at desktop and phone width (scripts/test-email-pages.sh: ocw-server --auth-dev with OCW_AUTH_DEV_MAIL_DIR, curl, headless Chromium), the rider name's error capitalised, formatting (spec 9.2 H5) |
 | 21:05 | `de95f257` | Spec 9.2 H5: e-mail accounts live on ocw (bundle c4e035de; the live checks) |
+| 21:07 | `fc0b0978` | WIP H3 lenient providers |
+| 21:08 | `df4847a5` (merge) | Merge the H5 branch (e-mail accounts) into H3 |
 | 21:19 | `b0d3206c` | The deploy server receives mail: it fetches the mailbox <e-mail> over IMAP read-only into a local Maildir, records bounces as JSON lines, mail-inbox lists them (spec 9.2 H4, 11.6, v7.67) |
 | 21:19 | `cd5fc5d7` | Planned: automated smoothness and frame-rate tests – ride measures without GPU, frame-time recorder with hitch causes, network profiles, baselines, steps S1–S11, questions Q1–Q8 (spec 11.4.2, v7.67) |
 | 21:20 | `9bb1a8af` (merge) | Merge: planned automated smoothness and frame-rate tests – new 11.4.2 (planning) with Q1–Q8, 11.4 Performance row fix (spec 11.4, 11.4.2, v7.67) |
+| 21:31 | `3da71cc3` | Spec 9.2 H3: the apps sign in at the public accounts server by default – live on ocw (bundle 0.2.8-df4847a5 with H5: ocw-accounts with the clients and CORS for the live page, ocw-server checking the tokens with keys read on 127.0.0.1:8480), scripts/test-account-live.py (v7.68) |
 | 21:36 | `8af8c991` | Planned: smooth rider motion under packet loss, delay and reordering – diagnosis of today's jumps, tick-timed adaptive jitter buffer, dead reckoning along the path, error blending, input redundancy and ack with replay, junction choices in datagrams, compact split snapshots, steps N1–N13, questions Q1–Q5 (spec 6.2.1, v7.68) |
 | 21:37 | `d8a0b80e` (merge) | Merge: planned smooth rider motion under packet loss, delay and reordering – new 6.2.1 (planning) with steps N1–N13, Q1–Q5 (spec 6.2.1, v7.68) |
 | 21:39 | `16c8ed0c` | Planned: camera control with the gamepad's right stick (spec 3.2.6, v7.69) |
 | 21:40 | `0b0d1718` (merge) | Merge: planned camera control with the right stick – new 3.2.6 (planning) with Q1–Q6 (spec 3.2.6, v7.69) |
 | 21:59 | `eaae74f8` | Fix: a mailed link's button answered "The page expired" – Origin: null under no-referrer (spec 9.2 H5, v7.68) |
 | 22:00 | `2a7c9214` (merge) | Merge: H5 e-mail accounts with the fix for "The page expired" on the mailed links' buttons (spec 9.2 H5, v7.70, v7.71) |
+| 22:03 | `1e7cb235` | Fixed: the exit chosen at a junction is taken again – the server keeps one choice per junction, the client no longer wipes the current junction's choice with a "no choice" for the next one (spec 2.2.1, 6.5, v7.70) |
+| 22:03 | `c58e1941` (merge) | Merge origin/main into the junction choice fix (the version row renumbered 7.70) |
 | 22:04 | `695320d4` | cargo fmt (spec 9.2 H5 fix) |
+| 22:04 | `e72d2882` | Spec 6.2.1 P1: the junction choices are kept per junction since v7.70 |
+| 22:05 | `66d4ac6d` | Junction choice fix: god mode clears the pending choices too; rustfmt |
 | 22:13 | `c7d3c60e` | Planned: closing the test gaps – coverage measured (lines 86.7 %, the glue and render layers 77–86 %), 75 use cases mapped to their tests, ranked gaps, steps T1–T14, questions Q1–Q4 (spec 11.4.3, docs/testing/use-case-matrix.md, v7.70) |
 | 22:14 | `93d766b4` (merge) | Merge: planned closing of the test gaps – new 11.4.3 (planning) with Q1–Q4 and docs/testing/use-case-matrix.md (spec 11.4.3, v7.70) |
+| 22:15 | `82d9d3bc` | Junction choice regression test through the desktop's own glue: the exit key via the steer system, send_steer to the stepped local server, the rider takes the exit on both sides |
 | 22:17 | `cac224d2` | Planned: workshop, dressing room and a character portrait in the account (spec 9.2.1, v7.71) |
 | 22:18 | `d9583df0` (merge) | Merge: planned workshop, dressing room and a character portrait in the account – new 9.2.1 (planning) with Q1–Q6 (spec 9.2.1, v7.71) |
+| 22:27 | `ffda0af2` | Junction choice tests: ride just past the junction (the crossroads' arms end in U-turns) |
+| 22:29 | `86d61f85` | The ride's climbing next to the distance ridden: "12.34 km ↑ 1234 m" in the bike computer's place line (ft in imperial), also in Unicorn flight; one hysteresis count (ocw_fit::Ascent) for the HUD and the FIT file's total ascent (spec 3.2, v7.68) |
+| 22:29 | `cdb4e3fc` (merge) | Merge origin/main into the climbing branch: the climbing next to the distance renumbered to v7.72 (spec 3.2), Appendix C regenerated |
+| 22:31 | `8e214ba2` | Scene freeride-junction-left-right: 50 s, a second chosen exit, probes for the next junctions |
+| 22:34 | `59b5365e` | Junction choice tests: clippy (no to_ method name, a type for the cases) |
+| 22:38 | `3338be47` (merge) | Merge fix/h5-confirm-click (forms with Origin: null) and main into H3 |
+| 22:38 | `43d82a5b` | Junction choice fix: a choice the prediction used up at the lock is never taken back (a short dead end's U-turn brings the same junction back as the next one) |
 | 22:38 | `cd39d61c` | The proposals of today's plans accepted: smoothness tests, smooth network motion, test gaps, right-stick camera, account workshop and portrait (spec 11.4.2, 6.2.1, 11.4.3, 3.2.6, 9.2.1, v7.72) |
 | 22:39 | `ba5d7882` (merge) | Merge: H4 mail outbox + H5 e-mail accounts in services/accounts, with the fix for the accounts pages' forms refused in real browsers (Referrer-Policy no-referrer → Origin: null) (spec 9.2 H4, H5, v7.73, v7.74) |
 | 23:11 | `6ced1680` (merge) | Merge: the deploy server receives mail – ocw_mail_fetch.py fetches <e-mail> over IMAP read-only into a local Maildir, bounces as JSON lines, mail-inbox, mail_imap / imap_* settings, the [mail_imap] secret example (spec 9.2 H4, 11.6, v7.75) |
+| 23:13 | `b283b329` | Input → effect table through both apps' glue (spec 11.4.3 T2, work in progress) |
+| 23:14 | `5228b4e9` (merge) | Merge remote-tracking branch 'origin/main' into worktree-agent-a4e49f8e614cce755 |
+| 23:14 | `7ff844a9` | Menu and console walk (spec 11.4.3 T6, work in progress) and the matrix's input rows (T2) |
+| 23:29 | `fbf7f924` | Spec 2.2.1 / 7.70: where the junction choice bug showed (every time in the browser, by timing on the desktop and over a network) |
+| 23:29 | `8ebf3f47` | Spec: the junction choice fix renumbered 7.75 (main is at 7.74) |
+| 23:30 | `ff88fc55` (merge) | Merge origin/main into the junction choice fix (the version row renumbered 7.75) |
+| 23:30 | `f2ec9227` | Use-case matrix: the junction exit row covered (v7.75) |
+| 23:33 | `f1f81377` | scripts/test-account-live.py --form: a real browser's e-mail sign-in post with a wrong password must answer 401, never "The page expired" (spec 9.2 H3/H5 live check) |
 | 23:37 | `da6aaedc` | test_home: test_sync_fill_resync no longer flaky – age the first sync's files before the second |
+| 23:38 | `be49522f` (merge) | The apps sign in at the public accounts server on ocw.newk.it by default; the public game server checks the tokens (spec 9.2 H3, v7.76) |
+| 23:39 | `bcf880a5` | Built: the other riders never stop or jump because of the network – 6.2.1 N1 – N5 (spec 6.2.1, v7.76) |
+| 23:39 | `8dc6e0f9` | Every rider's bike lights on every screen, with a light budget (spec 9I-S2, Q3, v7.76) |
+| 23:39 | `11c00db1` | Smoothness tests S1 – S4 built: ride measures, ride tests through the simulated network, camera and streaming budget (spec 11.4.2, v7.73) |
+| 23:39 | `3a53dfa0` | Test gaps T3, T4, T7, T8: free-ride scenarios on real roads, fix commits on the dashboard, whole rides, every setting through a restart (spec 11.4.3) |
+| 23:43 | `1f339589` | Accounts: userinfo skips unknown provider names like discovery; the Account page's note names only the providers shown (spec 9.2 H3) |
+| 23:44 | `f182ba06` (merge) | The exit chosen at a junction is taken again: the server keeps one choice per junction, and a "no choice" for the next junction no longer wipes the current one (spec 2.2.1, 6.5, v7.77) |
+| 23:47 | `79fc0fd5` | Menu and console walk: final files from the walk (spec 11.4.3 T6), mod order |
+| 23:47 | `5adee197` (merge) | Merge remote-tracking branch 'origin/main' into worktree-agent-a4e49f8e614cce755 |
 
 ## Builds and build servers
 
-386 build/test runs on the build machines, 73.4 h in total, 35 failed; 1434 server samples; cargo compiled 37203 crates in 20.7 h, 13.0 h waiting for build slots.
+393 build/test runs on the build machines, 81.6 h in total, 37 failed; 1434 server samples; cargo compiled 37967 crates in 21.0 h, 15.7 h waiting for build slots.
 
 | Machine | Runs | Hours | Cargo h | Crates | Waited h | Failed | Online |
 |---|---|---|---|---|---|---|---|
 | Weela | 0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 0% |
-| Win11Builder | 20 | 16.6 | 8.3 | 6880 | 0.1 | 5 | 99% |
+| Win11Builder | 23 | 21.7 | 8.3 | 6880 | 1.2 | 7 | 99% |
 | leela | 114 | 15.2 | 4.9 | 9367 | 2.0 | 7 | 100% |
-| macos | 90 | 17.6 | 3.8 | 11221 | 6.6 | 8 | 100% |
-| marge | 162 | 24.0 | 3.6 | 9735 | 4.3 | 15 | 99% |
+| macos | 91 | 18.2 | 3.8 | 11221 | 6.7 | 8 | 100% |
+| marge | 165 | 26.6 | 4.0 | 10499 | 5.8 | 15 | 99% |
 
 Failed runs:
 
@@ -141,14 +176,16 @@ Failed runs:
 - 23:24 leela: `cargo test -p ocw-web walk_tests -- --nocapture --test-threads=4 > /tmp/t6-web.o` (exit 1, log `build-log/232426-leela-946516.log`)
 - 23:30 leela: `cargo test -p ocw-web walk_tests -- --nocapture --test-threads=4 > /tmp/t6-web.o` (exit 1, log `build-log/233039-leela-966102.log`)
 - 23:39 macos: `cargo fmt --all --check && cargo test -p ocw-auth -p ocw-client account && cargo` (exit 1, log `build-log/233934-macos-999100.log`)
+- 23:16 Win11Builder: `cargo test --workspace 2>&1 | Select-String -Pattern "test result|FAILED|panicke` (exit 101, log `build-log/231619-Win11Builder-889585.log`)
+- 22:42 Win11Builder: `cargo test --workspace *> $env:TEMP\ocw-test.log; "test rc=$LASTEXITCODE"; Selec` (exit 101, log `build-log/224200-Win11Builder-678467.log`)
 
 Longest runs:
 
 - 133 min on Win11Builder: `cargo test --workspace`
+- 119 min on Win11Builder: `cargo test --workspace *> $env:TEMP\ocw-test.log; "test rc=$LASTEXITCODE"; Selec`
+- 119 min on Win11Builder: `cargo test --workspace 2>&1 | Select-String -Pattern "test result|panicked|FAILE`
 - 87 min on Win11Builder: `cargo fmt --all -- --check; if ($LASTEXITCODE -ne 0) { Write-Output "FMT_FAIL" }`
 - 80 min on Win11Builder: `cargo test --workspace`
-- 75 min on Win11Builder: `cargo fmt --all -- --check; "FMT EXIT $LASTEXITCODE"; cargo clippy --workspace -`
-- 63 min on Win11Builder: `cargo test -p ocw-sim pending_choices; cargo test -p ocw-sim junction_choices_fo`
 
 ## Token usage
 
@@ -257,7 +294,7 @@ Longest runs:
 
 ## Features
 
-33 spec versions added, 30 landed by a merge; 4 deploys, 1 releases.
+35 spec versions added, 32 landed by a merge; 4 deploys, 1 releases.
 
 | Spec | Feature | Landed | Check (marge) |
 |---|---|---|---|
@@ -294,6 +331,8 @@ Longest runs:
 | 7.73 | E-mail accounts and the accounts service's mail are built | 22:39 `ba5d7882` (merge) | – |
 | 7.74 | Fixed: a mailed link's button answered "The page expired" | 22:39 `ba5d7882` (merge) | – |
 | 7.75 | The deploy server receives mail | 23:11 `6ced1680` (merge) | – |
+| 7.76 | The apps sign in at the public accounts server on ocw.newk.it by default, and the public… | 23:38 `be49522f` (merge) | – |
+| 7.77 | Fixed: the exit chosen at a junction is taken again | 23:44 `f182ba06` (merge) | ok at 23:44, 8 suites, 112 passed, 0 failed (commit) |
 
 Deploys:
 

@@ -1,0 +1,154 @@
+# OCW Build Diary – day 21 (docs/ART-PROJECT.md §4 describes every field).
+# Shots are files in build-history/2026-12-01/ (or ../DAY/ for another day).
+# Spec rows 7.77–8.04 (the evening's 7.89–8.04 in the chapters); release
+# 0.2.9 at 02:32. Privacy check: nothing withheld of 1,686 pictures and
+# videos – no file from the user's uploads (checked by SHA-256; the prompts
+# name only the licensed font's zip, not its content), no desktop captures,
+# no imprint, privacy or status page; the account, sign-in and portrait pages
+# show only the made-up Ada Rider / Ada Climber (ada.rider@example.org) and
+# Google's own sign-in box with the domain; the sign-in URLs point to
+# localhost or ocw.newk.it. The home page's Andorra picture (14:15:12) goes
+# out unchanged: ocw.newk.it links its web copy on the art site.
+
+title = "Dressing up"
+tagline = "In which release 0.2.9 lands, the app signs in through one door, a new rider gets a folding bike and 1,000 hearts, the account site grows four pages and a portrait, and the dressing room finally gets the character editor – with the newk it kit on the body."
+hero = "164203-dc6caacc-shot-wayland-dressing-room-newkit-jersey.jpg"
+bpm = 174
+key = "E"
+style = "liquid-dnb"               # day 16 synthwave, 17 funk, 18 lofi, 19 house, 20 chiptune: liquid drum & bass – rolling and warm for a day of trying things on (not heard since day 8)
+mode = "dorian"
+outro = "A release, one sign-in, four account pages, a portrait and a dressing room. 1.42 billion tokens."
+teaser = "NEXT TIME: posters on the black wall?"
+# The test suites' screenshot sets would flicker through the time-lapse:
+timelapse_skip = ["*marge-web-web-*", "*merge-*-web-web-*", "*web-web-strava-*", "*web-web-input-mapping-*",
+                  "*web-web-unicorn-*", "*web-touch-*-tablet*", "*-phone-landscape-*", "*web-touch-*-phone-*",
+                  "*account-pages-*-dark*", "*h6-account-page-*-dark*", "*portrait-*-run-seed-*", "*portrait-det-*",
+                  "*portrait-shots-seed-*-64*", "*portrait-shots-seed-*-128*", "*portrait-worker-*"]
+
+[[chapter]]
+time = "02:32"
+title = "0.2.9 and one door in"
+caption = "Release 0.2.9, a merge train of eight branches – and the apps' Sign in now opens the account server's own Log in page."
+prompt = "the in game function should be generic sign in and use the dign in fuction of ocw.newk.it. there it can be chosen if either via email, google (or later strava)"
+shots = [
+  { file = "005437-netsim-6.2.1-netsim-side-by-side.mp4", seconds = 5.0, start = 3.0, note = "network riders: before | after" },
+  { file = "071329-2026-12-01-generic-signin-live-account-waiting.jpg", seconds = 3.8, focus = [0.33, 0.4, 1.5], note = "Signing in in your browser …" },
+  { file = "064357-2026-12-01-h6-account-page-01-login-desktop-light.png", seconds = 3.8, note = "one Log in page for all" },
+]
+
+[[chapter]]
+time = "10:11"
+title = "Every button, every stick"
+caption = "A pad button bound to any action now works like its key – and the right stick orbits the camera, LB zooms, R3 resets, and it springs back."
+shots = [
+  { split = ["193414-merge-old3-marge-web-web-pad-camera-before.jpg", "193414-merge-old3-marge-web-web-pad-camera-after.jpg"], seconds = 4.6, note = "a bound pad button: the camera turns" },
+  { file = "104241-9b473c55-video-wayland-camera-stick-video.mp4", seconds = 6.0, start = 1.0, note = "orbit with the right stick" },
+  { file = "104214-9b473c55-shot-wayland-menu-camera-page.jpg", seconds = 3.6, focus = [0.62, 0.35, 1.4], note = "Return: spring" },
+]
+
+[[chapter]]
+time = "10:41"
+title = "A folding bike and 1,000 ♥"
+caption = "A new rider starts on the folding bike with 1,000 hearts – and everything they buy is kept in their account."
+prompt = "make the default bike for a new rider the foldable bike. give him 1000 hearts as a start. save the items he buys and has in his account."
+shots = [
+  { file = "111855-account-start-new-account.jpg", seconds = 4.2, focus = [0.5, 0.7, 1.3], note = "1,000 ♥ · account" },
+  { file = "111737-account-start-new-local-rider.jpg", seconds = 3.6, note = "the wall keeps its order" },
+  { file = "164732-account-workshop-09-portrait-after-change-desktop.jpg", seconds = 3.6, focus = [0.5, 0.75, 1.6], note = "Hearts 1000 · Folding – city" },
+]
+
+[[chapter]]
+time = "12:03"
+title = "The workshop, from the web"
+caption = "The account page's Workshop and Dressing room open the browser app signed in – and Back to my account brings you home."
+prompt = "what about adding the workshop via browser app into the logged in page?"
+shots = [
+  { file = "110931-account-workshop-04-workshop-desktop.jpg", seconds = 4.0, note = "the browser's workshop, signed in" },
+  { file = "110931-account-workshop-06-mirror-desktop.jpg", seconds = 3.6, note = "and the changing corner" },
+]
+
+[[chapter]]
+time = "13:14"
+title = "Four pages, one Save"
+caption = "The account site in four pages: Overview with Download OCW, Profile with one Save changes, Sign-in & security, Your data."
+prompt = "link the latest release for download in the account site. insteadt of having multiple save buttons in there, reduce it to one, saving all changes."
+shots = [
+  { file = "133031-account-pages-04-overview-desktop-light.png", seconds = 4.4, focus = [0.5, 0.35, 1.4], note = "Download OCW: 0.2.9" },
+  { file = "133032-account-pages-05-profile-desktop-light.png", seconds = 3.6, note = "one Save changes" },
+  { file = "133035-account-pages-09-data-desktop-light.png", seconds = 3.4, note = "Your data" },
+]
+
+[[chapter]]
+time = "14:02"
+title = "Andorra, as it is"
+caption = "The home page shows Andorra with its mountains: riders below Grau Roig, snowy ridges behind."
+prompt = "use a more representive image for the Andorra map on the website"
+shots = [
+  { split = ["141213-scenes-2026-12-01-home-andorra-r1-home-andorra-envalira.jpg", "141512-scenes-2026-12-01-home-andorra-r2-home-andorra-grau-roig-wide.jpg"], seconds = 4.6, note = "first try | the chosen one" },
+  { file = "141512-scenes-2026-12-01-home-andorra-r2-home-andorra-grau-roig-wide.jpg", seconds = 4.4, focus = [0.5, 0.35, 1.3], note = "on ocw.newk.it now" },
+]
+
+[[chapter]]
+time = "15:17"
+title = "Your rider, as you dressed them"
+caption = "The account page shows the rider's portrait, rendered on the deploy server – and changes from two devices merge field by field."
+shots = [
+  { file = "160035-portrait-shots-seed-4-light.png", seconds = 3.4, note = "a portrait per look" },
+  { file = "160038-portrait-shots-seed-7-light.png", seconds = 3.0 },
+  { file = "164656-account-workshop-02b-portrait-light-desktop.jpg", seconds = 3.8, focus = [0.3, 0.3, 1.6], note = "Render again" },
+  { file = "164750-account-workshop-10-conflict-desktop.jpg", seconds = 4.0, focus = [0.5, 0.75, 1.3], note = "the other device's change kept" },
+]
+
+[[chapter]]
+time = "16:13"
+title = "The dressing room"
+caption = "The character editor moves into the dressing room: jerseys and their colours, designs, socks, glasses and lenses – and the newk it kit, merged at last."
+prompt = "i miss the character editor in the dressing room, that should go there. i miss changing socks and colors. jerseys and colors, also special jerseys like the newk.it ones we built. link that all onto the torso in the dressing room. also the glasses/sunglasses."
+shots = [
+  { file = "164149-dc6caacc-shot-wayland-dressing-room-torso-jerseys.jpg", seconds = 3.6, note = "Torso – Jersey & colour" },
+  { file = "164203-dc6caacc-shot-wayland-dressing-room-newkit-jersey.jpg", seconds = 4.4, focus = [0.45, 0.5, 1.4], note = "the newk it kit" },
+  { file = "164217-dc6caacc-shot-wayland-dressing-room-socks-colour.jpg", seconds = 3.4, note = "socks and colour" },
+  { file = "164232-dc6caacc-shot-wayland-dressing-room-sunglasses.jpg", seconds = 3.8, focus = [0.3, 0.6, 1.4], note = "lens: mirror blue" },
+  { file = "174116-ca32d187-video-wayland-dressing-room-video.mp4", seconds = 7.0, start = 1.0, speed = 2, note = "try it all on" },
+  { file = "164300-dc6caacc-shot-wayland-dressing-room-ride-result.jpg", seconds = 3.6, note = "and out on the road" },
+]
+
+[[chapter]]
+time = "17:40"
+title = "Click on the body"
+caption = "Click – or tap – the torso, the legs, the head: the kit is chosen right on the rider, on a desktop and on an upright phone."
+shots = [
+  { file = "173706-dressing-room-browser-torso-click.jpg", seconds = 4.0, focus = [0.35, 0.6, 1.3], note = "a click on the torso" },
+  { file = "211534-account-workshop-10-phone-mirror-shorts-desktop.jpg", seconds = 3.6, note = "a phone: bib shorts" },
+  { file = "173706-dressing-room-dressing-room-ride-result-face-zoom.png", seconds = 3.4, note = "lenses, up close" },
+]
+
+[[chapter]]
+time = "18:49"
+title = "Forgotten branches"
+caption = "Three branches from days ago come home: the echo test page, a desktop app that stays in front across restarts, and live and simulated aircraft in one sky."
+shots = [
+  { file = "193652-merge-old3-marge-web-echo-web-echo-desktop-echo-bot.jpg", seconds = 4.0, focus = [0.3, 0.2, 1.4], note = "the Echo bot answers" },
+  { file = "192126-merge-old3-marge-2026-12-01-relaunch-relaunch-after-adapter-and-reset.jpg", seconds = 3.6, focus = [0.15, 0.85, 1.8], note = "Aircraft data: live" },
+]
+
+[[chapter]]
+time = "22:21"
+title = "Unicorns, saved"
+caption = "The three unicorn-over-the-Hornisgrinde scenes from day 16 become scenes of their own – made again with one command."
+prompt = "save the unicorn scenes by adding them to the scenes list"
+shots = [
+  { file = "../2026-11-26/165433-scenes-unicorn-hornisgrinde-final-unicorn-hornisgrinde-sunset.jpg", seconds = 4.0, note = "sunset over the Black Forest" },
+  { file = "../2026-11-26/165541-scenes-unicorn-hornisgrinde-final-unicorn-hornisgrinde-orbit-video.mp4", seconds = 5.0, start = 2.0, note = "orbit" },
+]
+
+[[chapter]]
+time = "22:49"
+title = "Posters for the black wall"
+caption = "Planned and decided before bed: the workshop and dressing room decorated – made-up races and brands, posters earned in the game, a pin-board photo wall."
+prompt = "planning: also one wall of the workshop room is entirely black. create fiktive artwork such as advertisement for bikes, bike parts, ride events such as tour de france, giro, vuelta, msilsnd san remo, paris-roubaix etc. make the workshop room individual for every user. slso fill up that wall with iconic photos taken by the photographer of the rider throughout the game."
+shots = [
+  { file = "162305-7e5cc075-shot-wayland-workshop-mirror.jpg", seconds = 3.6, note = "the wall to fill" },
+  { card = true, seconds = 4.0, text = "Q37: race and brand names made up, with a hint of the originals. Q38: three seeded posters per rider – more earned through events and products." },
+  { card = true, seconds = 4.0, text = "Q39: the photo wall hangs itself like a pin board, tilted and overlapping. Q40: other riders may be in the photos. Q41: kept in the account." },
+]
