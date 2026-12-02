@@ -1,0 +1,134 @@
+# OCW Build Diary – day 22 (docs/ART-PROJECT.md §4 describes every field).
+# Shots are files in build-history/2026-12-02/ (or ../DAY/ for another day).
+# Spec rows 8.05–8.14. Privacy check: see the day's commit message – no file
+# from the user's uploads or private media (checked by SHA-256: the user's two
+# iPhone screen recordings of 15:20 and 15:22 stay in the uploads), no desktop
+# captures, no imprint, privacy or status page; the account pages and the
+# crash panel show only the made-up Ada Rider and localhost; the posters'
+# races and brands are made up.
+
+title = "Hanging posters"
+tagline = "In which the headings put on the brand font, the workshop learns real fingers, the room gets a front wall, made-up race posters and a photo wall, the dressing room a way back – and the other riders stop jumping."
+hero = "091830-393be9d0-shot-wayland-decor-a-right.jpg"
+bpm = 132
+key = "F"
+style = "garage"                   # day 16 synthwave, 17 funk, 18 lofi, 19 house, 20 chiptune, 21 liquid drum & bass: UK garage – a skipping 2-step for a day of hanging things on walls (not heard since day 13)
+mode = "minor"
+outro = "A brand font, real fingers, a decorated room, a way back and smoother riders. 1.19 billion tokens."
+teaser = "NEXT TIME: riding with the overlay on?"
+# The test suites' screenshot sets would flicker through the time-lapse:
+timelapse_skip = ["*marge-web-web-*", "*merge-*-web-web-*", "*-web-web-*", "*n6-web-n6-web-*",
+                  "*web-touch-*-tablet*", "*-phone-landscape-*", "*web-touch-*-phone-*",
+                  "*-dark-*", "*fly-in-frames-*", "*posters-wp3-*-p[0-9]-v[0-9]*", "*posters-oswald-*",
+                  "*dressing-*-turned-[0-9]-*", "*dressing-*-mirror-[0-9]-*", "*dressing-*-room-[0-9]-*",
+                  "*web-echo-*"]
+
+[[chapter]]
+time = "00:06"
+title = "Real fingers"
+caption = "The workshop on a real phone: the blue markers stay on their parts, a tap flies the camera there, pinch zooms, one Back."
+shots = [
+  { file = "010614-account-workshop-12-phone-dress-markers-desktop.jpg", seconds = 3.8, note = "markers on the body" },
+  { file = "010614-account-workshop-14a-phone-tap-to-fly-1-desktop.jpg", seconds = 3.4, note = "tap …" },
+  { file = "010614-account-workshop-14b-phone-tap-to-fly-2-desktop.jpg", seconds = 3.8, note = "… and fly there" },
+  { file = "010614-account-workshop-13-phone-room-one-back-desktop.jpg", seconds = 3.4, note = "one Back" },
+  { file = "044014-web-start-frame-times-before-after.png", seconds = 4.2, focus = [0.6, 0.7, 1.3], note = "the ride starts once it's steady" },
+]
+
+[[chapter]]
+time = "00:20"
+title = "A font of our own"
+caption = "Every heading puts on the brand font Gobold Uplow – menus, the workshop, the websites and these very titles."
+prompt = "use it everywhere possible, use it for the newk.it typeface and where you think it makes sense"
+shots = [
+  { split = ["000556-brand-font-day-video-title-card-oswald.png", "000556-brand-font-day-video-title-card-gobold.png"], seconds = 4.8, note = "Oswald | Gobold" },
+  { split = ["002014-brand-font-desktop-menu-oswald.jpg", "002013-brand-font-desktop-menu-gobold.jpg"], seconds = 4.6, note = "the game's menu" },
+  { file = "012713-brand-font-page-home-gobold.png", seconds = 4.0, focus = [0.2, 0.25, 1.6], note = "the font files stay at home" },
+]
+
+[[chapter]]
+time = "08:03"
+title = "A wall, a door, posters"
+caption = "The workshop gets its front wall with a roller shutter – and posters of races and brands that only exist in OCW."
+shots = [
+  { file = "081323-posters-wp3-periple-hairpins-p0-v0.png", seconds = 3.4, note = "Le Grand Périple" },
+  { file = "081323-posters-wp3-paves-cobbles-p0-v0.png", seconds = 3.2, note = "Les Mille Pavés" },
+  { file = "081323-posters-wp3-rosella-dolomites-p0-v0.png", seconds = 3.2, note = "Corsa Rosella" },
+  { file = "091749-393be9d0-shot-wayland-decor-a-front-turned.jpg", seconds = 3.8, focus = [0.05, 0.15, 1.6], note = "the roller shutter" },
+  { file = "091830-393be9d0-shot-wayland-decor-a-right.jpg", seconds = 4.0, note = "posters by the bench" },
+  { file = "095326-4p-decor-2026-12-02-posters-contact-sheet-brand-font.png", seconds = 3.8, focus = [0.5, 0.5, 1.4], note = "every poster, made up" },
+]
+
+[[chapter]]
+time = "08:48"
+title = "A wall of your own rides"
+caption = "The black wall turns into a pin board of the rider's own photos – and posters are earned by riding."
+shots = [
+  { file = "091930-393be9d0-shot-wayland-decor-a-photo-wall.jpg", seconds = 3.8, note = "pinned, tilted, overlapping" },
+  { file = "091946-393be9d0-shot-wayland-decor-a-photo-large.jpg", seconds = 3.6, note = "Tenerife, 2026-11-25" },
+  { split = ["092015-393be9d0-shot-wayland-decor-c-before-rides.jpg", "092028-393be9d0-shot-wayland-decor-c-after-rides.jpg"], seconds = 4.8, note = "before | after some rides" },
+  { file = "092151-393be9d0-video-wayland-decor-walkthrough-video.mp4", seconds = 6.0, start = 2.0, speed = 3, note = "a walk round the room" },
+  { file = "092510-4p-decor-2026-12-02-atlas-ada-rider.png", seconds = 3.6, focus = [0.5, 0.85, 1.4], note = "Ada Rider's workshop" },
+]
+
+[[chapter]]
+time = "09:09"
+title = "‹ Workshop"
+caption = "The dressing room becomes a station of the workshop: a ‹ Workshop button, and the markers now turn with the rider's bones."
+prompt = "on iphone, one i am in the dressingroom, i cannot go to the workshop. add an clickable arrorw on the left side that says < workshop"
+shots = [
+  { file = "101332-dressing-webkit-chromium-02-turned.png", seconds = 3.6, note = "turned – the dots turn too" },
+  { file = "101332-dressing-webkit-chromium-03a-workshop-button.png", seconds = 4.0, focus = [0.15, 0.5, 1.5], note = "‹ Workshop" },
+  { file = "101332-dressing-webkit-chromium-03b-workshop-tapped.png", seconds = 3.4, note = "tapped: the bike stand" },
+]
+
+[[chapter]]
+time = "12:15"
+title = "Quieter builds"
+caption = "The Mac stays usable: every build started on it now runs at a lower priority, with fewer cargo jobs."
+prompt = "can u reduce the prority of the build jobs on macos? so that the computer stays usable"
+shots = [
+  { card = true, seconds = 4.4, text = "taskpolicy -c utility -d throttle nice -n 15 – a priority per machine: normal, low, background, or a nice 0–19." },
+]
+
+[[chapter]]
+time = "13:59"
+title = "Plans for the road"
+caption = "Planned, nothing built yet: worlds downloaded and cached by themselves, and a Windows installer with Liechtenstein inside."
+prompt = "planning: include liechtenstein map in installer bundle as default"
+shots = [
+  { file = "../2026-11-17/223129-shot-liechtenstein-meadow-road-rider-off-x11.jpg", seconds = 4.0, note = "the default world: Liechtenstein" },
+  { card = true, seconds = 4.0, text = "4.7.2: every other world fetched when a ride needs it, kept in a cache that never evicts the default, favourites or today's world." },
+  { card = true, seconds = 3.8, text = "11.7: a setup.exe per release, installed per user, riding offline right after the install." },
+  { card = true, seconds = 4.0, text = "Q37–Q41 decided and built: made-up races and brands, three seeded posters, a pin-board photo wall kept in the account." },
+]
+
+[[chapter]]
+time = "14:57"
+title = "No more jumping"
+caption = "Smooth network motion: compact, split snapshots, input acks and late junction choices – the other riders glide on a bad link."
+shots = [
+  { file = "152608-2026-12-02-n6-before-bad.mp4", seconds = 4.5, start = 3.0, note = "a bad link: before" },
+  { file = "154842-2026-12-02-n6-after-bad.mp4", seconds = 4.5, start = 3.0, note = "after" },
+  { file = "154212-2026-12-02-n6-net-stats.jpg", seconds = 4.0, focus = [0.35, 0.2, 1.8], note = "net.stats" },
+]
+
+[[chapter]]
+time = "16:59"
+title = "Where the page died"
+caption = "A crash panel says where a phone's page died, the dressing room fits a phone's memory – and Dressing room › waits at the stand."
+prompt = "the dressing room still crashes on ios. similar to the workshop switch arrow, make one for the dressingroom to go there from the bike stand"
+shots = [
+  { file = "155734-dressing-ios-20261202-memory-table.png", seconds = 4.2, focus = [0.5, 0.35, 1.4], note = "−28 % GPU memory" },
+  { file = "165654-dressing-after-chromium-05-stand-dressing-arrow.png", seconds = 3.8, focus = [0.6, 0.5, 1.4], note = "Dressing room ›" },
+  { file = "165654-dressing-after-chromium-07-crash-panel-after-kill.png", seconds = 4.2, focus = [0.5, 0.2, 1.6], note = "the last visit ended unexpectedly" },
+]
+
+[[chapter]]
+time = "22:14"
+title = "The overlay"
+caption = "A network overlay shows round trip, jitter and loss – and bots ride over a relay with every network profile."
+shots = [
+  { file = "211616-n12-net-web-mp-transatlantic-desktop.jpg", seconds = 4.2, focus = [0.75, 0.2, 1.8], note = "transatlantic" },
+  { file = "214140-n12-net-web-mp-bad.mp4", seconds = 5.0, start = 2.0, note = "a bad link, smooth anyway" },
+]

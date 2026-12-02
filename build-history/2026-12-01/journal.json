@@ -9216,8 +9216,8 @@
  "videos": 29,
  "sounds": 1,
  "builds": {
-  "runs": 238,
-  "seconds": 183122.8,
+  "runs": 239,
+  "seconds": 184177.8,
   "cargo_s": 21522.3,
   "compiled": 10631,
   "wait_s": 33716.0,
@@ -9462,8 +9462,8 @@
     "wait_s": 0.0
    },
    "marge": {
-    "runs": 137,
-    "seconds": 69389.39999999998,
+    "runs": 138,
+    "seconds": 70444.39999999998,
     "failed": 3,
     "cargo_s": 5778.0,
     "compiled": 5331,

@@ -100,7 +100,7 @@
 
 ## Builds and build servers
 
-238 build/test runs on the build machines, 50.9 h in total, 13 failed; 1438 server samples; cargo compiled 10631 crates in 6.0 h, 9.4 h waiting for build slots.
+239 build/test runs on the build machines, 51.2 h in total, 13 failed; 1438 server samples; cargo compiled 10631 crates in 6.0 h, 9.4 h waiting for build slots.
 
 | Machine | Runs | Hours | Cargo h | Crates | Waited h | Failed | Online |
 |---|---|---|---|---|---|---|---|
@@ -108,7 +108,7 @@
 | Win11Builder | 21 | 19.3 | 1.8 | 1505 | 7.5 | 9 | 99% |
 | leela | 65 | 9.8 | 1.8 | 2253 | 0.0 | 0 | 100% |
 | macos | 15 | 2.4 | 0.8 | 1542 | 0.0 | 1 | 100% |
-| marge | 137 | 19.3 | 1.6 | 5331 | 1.9 | 3 | 99% |
+| marge | 138 | 19.6 | 1.6 | 5331 | 1.9 | 3 | 99% |
 
 Failed runs:
 
