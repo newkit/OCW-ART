@@ -1,0 +1,31 @@
+# OCW Build Diary – day 24 (docs/ART-PROJECT.md §4 and §4.1).
+# A day without a build: the account's weekly token limit was reached at 03:51
+# on 2026-12-03 ("You've hit your weekly limit · resets Dec 5, 9am"). No
+# commits, no prompts, no tokens, no build runs, no pictures of the game;
+# marge, Win11Builder and Weela unreachable all day, leela on for a few hours,
+# the Mac watched. The day's only pictures are the diary's own:
+# `diary.py crab 2026-12-04` (made on 2026-12-05) – the ASCII crab of day 10
+# turning its pockets out again, this time after day 23's 147 million tokens.
+# Privacy check: nothing to withhold – the crab is text drawn by the tool.
+
+title = "Pockets out, again"
+tagline = "In which nothing is built at all: the weekly limit holds all day, and the crab of day 10 turns out its pockets once more."
+hero = "120000-no-tokens-crab-pockets-0-terminal.jpg"
+bpm = 66
+key = "E"
+style = "ambient"                  # day 20 chiptune, 21 liquid drum & bass, 22 garage, 23 darkchip: no drums on a day without tokens (as on day 10)
+mode = "lydian"
+title_seconds = 5.0
+end_seconds = 8.0
+timelapse = false                  # nothing to lapse
+features_roll = false              # no features
+outro = "Resets Dec 5, 9:00. The dashboard kept watching anyway."
+teaser = "NEXT TIME: the frame-rate tests come out of their worktree."
+stats = [[0, "COMMITS"], [0, "PROMPTS"], [0, "TOKENS"], [0, "BUILD RUNS"], [1439, "DASHBOARD SAMPLES"]]
+
+[[chapter]]
+time = "all day"
+title = "Pockets, inside out"
+shots = [
+  { file = "120000-no-tokens-crab-pockets.mp4", seconds = 22.0 },
+]

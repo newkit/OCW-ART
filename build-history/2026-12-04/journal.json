@@ -1,0 +1,144 @@
+{
+ "day": "2026-12-04",
+ "number": 24,
+ "commits": [],
+ "merges": 0,
+ "lines_added": 0,
+ "lines_removed": 0,
+ "spec_versions": [],
+ "tests": null,
+ "media": [
+  {
+   "file": "120000-no-tokens-crab-pockets-0-terminal.jpg",
+   "time": "12:00:00",
+   "kind": "image"
+  },
+  {
+   "file": "120000-no-tokens-crab-pockets-1-limit.jpg",
+   "time": "12:00:00",
+   "kind": "image"
+  },
+  {
+   "file": "120000-no-tokens-crab-pockets-2-pockets.jpg",
+   "time": "12:00:00",
+   "kind": "image"
+  },
+  {
+   "file": "120000-no-tokens-crab-pockets-3-moth.jpg",
+   "time": "12:00:00",
+   "kind": "image"
+  },
+  {
+   "file": "120000-no-tokens-crab-pockets.mp4",
+   "time": "12:00:00",
+   "kind": "video"
+  }
+ ],
+ "images": 4,
+ "videos": 1,
+ "sounds": 0,
+ "builds": {
+  "runs": 0,
+  "seconds": 0,
+  "cargo_s": 0,
+  "compiled": 0,
+  "wait_s": 0,
+  "failed": [],
+  "machines": {},
+  "online": {
+   "leela": 0.1202223766504517,
+   "marge": 0.0,
+   "Weela": 0.0,
+   "Win11Builder": 0.0,
+   "macos": 1.0
+  },
+  "samples": 1439
+ },
+ "prompts": [],
+ "tokens": {
+  "total": {},
+  "features": {}
+ },
+ "incidents": {
+  "auto": [
+   {
+    "time": "00:00:54",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (no route to host)"
+   },
+   {
+    "time": "00:00:54",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge unreachable (no route to host)"
+   },
+   {
+    "time": "00:00:54",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Weela",
+    "text": "Weela unreachable (no route to host)"
+   },
+   {
+    "time": "00:00:54",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (no route to host)"
+   },
+   {
+    "time": "07:19:56",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela back online"
+   },
+   {
+    "time": "09:30:56",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (no route to host)"
+   },
+   {
+    "time": "21:45:23",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "21:55:24",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "22:35:59",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela back online"
+   },
+   {
+    "time": "23:17:59",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (no route to host)"
+   }
+  ],
+  "notes": "# Incidents – 2026-12-04\n\nRoot-cause notes by the coordinator (docs/ART-PROJECT.md §2.6). The collected\nentries (journal, build log) are in `logs/build-log/incidents.jsonl` and in\nthe journal's \"Incidents\" section.\n\n## 00:00 – No tokens all day: the weekly limit holds\n\n- **What happened:** nothing was built on 2026-12-04. Since 03:51 on\n  2026-12-03 every session stopped with \"You've hit your weekly limit ·\n  resets Dec 5, 9am\". The day has no commits, no merges, no build runs, no\n  prompts, no tokens and no pictures of the game.\n- **Cause:** the account's weekly token limit.\n- **Effect:** a day without a build. The frame-rate tests (spec 11.4.2\n  S5 – S11) wait uncommitted in their agent's worktree. marge, Win11Builder\n  and Weela were unreachable all day, leela for most of it; the dashboard\n  kept sampling (1,439 samples). The art collector's 5-minute gather timer\n  timed out twice (21:45, 21:55).\n- **Fix:** wait for the reset on 2026-12-05 at 09:00.\n- **Follow-up:** as on day 10 (2026-11-20), the diary tells the day with its\n  own pictures: the ASCII crab turning its pockets out (`diary.py crab`,\n  ART-PROJECT §4.1; its limit line now follows the day) over a quiet ambient\n  bed. Its clip and three stills are the day folder's only pictures.\n",
+  "noted": [
+   "00:00 – No tokens all day: the weekly limit holds"
+  ]
+ },
+ "features": [],
+ "deploys": [],
+ "releases": [],
+ "agent_jobs": []
+}

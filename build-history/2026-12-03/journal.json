@@ -1,0 +1,527 @@
+{
+ "day": "2026-12-03",
+ "number": 23,
+ "commits": [],
+ "merges": 0,
+ "lines_added": 0,
+ "lines_removed": 0,
+ "spec_versions": [],
+ "tests": null,
+ "media": [
+  {
+   "file": "022609-perf-leela-lavapipe-hills-frames.png",
+   "time": "02:26:09",
+   "kind": "image"
+  },
+  {
+   "file": "023138-perf-leela-baseline-hills-frames.png",
+   "time": "02:31:38",
+   "kind": "image"
+  },
+  {
+   "file": "023204-perf-leela-baseline-hills-graph.jpg",
+   "time": "02:32:04",
+   "kind": "image"
+  },
+  {
+   "file": "023600-perf-leela-scenes-valley-frames.png",
+   "time": "02:36:00",
+   "kind": "image"
+  },
+  {
+   "file": "023637-perf-leela-scenes-valley-graph.jpg",
+   "time": "02:36:37",
+   "kind": "image"
+  },
+  {
+   "file": "024005-perf-leela-scenes-town-frames.png",
+   "time": "02:40:05",
+   "kind": "image"
+  },
+  {
+   "file": "024033-perf-leela-scenes-town-graph.jpg",
+   "time": "02:40:33",
+   "kind": "image"
+  },
+  {
+   "file": "024430-perf-leela-scenes-forest-frames.png",
+   "time": "02:44:30",
+   "kind": "image"
+  },
+  {
+   "file": "024505-perf-leela-scenes-forest-graph.jpg",
+   "time": "02:45:05",
+   "kind": "image"
+  },
+  {
+   "file": "024904-perf-leela-scenes-pass-fog-frames.png",
+   "time": "02:49:04",
+   "kind": "image"
+  },
+  {
+   "file": "024940-perf-leela-scenes-pass-fog-graph.jpg",
+   "time": "02:49:40",
+   "kind": "image"
+  },
+  {
+   "file": "025301-perf-leela-scenes-hills-frames.png",
+   "time": "02:53:01",
+   "kind": "image"
+  },
+  {
+   "file": "025326-perf-leela-scenes-hills-graph.jpg",
+   "time": "02:53:26",
+   "kind": "image"
+  },
+  {
+   "file": "030617-perf-leela-compare-hills-frames.png",
+   "time": "03:06:17",
+   "kind": "image"
+  },
+  {
+   "file": "030643-perf-leela-compare-hills-graph.jpg",
+   "time": "03:06:43",
+   "kind": "image"
+  },
+  {
+   "file": "030805-perf-leela-soak-soak-shot-01.jpg",
+   "time": "03:08:05",
+   "kind": "image"
+  },
+  {
+   "file": "030925-perf-leela-soak-2026-12-03-02-09-05.mp4",
+   "time": "03:09:25",
+   "kind": "video"
+  },
+  {
+   "file": "030935-perf-leela-soak-soak-shot-02.jpg",
+   "time": "03:09:35",
+   "kind": "image"
+  },
+  {
+   "file": "031106-perf-leela-soak-soak-shot-03.jpg",
+   "time": "03:11:06",
+   "kind": "image"
+  },
+  {
+   "file": "031237-perf-leela-soak-soak-shot-04.jpg",
+   "time": "03:12:37",
+   "kind": "image"
+  },
+  {
+   "file": "031308-perf-leela-soak-soak-frames.png",
+   "time": "03:13:08",
+   "kind": "image"
+  },
+  {
+   "file": "032805-perf-leela-web-web-chromium-webgpu-hills-graph-graph.jpg",
+   "time": "03:28:05",
+   "kind": "image"
+  },
+  {
+   "file": "032808-perf-leela-web-web-chromium-webgpu-hills-graph-report.png",
+   "time": "03:28:08",
+   "kind": "image"
+  },
+  {
+   "file": "033204-perf-leela-web-web-chromium-webgl2-hills-graph-graph.jpg",
+   "time": "03:32:04",
+   "kind": "image"
+  },
+  {
+   "file": "033206-perf-leela-web-web-chromium-webgl2-hills-graph-report.png",
+   "time": "03:32:06",
+   "kind": "image"
+  },
+  {
+   "file": "033437-perf-leela-web-pictures-web-chromium-webgpu-hills-graph-graph.jpg",
+   "time": "03:34:37",
+   "kind": "image"
+  },
+  {
+   "file": "033444-perf-leela-web-pictures-web-chromium-webgpu-hills-graph-report.png",
+   "time": "03:34:44",
+   "kind": "image"
+  },
+  {
+   "file": "033536-perf-leela-web-pictures-web-chromium-webgl2-hills-graph-graph.jpg",
+   "time": "03:35:36",
+   "kind": "image"
+  },
+  {
+   "file": "033538-perf-leela-web-pictures-web-chromium-webgl2-hills-graph-report.png",
+   "time": "03:35:38",
+   "kind": "image"
+  },
+  {
+   "file": "033539-perf-leela-compare-hills-comparison.png",
+   "time": "03:35:39",
+   "kind": "image"
+  },
+  {
+   "file": "034404-relaunch-relaunch-after-adapter-and-reset.jpg",
+   "time": "03:44:04",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-calendar-select.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-calendar.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-console.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-damage-crash.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-damage-fresh.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-devices-collapsed.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-devices-expanded.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-downloads-OCW-2026-12-03-03-48-11.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-downloads-OCW-2026-12-03-03-48-15.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-downloads-ocw-2026-12-03-03-48-42.webm",
+   "time": "03:46:37",
+   "kind": "video"
+  },
+  {
+   "file": "034637-web-web-gamepad.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-gps.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-history-delete.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-history-ride-file.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-history-ride-map.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-hud.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-input-mapping-capture.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-input-mapping-junctions.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-input-mapping-swapped.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-input-mapping.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-join.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-menu.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-pad-camera-after.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-pad-camera-before.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-photo-key-preview.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-photo-preview.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-ride.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-riders.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-settings.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-strava-recording-downloaded.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-strava-recording-saved-to-folder.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-strava-recording.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-strava-row.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-strava-steps.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-touch-hints.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-touch-hold.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-unicorn-flight.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-unicorn-inspect.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-unicorn-menu.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-weather.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web-workout-map.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  },
+  {
+   "file": "034637-web-web.jpg",
+   "time": "03:46:37",
+   "kind": "image"
+  }
+ ],
+ "images": 71,
+ "videos": 2,
+ "sounds": 0,
+ "builds": {
+  "runs": 15,
+  "seconds": 9444.7,
+  "cargo_s": 1846.2,
+  "compiled": 6,
+  "wait_s": 0.0,
+  "failed": [],
+  "machines": {
+   "leela": {
+    "runs": 13,
+    "seconds": 8291.699999999999,
+    "failed": 0,
+    "cargo_s": 760.9,
+    "compiled": 6,
+    "wait_s": 0.0
+   },
+   "macos": {
+    "runs": 2,
+    "seconds": 1153.0,
+    "failed": 0,
+    "cargo_s": 1085.3,
+    "compiled": 0,
+    "wait_s": 0.0
+   }
+  },
+  "online": {
+   "leela": 0.36317321688500726,
+   "marge": 0.00727802037845706,
+   "Weela": 0.0,
+   "Win11Builder": 0.2802037845705968,
+   "macos": 0.987627365356623
+  },
+  "samples": 1374
+ },
+ "prompts": [],
+ "tokens": {
+  "total": {
+   "input": 942,
+   "cache_write": 3025715,
+   "cache_read": 143527657,
+   "output": 279550,
+   "total": 146833864,
+   "messages": 462
+  },
+  "features": {
+   "Other": {
+    "input": 942,
+    "cache_write": 3025715,
+    "cache_read": 143527657,
+    "output": 279550,
+    "total": 146833864,
+    "messages": 462
+   }
+  }
+ },
+ "incidents": {
+  "auto": [
+   {
+    "time": "00:00:38",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Weela",
+    "text": "Weela unreachable (no route to host)"
+   },
+   {
+    "time": "00:10:38",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge unreachable (no route to host)"
+   },
+   {
+    "time": "07:31:49",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (no route to host)"
+   },
+   {
+    "time": "09:01:50",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (no route to host)"
+   },
+   {
+    "time": "14:32:52",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos unreachable (timeout)"
+   },
+   {
+    "time": "14:49:52",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos back online"
+   },
+   {
+    "time": "21:59:54",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela back online"
+   },
+   {
+    "time": "22:23:54",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (no route to host)"
+   }
+  ],
+  "notes": "# Incidents – 2026-12-03\n\nRoot-cause notes by the coordinator (docs/ART-PROJECT.md §2.6). The collected\nentries (journal, build log) are in `logs/build-log/incidents.jsonl` and in\nthe journal's \"Incidents\" section.\n\n## 03:51 – The weekly limit was reached\n\n- **What happened:** at 03:51 the agent building the frame-rate tests (spec\n  11.4.2 S5 – S11) stopped with \"You've hit your weekly limit · resets Dec 5,\n  9am\"; the coordinator stopped with the same message at 04:17. No commit,\n  merge, prompt or build run followed for the rest of the day.\n- **Cause:** the account's weekly token limit.\n- **Effect:** S5 – S11 (the frame-time recorder, `make test-perf`,\n  `make test-web-perf`, the soak, the dashboard's Smoothness card, the VR\n  rules; the spec row v8.15) stay uncommitted in the agent's worktree, with\n  leela's first baseline and the day's 73 pictures and videos. The day has\n  no commits; day 22's video (published at 00:54) is its only push.\n- **Fix:** wait for the reset on 2026-12-05 at 09:00, then commit, check and\n  merge the worktree's work.\n\n## 00:00 – Most build machines unreachable\n\n- **What happened:** marge, Win11Builder and Weela were unreachable (\"no route\n  to host\") nearly all day; leela came and went; only the Mac stayed online.\n- **Effect:** the night's runs went to leela (13) and the Mac (2).\n",
+  "noted": [
+   "03:51 – The weekly limit was reached",
+   "00:00 – Most build machines unreachable"
+  ]
+ },
+ "features": [],
+ "deploys": [],
+ "releases": [],
+ "agent_jobs": [
+  {
+   "agent": "ac3ec9bf",
+   "task": "Day 22 video (2026-12-02) + publish + README",
+   "branch": "worktree-agent-ac3ec9bf1f9985da8",
+   "start": "2026-12-03T00:16:32+01:00",
+   "end": "2026-12-03T00:55:15+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a6fd0520",
+   "task": "Smoothness and frame-rate tests 11.4.2 S5+",
+   "branch": "worktree-agent-a6fd05202415cabcb",
+   "start": "2026-12-03T01:16:40+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  }
+ ]
+}

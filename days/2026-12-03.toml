@@ -1,0 +1,92 @@
+# OCW Build Diary – day 23 (docs/ART-PROJECT.md §4 describes every field).
+# Shots are files in build-history/2026-12-03/ (or ../DAY/ for another day).
+# A night without a commit: one agent built the frame-rate tests (spec 11.4.2
+# S5 – S11, the uncommitted v8.15 in its worktree) on leela and the Mac from
+# 01:16, until the account's weekly limit stopped it at 03:51 ("You've hit
+# your weekly limit · resets Dec 5, 9am"); marge, Win11Builder and Weela were
+# unreachable all day. Privacy check: nothing withheld of 73 pictures and
+# videos – no desktop captures (the soak clip is the app's own recorder, the
+# webm the browser app's own download), no addresses, user names or home
+# paths (the perf summaries hold only leela's name and numbers), no account
+# pages with names (the browser suite's pages came out as static).
+
+title = "Counting frames"
+tagline = "In which a stopwatch is put on every frame, the four test scenes are ridden on a real GPU, a soak runs through rain, snow and night – and the weekly limit ends the night before the first commit."
+hero = "034404-relaunch-relaunch-after-adapter-and-reset.jpg"
+bpm = 112
+key = "D"
+style = "darkchip"                 # day 18 lofi, 19 house, 20 chiptune, 21 liquid drum & bass, 22 garage: darkchip – cool 8-bit for a night of frame graphs (not heard since day 6)
+mode = "phrygian"
+outro = "Every frame timed, five scenes measured, nothing committed. 147 million tokens."
+teaser = "NEXT TIME: a day with no tokens at all."
+features_roll = false              # no spec rows merged today
+
+[[chapter]]
+time = "00:16"
+title = "Day 22 goes out"
+caption = "Just after midnight the posters' day is rendered, published and pushed – the only commit of the day, and it is in the diary."
+shots = [
+  { file = "../2026-12-02/091830-393be9d0-shot-wayland-decor-a-right.jpg", seconds = 3.6, note = "yesterday's posters" },
+  { card = true, seconds = 3.2, text = "00:54 – Day 22, hanging posters: UK garage, 1,115 pictures, nothing withheld." },
+]
+
+[[chapter]]
+time = "02:26"
+title = "A stopwatch on every frame"
+caption = "The new recorder times every frame and marks the cause of each hitch. On the software renderer: 217 ms a frame. On leela's GPU: 16.7."
+shots = [
+  { split = ["022609-perf-leela-lavapipe-hills-frames.png", "023138-perf-leela-baseline-hills-frames.png"], seconds = 4.9, note = "software | real GPU" },
+  { file = "023204-perf-leela-baseline-hills-graph.jpg", seconds = 4.0, focus = [0.84, 0.1, 2.2], note = "the graph, live in the HUD" },
+]
+
+[[chapter]]
+time = "02:36"
+title = "Four scenes"
+caption = "make test-perf rides the same scenes every time: Masca's valley, Vaduz with traffic, the Mummelsee forest and the Teide in fog."
+shots = [
+  { file = "023637-perf-leela-scenes-valley-graph.jpg", seconds = 3.6, note = "valley: Masca" },
+  { file = "024033-perf-leela-scenes-town-graph.jpg", seconds = 3.6, note = "town: Vaduz, six bots, cars" },
+  { file = "024505-perf-leela-scenes-forest-graph.jpg", seconds = 3.6, note = "forest: Mummelsee" },
+  { file = "024940-perf-leela-scenes-pass-fog-graph.jpg", seconds = 3.6, note = "pass in fog: Teide" },
+]
+
+[[chapter]]
+time = "03:08"
+title = "Sunset at ×60"
+caption = "The soak climbs the Teide with the clock at ×60: rain, fog, snow, nightfall – and measures whether anything drifts."
+shots = [
+  { file = "030805-perf-leela-soak-soak-shot-01.jpg", seconds = 3.4, note = "17:58, rain" },
+  { file = "030925-perf-leela-soak-2026-12-03-02-09-05.mp4", seconds = 6.0, start = 2.0, speed = 2, note = "the app's own recorder" },
+  { file = "030935-perf-leela-soak-soak-shot-02.jpg", seconds = 3.4, note = "19:27, snow" },
+  { file = "031237-perf-leela-soak-soak-shot-04.jpg", seconds = 3.6, note = "02:12, night" },
+  { file = "031308-perf-leela-soak-soak-frames.png", seconds = 4.2, focus = [0.6, 0.4, 1.4], note = "8.6 GB of RAM: FAIL" },
+]
+
+[[chapter]]
+time = "03:28"
+title = "In the browser"
+caption = "Chromium rides the Hills on WebGPU and WebGL 2, and a button saves the performance report with its chart."
+shots = [
+  { file = "032808-perf-leela-web-web-chromium-webgpu-hills-graph-report.png", seconds = 3.8, note = "WebGPU report" },
+  { file = "033206-perf-leela-web-web-chromium-webgl2-hills-graph-report.png", seconds = 3.8, note = "WebGL 2 report" },
+  { file = "033437-perf-leela-web-pictures-web-chromium-webgpu-hills-graph-graph.jpg", seconds = 4.0, focus = [0.8, 0.08, 2.2], note = "p50 2187 ms – headless" },
+]
+
+[[chapter]]
+time = "03:35"
+title = "The first baseline"
+caption = "leela's Hills become the first baseline: smooth medians, but 12 hitches a minute and a pipeline compile – the test says FAIL."
+shots = [
+  { file = "033539-perf-leela-compare-hills-comparison.png", seconds = 4.9, focus = [0.3, 0.3, 1.5], note = "honest numbers" },
+]
+
+[[chapter]]
+time = "03:44"
+title = "Static, then silence"
+caption = "A relaunch with eleven riders, the browser suite's pages turned to static – and at 03:51 the weekly limit. S5 – S11 wait uncommitted."
+shots = [
+  { file = "034404-relaunch-relaunch-after-adapter-and-reset.jpg", seconds = 3.8, note = "eleven riders at 03:43" },
+  { file = "034637-web-web-menu.jpg", seconds = 3.2, note = "the menu, apparently" },
+  { file = "034637-web-web-downloads-OCW-2026-12-03-03-48-11.jpg", seconds = 3.6, note = "front wheel buckled" },
+  { card = true, seconds = 4.4, text = "03:51 – You've hit your weekly limit · resets Dec 5, 9am. The frame-rate tests stay in their worktree." },
+]
