@@ -19,6 +19,7 @@ dark background, ten ASCII frames a second. Deterministic; no Pillow.
 
 from __future__ import annotations
 
+import datetime as dt
 import math
 import random
 from pathlib import Path
@@ -40,8 +41,18 @@ BG = "16141A"
 SECONDS = 22.0
 TICK = 0.1  # one ASCII frame
 NAME = "120000-no-tokens-crab-pockets"
-LIMIT = "You've hit your weekly limit · resets Nov 21, 9am"
-CAPTION = "2026-11-20 – no tokens left · weekly limit · resets Nov 21, 9:00"
+
+
+def limit_texts(day: str) -> tuple[str, str]:
+    """The terminal's limit line and the caption for DAY: the weekly limit
+    resets the next morning at 9:00 (2026-11-20 → Nov 21, 2026-12-04 → Dec 5)."""
+    reset = dt.date.fromisoformat(day) + dt.timedelta(days=1)
+    when = f"{reset.strftime('%b')} {reset.day}"
+    return (f"You've hit your weekly limit · resets {when}, 9am",
+            f"{day} – no tokens left · weekly limit · resets {when}, 9:00")
+
+
+LIMIT, CAPTION = limit_texts("2026-11-20")
 
 # The crab, 30 columns wide: E the eyes (on stalks), MM the mouth; [ … ]
 # marks the pockets' lining (white), the brackets themselves are not drawn.
@@ -228,6 +239,7 @@ def render_crab(day: str, start_tokens: int) -> list[Path]:
     dest.mkdir(parents=True, exist_ok=True)
     work = C.WORK / day / "crab"
     work.mkdir(parents=True, exist_ok=True)
+    limit, caption = limit_texts(day)
     sub = Subs()
     n = round(SECONDS / TICK)
     for i in range(n):  # the scene, ten ASCII frames a second
@@ -237,7 +249,7 @@ def render_crab(day: str, start_tokens: int) -> list[Path]:
             sub.add(t, t + TICK, "Plain", f"{{\\an7\\pos{POS}\\fs{FS}{tags}}}" + text, layer=2)
     # The terminal: the last answer of the evening before, typed.
     sub.add(0.2, SECONDS, "Plain", f"{{\\pos(90,64)\\fs34\\c{col(GREY)}}}> keep building Open Cycling World")
-    sub.typed(0.9, SECONDS, "Plain", "  └  " + LIMIT, pre=f"{{\\pos(90,112)\\fs34\\c{col(ORANGE)}}}", cps=36)
+    sub.typed(0.9, SECONDS, "Plain", "  └  " + limit, pre=f"{{\\pos(90,112)\\fs34\\c{col(ORANGE)}}}", cps=36)
     # The counter, top right.
     sub.add(0.4, SECONDS, "Plain", f"{{\\an9\\pos(1840,64)\\fs30\\fsp4\\c{col(GREY)}}}TOKENS LEFT")
     for i in range(n):
@@ -246,7 +258,7 @@ def render_crab(day: str, start_tokens: int) -> list[Path]:
         sub.add(max(0.4, t), t + TICK, "Plain",
                 f"{{\\an9\\pos(1840,104)\\fnLato Black\\fs104\\c{col(ORANGE if v else RED)}}}{num_fmt(v)}")
     # The caption: the day, the limit, the reset.
-    sub.typed(11.0, SECONDS, "Plain", CAPTION,
+    sub.typed(11.0, SECONDS, "Plain", caption,
               pre=f"{{\\an2\\pos(960,1050)\\fs40\\c{col(LINING)}}}", cps=30)
     ass = work / "crab.ass"
     ass.write_text(_header() + "\n" + "\n".join(sub.lines) + "\n")

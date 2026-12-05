@@ -40,6 +40,15 @@ class CrabTest(unittest.TestCase):
         self.assertIn(crab.MOTH, chars)
         self.assertIn(crab.DUST, chars)
 
+    def test_limit_texts_follow_the_day(self):
+        self.assertEqual(crab.limit_texts("2026-11-20"),
+                         ("You've hit your weekly limit · resets Nov 21, 9am",
+                          "2026-11-20 – no tokens left · weekly limit · resets Nov 21, 9:00"))
+        limit, caption = crab.limit_texts("2026-12-04")
+        self.assertIn("resets Dec 5, 9am", limit)
+        self.assertTrue(caption.startswith("2026-12-04 – "))
+        self.assertIn("resets Dec 5, 9:00", caption)
+
 
 if __name__ == "__main__":
     unittest.main()
