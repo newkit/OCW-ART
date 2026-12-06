@@ -10,7 +10,7 @@ standalone site for the artproject served on ocw-art.newk.it").
           diary videos), gallery/ (the gallery zips), media/DAY/ (every
           published picture, video and sound) – each with its SHA256SUMS
           and a plain index; the site (the gallery pages) at `site_base_url`
-          (https://ocw-art.newk.it:44433/). OCW's `scripts/deploy-server.sh
+          (https://ocw-art.newk.it:44433/). The private hosting repository's `scripts/deploy-server.sh
           art-sync MACHINE` sends both from build-history/.work/server/.
   github  the former way: the GitHub release `build-history`, Git LFS and
           GitHub Pages (kept for a machine without the deploy server).
@@ -277,15 +277,20 @@ def stage(gallery_zips: Path | None = None, hashes: Hashes | None = None, secret
 
 
 def ocw_kit() -> Path:
-    return C.ROOT / "scripts" / "deploy-server.sh"
+    """The deploy kit: the private hosting repository's (ocwart/private.py;
+    OCW_SERVER_DIR, `ocw_server_repo`, ../ocw-server) since 2026-12-06."""
+    from .private import server_repo
+    return server_repo() / "scripts" / "deploy-server.sh"
 
 
 def sync(what: str = "all", dry_run: bool = False):
-    """OCW's `scripts/deploy-server.sh art-sync MACHINE --art THIS`: the
+    """The kit's `scripts/deploy-server.sh art-sync MACHINE --art THIS`: the
     staged files (what = "files"), the site ("site") or both ("all")."""
     kit = ocw_kit()
     if not kit.is_file():
-        raise SystemExit(f"no {kit}: the OCW checkout ({C.ROOT}) has no deploy kit (pull OCW)")
+        raise SystemExit(f"no {kit}: no deploy kit – the private hosting repository's checkout "
+                         f"(newkit/ocw-server) belongs at {kit.parent.parent} (or set OCW_SERVER_DIR / "
+                         f"`ocw_server_repo` in ocw-art.toml)")
     cmd = [str(kit), "art-sync", machine(), "--art", str(ART), "--plan", str(C.WORK / "server" / "publish.json")]
     if what == "files":
         cmd.append("--files")

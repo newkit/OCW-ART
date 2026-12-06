@@ -111,7 +111,10 @@ def sources() -> list[Path]:
     out = [C.TEST_OUTPUT]
     if C.WORKTREES is not None:
         out += sorted(C.WORKTREES.glob("*/test-output"))
-    return [p for p in out if p.is_dir()]
+    # Never the private hosting repository's media (ART-PROJECT 3.16).
+    from .private import server_repo
+    priv = server_repo()
+    return [p for p in out if p.is_dir() and not p.resolve().is_relative_to(priv)]
 
 
 def withheld() -> set[str]:

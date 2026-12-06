@@ -16,6 +16,7 @@ from .core import _next_day, AUDIO, day_number, git_lines, git_out, IMAGE, log, 
 from .incidents import _jsonl, incidents_of
 from .mask import write_tracked
 from .prompts import fmt_tokens, prompts, tokens
+from . import private as P
 
 # ----------------------------------------------------------------- journal
 
@@ -238,6 +239,8 @@ def journal(day: str) -> dict:
         "deploys": feat["deploys"],
         "releases": feat["releases"],
         "agent_jobs": jobs,
+        # The private hosting repository: counts only (ART-PROJECT 3.16).
+        "private": P.counts(day),
     }
     d = C.HIST / day
     d.mkdir(parents=True, exist_ok=True)
@@ -249,6 +252,10 @@ def journal(day: str) -> dict:
         f"−{j['lines_removed']} lines, {j['images']} images, {j['videos']} videos, "
         f"{j['sounds']} sounds" + (f", {j['tests']} tests" if j["tests"] else "") + ".",
         "",
+    ]
+    if P.line(j["private"]):
+        md += [P.line(j["private"]), ""]
+    md += [
         "## Commits",
         "",
         "| Time | Commit | |",

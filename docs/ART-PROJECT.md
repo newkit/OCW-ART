@@ -1,6 +1,6 @@
 # OCW Build Diary – Art Project Specification
 
-Version 3.14 – 6 December 2026
+Version 3.16 – 6 December 2026
 
 | Version | Change |
 |---|---|
@@ -40,6 +40,7 @@ Version 3.14 – 6 December 2026
 | 3.13 | **The crab's limit line follows the day** (days 23 and 24, 2026-12-03/04: the weekly limit was reached again at 03:51 on 2026-12-03, "resets Dec 5, 9am", and 2026-12-04 passed without a token; §4.1): `diary.py crab DAY` now writes the reset of the day after DAY at 9:00 (`crab.limit_texts`) instead of the fixed "Nov 21" of day 10; day 24 is the second day without tokens, told by the crab over `ambient`; day 23 a short night of frame-rate tests in `darkchip`, with coordinator notes on both days (`incidents.md`) |
 | 3.14 | **Garbled browser pictures withheld** (day 25, 2026-12-05; OCW spec 11.4.4: leela's two GPUs made the test browser's 3D view a mosaic of static): the 151 pictures of 11 runs (2026-11-19 – 12-03) on the coordinator's list and five more found by OCW's `scripts/shot_check.py` (three browser videos by their first frame, two leela graph pictures of 2026-12-05) are in `withheld.txt` and `.withheld/`; the day videos whose time-lapse held some (days 16, 19, 20, 23) were rendered again and the affected days' zips (2026-11-19, 11-26, 11-28, 11-29, 11-30, 12-03) published again. Day 25 in `trance` |
 | 3.15 | **The growing diary video is paused; only day videos are made** (user 2026-12-06: "art project: pause updating the entire video for now, only day videos."): the end-of-day run renders and publishes the day video only, `make diary` / `diary.py diary` is not run; the published `ocw-build-diary.mp4` stays as it was until the user resumes it |
+| 3.16 | **The private hosting repository shows only counts** (OCW spec v8.59, 2026-12-06: the hosted server's extras, the accounts service and the deploy kit moved to the private repository newkit/ocw-server, proprietary): the journal gets one line – "Private hosting repository: N commits, M test runs (counts only)." – from `ocwart/private.py` (its commits of the day on any branch, by date only; the lines of its own `test-output/build-log/DAY/runs.jsonl`, written by OCW's `remote.sh` with `OCW_REMOTE_TREE`); no commit titles, file names, code, logs or media of it are read, its `test-output/` is never an archive source (`archive.sources`), and nothing of it goes into the videos or the site. Its checkout: `OCW_SERVER_DIR`, else `ocw_server_repo` in `ocw-art.toml`, else `../ocw-server`; without it nothing is shown. **The deploy kit is there now:** `make publish` / `diary.py sync` call its `scripts/deploy-server.sh art-sync` (`files.ocw_kit`) instead of OCW's |
 
 ## 1. The brief
 
