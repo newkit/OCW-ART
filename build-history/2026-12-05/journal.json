@@ -1,0 +1,4245 @@
+{
+ "day": "2026-12-05",
+ "number": 25,
+ "commits": [
+  {
+   "sha": "679a611b",
+   "time": "09:45:29",
+   "merge": false,
+   "subject": "Planned: the Black Forest north extended to Karlsruhe and the Landkreis Karlsruhe; target area decided as the bounding box over the north package and the Landkreis, 48.45-49.30 N, 7.85-8.90 E (spec 4.7.3, v8.15)",
+   "added": 73,
+   "removed": 5
+  },
+  {
+   "sha": "89d1f4fe",
+   "time": "09:54:06",
+   "merge": false,
+   "subject": "Black Forest north to Karlsruhe: one grown north package, Baden-Württemberg only, all six routes, LoD2 3D buildings, the set rebuilt from one new day (decisions 4.7.3 Q1 d, Q2 a, Q3 a, Q4 c, Q6 b; spec 8.16); Q5 explained in full",
+   "added": 12,
+   "removed": 14
+  },
+  {
+   "sha": "271a2888",
+   "time": "09:59:33",
+   "merge": false,
+   "subject": "Black Forest set in a proper map projection: transverse Mercator, exact to 0.1 % across the box (decision 4.7.3 Q5 c; spec 8.17); new milestone KP before the build",
+   "added": 5,
+   "removed": 8
+  },
+  {
+   "sha": "43f16088",
+   "time": "10:23:21",
+   "merge": false,
+   "subject": "The world becomes streamable, and regions can be downloaded beforehand for offline rides: a 3D globe and cascading dropdowns from the country down to districts, \"All\" first in each (planning; spec 8.18, 4.7.4)",
+   "added": 169,
+   "removed": 14
+  },
+  {
+   "sha": "d1eb57e2",
+   "time": "10:33:53",
+   "merge": false,
+   "subject": "Streaming is the new default and world packages go away – no new packages; the grid in UTM zones now, our own in-game globe, dropdowns to the districts, a 5 GB world cache setting, rides start after 5 km, deploy server now / CDN later, ready-made regions only (decisions 4.7.4 Q1–Q8, Q10; spec 8.19)",
+   "added": 16,
+   "removed": 22
+  },
+  {
+   "sha": "5d7cc6df",
+   "time": "10:41:32",
+   "merge": false,
+   "subject": "Partly built districts are listed with their built share and size, only the built part downloads (decision 4.7.4 Q9 a; spec 8.20)",
+   "added": 4,
+   "removed": 7
+  },
+  {
+   "sha": "83b56f72",
+   "time": "11:32:13",
+   "merge": false,
+   "subject": "Planned: a better world build – one road surface model decided before anything is placed, road heights and junction surfaces solved together, one occupancy map for every placement, sources made consistent first, invariants after every stage, deterministic and tile-local for the grid (spec 4.8.10, v8.21)",
+   "added": 137,
+   "removed": 2
+  },
+  {
+   "sha": "76cce2d2",
+   "time": "11:39:25",
+   "merge": false,
+   "subject": "WIP: S-1 desktop streams world tiles",
+   "added": 3381,
+   "removed": 128
+  },
+  {
+   "sha": "5daae9df",
+   "time": "12:00:39",
+   "merge": false,
+   "subject": "The area index of the region picker is built (R-1): world-builder areas-index lists the countries, states and districts today's worlds hold, with outlines, tiles, built shares and sizes, and the ready-made regions (spec 4.7.4, v8.33)",
+   "added": 3977,
+   "removed": 3
+  },
+  {
+   "sha": "0823cba0",
+   "time": "12:14:03",
+   "merge": false,
+   "subject": "Embankments up to 4 m as 1:1.5 banks, walls above that and wherever a bank would reach another road, a building or water, bridges over 8 m; banks, cuts and walls as their own stored geometry beside the road (decision 4.8.10 Q5 b with the wall rule; new milestone W4b; spec 8.22)",
+   "added": 5,
+   "removed": 4
+  },
+  {
+   "sha": "1c699900",
+   "time": "12:16:49",
+   "merge": false,
+   "subject": "S-1: stored junctions streamed with the base for both apps; skeleton fetch fix; corridor order; plugin tuple",
+   "added": 309,
+   "removed": 14
+  },
+  {
+   "sha": "e8331ed9",
+   "time": "12:17:45",
+   "merge": false,
+   "subject": "Worlds can be built in UTM: ellipsoidal WGS84 transverse Mercator (Krüger series, within 0.05 mm of PROJ), recorded in a new optional package section, used by the builder, the lint and everything that unprojects (milestone KP built; decision 4.7.4 Q1 a; spec 8.23)",
+   "added": 2242,
+   "removed": 560
+  },
+  {
+   "sha": "ed0ed4b2",
+   "time": "12:19:16",
+   "merge": false,
+   "subject": "S-1: fmt",
+   "added": 16,
+   "removed": 5
+  },
+  {
+   "sha": "ebd3b560",
+   "time": "12:26:31",
+   "merge": false,
+   "subject": "Banks, cuts and walls continuous along the road: sides round junctions, limits on the foot's change, no folds, one last stage re-made with neighbours, checked on the drawn meshes (4.8.10 W4b; spec 8.23)",
+   "added": 3,
+   "removed": 2
+  },
+  {
+   "sha": "3bfa50da",
+   "time": "12:32:30",
+   "merge": false,
+   "subject": "The grid's worlds wait for the streaming apps and the new build rules, then every world is built new once, served by the deploy server (decision 4.8.10 Q1 a; spec 8.24)",
+   "added": 4,
+   "removed": 4
+  },
+  {
+   "sha": "8592caef",
+   "time": "12:32:57",
+   "merge": false,
+   "subject": "The main road may give way up to 0.3 m at a junction, as a bound inside the one height solve; the roads are made only once (decision 4.8.10 Q2 b)",
+   "added": 4,
+   "removed": 4
+  },
+  {
+   "sha": "3740fef7",
+   "time": "12:36:39",
+   "merge": false,
+   "subject": "Junction smoothness by road class, safety classes fail the build, quality findings documented with a world quality level of at least 80 %, every placed object stored in its tile (decisions 4.8.10 Q3 c, Q4 a, Q6 b)",
+   "added": 6,
+   "removed": 11
+  },
+  {
+   "sha": "e0b2ae90",
+   "time": "12:42:09",
+   "merge": false,
+   "subject": "S-1: a free ride starting on a neighbour's road primes the neighbours (no error)",
+   "added": 162,
+   "removed": 31
+  },
+  {
+   "sha": "177e2a54",
+   "time": "12:43:29",
+   "merge": false,
+   "subject": "Frame-rate tests (spec 11.4.2 S5 – S11): the frame-time recorder with markers, perf / --perf-log / window.ocw.frames(), the performance graph and Save performance report, make test-perf and test-web-perf with baselines, the soak and its nightly timer (not installed), the dashboard's Smoothness card",
+   "added": 5353,
+   "removed": 40
+  },
+  {
+   "sha": "28d2864a",
+   "time": "12:43:54",
+   "merge": true,
+   "subject": "Merge the frame-rate tests (spec 11.4.2 S5 – S11, v8.27): the frame-time recorder, the performance graph, make test-perf / test-web-perf with baselines, the soak (timer not installed), the dashboard's Smoothness card",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "7147c500",
+   "time": "12:56:53",
+   "merge": false,
+   "subject": "S-1: prime the neighbours' first tiles (request them); thread state in the timeout error; two streams at once test",
+   "added": 71,
+   "removed": 1
+  },
+  {
+   "sha": "4d6b60f7",
+   "time": "13:02:26",
+   "merge": false,
+   "subject": "Frame-rate tests never play sound on a real speaker: --no-audio for every perf scene and the soak, --mute-audio for test-web-perf's Chromium (user rule, 2026-12-05)",
+   "added": 5,
+   "removed": 1
+  },
+  {
+   "sha": "294bbd85",
+   "time": "13:02:55",
+   "merge": false,
+   "subject": "stream-memory.sh: never plays sound (--no-audio)",
+   "added": 2,
+   "removed": 2
+  },
+  {
+   "sha": "b23570f4",
+   "time": "13:35:23",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-ab951f375470b8cdb",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "9d46709b",
+   "time": "13:45:33",
+   "merge": false,
+   "subject": "Fixed: no water on the land beside a river drawn as an area – a river line's width counts only where no water area covers it; water drawn where OSM has land fails the build (water.on_land, 4.8.10 I10; spec 8.28)",
+   "added": 524,
+   "removed": 21
+  },
+  {
+   "sha": "68787ddf",
+   "time": "13:45:45",
+   "merge": true,
+   "subject": "Merge the water-on-land fix (spec 8.28, 4.8.10 I10): a river line's width only where no water area covers it; the build check water.on_land",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "543b698f",
+   "time": "13:52:51",
+   "merge": false,
+   "subject": "Workshop: every starter bike on the wall from the first frame, Go Ride! 🚴🏻 on the garage door, the Dressing room click tested end to end (spec 4C, 4E, 4O)",
+   "added": 1169,
+   "removed": 55
+  },
+  {
+   "sha": "0fc2bafb",
+   "time": "13:53:40",
+   "merge": true,
+   "subject": "Merge the industrial chimneys and the photo-match lens (camera.fov, camera.aim) (spec 8.29)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "dd134648",
+   "time": "13:58:21",
+   "merge": false,
+   "subject": "Tests and test runs never play sound on a real speaker and never open a real microphone (spec 11.4, v8.28)",
+   "added": 499,
+   "removed": 30
+  },
+  {
+   "sha": "f884877d",
+   "time": "14:09:44",
+   "merge": true,
+   "subject": "Merge main into the no-sound branch (spec version 8.30)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "d90ddb55",
+   "time": "14:17:28",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-ab951f375470b8cdb",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "967a1623",
+   "time": "14:24:17",
+   "merge": false,
+   "subject": "Spec 8.30: S-1 built – the desktop streams its world tiles; both apps draw the junctions built beforehand",
+   "added": 5,
+   "removed": 4
+  },
+  {
+   "sha": "5958ccf5",
+   "time": "14:41:08",
+   "merge": true,
+   "subject": "Merge S-1: the desktop streams world tiles from its package file; both apps draw the junctions built beforehand (spec 4.7.4, 8.30)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "c0bafd35",
+   "time": "14:43:45",
+   "merge": false,
+   "subject": "Garbled browser test screenshots fixed: the browser sees one GPU, and every screenshot is checked – a mosaic is retaken through the app's own capture or fails the run (spec 11.4.4)",
+   "added": 850,
+   "removed": 31
+  },
+  {
+   "sha": "e118c86b",
+   "time": "14:43:58",
+   "merge": true,
+   "subject": "Merge the garbled-screenshot fix (spec 11.4.4, v8.31): the test browser sees one GPU; every browser test screenshot is checked, retaken through the app's own capture or fails the run",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "5edae65f",
+   "time": "14:47:40",
+   "merge": false,
+   "subject": "World build quality measured (spec 4.8.10 W1, v8.32): junctions without a surface, the cause of every height mismatch, one occupancy map, invariants after every build stage, findings with a quality level per world, the golden set and the World quality panel",
+   "added": 4490,
+   "removed": 183
+  },
+  {
+   "sha": "e021c241",
+   "time": "14:58:42",
+   "merge": true,
+   "subject": "Merge UTM projection for worlds (4.7.3 KP, decision 4.7.4 Q1 a; spec 8.32): UTM zones in ocw_world::geo within 0.05 mm of PROJ, the optional PROJ package section, world-builder --projection and lint --set, the package's projection in every unprojection",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "a5bd5412",
+   "time": "15:10:51",
+   "merge": true,
+   "subject": "Merge main into the no-sound branch (spec version 8.32)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "76ad895e",
+   "time": "16:06:22",
+   "merge": true,
+   "subject": "Merge R-1: the area index of the region picker – world-builder areas-index, ocw_world::area_index, the measured index of today's worlds (spec 4.7.4, v8.33)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "26d76fb3",
+   "time": "17:39:30",
+   "merge": false,
+   "subject": "Weela becomes a build server: its VR kiosk is stopped and disabled for now (user, 2026-12-05)",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "849b5da8",
+   "time": "18:11:02",
+   "merge": false,
+   "subject": "Partly built districts are listed with their built share and size in the region picker (spec 4.7.4 Q9 (a))",
+   "added": 4,
+   "removed": 4
+  },
+  {
+   "sha": "6d3274c5",
+   "time": "18:12:06",
+   "merge": false,
+   "subject": "The region picker's globe is built (R-3): Natural Earth's public-domain coasts and borders shipped in both apps, the built tiles, the dropdowns' areas, the selection, partly built areas grey with their built part highlighted (Q9 (a)) and the cached states, turned and zoomed by mouse, keys, pad and touch, picking the deepest area shown, in sync with the dropdowns through RegionSelection (spec 4.7.4, v8.38)",
+   "added": 4210,
+   "removed": 2
+  },
+  {
+   "sha": "4bfb39a1",
+   "time": "18:16:10",
+   "merge": false,
+   "subject": "The beta downloads worlds signed with the preview root; a production root before the first release with downloads (spec 4.7.1 Q5 (c))",
+   "added": 5,
+   "removed": 5
+  },
+  {
+   "sha": "5c89646e",
+   "time": "18:46:59",
+   "merge": false,
+   "subject": "WIP S-2: catalogue, download engine, HTTP range fetch, disk chunk cache, offline stream, preview root in the beta (spec 4.7.1 W1, 4.7.4 S-2)",
+   "added": 3850,
+   "removed": 28
+  },
+  {
+   "sha": "9f8824c5",
+   "time": "19:14:16",
+   "merge": true,
+   "subject": "Merge origin/main into the W1 branch (UTM projections: findings and plants-check use the package's projection; lint --set kept; spec 8.36)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "d5a2771d",
+   "time": "19:14:23",
+   "merge": true,
+   "subject": "Merge the world build quality measures (spec 4.8.10 W1, v8.36): junctions without a surface, the cause of every height mismatch, one occupancy map, invariants after every build stage, findings with a quality level per world, the golden set and the dashboard's World quality panel",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "ed6874c2",
+   "time": "19:21:14",
+   "merge": false,
+   "subject": "WIP S-2: desktop and browser over HTTP, offline cached area, download on join, catalogue writer, region keep",
+   "added": 2152,
+   "removed": 124
+  },
+  {
+   "sha": "25e24fd6",
+   "time": "19:27:22",
+   "merge": true,
+   "subject": "Merge origin/main into the S-2 branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "41f4b5b6",
+   "time": "19:47:21",
+   "merge": true,
+   "subject": "Merge: workshop – every bike on the wall from the first frame, Go Ride! 🚴🏻 on the garage door, the Dressing room click tested end to end (spec 8.37; 4C, 4E, 4O)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "9484f86e",
+   "time": "20:57:52",
+   "merge": false,
+   "subject": "S-2: the site counts as unreachable until it answers, the offline note from the route plan, the E2E with a probe for the edge, clippy and fmt",
+   "added": 655,
+   "removed": 144
+  },
+  {
+   "sha": "30bcbe71",
+   "time": "20:57:53",
+   "merge": true,
+   "subject": "Merge origin/main into the S-2 branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "2056e545",
+   "time": "20:58:07",
+   "merge": false,
+   "subject": "Spec 8.38: S-2 and 4.7.1 W1 as built, with the tests, the measured numbers and the switch to a production root",
+   "added": 16,
+   "removed": 3
+  },
+  {
+   "sha": "a3a43fda",
+   "time": "21:22:15",
+   "merge": true,
+   "subject": "Merge R-3: the region picker's globe – Natural Earth's coasts and borders offline in both apps, the built tiles, the selection, partly built areas grey with their built part highlighted (Q9 (a)), the cached states, picking at two zoom levels, in sync with the dropdowns through RegionSelection (spec 4.7.4, v8.38)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "81210cdd",
+   "time": "21:50:07",
+   "merge": false,
+   "subject": "Web test: the ride starts with the route's first 5 km (the whole test strip)",
+   "added": 4,
+   "removed": 2
+  },
+  {
+   "sha": "e332b3d0",
+   "time": "21:52:55",
+   "merge": false,
+   "subject": "Road heights from one joint solve per graph block (spec 4.8.10 W3, B3): one height per vertex, I5 fails a build, nothing writes a road height after the solve",
+   "added": 3917,
+   "removed": 37
+  },
+  {
+   "sha": "6a08b70d",
+   "time": "21:53:03",
+   "merge": true,
+   "subject": "Merge: tests and test runs never play sound on a real speaker and never open a real microphone (spec 11.4, v8.39)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "bde8f0aa",
+   "time": "22:19:02",
+   "merge": false,
+   "subject": "Spec 8.38: W3 built – the joint height solve, its solver, the test builds before / after and the 3 M-sample benchmark (4.8.10 W3); golden seam cases that remain wait for W2",
+   "added": 27,
+   "removed": 7
+  },
+  {
+   "sha": "417acab7",
+   "time": "22:19:24",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-a621af6a56ad5b6ed",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "a7af3089",
+   "time": "22:23:55",
+   "merge": false,
+   "subject": "Web test: after the teleport the road ahead comes back over the strip",
+   "added": 9,
+   "removed": 5
+  },
+  {
+   "sha": "84062812",
+   "time": "22:54:05",
+   "merge": false,
+   "subject": "Apps launched from the account page sign in with a one-time code (spec 9.2)",
+   "added": 4,
+   "removed": 1
+  },
+  {
+   "sha": "fcd0adc5",
+   "time": "23:31:53",
+   "merge": true,
+   "subject": "Merge origin/main into the S-2 branch (spec version 8.41)",
+   "added": 0,
+   "removed": 0
+  }
+ ],
+ "merges": 20,
+ "lines_added": 38347,
+ "lines_removed": 1569,
+ "spec_versions": [
+  "4.7",
+  "8.16",
+  "8.17",
+  "8.18",
+  "8.19",
+  "8.20",
+  "4.8",
+  "4.7",
+  "8.22",
+  "8.23",
+  "8.23",
+  "8.24",
+  "11.4",
+  "11.4",
+  "8.28",
+  "8.28",
+  "8.29",
+  "11.4",
+  "8.30",
+  "4.7",
+  "11.4",
+  "11.4",
+  "4.8",
+  "8.32",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.7",
+  "8.36",
+  "4.8",
+  "8.37",
+  "8.38",
+  "4.7",
+  "4.8",
+  "11.4",
+  "8.38",
+  "9.2"
+ ],
+ "tests": null,
+ "media": [
+  {
+   "file": "005300-email-signin-now-account-1-sign-in.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-account-2-create.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-account-3-signup.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-account-4-sent.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-account-5-confirm.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-account-6-ready.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-account-7-signed-in.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-desktop-1-sign-in.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-desktop-2-back.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-kiosk-1-code.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-kiosk-2-sign-in.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-kiosk-3-connected.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-now-desktop-account-menu.jpg",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-reset-1-ask.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-reset-2-new.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-reset-3-done.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-web-account-6-ready.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-web-account-7-signed-in.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-web-kiosk-2-sign-in.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-web-web-1-account-menu.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-web-web-2-sign-in.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-now-web-web-3-signed-in.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-v0.2.9-v0.2.9-desktop-account-menu.jpg",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-v0.2.9-v0.2.9-web-1-account-menu.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "005300-email-signin-v0.2.9-v0.2.9-web-2-after-first-row.png",
+   "time": "00:53:00",
+   "kind": "image"
+  },
+  {
+   "file": "100442-fb007d27-shot-wayland-chim-dike-default.jpg",
+   "time": "10:04:42",
+   "kind": "image"
+  },
+  {
+   "file": "101147-fb007d27-shot-wayland-chim-dike-fov75.jpg",
+   "time": "10:11:47",
+   "kind": "image"
+  },
+  {
+   "file": "101203-fb007d27-shot-wayland-chim-dike-fov25.jpg",
+   "time": "10:12:03",
+   "kind": "image"
+  },
+  {
+   "file": "101233-fb007d27-shot-wayland-chim-aim-left.jpg",
+   "time": "10:12:33",
+   "kind": "image"
+  },
+  {
+   "file": "101841-fb007d27-shot-wayland-chim-aim-right.jpg",
+   "time": "10:18:41",
+   "kind": "image"
+  },
+  {
+   "file": "102326-fb007d27-shot-wayland-chim-near-harbour.jpg",
+   "time": "10:23:26",
+   "kind": "image"
+  },
+  {
+   "file": "102344-fb007d27-shot-wayland-chim-near-harbour-lens.jpg",
+   "time": "10:23:44",
+   "kind": "image"
+  },
+  {
+   "file": "102530-fb007d27-shot-wayland-chim-dusk.jpg",
+   "time": "10:25:30",
+   "kind": "image"
+  },
+  {
+   "file": "103017-chimneys-lens-2026-12-05-06-aim-toward-fov30.jpg",
+   "time": "10:30:17",
+   "kind": "image"
+  },
+  {
+   "file": "103017-chimneys-lens-2026-12-05-09-photo-rhine-karlsruhe.jpg",
+   "time": "10:30:17",
+   "kind": "image"
+  },
+  {
+   "file": "104107-workshop-mouse-01-workshop-all-bikes.png",
+   "time": "10:41:07",
+   "kind": "image"
+  },
+  {
+   "file": "104107-workshop-mouse-02-dressing-room-by-click.png",
+   "time": "10:41:07",
+   "kind": "image"
+  },
+  {
+   "file": "104107-workshop-mouse-03-go-ride-button.png",
+   "time": "10:41:07",
+   "kind": "image"
+  },
+  {
+   "file": "104107-workshop-mouse-04-go-ride-focused.png",
+   "time": "10:41:07",
+   "kind": "image"
+  },
+  {
+   "file": "104107-workshop-mouse-05-after-go-ride.png",
+   "time": "10:41:07",
+   "kind": "image"
+  },
+  {
+   "file": "111719-perf-2026-12-05-valley-frames.png",
+   "time": "11:17:19",
+   "kind": "image"
+  },
+  {
+   "file": "111756-perf-2026-12-05-valley-graph.jpg",
+   "time": "11:17:56",
+   "kind": "image"
+  },
+  {
+   "file": "112123-perf-2026-12-05-town-frames.png",
+   "time": "11:21:23",
+   "kind": "image"
+  },
+  {
+   "file": "112151-perf-2026-12-05-town-graph.jpg",
+   "time": "11:21:51",
+   "kind": "image"
+  },
+  {
+   "file": "112545-perf-2026-12-05-forest-frames.png",
+   "time": "11:25:45",
+   "kind": "image"
+  },
+  {
+   "file": "112622-perf-2026-12-05-forest-graph.jpg",
+   "time": "11:26:22",
+   "kind": "image"
+  },
+  {
+   "file": "113019-perf-2026-12-05-pass-fog-frames.png",
+   "time": "11:30:19",
+   "kind": "image"
+  },
+  {
+   "file": "113056-perf-2026-12-05-pass-fog-graph.jpg",
+   "time": "11:30:56",
+   "kind": "image"
+  },
+  {
+   "file": "113417-perf-2026-12-05-hills-frames.png",
+   "time": "11:34:17",
+   "kind": "image"
+  },
+  {
+   "file": "113443-perf-2026-12-05-hills-graph.jpg",
+   "time": "11:34:43",
+   "kind": "image"
+  },
+  {
+   "file": "115224-perf-2026-12-05-web-chromium-webgpu-hills-graph-graph.jpg",
+   "time": "11:52:24",
+   "kind": "image"
+  },
+  {
+   "file": "115227-perf-2026-12-05-web-chromium-webgpu-hills-graph-report.png",
+   "time": "11:52:27",
+   "kind": "image"
+  },
+  {
+   "file": "115642-perf-2026-12-05-web-chromium-webgl2-hills-graph-graph.jpg",
+   "time": "11:56:42",
+   "kind": "image"
+  },
+  {
+   "file": "115645-perf-2026-12-05-web-chromium-webgl2-hills-graph-report.png",
+   "time": "11:56:45",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-calendar-select.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-calendar.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-console.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-devices-collapsed.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-devices-expanded.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-downloads-OCW-2026-12-05-12-2.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-downloads-OCW-2026-12-05-12.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-gamepad.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-gps.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-history-delete.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-history-ride-file.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-history-ride-map.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-hud.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-input-mapping-capture.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-input-mapping-junctions.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-input-mapping-swapped.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-input-mapping.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-join.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-menu.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-pad-camera-after.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-pad-camera-before.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-photo-key-preview.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-photo-preview.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-ride.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-riders.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-settings.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-strava-recording-downloaded.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-strava-recording.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-strava-row.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-strava-steps.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-touch-hints.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-touch-hold.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-weather.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web-workout-map.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121352-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgpu-web.jpg",
+   "time": "12:13:52",
+   "kind": "image"
+  },
+  {
+   "file": "121731-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus-webgl2-web-webgl2.jpg",
+   "time": "12:17:31",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-calendar-select.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-calendar.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-console.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-damage-crash.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-damage-fresh.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-devices-collapsed.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-devices-expanded.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-downloads-OCW-2026-12-05-12--2.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-downloads-OCW-2026-12-05-12-.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-downloads-ocw-2026-12-05-12-.webm",
+   "time": "12:17:53",
+   "kind": "video"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-gamepad.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-gps.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-history-delete.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-history-ride-file.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-history-ride-map.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-hud.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-input-mapping-capture.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-input-mapping-junctions.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-input-mapping-swapped.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-input-mapping.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-join.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-menu.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-pad-camera-after.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-pad-camera-before.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-photo-key-preview.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-photo-preview.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-ride.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-riders.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-settings.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-strava-recording-downloaded.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-strava-recording-saved-to-fo.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-strava-recording.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-strava-row.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-strava-steps.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-touch-hints.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-touch-hold.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-unicorn-flight.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-unicorn-inspect.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-unicorn-menu.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-weather.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-workout-map.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web.jpg",
+   "time": "12:17:53",
+   "kind": "image"
+  },
+  {
+   "file": "122035-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgl2-web-webgl2.jpg",
+   "time": "12:20:35",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-calendar-select.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-calendar.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-console.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-damage-crash.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-damage-fresh.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-devices-collapsed.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-devices-expanded.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-downloads-OCW-2026-12-05-1-2.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-downloads-OCW-2026-12-05-1.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-gamepad.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-gps.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-history-delete.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-history-ride-file.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-history-ride-map.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-hud.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-input-mapping-capture.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-input-mapping-junctions.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-input-mapping-swapped.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-input-mapping.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-join.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-menu.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-pad-camera-after.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-pad-camera-before.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-photo-key-preview.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-photo-preview.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-ride.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-riders.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-settings.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-strava-recording-downloade.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-strava-recording-saved-to-.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-strava-recording.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-strava-row.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-strava-steps.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-touch-hints.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-touch-hold.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-unicorn-flight.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-unicorn-inspect.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-unicorn-menu.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-weather.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-workout-map.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web.jpg",
+   "time": "12:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "122726-perf-2026-12-05-leela-web-web-chromium-webgpu-hills-graph-report.png",
+   "time": "12:27:26",
+   "kind": "image"
+  },
+  {
+   "file": "124245-perf-2026-12-05-leela-web-web-chromium-webgl2-hills-graph-report.png",
+   "time": "12:42:45",
+   "kind": "image"
+  },
+  {
+   "file": "132313-streaming-s1-2026-12-05-junction-north-streamed.jpg",
+   "time": "13:23:13",
+   "kind": "image"
+  },
+  {
+   "file": "132313-streaming-s1-2026-12-05-junction-north-whole.jpg",
+   "time": "13:23:13",
+   "kind": "image"
+  },
+  {
+   "file": "132313-streaming-s1-2026-12-05-junction-vaduz-streamed.jpg",
+   "time": "13:23:13",
+   "kind": "image"
+  },
+  {
+   "file": "132313-streaming-s1-2026-12-05-junction-vaduz-whole.jpg",
+   "time": "13:23:13",
+   "kind": "image"
+  },
+  {
+   "file": "132313-streaming-s1-2026-12-05-wayland-streamed-north.jpg",
+   "time": "13:23:13",
+   "kind": "image"
+  },
+  {
+   "file": "132313-streaming-s1-2026-12-05-wayland-streamed-tenerife.jpg",
+   "time": "13:23:13",
+   "kind": "image"
+  },
+  {
+   "file": "132313-streaming-s1-2026-12-05-wayland-streamed-tenerife.mp4",
+   "time": "13:23:13",
+   "kind": "video"
+  },
+  {
+   "file": "132313-streaming-s1-2026-12-05-x11-streamed-north.jpg",
+   "time": "13:23:13",
+   "kind": "image"
+  },
+  {
+   "file": "132313-streaming-s1-2026-12-05-x11-streamed-north.mp4",
+   "time": "13:23:13",
+   "kind": "video"
+  },
+  {
+   "file": "135322-workshop-fix-2026-12-05-desktop-x11-click-01-workshop-open.png",
+   "time": "13:53:22",
+   "kind": "image"
+  },
+  {
+   "file": "135322-workshop-fix-2026-12-05-desktop-x11-click-02-after-dressing-click.png",
+   "time": "13:53:22",
+   "kind": "image"
+  },
+  {
+   "file": "135322-workshop-fix-2026-12-05-desktop-x11-click-04-after-go-ride-click.png",
+   "time": "13:53:22",
+   "kind": "image"
+  },
+  {
+   "file": "140902-2026-12-05-no-sound-smoke-x11.jpg",
+   "time": "14:09:02",
+   "kind": "image"
+  },
+  {
+   "file": "141614-streaming-s1-2026-12-05-web-web-world-first-loading.jpg",
+   "time": "14:16:14",
+   "kind": "image"
+  },
+  {
+   "file": "141614-streaming-s1-2026-12-05-web-web-world-junction-vaduz.jpg",
+   "time": "14:16:14",
+   "kind": "image"
+  },
+  {
+   "file": "141614-streaming-s1-2026-12-05-web-web-world.jpg",
+   "time": "14:16:14",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-calendar-select.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-calendar.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-console.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-damage-crash.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-damage-fresh.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-devices-collapsed.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-devices-expanded.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-downloads-OCW-2026-12-05-14-1-2.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-downloads-OCW-2026-12-05-14-1.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-downloads-ocw-2026-12-05-14-1.webm",
+   "time": "14:17:12",
+   "kind": "video"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-gamepad.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-gps.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-history-delete.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-history-ride-file.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-history-ride-map.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-hud.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-input-mapping-capture.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-input-mapping-junctions.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-input-mapping-swapped.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-input-mapping.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-join.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-menu.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-pad-camera-after.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-pad-camera-before.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-photo-key-preview.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-photo-preview.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-ride.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-riders.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-settings.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-strava-recording-downloaded.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-strava-recording-saved-to-fol.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-strava-recording.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-strava-row.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-strava-steps.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-touch-hints.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-touch-hold.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-unicorn-flight.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-unicorn-inspect.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-unicorn-menu.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-weather.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web-workout-map.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "141712-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgpu-web.jpg",
+   "time": "14:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "142007-web-screenshot-fix-2026-12-05-marge-web-fix-marge-webgl2-web-webgl2.jpg",
+   "time": "14:20:07",
+   "kind": "image"
+  },
+  {
+   "file": "142033-web-screenshot-fix-2026-12-05-marge-web-fix-marge-forced-fallback-web.jpg",
+   "time": "14:20:33",
+   "kind": "image"
+  },
+  {
+   "file": "144316-workshop-fix-2026-12-05-desktop-01-workshop-open-wayland.jpg",
+   "time": "14:43:16",
+   "kind": "image"
+  },
+  {
+   "file": "144319-workshop-fix-2026-12-05-desktop-02-workshop-open-x11.jpg",
+   "time": "14:43:19",
+   "kind": "image"
+  },
+  {
+   "file": "144323-workshop-fix-2026-12-05-desktop-03-dressing-room-wayland.jpg",
+   "time": "14:43:23",
+   "kind": "image"
+  },
+  {
+   "file": "180452-76ad895e-dirty-shot-wayland-globe-whole.jpg",
+   "time": "18:04:52",
+   "kind": "image"
+  },
+  {
+   "file": "180600-76ad895e-dirty-shot-wayland-globe-whole.jpg",
+   "time": "18:06:00",
+   "kind": "image"
+  },
+  {
+   "file": "180611-76ad895e-dirty-shot-wayland-globe-blackforest.jpg",
+   "time": "18:06:11",
+   "kind": "image"
+  },
+  {
+   "file": "180637-76ad895e-dirty-shot-globe-whole.jpg",
+   "time": "18:06:37",
+   "kind": "image"
+  },
+  {
+   "file": "180704-76ad895e-dirty-shot-globe-blackforest.jpg",
+   "time": "18:07:04",
+   "kind": "image"
+  },
+  {
+   "file": "180853-76ad895e-dirty-shot-wayland-globe-whole.jpg",
+   "time": "18:08:53",
+   "kind": "image"
+  },
+  {
+   "file": "180904-76ad895e-dirty-shot-wayland-globe-blackforest.jpg",
+   "time": "18:09:04",
+   "kind": "image"
+  },
+  {
+   "file": "180940-76ad895e-dirty-shot-globe-whole.jpg",
+   "time": "18:09:40",
+   "kind": "image"
+  },
+  {
+   "file": "181010-76ad895e-dirty-shot-globe-blackforest.jpg",
+   "time": "18:10:10",
+   "kind": "image"
+  },
+  {
+   "file": "182054-76ad895e-dirty-shot-wayland-globe-perf-ride.jpg",
+   "time": "18:20:54",
+   "kind": "image"
+  },
+  {
+   "file": "182312-3c2fcbd8-shot-wayland-globe-perf-ride.jpg",
+   "time": "18:23:12",
+   "kind": "image"
+  },
+  {
+   "file": "183143-b59ab212-shot-wayland-regions-dropdown.jpg",
+   "time": "18:31:43",
+   "kind": "image"
+  },
+  {
+   "file": "183158-3c2fcbd8-dirty-shot-wayland-globe-perf-ride.jpg",
+   "time": "18:31:58",
+   "kind": "image"
+  },
+  {
+   "file": "183202-b59ab212-shot-wayland-regions-district.jpg",
+   "time": "18:32:02",
+   "kind": "image"
+  },
+  {
+   "file": "183216-3c2fcbd8-dirty-shot-wayland-globe-perf.jpg",
+   "time": "18:32:16",
+   "kind": "image"
+  },
+  {
+   "file": "183225-b59ab212-shot-wayland-regions-downloading.jpg",
+   "time": "18:32:25",
+   "kind": "image"
+  },
+  {
+   "file": "183246-b59ab212-shot-wayland-regions-download-page.jpg",
+   "time": "18:32:46",
+   "kind": "image"
+  },
+  {
+   "file": "183542-b59ab212-shot-regions-district.jpg",
+   "time": "18:35:42",
+   "kind": "image"
+  },
+  {
+   "file": "183719-b59ab212-shot-regions-downloading.jpg",
+   "time": "18:37:19",
+   "kind": "image"
+  },
+  {
+   "file": "183934-3c2fcbd8-dirty-shot-wayland-globe-perf-ride.jpg",
+   "time": "18:39:34",
+   "kind": "image"
+  },
+  {
+   "file": "183952-3c2fcbd8-dirty-shot-wayland-globe-perf.jpg",
+   "time": "18:39:52",
+   "kind": "image"
+  },
+  {
+   "file": "184043-b59ab212-dirty-shot-wayland-regions-dropdown.jpg",
+   "time": "18:40:43",
+   "kind": "image"
+  },
+  {
+   "file": "184104-b59ab212-dirty-shot-wayland-regions-district.jpg",
+   "time": "18:41:04",
+   "kind": "image"
+  },
+  {
+   "file": "184248-b59ab212-dirty-shot-regions-dropdown.jpg",
+   "time": "18:42:48",
+   "kind": "image"
+  },
+  {
+   "file": "184357-b59ab212-dirty-shot-regions-district.jpg",
+   "time": "18:43:57",
+   "kind": "image"
+  },
+  {
+   "file": "184434-3c2fcbd8-dirty-shot-wayland-globe-whole.jpg",
+   "time": "18:44:34",
+   "kind": "image"
+  },
+  {
+   "file": "184446-3c2fcbd8-dirty-shot-wayland-globe-blackforest.jpg",
+   "time": "18:44:46",
+   "kind": "image"
+  },
+  {
+   "file": "184500-web-globe-web-globe-blackforest.jpg",
+   "time": "18:45:00",
+   "kind": "image"
+  },
+  {
+   "file": "184500-web-globe-web-globe-whole.jpg",
+   "time": "18:45:00",
+   "kind": "image"
+  },
+  {
+   "file": "184500-web-globe-web.jpg",
+   "time": "18:45:00",
+   "kind": "image"
+  },
+  {
+   "file": "184529-3c2fcbd8-dirty-shot-globe-whole.jpg",
+   "time": "18:45:29",
+   "kind": "image"
+  },
+  {
+   "file": "184600-3c2fcbd8-dirty-shot-globe-blackforest.jpg",
+   "time": "18:46:00",
+   "kind": "image"
+  },
+  {
+   "file": "184625-3c2fcbd8-dirty-video-wayland-globe-tour.jpg",
+   "time": "18:46:25",
+   "kind": "image"
+  },
+  {
+   "file": "184625-3c2fcbd8-dirty-video-wayland-globe-tour.mp4",
+   "time": "18:46:25",
+   "kind": "video"
+  },
+  {
+   "file": "185235-22e2bcbf-shot-wayland-globe-whole.jpg",
+   "time": "18:52:35",
+   "kind": "image"
+  },
+  {
+   "file": "185247-22e2bcbf-shot-wayland-globe-blackforest.jpg",
+   "time": "18:52:47",
+   "kind": "image"
+  },
+  {
+   "file": "185326-22e2bcbf-shot-globe-whole.jpg",
+   "time": "18:53:26",
+   "kind": "image"
+  },
+  {
+   "file": "185400-22e2bcbf-shot-globe-blackforest.jpg",
+   "time": "18:54:00",
+   "kind": "image"
+  },
+  {
+   "file": "185513-22e2bcbf-video-wayland-globe-tour.jpg",
+   "time": "18:55:13",
+   "kind": "image"
+  },
+  {
+   "file": "185513-22e2bcbf-video-wayland-globe-tour.mp4",
+   "time": "18:55:13",
+   "kind": "video"
+  },
+  {
+   "file": "185736-web-regions-web-regions-district.jpg",
+   "time": "18:57:36",
+   "kind": "image"
+  },
+  {
+   "file": "185736-web-regions-web-regions-dropdown.jpg",
+   "time": "18:57:36",
+   "kind": "image"
+  },
+  {
+   "file": "185736-web-regions-web-regions-phone.jpg",
+   "time": "18:57:36",
+   "kind": "image"
+  },
+  {
+   "file": "185736-web-regions-web-regions-ready.jpg",
+   "time": "18:57:36",
+   "kind": "image"
+  },
+  {
+   "file": "185736-web-regions-web-regions-regions.jpg",
+   "time": "18:57:36",
+   "kind": "image"
+  },
+  {
+   "file": "185736-web-regions-web-regions-world.jpg",
+   "time": "18:57:36",
+   "kind": "image"
+  },
+  {
+   "file": "190652-web-globe-web-globe-blackforest.jpg",
+   "time": "19:06:52",
+   "kind": "image"
+  },
+  {
+   "file": "190652-web-globe-web-globe-whole.jpg",
+   "time": "19:06:52",
+   "kind": "image"
+  },
+  {
+   "file": "190652-web-globe-web.jpg",
+   "time": "19:06:52",
+   "kind": "image"
+  },
+  {
+   "file": "190730-web-globe-web-webgl2-globe-tenerife.jpg",
+   "time": "19:07:30",
+   "kind": "image"
+  },
+  {
+   "file": "190730-web-globe-web-webgl2.jpg",
+   "time": "19:07:30",
+   "kind": "image"
+  },
+  {
+   "file": "201220-web-web-world-cached-loading.jpg",
+   "time": "20:12:20",
+   "kind": "image"
+  },
+  {
+   "file": "201220-web-web-world-cached.jpg",
+   "time": "20:12:20",
+   "kind": "image"
+  },
+  {
+   "file": "201220-web-web-world-first-loading.jpg",
+   "time": "20:12:20",
+   "kind": "image"
+  },
+  {
+   "file": "201220-web-web-world-teleport.jpg",
+   "time": "20:12:20",
+   "kind": "image"
+  },
+  {
+   "file": "201220-web-web-world.jpg",
+   "time": "20:12:20",
+   "kind": "image"
+  },
+  {
+   "file": "205728-stream-http-offline-region-wayland.jpg",
+   "time": "20:57:28",
+   "kind": "image"
+  },
+  {
+   "file": "205728-stream-http-offline-region-x11.jpg",
+   "time": "20:57:28",
+   "kind": "image"
+  },
+  {
+   "file": "205728-stream-http-offline-region.jpg",
+   "time": "20:57:28",
+   "kind": "image"
+  },
+  {
+   "file": "205728-stream-http-offline-region.mp4",
+   "time": "20:57:28",
+   "kind": "video"
+  },
+  {
+   "file": "205728-stream-http-online-then-cut.jpg",
+   "time": "20:57:28",
+   "kind": "image"
+  },
+  {
+   "file": "210819-d5a2771d-dirty-shot-balzers-vertex-rider-legacy.jpg",
+   "time": "21:08:19",
+   "kind": "image"
+  },
+  {
+   "file": "210836-d5a2771d-dirty-shot-wayland-balzers-vertex-rider-legacy-wayland.jpg",
+   "time": "21:08:36",
+   "kind": "image"
+  },
+  {
+   "file": "210905-d5a2771d-dirty-shot-balzers-vertex-side-legacy.jpg",
+   "time": "21:09:05",
+   "kind": "image"
+  },
+  {
+   "file": "210917-d5a2771d-dirty-shot-wayland-balzers-vertex-side-legacy-wayland.jpg",
+   "time": "21:09:17",
+   "kind": "image"
+  },
+  {
+   "file": "210936-d5a2771d-dirty-shot-balzers-vertex-rider-solve.jpg",
+   "time": "21:09:36",
+   "kind": "image"
+  },
+  {
+   "file": "210948-d5a2771d-dirty-shot-wayland-balzers-vertex-rider-solve-wayland.jpg",
+   "time": "21:09:48",
+   "kind": "image"
+  },
+  {
+   "file": "211004-d5a2771d-dirty-shot-balzers-vertex-side-solve.jpg",
+   "time": "21:10:04",
+   "kind": "image"
+  },
+  {
+   "file": "211016-d5a2771d-dirty-shot-wayland-balzers-vertex-side-solve-wayland.jpg",
+   "time": "21:10:16",
+   "kind": "image"
+  },
+  {
+   "file": "211048-d5a2771d-dirty-shot-triesen-bergstrasse-rider-legacy.jpg",
+   "time": "21:10:48",
+   "kind": "image"
+  },
+  {
+   "file": "211100-d5a2771d-dirty-shot-wayland-triesen-bergstrasse-rider-legacy-wayland.jpg",
+   "time": "21:11:00",
+   "kind": "image"
+  },
+  {
+   "file": "211118-d5a2771d-dirty-shot-triesen-bergstrasse-side-legacy.jpg",
+   "time": "21:11:18",
+   "kind": "image"
+  },
+  {
+   "file": "211130-d5a2771d-dirty-shot-wayland-triesen-bergstrasse-side-legacy-wayland.jpg",
+   "time": "21:11:30",
+   "kind": "image"
+  },
+  {
+   "file": "211157-d5a2771d-dirty-shot-triesen-bergstrasse-rider-solve.jpg",
+   "time": "21:11:57",
+   "kind": "image"
+  },
+  {
+   "file": "211209-d5a2771d-dirty-shot-wayland-triesen-bergstrasse-rider-solve-wayland.jpg",
+   "time": "21:12:09",
+   "kind": "image"
+  },
+  {
+   "file": "211233-d5a2771d-dirty-shot-triesen-bergstrasse-side-solve.jpg",
+   "time": "21:12:33",
+   "kind": "image"
+  },
+  {
+   "file": "211246-d5a2771d-dirty-shot-wayland-triesen-bergstrasse-side-solve-wayland.jpg",
+   "time": "21:12:46",
+   "kind": "image"
+  },
+  {
+   "file": "221528-d5a2771d-dirty-shot-balzers-vertex-rider-legacy.jpg",
+   "time": "22:15:28",
+   "kind": "image"
+  },
+  {
+   "file": "221540-d5a2771d-dirty-shot-wayland-balzers-vertex-rider-legacy-wayland.jpg",
+   "time": "22:15:40",
+   "kind": "image"
+  },
+  {
+   "file": "221609-d5a2771d-dirty-shot-balzers-vertex-side-legacy.jpg",
+   "time": "22:16:09",
+   "kind": "image"
+  },
+  {
+   "file": "221622-d5a2771d-dirty-shot-wayland-balzers-vertex-side-legacy-wayland.jpg",
+   "time": "22:16:22",
+   "kind": "image"
+  },
+  {
+   "file": "221650-d5a2771d-dirty-shot-balzers-vertex-rider-solve.jpg",
+   "time": "22:16:50",
+   "kind": "image"
+  },
+  {
+   "file": "221702-d5a2771d-dirty-shot-wayland-balzers-vertex-rider-solve-wayland.jpg",
+   "time": "22:17:02",
+   "kind": "image"
+  },
+  {
+   "file": "221723-d5a2771d-dirty-shot-balzers-vertex-side-solve.jpg",
+   "time": "22:17:23",
+   "kind": "image"
+  },
+  {
+   "file": "221735-d5a2771d-dirty-shot-wayland-balzers-vertex-side-solve-wayland.jpg",
+   "time": "22:17:35",
+   "kind": "image"
+  },
+  {
+   "file": "221811-d5a2771d-dirty-shot-triesen-bergstrasse-rider-legacy.jpg",
+   "time": "22:18:11",
+   "kind": "image"
+  },
+  {
+   "file": "221824-d5a2771d-dirty-shot-wayland-triesen-bergstrasse-rider-legacy-wayland.jpg",
+   "time": "22:18:24",
+   "kind": "image"
+  },
+  {
+   "file": "221851-d5a2771d-dirty-shot-triesen-bergstrasse-side-legacy.jpg",
+   "time": "22:18:51",
+   "kind": "image"
+  },
+  {
+   "file": "221904-d5a2771d-dirty-shot-wayland-triesen-bergstrasse-side-legacy-wayland.jpg",
+   "time": "22:19:04",
+   "kind": "image"
+  },
+  {
+   "file": "221930-d5a2771d-dirty-shot-triesen-bergstrasse-rider-solve.jpg",
+   "time": "22:19:30",
+   "kind": "image"
+  },
+  {
+   "file": "221942-d5a2771d-dirty-shot-wayland-triesen-bergstrasse-rider-solve-wayland.jpg",
+   "time": "22:19:42",
+   "kind": "image"
+  },
+  {
+   "file": "221959-d5a2771d-dirty-shot-triesen-bergstrasse-side-solve.jpg",
+   "time": "22:19:59",
+   "kind": "image"
+  },
+  {
+   "file": "222011-d5a2771d-dirty-shot-wayland-triesen-bergstrasse-side-solve-wayland.jpg",
+   "time": "22:20:11",
+   "kind": "image"
+  },
+  {
+   "file": "222037-d5a2771d-dirty-shot-bf-vertex-52644-rider-legacy.jpg",
+   "time": "22:20:37",
+   "kind": "image"
+  },
+  {
+   "file": "222048-d5a2771d-dirty-shot-wayland-bf-vertex-52644-rider-legacy-wayland.jpg",
+   "time": "22:20:48",
+   "kind": "image"
+  },
+  {
+   "file": "222110-d5a2771d-dirty-shot-bf-vertex-52644-side-legacy.jpg",
+   "time": "22:21:10",
+   "kind": "image"
+  },
+  {
+   "file": "222122-d5a2771d-dirty-shot-wayland-bf-vertex-52644-side-legacy-wayland.jpg",
+   "time": "22:21:22",
+   "kind": "image"
+  },
+  {
+   "file": "222151-d5a2771d-dirty-shot-bf-vertex-52644-rider-solve.jpg",
+   "time": "22:21:51",
+   "kind": "image"
+  },
+  {
+   "file": "222202-d5a2771d-dirty-shot-wayland-bf-vertex-52644-rider-solve-wayland.jpg",
+   "time": "22:22:02",
+   "kind": "image"
+  },
+  {
+   "file": "222221-d5a2771d-dirty-shot-bf-vertex-52644-side-solve.jpg",
+   "time": "22:22:21",
+   "kind": "image"
+  },
+  {
+   "file": "222233-d5a2771d-dirty-shot-wayland-bf-vertex-52644-side-solve-wayland.jpg",
+   "time": "22:22:33",
+   "kind": "image"
+  },
+  {
+   "file": "222302-d5a2771d-dirty-shot-bf-buehl-kink-rider-legacy.jpg",
+   "time": "22:23:02",
+   "kind": "image"
+  },
+  {
+   "file": "222314-d5a2771d-dirty-shot-wayland-bf-buehl-kink-rider-legacy-wayland.jpg",
+   "time": "22:23:14",
+   "kind": "image"
+  },
+  {
+   "file": "222334-d5a2771d-dirty-shot-bf-buehl-kink-side-legacy.jpg",
+   "time": "22:23:34",
+   "kind": "image"
+  },
+  {
+   "file": "222346-d5a2771d-dirty-shot-wayland-bf-buehl-kink-side-legacy-wayland.jpg",
+   "time": "22:23:46",
+   "kind": "image"
+  },
+  {
+   "file": "222421-d5a2771d-dirty-shot-bf-buehl-kink-rider-solve.jpg",
+   "time": "22:24:21",
+   "kind": "image"
+  },
+  {
+   "file": "222432-d5a2771d-dirty-shot-wayland-bf-buehl-kink-rider-solve-wayland.jpg",
+   "time": "22:24:32",
+   "kind": "image"
+  },
+  {
+   "file": "222452-d5a2771d-dirty-shot-bf-buehl-kink-side-solve.jpg",
+   "time": "22:24:52",
+   "kind": "image"
+  },
+  {
+   "file": "222504-d5a2771d-dirty-shot-wayland-bf-buehl-kink-side-solve-wayland.jpg",
+   "time": "22:25:04",
+   "kind": "image"
+  },
+  {
+   "file": "225651-78b724d4-dirty-shot-wayland-regions-world-entry.jpg",
+   "time": "22:56:51",
+   "kind": "image"
+  },
+  {
+   "file": "225841-78b724d4-dirty-shot-wayland-regions-world-download.jpg",
+   "time": "22:58:41",
+   "kind": "image"
+  },
+  {
+   "file": "225905-78b724d4-dirty-shot-wayland-regions-dropdown.jpg",
+   "time": "22:59:05",
+   "kind": "image"
+  },
+  {
+   "file": "225929-78b724d4-dirty-shot-wayland-regions-district.jpg",
+   "time": "22:59:29",
+   "kind": "image"
+  },
+  {
+   "file": "225953-78b724d4-dirty-shot-wayland-regions-downloading.jpg",
+   "time": "22:59:53",
+   "kind": "image"
+  },
+  {
+   "file": "230016-78b724d4-dirty-shot-wayland-regions-download-page.jpg",
+   "time": "23:00:16",
+   "kind": "image"
+  },
+  {
+   "file": "231309-78b724d4-dirty-shot-regions-world-entry.jpg",
+   "time": "23:13:09",
+   "kind": "image"
+  },
+  {
+   "file": "231459-78b724d4-dirty-shot-regions-world-download.jpg",
+   "time": "23:14:59",
+   "kind": "image"
+  },
+  {
+   "file": "231723-78b724d4-dirty-shot-regions-dropdown.jpg",
+   "time": "23:17:23",
+   "kind": "image"
+  },
+  {
+   "file": "231922-78b724d4-dirty-shot-regions-downloading.jpg",
+   "time": "23:19:22",
+   "kind": "image"
+  },
+  {
+   "file": "233040-web-regions-web-regions-web-regions-district.jpg",
+   "time": "23:30:40",
+   "kind": "image"
+  },
+  {
+   "file": "233040-web-regions-web-regions-web-regions-dropdown.jpg",
+   "time": "23:30:40",
+   "kind": "image"
+  },
+  {
+   "file": "233040-web-regions-web-regions-web-regions-phone.jpg",
+   "time": "23:30:40",
+   "kind": "image"
+  },
+  {
+   "file": "233040-web-regions-web-regions-web-regions-ready.jpg",
+   "time": "23:30:40",
+   "kind": "image"
+  },
+  {
+   "file": "233040-web-regions-web-regions-web-regions-regions.jpg",
+   "time": "23:30:40",
+   "kind": "image"
+  },
+  {
+   "file": "233040-web-regions-web-regions-web-regions-world.jpg",
+   "time": "23:30:40",
+   "kind": "image"
+  },
+  {
+   "file": "233213-join-before-desktop.jpg",
+   "time": "23:32:13",
+   "kind": "image"
+  }
+ ],
+ "images": 358,
+ "videos": 7,
+ "sounds": 0,
+ "builds": {
+  "runs": 271,
+  "seconds": 326505.4,
+  "cargo_s": 19410.0,
+  "compiled": 4805,
+  "wait_s": 103243.0,
+  "failed": [
+   {
+    "start": "2026-12-05T09:34:48+01:00",
+    "seconds": 340.5,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a9d843e769217c3b1",
+    "branch": "worktree-agent-a9d843e769217c3b1",
+    "commit": "16aa05a3",
+    "command": "source ~/.cargo/env; set -e; make check && cargo clippy --workspace --all-targets --features ocw-desktop/voice -- -D warnings && echo ALL-CHECKS-OK",
+    "exit": 2,
+    "log": "093448-marge-826191.log",
+    "sync_s": 13.7,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 735,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-05T09:40:55+01:00",
+    "seconds": 2663.1,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a9d843e769217c3b1",
+    "branch": "worktree-agent-a9d843e769217c3b1",
+    "commit": "fb007d27",
+    "command": "source ~/.cargo/env; set -e; make check && cargo clippy --workspace --all-targets --features ocw-desktop/voice -- -D warnings && echo ALL-CHECKS-OK",
+    "exit": 101,
+    "log": "094055-marge-838632.log",
+    "sync_s": 10.7,
+    "cargo_s": 2006.1,
+    "cargo_builds": 8,
+    "compiled": 1597,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-05T11:33:45+01:00",
+    "seconds": 10.5,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-aaeaacbc1a16f0bcc",
+    "branch": "worktree-agent-aaeaacbc1a16f0bcc",
+    "commit": "5d7cc6df-dirty",
+    "command": "cargo check --workspace --all-targets --message-format short 2>&1 | grep -E \"^(error|warning)|^[a-z/_-]+\\.rs:[0-9]+:[0-9]+: (error|warning)\" | head -150; echo EXIT ${PIPESTATUS[0]}",
+    "exit": 255,
+    "log": "113345-leela-3111746.log",
+    "sync_s": null,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-05T11:53:44+01:00",
+    "seconds": 7.6,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-a27c24e4fd118f709",
+    "branch": "worktree-agent-a27c24e4fd118f709",
+    "commit": "d7e1601d",
+    "command": "source ~/.cargo/env; CC=clang-21 CXX=clang++-21 cargo clippy --workspace --all-targets --features ocw-desktop/voice -- -D warnings 2>&1 | tail -30; echo VOICE-EXIT=${PIPESTATUS[0]}",
+    "exit": 255,
+    "log": "115344-leela-3676247.log",
+    "sync_s": null,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-05T10:45:46+01:00",
+    "seconds": 4878.7,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a6fd05202415cabcb",
+    "branch": "worktree-agent-a6fd05202415cabcb",
+    "commit": "b699d8f2",
+    "command": "cargo test --workspace 2>&1 | Select-String -Pattern \"^test result|FAILED|panicked|^error|failures:\" | Select-Object -First 80; \"WIN_EXIT=$LASTEXITCODE\"",
+    "exit": 101,
+    "log": "104546-Win11Builder-1114264.log",
+    "sync_s": 33.9,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-05T13:52:28+01:00",
+    "seconds": 1742.9,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a27c24e4fd118f709",
+    "branch": "worktree-agent-a27c24e4fd118f709",
+    "commit": "d7e1601d-dirty",
+    "command": "D=.claude/skills/run-ocw/drive.sh; L1=(--at \"0.6=character --body b --hair ponytail --hair-colour #3B2A1A --skin 3\" --at \"0.7=kit.design --pattern sash --jersey #7E57C2 --second #F2F2EE --helmet #F...",
+    "exit": 2,
+    "log": "135228-marge-4027173.log",
+    "sync_s": 10.2,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 1713
+   },
+   {
+    "start": "2026-12-05T13:31:20+01:00",
+    "seconds": 4729.8,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-aaeaacbc1a16f0bcc",
+    "branch": "merge/kp-utm",
+    "commit": "4d6f22c1",
+    "command": "cargo test --workspace --no-fail-fast 2>&1 | Select-String -Pattern \"FAILED|panicked|^error|test result: FAILED\" | Select-Object -First 50; \"WINTEST $LASTEXITCODE\"",
+    "exit": 255,
+    "log": "133120-Win11Builder-3954981.log",
+    "sync_s": 13.7,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-05T14:10:00+01:00",
+    "seconds": 5904.3,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a85e22eec96fa697a",
+    "branch": "worktree-agent-a85e22eec96fa697a",
+    "commit": "f884877d",
+    "command": "Write-Output \"env OCW_AUDIO=$env:OCW_AUDIO\"; cargo test --workspace 2>&1 | Select-String -Pattern \"^test result|FAILED|panicked|^error\" | Group-Object Line | ForEach-Object { \"$($_.Count) $($_.Name...",
+    "exit": 101,
+    "log": "141000-Win11Builder-4139191.log",
+    "sync_s": 75.4,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 2648
+   },
+   {
+    "start": "2026-12-05T13:56:37+01:00",
+    "seconds": 6742.8,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-ad201460ec4e22d08",
+    "branch": "worktree-agent-ad201460ec4e22d08",
+    "commit": "9eeb4e1f",
+    "command": "cargo test --workspace 2>&1 | Select-String -Pattern \"^test result|FAILED|panicked|error\\[\" | Where-Object { $_ -notmatch \" 0 failed\" }; Write-Output \"WIN-TESTS-DONE exit $LASTEXITCODE\"",
+    "exit": 101,
+    "log": "135637-Win11Builder-4067751.log",
+    "sync_s": 83.6,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 3125
+   },
+   {
+    "start": "2026-12-05T19:01:55+01:00",
+    "seconds": 6881.1,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-ae2059f6cef99699d",
+    "branch": "worktree-agent-ae2059f6cef99699d",
+    "commit": "7bf76886",
+    "command": "cargo test --workspace --no-fail-fast 2>&1 | Select-String -Pattern \"test result|FAILED|panicked|^error\" | Select-Object -First 80; \"WIN_DONE\"",
+    "exit": 255,
+    "log": "190155-Win11Builder-651372.log",
+    "sync_s": 19.6,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-05T23:17:16+01:00",
+    "seconds": 4340.4,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-ae2059f6cef99699d",
+    "branch": "worktree-agent-ae2059f6cef99699d",
+    "commit": "eb582efa",
+    "command": "cargo test --workspace 2>&1 | Select-String -Pattern \"test result|FAILED|panicked|^error\"; \"WIN_DONE\"",
+    "exit": 101,
+    "log": "231716-Win11Builder-1425257.log",
+    "sync_s": 33.7,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 1177
+   }
+  ],
+  "machines": {
+   "marge": {
+    "runs": 166,
+    "seconds": 183452.19999999998,
+    "failed": 3,
+    "cargo_s": 9724.4,
+    "compiled": 3944,
+    "wait_s": 80584.0
+   },
+   "macos": {
+    "runs": 59,
+    "seconds": 20844.400000000005,
+    "failed": 0,
+    "cargo_s": 1929.5,
+    "compiled": 135,
+    "wait_s": 2634.0
+   },
+   "leela": {
+    "runs": 23,
+    "seconds": 13315.8,
+    "failed": 2,
+    "cargo_s": 887.1,
+    "compiled": 7,
+    "wait_s": 0.0
+   },
+   "Win11Builder": {
+    "runs": 15,
+    "seconds": 77520.4,
+    "failed": 6,
+    "cargo_s": 0.0,
+    "compiled": 0,
+    "wait_s": 14476.0
+   },
+   "Weela": {
+    "runs": 8,
+    "seconds": 31372.6,
+    "failed": 0,
+    "cargo_s": 6869.0,
+    "compiled": 719,
+    "wait_s": 5549.0
+   }
+  },
+  "online": {
+   "leela": 0.23002084781097984,
+   "marge": 0.7136900625434329,
+   "Weela": 0.2682418346073662,
+   "Win11Builder": 0.6984016678248783,
+   "macos": 0.9888811674774148
+  },
+  "samples": 1439
+ },
+ "prompts": [
+  {
+   "time": "09:18:38",
+   "iso": "2026-12-05T09:18:38+01:00",
+   "text": "scan for unfinished work from another session"
+  },
+  {
+   "time": "09:27:09",
+   "iso": "2026-12-05T09:27:09+01:00",
+   "text": "okay, remove the unneeded OCW-ART worktrees"
+  },
+  {
+   "time": "09:28:06",
+   "iso": "2026-12-05T09:28:06+01:00",
+   "text": "before you continue, this was the status in another session that seems to be lost:\nNothing else was running, so I started the next planned and decided step: the rest of the smoothness and frame-rate tests (spec 11.4.2, S5 onward):\n\n* A frame-time recorder: a `perf` command, a log file option, and a browser function. It marks shader compiles and uploads, so stutters can be explained.\n* An optional performance graph with \"Save performance report\".\n* Stored baselines in the repo, so a merge that makes riding less smooth is caught. Ride tests block a merge; frame-rate tests only warn.\n* A nightly 30-minute soak test on marge, and a 60-minute one before releases. It's written but not switched on; you decide, and I'll give you the one command to enable it.\n\nFrame rates are measured on marge, not on your Mac. The kiosk and headset aren't touched.\nWaiting for you:\n\n* The iPhone dressing-room test;\n* Touch feedback before release 0.2.10;\n* Your OK for the account service deploy."
+  },
+  {
+   "time": "09:30:26",
+   "iso": "2026-12-05T09:30:26+01:00",
+   "text": "archive the pictures first, then delete it"
+  },
+  {
+   "time": "09:31:21",
+   "iso": "2026-12-05T09:31:21+01:00",
+   "text": "whats the status of the cimney camera task?"
+  },
+  {
+   "time": "09:32:23",
+   "iso": "2026-12-05T09:32:23+01:00",
+   "text": "yes, integrate it to main and send some test images using the new features."
+  },
+  {
+   "time": "09:33:25",
+   "iso": "2026-12-05T09:33:25+01:00",
+   "text": "planning: update the blackforest north region so that it goes seamlessly all the way up to Karlsruhe, including the Landkreis Karlsruhe"
+  },
+  {
+   "time": "09:33:49",
+   "iso": "2026-12-05T09:33:49+01:00",
+   "text": "show me a simple map showing the region now"
+  },
+  {
+   "time": "09:39:03",
+   "iso": "2026-12-05T09:39:03+01:00",
+   "text": "i also want to include the region east of Bad Herrenalb, Baden-Baden and so on. roughly like getting the max. bounding box for Black forest north and Landreis Karlsruhe."
+  },
+  {
+   "time": "09:51:54",
+   "iso": "2026-12-05T09:51:54+01:00",
+   "text": "Q1: d, Q2: a, Q3: a, Q4: c, Q5: elaborate, Q6:b"
+  },
+  {
+   "time": "09:53:31",
+   "iso": "2026-12-05T09:53:31+01:00",
+   "text": "Q5: can you create a sketch showing the issue you mention? what could be a solution?"
+  },
+  {
+   "time": "09:59:08",
+   "iso": "2026-12-05T09:59:08+01:00",
+   "text": "Q5 c"
+  },
+  {
+   "time": "10:03:32",
+   "iso": "2026-12-05T10:03:32+01:00",
+   "text": "workshop bug: since the foldable bike became the only default, the other bikes are quickly shown when the room opens and are then later hidden. revert that. show all the other bikes from the beginning. Clicking the Dressing room button in the workshop to go to dressing room does bot work. Add a new button on the garage door \"Go Ride! 🚴🏻\""
+  },
+  {
+   "time": "10:06:38",
+   "iso": "2026-12-05T10:06:38+01:00",
+   "text": "just an idea, do not add it anywhere. What about making the map and world entirely streamable? you just stream the world tiles in a radius around the rider, enough in advance so that it's seamless and cache them."
+  },
+  {
+   "time": "10:14:58",
+   "iso": "2026-12-05T10:14:58+01:00",
+   "text": "i like you proposal about the map streaming. convert it into a planning. to align with the once defined core principle \"the client downloads a world once and renders locally; no downloads during a ride.\" allow downloading and caching a region beforehand, also for offline usage. we need a 3d world model similar to google earth where the selected region shows. make dropdowns for (the implemented) countries, then break them into down into departments (if reasonable, e.g. Lichtenstein and andorra are small, no need for regions. Germany, yes, we need departments) and even smaller areas. The top level entry of each dropdown should be \"All\" meaning that all would be downloaded if not specified with a dropdown item further below."
+  },
+  {
+   "time": "10:32:47",
+   "iso": "2026-12-05T10:32:47+01:00",
+   "text": "Q1: UTM now, Q2: own ingame, Q3: up to districts for now, Q4: streaming is the new default, Q5: make it a config option in settings, use absolute GB values, 5GB as default, Q6: first 5km, then stream, Q7: deploy server now, CDN later, Q8: the packages will go away, do not build any new packages, streaming is the future; Q9: elaborate with examples, Q10: for now only Ready Made Regions."
+  },
+  {
+   "time": "10:41:20",
+   "iso": "2026-12-05T10:41:20+01:00",
+   "text": "Q9 a"
+  },
+  {
+   "time": "10:44:55",
+   "iso": "2026-12-05T10:44:55+01:00",
+   "text": "chimney agent: how long, how many tokens do you estimate for the test package?"
+  },
+  {
+   "time": "10:48:12",
+   "iso": "2026-12-05T10:48:12+01:00",
+   "text": "whats weird in the rhine dike images is that there is water left and right of the road. is that what the OSM data provides?"
+  },
+  {
+   "time": "10:49:47",
+   "iso": "2026-12-05T10:49:47+01:00",
+   "text": "would the world streaming feature be decided and ready to be implemented?"
+  },
+  {
+   "time": "11:13:51",
+   "iso": "2026-12-05T11:13:51+01:00",
+   "text": "start implementing the map feature 4.7.3-4"
+  },
+  {
+   "time": "11:21:53",
+   "iso": "2026-12-05T11:21:53+01:00",
+   "text": "yes, investigate the water issue. in general i think we need to come up with a better way how the worlds are build bc i see some irregularities regarding how the streets are joined, remember the lightposts and tree placements in the middle of the road? also the levels when streets join in a junction was an issue and is still not fixed as of today. can you do some carefull planning on how this could be done better?"
+  },
+  {
+   "time": "11:44:29",
+   "iso": "2026-12-05T11:44:29+01:00",
+   "text": "why are we changing the hight of terrain instead of changeing the height of the road?"
+  },
+  {
+   "time": "11:48:08",
+   "iso": "2026-12-05T11:48:08+01:00",
+   "text": "/compact"
+  },
+  {
+   "time": "11:53:42",
+   "iso": "2026-12-05T11:53:42+01:00",
+   "text": "Q5: are the proposed values enough to make the road smooth for the worlds under investigation?"
+  },
+  {
+   "time": "11:54:22",
+   "iso": "2026-12-05T11:54:22+01:00",
+   "text": "do not implement a seperate junction creation in the browser, use the same beforehand build as on desktop and just stream and display the tiles."
+  },
+  {
+   "time": "12:13:12",
+   "iso": "2026-12-05T12:13:12+01:00",
+   "text": "decision Q5 with (b), plus the wall rule above. but what about \"The terrain grid has a point only every 10 m\", can you plan for the bank edge geometry?"
+  },
+  {
+   "time": "12:24:05",
+   "iso": "2026-12-05T12:24:05+01:00",
+   "text": "does that ensure that the road and banks are continously, i mean smooth and without jumps along the way? even with terrain and junction changes?"
+  },
+  {
+   "time": "12:26:15",
+   "iso": "2026-12-05T12:26:15+01:00",
+   "text": "yes, and give me the open questions q1-x"
+  },
+  {
+   "time": "12:32:15",
+   "iso": "2026-12-05T12:32:15+01:00",
+   "text": "Q1: wait till we have the new streaming world and the new rules for building the world. then build every world new. use the deploy server as map server."
+  },
+  {
+   "time": "12:32:43",
+   "iso": "2026-12-05T12:32:43+01:00",
+   "text": "Q2: b, as long as we keep the rule: do the roads only once."
+  },
+  {
+   "time": "12:36:06",
+   "iso": "2026-12-05T12:36:06+01:00",
+   "text": "Q3: c, Q4: a, document the kinks and allow to specify a level quality level for the world/map to be accepted. set the min. req. to 80%., Q6: b"
+  },
+  {
+   "time": "12:39:18",
+   "iso": "2026-12-05T12:39:18+01:00",
+   "text": "do we need the indivdual water dike fix? it should be done and coverd by the new world rules and builds"
+  },
+  {
+   "time": "13:00:39",
+   "iso": "2026-12-05T13:00:39+01:00",
+   "text": "the tests you are running send their sound to my sonos speaker. for your teste, keep everythin local and self contained."
+  },
+  {
+   "time": "13:41:10",
+   "iso": "2026-12-05T13:41:10+01:00",
+   "text": "save that for later. lets focus on the world rework."
+  },
+  {
+   "time": "17:02:08",
+   "iso": "2026-12-05T17:02:08+01:00",
+   "text": "are you using mac and windows for building, too?"
+  },
+  {
+   "time": "17:35:40",
+   "iso": "2026-12-05T17:35:40+01:00",
+   "text": "deactivate the kiosk on weela for now. use weela as build server"
+  },
+  {
+   "time": "18:08:28",
+   "iso": "2026-12-05T18:08:28+01:00",
+   "text": "4.7.1 Q5 - for b, when would we need the key?"
+  },
+  {
+   "time": "18:10:47",
+   "iso": "2026-12-05T18:10:47+01:00",
+   "text": "4.7.4 Q9 a"
+  },
+  {
+   "time": "18:12:22",
+   "iso": "2026-12-05T18:12:22+01:00",
+   "text": "can we do the beta with the temporary signing key?"
+  },
+  {
+   "time": "18:14:53",
+   "iso": "2026-12-05T18:14:53+01:00",
+   "text": "can we still do the downloads?"
+  },
+  {
+   "time": "18:15:51",
+   "iso": "2026-12-05T18:15:51+01:00",
+   "text": "4.7.4 Q5 c"
+  },
+  {
+   "time": "18:16:13",
+   "iso": "2026-12-05T18:16:13+01:00",
+   "text": "start s-2"
+  },
+  {
+   "time": "20:46:06",
+   "iso": "2026-12-05T20:46:06+01:00",
+   "text": "redeploy the deploy account server"
+  },
+  {
+   "time": "22:09:54",
+   "iso": "2026-12-05T22:09:54+01:00",
+   "text": "link the world download in the world menu. joining rides on the hosted server on deploy does not work. make sure when launching the app through the browser from the account page, that the actual account is used."
+  },
+  {
+   "time": "22:21:19",
+   "iso": "2026-12-05T22:21:19+01:00",
+   "text": "in 0.2.9 i only saw login via google, now via e-mail. if thats really missing, add it."
+  },
+  {
+   "time": "22:23:16",
+   "iso": "2026-12-05T22:23:16+01:00",
+   "text": "planning: how about we use a token from the account page or a command line option providing that token from the account page so that the login is handled via that"
+  },
+  {
+   "time": "22:24:33",
+   "iso": "2026-12-05T22:24:33+01:00",
+   "text": "yes"
+  },
+  {
+   "time": "22:26:40",
+   "iso": "2026-12-05T22:26:40+01:00",
+   "text": "does riding behind a rider give an advantage? tailwind?"
+  },
+  {
+   "time": "22:51:14",
+   "iso": "2026-12-05T22:51:14+01:00",
+   "text": "why were they stopped?"
+  },
+  {
+   "time": "22:53:27",
+   "iso": "2026-12-05T22:53:27+01:00",
+   "text": "yes, resume. #never stop jobs unless I explicitly say so. but not from this \"Request interrupted by user for tool use\"  message."
+  }
+ ],
+ "tokens": {
+  "total": {
+   "input": 12480,
+   "cache_write": 31973641,
+   "cache_read": 1275405325,
+   "output": 3467880,
+   "total": 1310859326,
+   "messages": 5922
+  },
+  "features": {
+   "Other": {
+    "input": 7580,
+    "cache_write": 15947410,
+    "cache_read": 805405186,
+    "output": 2166383,
+    "total": 823526559,
+    "messages": 3648
+   },
+   "UI & menus": {
+    "input": 558,
+    "cache_write": 2850376,
+    "cache_read": 53997860,
+    "output": 138396,
+    "total": 56987190,
+    "messages": 256
+   },
+   "Worlds & terrain": {
+    "input": 1282,
+    "cache_write": 3018820,
+    "cache_read": 124583743,
+    "output": 414779,
+    "total": 128018624,
+    "messages": 583
+   },
+   "Riders & bikes": {
+    "input": 1586,
+    "cache_write": 3466423,
+    "cache_read": 160571860,
+    "output": 405073,
+    "total": 164444942,
+    "messages": 756
+   },
+   "Multiplayer & server": {
+    "input": 236,
+    "cache_write": 463787,
+    "cache_read": 21252854,
+    "output": 38576,
+    "total": 21755453,
+    "messages": 107
+   },
+   "Art project": {
+    "input": 20,
+    "cache_write": 9908,
+    "cache_read": 5442728,
+    "output": 5525,
+    "total": 5458181,
+    "messages": 7
+   },
+   "Build, release & infra": {
+    "input": 52,
+    "cache_write": 111145,
+    "cache_read": 2445633,
+    "output": 16931,
+    "total": 2573761,
+    "messages": 24
+   },
+   "Planning & spec": {
+    "input": 596,
+    "cache_write": 1158282,
+    "cache_read": 58719549,
+    "output": 177543,
+    "total": 60055970,
+    "messages": 291
+   },
+   "Audio & voice": {
+    "input": 570,
+    "cache_write": 4947490,
+    "cache_read": 42985912,
+    "output": 104674,
+    "total": 48038646,
+    "messages": 250
+   }
+  }
+ },
+ "incidents": {
+  "auto": [
+   {
+    "time": "00:00:00",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (no route to host)"
+   },
+   {
+    "time": "00:00:00",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge unreachable (no route to host)"
+   },
+   {
+    "time": "00:00:00",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Weela",
+    "text": "Weela unreachable (no route to host)"
+   },
+   {
+    "time": "00:00:00",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (no route to host)"
+   },
+   {
+    "time": "04:10:06",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "06:52:01",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge back online"
+   },
+   {
+    "time": "06:52:29",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete ~/ocw-release-0.2.6 (1.1 GB)"
+   },
+   {
+    "time": "06:52:29",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete ~/ocw-release-0.2.7 (1.4 GB)"
+   },
+   {
+    "time": "06:57:01",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "06:59:01",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "07:03:01",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "07:05:01",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "07:06:01",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "07:18:01",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos unreachable (no route to host)"
+   },
+   {
+    "time": "07:25:01",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "07:26:01",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "07:34:01",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos back online"
+   },
+   {
+    "time": "07:59:01",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (ssh error)"
+   },
+   {
+    "time": "08:00:01",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "11:41:04",
+    "kind": "disk-full",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "disk C: on Win11Builder at 92 %"
+   },
+   {
+    "time": "11:46:04",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "11:47:04",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "11:48:04",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "11:49:04",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "12:01:04",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela back online"
+   },
+   {
+    "time": "12:15:38",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW/target (4.0 GB)"
+   },
+   {
+    "time": "13:03:45",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-merge-h3/target (17.7 GB)"
+   },
+   {
+    "time": "13:03:45",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a426aabe6beac2d00/target (18.4 GB)"
+   },
+   {
+    "time": "13:05:45",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW/target (0.0 GB)"
+   },
+   {
+    "time": "13:17:16",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-fix-fly-dockerignore-vendor-bevy-render/target (1.2 GB)"
+   },
+   {
+    "time": "13:17:16",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-holes-pics/target (3.4 GB)"
+   },
+   {
+    "time": "13:17:16",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-rhine-scene/target (0.7 GB)"
+   },
+   {
+    "time": "13:17:16",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-climb-before/target (13.7 GB)"
+   },
+   {
+    "time": "13:28:04",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-worktree-agent-a6fd05202415cabcb/target (61.6 GB)"
+   },
+   {
+    "time": "13:28:05",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a6fd05202415cabcb/target (17.7 GB)"
+   },
+   {
+    "time": "13:28:11",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a6fd05202415cabcb/target (53.4 GB)"
+   },
+   {
+    "time": "13:29:23",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a6fd05202415cabcb/target (21.7 GB)"
+   },
+   {
+    "time": "13:47:59",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a0526df5eae99a493/target (4.1 GB)"
+   },
+   {
+    "time": "13:48:08",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a0526df5eae99a493/target (38.2 GB)"
+   },
+   {
+    "time": "13:50:09",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a0526df5eae99a493/target (19.1 GB)"
+   },
+   {
+    "time": "13:56:01",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a9d843e769217c3b1/target (8.8 GB)"
+   },
+   {
+    "time": "13:56:07",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a9d843e769217c3b1/target (50.7 GB)"
+   },
+   {
+    "time": "13:56:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-merge-chimneys-lens/target (14.7 GB)"
+   },
+   {
+    "time": "13:58:27",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-merge-chimneys-lens/target (19.0 GB)"
+   },
+   {
+    "time": "14:46:17",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-worktree-agent-a03a5974b14e78452/target (5.0 GB)"
+   },
+   {
+    "time": "14:46:23",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a03a5974b14e78452/target (5.0 GB)"
+   },
+   {
+    "time": "14:53:26",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-worktree-agent-ab951f375470b8cdb/target (45.6 GB)"
+   },
+   {
+    "time": "14:53:30",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-ab951f375470b8cdb/target (20.8 GB)"
+   },
+   {
+    "time": "14:53:32",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-ab951f375470b8cdb/target (13.7 GB)"
+   },
+   {
+    "time": "15:48:16",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (ssh error)"
+   },
+   {
+    "time": "15:49:16",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "16:18:15",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-t6walk/target (2.7 GB)"
+   },
+   {
+    "time": "17:06:17",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "17:08:17",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "17:26:17",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "17:27:17",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "17:32:17",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (timeout)"
+   },
+   {
+    "time": "17:33:17",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Weela",
+    "text": "Weela back online"
+   },
+   {
+    "time": "17:38:07",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Weela",
+    "text": "janitor delete OCW-agent-vr-x1/target (25.1 GB)"
+   },
+   {
+    "time": "17:42:46",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-aaeaacbc1a16f0bcc/target (5.1 GB)"
+   },
+   {
+    "time": "17:42:52",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-aaeaacbc1a16f0bcc/target (48.9 GB)"
+   },
+   {
+    "time": "18:28:06",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW/target (8.1 GB)"
+   },
+   {
+    "time": "18:29:18",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-video-before/target (3.7 GB)"
+   },
+   {
+    "time": "19:04:19",
+    "kind": "disk-full",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "disk home on marge at 90 %"
+   },
+   {
+    "time": "19:18:04",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-ae9bb1cc0083d5650/target (44.4 GB)"
+   },
+   {
+    "time": "19:19:09",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-ae9bb1cc0083d5650/target (19.3 GB)"
+   },
+   {
+    "time": "19:47:07",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-merge-kp-utm/target (42.0 GB)"
+   },
+   {
+    "time": "19:47:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Weela",
+    "text": "janitor delete OCW-merge-kp-utm/target (19.2 GB)"
+   },
+   {
+    "time": "19:51:55",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-merge-kp-utm/target (23.5 GB)"
+   },
+   {
+    "time": "20:11:17",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a27c24e4fd118f709/target (17.2 GB)"
+   },
+   {
+    "time": "20:11:20",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a27c24e4fd118f709/target (56.7 GB)"
+   },
+   {
+    "time": "20:11:23",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-merge-workshop-go-ride/target (1.3 GB)"
+   },
+   {
+    "time": "20:11:31",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-merge-workshop-go-ride/target (6.7 GB)"
+   },
+   {
+    "time": "20:11:35",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Weela",
+    "text": "janitor delete OCW-merge-workshop-go-ride/target (19.2 GB)"
+   },
+   {
+    "time": "20:18:15",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-merge-workshop-go-ride/target (23.8 GB)"
+   },
+   {
+    "time": "20:18:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-wsrepro-a27c/target (8.2 GB)"
+   },
+   {
+    "time": "20:59:14",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-ad201460ec4e22d08/target (4.4 GB)"
+   },
+   {
+    "time": "20:59:24",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-ad201460ec4e22d08/target (56.9 GB)"
+   },
+   {
+    "time": "21:00:11",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-ad201460ec4e22d08/target (9.4 GB)"
+   },
+   {
+    "time": "21:00:29",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Weela",
+    "text": "janitor delete OCW-merge-r1-area-index/target (19.3 GB)"
+   },
+   {
+    "time": "21:02:00",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "21:03:00",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "21:04:59",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-merge-r1-area-index/target (14.3 GB)"
+   },
+   {
+    "time": "21:25:00",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "21:25:04",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-adca634c9d276ad35/target (78.3 GB)"
+   },
+   {
+    "time": "21:27:01",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "22:11:10",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a85e22eec96fa697a/target (1.9 GB)"
+   },
+   {
+    "time": "22:11:21",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a85e22eec96fa697a/target (38.4 GB)"
+   },
+   {
+    "time": "22:11:25",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Weela",
+    "text": "janitor delete OCW-worktree-agent-a85e22eec96fa697a/target (20.4 GB)"
+   },
+   {
+    "time": "22:15:21",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a85e22eec96fa697a/target (8.3 GB)"
+   },
+   {
+    "time": "22:57:53",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "23:02:04",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "23:03:04",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "23:07:53",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "23:17:16",
+    "kind": "runs-failed",
+    "source": "remote.sh",
+    "machine": "Win11Builder, leela, marge",
+    "text": "11 failed remote.sh runs (Win11Builder 6, leela 2, marge 3)"
+   }
+  ],
+  "notes": "",
+  "noted": []
+ },
+ "features": [
+  {
+   "version": "8.15",
+   "title": "Black Forest north extended to Karlsruhe and the Landkreis Karlsruhe",
+   "commit": "679a611b",
+   "sha": "679a611b69747883fded5d34f9c30301641eb079",
+   "time": "2026-12-05T09:45:29+01:00",
+   "merge": false,
+   "subject": "Planned: the Black Forest north extended to Karlsruhe and the Landkreis Karlsruhe; target area decided as the bounding box over the north package and the Landkreis, 48.45-49.30 N, 7.85-8.90 E (spec 4.7.3, v8.15)"
+  },
+  {
+   "version": "8.16",
+   "title": "Black Forest north to Karlsruhe",
+   "commit": "89d1f4fe",
+   "sha": "89d1f4fedc948c14cff363e46dc9b90445cd36ec",
+   "time": "2026-12-05T09:54:06+01:00",
+   "merge": false,
+   "subject": "Black Forest north to Karlsruhe: one grown north package, Baden-Württemberg only, all six routes, LoD2 3D buildings, the set rebuilt from one new day (decisions 4.7.3 Q1 d, Q2 a, Q3 a, Q4 c, Q6 b; spec 8.16); Q5 explained in full"
+  },
+  {
+   "version": "8.17",
+   "title": "Black Forest set in a proper map projection",
+   "commit": "271a2888",
+   "sha": "271a2888e8f2d0881ac14f04a5b85957fddd2eb8",
+   "time": "2026-12-05T09:59:33+01:00",
+   "merge": false,
+   "subject": "Black Forest set in a proper map projection: transverse Mercator, exact to 0.1 % across the box (decision 4.7.3 Q5 c; spec 8.17); new milestone KP before the build"
+  },
+  {
+   "version": "8.18",
+   "title": "The world becomes streamable, and regions can be downloaded beforehand for offline rides",
+   "commit": "43f16088",
+   "sha": "43f160886440a87e44609436438c0cd55f02bf18",
+   "time": "2026-12-05T10:23:21+01:00",
+   "merge": false,
+   "subject": "The world becomes streamable, and regions can be downloaded beforehand for offline rides: a 3D globe and cascading dropdowns from the country down to districts, \"All\" first in each (planning; spec 8.18, 4.7.4)"
+  },
+  {
+   "version": "8.19",
+   "title": "Streaming is the new default and world packages go away",
+   "commit": "d1eb57e2",
+   "sha": "d1eb57e24bc61d64654f3f03a35366841e3c800e",
+   "time": "2026-12-05T10:33:53+01:00",
+   "merge": false,
+   "subject": "Streaming is the new default and world packages go away – no new packages; the grid in UTM zones now, our own in-game globe, dropdowns to the districts, a 5 GB world cache setting, rides start after 5 km, deploy server now / CDN later, ready-made regions only (decisions 4.7.4 Q1–Q8, Q10; spec 8.19)"
+  },
+  {
+   "version": "8.20",
+   "title": "Partly built districts are listed with their built share and size, and only the built par…",
+   "commit": "5d7cc6df",
+   "sha": "5d7cc6dfa93be112e3a0c76b42ed4c8543036f81",
+   "time": "2026-12-05T10:41:32+01:00",
+   "merge": false,
+   "subject": "Partly built districts are listed with their built share and size, only the built part downloads (decision 4.7.4 Q9 a; spec 8.20)"
+  },
+  {
+   "version": "8.21",
+   "title": "A better world build",
+   "commit": "83b56f72",
+   "sha": "83b56f72bb33c3bda2a5e92b9b6d4d68e164be87",
+   "time": "2026-12-05T11:32:13+01:00",
+   "merge": false,
+   "subject": "Planned: a better world build – one road surface model decided before anything is placed, road heights and junction surfaces solved together, one occupancy map for every placement, sources made consistent first, invariants after every stage, deterministic and tile-local for the grid (spec 4.8.10, v8.21)"
+  },
+  {
+   "version": "8.22",
+   "title": "Embankments: the ground may be raised up to 4 m under a road as a 1",
+   "commit": "0823cba0",
+   "sha": "0823cba0fed0100138a04cccc9a7ee3d5475d692",
+   "time": "2026-12-05T12:14:03+01:00",
+   "merge": false,
+   "subject": "Embankments up to 4 m as 1:1.5 banks, walls above that and wherever a bank would reach another road, a building or water, bridges over 8 m; banks, cuts and walls as their own stored geometry beside the road (decision 4.8.10 Q5 b with the wall rule; new milestone W4b; spec 8.22)"
+  },
+  {
+   "version": "8.23",
+   "title": "Banks, cuts and walls continuous along the road",
+   "commit": "ebd3b560",
+   "sha": "ebd3b560bc17c72d8d41ee87ac1cf7a2ed88a889",
+   "time": "2026-12-05T12:26:31+01:00",
+   "merge": false,
+   "subject": "Banks, cuts and walls continuous along the road: sides round junctions, limits on the foot's change, no folds, one last stage re-made with neighbours, checked on the drawn meshes (4.8.10 W4b; spec 8.23)"
+  },
+  {
+   "version": "8.24",
+   "title": "The grid's worlds wait for the streaming apps and the new build rules, then every world i…",
+   "commit": "3bfa50da",
+   "sha": "3bfa50dad2b2e8944690c45d994eaec5af19c995",
+   "time": "2026-12-05T12:32:30+01:00",
+   "merge": false,
+   "subject": "The grid's worlds wait for the streaming apps and the new build rules, then every world is built new once, served by the deploy server (decision 4.8.10 Q1 a; spec 8.24)"
+  },
+  {
+   "version": "8.25",
+   "title": "The main road may give way up to 0.3 m at a junction where a side road needs room",
+   "commit": "8592caef",
+   "sha": "8592caef24b82f98aa98474b1694a27b06efc504",
+   "time": "2026-12-05T12:32:57+01:00",
+   "merge": false,
+   "subject": "The main road may give way up to 0.3 m at a junction, as a bound inside the one height solve; the roads are made only once (decision 4.8.10 Q2 b)"
+  },
+  {
+   "version": "8.26",
+   "title": "Junction smoothness by road class, the safety classes failing the build, every quality fi…",
+   "commit": "3740fef7",
+   "sha": "3740fef7bfa029428aa217bcc547a6be53481089",
+   "time": "2026-12-05T12:36:39+01:00",
+   "merge": false,
+   "subject": "Junction smoothness by road class, safety classes fail the build, quality findings documented with a world quality level of at least 80 %, every placed object stored in its tile (decisions 4.8.10 Q3 c, Q4 a, Q6 b)"
+  },
+  {
+   "version": "8.27",
+   "title": "Frame-rate tests",
+   "commit": "28d2864a",
+   "sha": "28d2864af25c8cca19f997ef8912b4f14351ccb2",
+   "time": "2026-12-05T12:43:54+01:00",
+   "merge": true,
+   "subject": "Merge the frame-rate tests (spec 11.4.2 S5 – S11, v8.27): the frame-time recorder, the performance graph, make test-perf / test-web-perf with baselines, the soak (timer not installed), the dashboard's Smoothness card",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "8.28",
+   "title": "Fixed: no water on the land beside a river drawn as an area",
+   "commit": "68787ddf",
+   "sha": "68787ddf3d7b2319daf0e78cee5de6afdcdd04a0",
+   "time": "2026-12-05T13:45:45+01:00",
+   "merge": true,
+   "subject": "Merge the water-on-land fix (spec 8.28, 4.8.10 I10): a river line's width only where no water area covers it; the build check water.on_land",
+   "branch": "worktree-agent-a0526df5eae99a493",
+   "check": null
+  },
+  {
+   "version": "8.29",
+   "title": "Industrial chimneys in the world packages, and a lens for photo-match scenes",
+   "commit": "0fc2bafb",
+   "sha": "0fc2bafb16afbd1728e8a20593b10b1b3b13af21",
+   "time": "2026-12-05T13:53:40+01:00",
+   "merge": true,
+   "subject": "Merge the industrial chimneys and the photo-match lens (camera.fov, camera.aim) (spec 8.29)",
+   "branch": "worktree-agent-a9d843e769217c3b1",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-05T09:40:55+01:00",
+    "exit": 101,
+    "branch": "worktree-agent-a9d843e769217c3b1",
+    "command": "source ~/.cargo/env; set -e; make check && cargo clippy --workspace --all-targets --features ocw-desktop/voice -- -D war",
+    "log": "094055-marge-838632.log",
+    "how": "commit",
+    "suites": 104,
+    "passed": 5094,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "8.30",
+   "title": "The desktop streams the world tiles from its package file, and the browser and the deskto…",
+   "commit": "5958ccf5",
+   "sha": "5958ccf59eb98dcb13cdab75fa283c153271fd94",
+   "time": "2026-12-05T14:41:08+01:00",
+   "merge": true,
+   "subject": "Merge S-1: the desktop streams world tiles from its package file; both apps draw the junctions built beforehand (spec 4.7.4, 8.30)",
+   "branch": "worktree-agent-ab951f375470b8cdb",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-05T12:29:39+01:00",
+    "exit": 0,
+    "branch": "worktree-agent-ab951f375470b8cdb",
+    "command": "source ~/.cargo/env; make web 2>&1 | tail -3 && make web-worlds 2>&1 | tail -3 && make test-web 2>&1 | grep -vE \"^\\s+(Co",
+    "log": "122939-marge-3773452.log",
+    "how": "branch",
+    "suites": 0,
+    "passed": 0,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "8.31",
+   "title": "Garbled browser test screenshots fixed",
+   "commit": "e118c86b",
+   "sha": "e118c86bcb7900c92c7694c205d023555633169c",
+   "time": "2026-12-05T14:43:58+01:00",
+   "merge": true,
+   "subject": "Merge the garbled-screenshot fix (spec 11.4.4, v8.31): the test browser sees one GPU; every browser test screenshot is checked, retaken through the app's own capture or fails the run",
+   "branch": "worktree-agent-a03a5974b14e78452",
+   "check": null
+  },
+  {
+   "version": "8.32",
+   "title": "UTM projection for the worlds built",
+   "commit": "e021c241",
+   "sha": "e021c2415f9a0eba99e74e6699c5a01f4de2c47b",
+   "time": "2026-12-05T14:58:42+01:00",
+   "merge": true,
+   "subject": "Merge UTM projection for worlds (4.7.3 KP, decision 4.7.4 Q1 a; spec 8.32): UTM zones in ocw_world::geo within 0.05 mm of PROJ, the optional PROJ package section, world-builder --projection and lint --set, the package's projection in every unprojection",
+   "branch": "worktree-agent-aaeaacbc1a16f0bcc",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-05T14:58:56+01:00",
+    "exit": 0,
+    "branch": "merge/kp-utm",
+    "command": "make test-web-build 2>&1 | grep -E \"^error|error\\[\" | head; echo WEB ${PIPESTATUS[0]}",
+    "log": "145856-marge-97927.log",
+    "how": "commit",
+    "suites": 0,
+    "passed": 0,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "8.33",
+   "title": "The area index of the region picker is built",
+   "commit": "76ad895e",
+   "sha": "76ad895ef017c6d37966a17270183c8d11c5c8d0",
+   "time": "2026-12-05T16:06:22+01:00",
+   "merge": true,
+   "subject": "Merge R-1: the area index of the region picker – world-builder areas-index, ocw_world::area_index, the measured index of today's worlds (spec 4.7.4, v8.33)",
+   "branch": "worktree-agent-ad201460ec4e22d08",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-05T18:10:41+01:00",
+    "exit": 0,
+    "branch": "worktree-agent-ae2059f6cef99699d",
+    "command": "cargo test --no-fail-fast -p ocw-client -p ocw-ui -p ocw-worldstore -p ocw-desktop 2>&1 | grep -E \"^test .*FAILED|test r",
+    "log": "181041-marge-540841.log",
+    "how": "commit",
+    "suites": 8,
+    "passed": 1328,
+    "failed": 1,
+    "failed_suites": 1
+   }
+  },
+  {
+   "version": "8.34",
+   "title": "Partly built districts are listed in the region picker with their built share and size, e…",
+   "commit": "849b5da8",
+   "sha": "849b5da8f6b9decd7146b04ac4fdc0e303c81cd2",
+   "time": "2026-12-05T18:11:02+01:00",
+   "merge": false,
+   "subject": "Partly built districts are listed with their built share and size in the region picker (spec 4.7.4 Q9 (a))"
+  },
+  {
+   "version": "8.35",
+   "title": "The beta downloads worlds signed with the preview root",
+   "commit": "4bfb39a1",
+   "sha": "4bfb39a15597679571d443c8a996cc4bec24c901",
+   "time": "2026-12-05T18:16:10+01:00",
+   "merge": false,
+   "subject": "The beta downloads worlds signed with the preview root; a production root before the first release with downloads (spec 4.7.1 Q5 (c))"
+  },
+  {
+   "version": "8.36",
+   "title": "World build quality measured",
+   "commit": "d5a2771d",
+   "sha": "d5a2771d282967a2a7c0a5e7ed9b4fac3561e661",
+   "time": "2026-12-05T19:14:23+01:00",
+   "merge": true,
+   "subject": "Merge the world build quality measures (spec 4.8.10 W1, v8.36): junctions without a surface, the cause of every height mismatch, one occupancy map, invariants after every build stage, findings with a quality level per world, the golden set and the dashboard's World quality panel",
+   "branch": "worktree-agent-ae9bb1cc0083d5650",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-05T20:52:26+01:00",
+    "exit": 0,
+    "branch": "worktree-agent-a621af6a56ad5b6ed",
+    "command": "cargo test --release -p ocw-worldgen surface_ -- --nocapture 2>&1 | grep -E \"determinism|blocks vs|test result: [A-Z]|FA",
+    "log": "205226-marge-982837.log",
+    "how": "commit",
+    "suites": 1,
+    "passed": 13,
+    "failed": 1,
+    "failed_suites": 1
+   }
+  },
+  {
+   "version": "8.37",
+   "title": "Workshop: every bike on the wall from the first frame, *Go Ride! 🚴🏻* on the garage door,…",
+   "commit": "41f4b5b6",
+   "sha": "41f4b5b69fdaf01b629e43a06d434d32c12e7d91",
+   "time": "2026-12-05T19:47:21+01:00",
+   "merge": true,
+   "subject": "Merge: workshop – every bike on the wall from the first frame, Go Ride! 🚴🏻 on the garage door, the Dressing room click tested end to end (spec 8.37; 4C, 4E, 4O)",
+   "branch": "worktree-agent-a27c24e4fd118f709",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-05T11:53:44+01:00",
+    "exit": 0,
+    "branch": "worktree-agent-a27c24e4fd118f709",
+    "command": "source ~/.cargo/env; make check 2>&1 | tail -60; echo CHECK-EXIT=${PIPESTATUS[0]}",
+    "log": "115344-marge-3676245.log",
+    "how": "branch",
+    "suites": 0,
+    "passed": 0,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "8.38",
+   "title": "The region picker's globe is built",
+   "commit": "a3a43fda",
+   "sha": "a3a43fda1f50a3c5b4442d991b4c591569308523",
+   "time": "2026-12-05T21:22:15+01:00",
+   "merge": true,
+   "subject": "Merge R-3: the region picker's globe – Natural Earth's coasts and borders offline in both apps, the built tiles, the selection, partly built areas grey with their built part highlighted (Q9 (a)), the cached states, picking at two zoom levels, in sync with the dropdowns through RegionSelection (spec 4.7.4, v8.38)",
+   "branch": "worktree-agent-adca634c9d276ad35",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-05T20:55:14+01:00",
+    "exit": 0,
+    "branch": "worktree-agent-adca634c9d276ad35",
+    "command": "cargo clippy --workspace --all-targets -- -D warnings > /tmp/r3-c3.txt 2>&1; echo \"clippy: $?\"; cargo test -p ocw-ui -p ",
+    "log": "205514-marge-986326.log",
+    "how": "commit",
+    "suites": 0,
+    "passed": 0,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "8.39",
+   "title": "Tests and test runs never play sound on a real speaker and never open a real microphone",
+   "commit": "6a08b70d",
+   "sha": "6a08b70db50a57be2df0ca6c1e3fe255a18df801",
+   "time": "2026-12-05T21:53:03+01:00",
+   "merge": true,
+   "subject": "Merge: tests and test runs never play sound on a real speaker and never open a real microphone (spec 11.4, v8.39)",
+   "branch": null,
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-05T22:56:25+01:00",
+    "exit": 0,
+    "branch": "worktree-agent-aa61235c36dc6b328",
+    "command": "cargo test -p ocw-accounts --test email every_sign_in 2>&1 | tail -30 && cargo build -q -p ocw-server && python3 scripts",
+    "log": "225625-marge-1337400.log",
+    "how": "commit",
+    "suites": 1,
+    "passed": 0,
+    "failed": 1,
+    "failed_suites": 1
+   }
+  },
+  {
+   "version": "8.40",
+   "title": "Apps launched from the account page sign in with a one-time code",
+   "commit": "84062812",
+   "sha": "84062812b82f0eaad041be833c046916c46074cb",
+   "time": "2026-12-05T22:54:05+01:00",
+   "merge": false,
+   "subject": "Apps launched from the account page sign in with a one-time code (spec 9.2)"
+  }
+ ],
+ "deploys": [
+  {
+   "start": "2026-12-05T19:50:15+01:00",
+   "end": "2026-12-05T20:10:58+01:00",
+   "machine": "marge",
+   "commit": "41f4b5b6",
+   "exit": 0
+  }
+ ],
+ "releases": [],
+ "agent_jobs": [
+  {
+   "agent": "acb48699",
+   "task": "Art days 23 and 24 (2026-12-03, 2026-12-04)",
+   "branch": "art-days-23-24",
+   "start": "2026-12-05T09:20:14+01:00",
+   "end": "2026-12-05T10:07:03+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "9d8c6a2 c94951c",
+   "events": 2
+  },
+  {
+   "agent": "a6fd0520",
+   "task": "Smoothness and frame-rate tests 11.4.2 S5+",
+   "branch": "worktree-agent-a6fd05202415cabcb",
+   "start": "2026-12-05T09:28:39+01:00",
+   "end": "2026-12-05T13:29:26+01:00",
+   "status": "merged",
+   "interruptions": 1,
+   "merged": "28d2864a,4d6b60f7",
+   "events": 3
+  },
+  {
+   "agent": "a9d843e7",
+   "task": "Chimneys and camera lens (rhine-scene)",
+   "branch": "worktree-agent-a9d843e769217c3b1",
+   "start": "2026-12-05T09:32:50+01:00",
+   "end": "2026-12-05T13:53:54+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "fb007d27 0fc2bafb",
+   "events": 2
+  },
+  {
+   "agent": "a61fb102",
+   "task": "Plan: Black Forest north to Karlsruhe",
+   "branch": "worktree-agent-a61fb10208c67a28a",
+   "start": "2026-12-05T09:33:55+01:00",
+   "end": "2026-12-05T09:45:42+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "679a611b",
+   "events": 2
+  },
+  {
+   "agent": "a27c24e4",
+   "task": "Workshop: all bikes from the start, dressing room button, Go Ride",
+   "branch": "worktree-agent-a27c24e4fd118f709",
+   "start": "2026-12-05T10:04:06+01:00",
+   "end": "2026-12-05T20:19:00+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": "41f4b5b6,543b698f",
+   "events": 3
+  },
+  {
+   "agent": "a5d970e8",
+   "task": "Plan: streamable world and region downloads",
+   "branch": "worktree-agent-a5d970e80ece2c241",
+   "start": "2026-12-05T10:15:37+01:00",
+   "end": "2026-12-05T10:23:38+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "43f16088",
+   "events": 2
+  },
+  {
+   "agent": "a03a5974",
+   "task": "Fix: garbled browser test screenshots",
+   "branch": "worktree-agent-a03a5974b14e78452",
+   "start": "2026-12-05T10:38:16+01:00",
+   "end": "2026-12-05T14:44:11+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "c0bafd35 e118c86b",
+   "events": 2
+  },
+  {
+   "agent": "ad201460",
+   "task": "R-1: area index for region downloads (4.7.4)",
+   "branch": "worktree-agent-ad201460ec4e22d08",
+   "start": "2026-12-05T11:14:56+01:00",
+   "end": "2026-12-05T21:05:50+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": "5daae9df 76ad895e",
+   "events": 3
+  },
+  {
+   "agent": "aaeaacbc",
+   "task": "KP: UTM projection for worlds (4.7.3, 4.7.4 Q1)",
+   "branch": "worktree-agent-aaeaacbc1a16f0bcc",
+   "start": "2026-12-05T11:14:56+01:00",
+   "end": "2026-12-05T19:52:31+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": "e021c241,e8331ed9",
+   "events": 3
+  },
+  {
+   "agent": "a0526df5",
+   "task": "Fix: water beside the Rhine dike",
+   "branch": "worktree-agent-a0526df5eae99a493",
+   "start": "2026-12-05T11:22:50+01:00",
+   "end": "2026-12-05T13:45:56+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "9d46709b,68787ddf",
+   "events": 2
+  },
+  {
+   "agent": "ae440bc0",
+   "task": "Plan: a better world build",
+   "branch": "worktree-agent-ae440bc01f88804d5",
+   "start": "2026-12-05T11:28:29+01:00",
+   "end": "2026-12-05T11:32:27+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "83b56f72",
+   "events": 2
+  },
+  {
+   "agent": "ab951f37",
+   "task": "S-1: the desktop streams world tiles (4.7.4)",
+   "branch": "worktree-agent-ab951f375470b8cdb",
+   "start": "2026-12-05T11:29:11+01:00",
+   "end": "2026-12-05T14:44:23+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "1c699900,ed0ed4b2,e0b2ae90,7147c500,294bbd85,967a1623,5958ccf5",
+   "events": 3
+  },
+  {
+   "agent": "ae9bb1cc",
+   "task": "W1: world findings, quality level, occupancy map (4.8.10)",
+   "branch": "worktree-agent-ae9bb1cc0083d5650",
+   "start": "2026-12-05T12:37:13+01:00",
+   "end": "2026-12-05T19:14:51+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "5edae65f,9f8824c5,d5a2771d",
+   "events": 2
+  },
+  {
+   "agent": "a85e22ee",
+   "task": "Tests never play sound on real speakers",
+   "branch": "worktree-agent-a85e22eec96fa697a",
+   "start": "2026-12-05T13:02:02+01:00",
+   "end": "2026-12-05T22:15:53+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": "dd134648,6a08b70d",
+   "events": 3
+  },
+  {
+   "agent": "ae2059f6",
+   "task": "R-2 region dropdowns and page",
+   "branch": "worktree-agent-ae2059f6cef99699d",
+   "start": "2026-12-05T17:25:27+01:00",
+   "end": null,
+   "status": "resumed",
+   "interruptions": 0,
+   "merged": null,
+   "events": 3
+  },
+  {
+   "agent": "adca634c",
+   "task": "R-3 in-game globe",
+   "branch": "worktree-agent-adca634c9d276ad35",
+   "start": "2026-12-05T17:25:31+01:00",
+   "end": "2026-12-05T21:28:27+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": "a3a43fda",
+   "events": 4
+  },
+  {
+   "agent": "a7c69686",
+   "task": "S-1 desktop streaming",
+   "branch": "worktree-agent-a7c696861e407b0ac",
+   "start": "2026-12-05T17:25:34+01:00",
+   "end": "2026-12-05T17:25:34+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a8b28450",
+   "task": "S-2 streaming over HTTP with disk cache, 4.7.1 W1 parts",
+   "branch": "worktree-agent-a8b28450e9380dd55",
+   "start": "2026-12-05T18:16:45+01:00",
+   "end": null,
+   "status": "resumed",
+   "interruptions": 0,
+   "merged": null,
+   "events": 3
+  },
+  {
+   "agent": "a1c95c82",
+   "task": "4.8.10 W2 road surface model",
+   "branch": "worktree-agent-a1c95c82e01515e3f",
+   "start": "2026-12-05T19:20:39+01:00",
+   "end": null,
+   "status": "resumed",
+   "interruptions": 0,
+   "merged": null,
+   "events": 3
+  },
+  {
+   "agent": "a621af6a",
+   "task": "4.8.10 W3 joint height solve",
+   "branch": "worktree-agent-a621af6a56ad5b6ed",
+   "start": "2026-12-05T19:20:42+01:00",
+   "end": "2026-12-06T00:06:16+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "230b1f1b",
+   "events": 4
+  },
+  {
+   "agent": "ae47329d",
+   "task": "Fix joining the hosted server",
+   "branch": "worktree-agent-ae47329d6e873d393",
+   "start": "2026-12-05T22:10:42+01:00",
+   "end": null,
+   "status": "resumed",
+   "interruptions": 0,
+   "merged": null,
+   "events": 3
+  },
+  {
+   "agent": "a4e556ba",
+   "task": "Browser launch uses the signed-in account",
+   "branch": "worktree-agent-a4e556ba160de8a4d",
+   "start": "2026-12-05T22:10:45+01:00",
+   "end": null,
+   "status": "resumed",
+   "interruptions": 0,
+   "merged": null,
+   "events": 3
+  },
+  {
+   "agent": "aa61235c",
+   "task": "E-mail sign-in offered everywhere",
+   "branch": "worktree-agent-aa61235c36dc6b328",
+   "start": "2026-12-05T22:22:36+01:00",
+   "end": null,
+   "status": "resumed",
+   "interruptions": 0,
+   "merged": null,
+   "events": 3
+  }
+ ]
+}

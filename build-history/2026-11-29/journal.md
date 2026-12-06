@@ -1,6 +1,6 @@
 # OCW build diary – day 19, 2026-11-29
 
-59 commits (16 merges), +22622 / −1652 lines, 1535 images, 12 videos, 2 sounds.
+62 commits (16 merges), +27761 / −1735 lines, 1529 images, 12 videos, 2 sounds.
 
 ## Commits
 
@@ -22,6 +22,7 @@
 | 14:04 | `1ec68122` | Menu top page without the ride status line (spec 3.2.1, v7.34) |
 | 14:05 | `08059e10` | Spec: 4N Q32 decided (a) – the glasses keep three choices, no lens row |
 | 14:48 | `3bd08b58` (merge) | Merge: the menu's top page no longer shows the ride status line (v7.35) |
+| 15:12 | `c2c6d550` | Echo test page: the microphone's level in dBFS with peak hold, clip lamp and voice threshold, a scrolling waveform, record and play back, and a test via the server's Echo bot with the round trip (spec 7.1.14, v7.33) |
 | 15:35 | `c80b81d0` | Settings -> Heart-rate sensor in both apps: discover ANT+ and Bluetooth at once, pair one sensor (kept, reconnected at start, wins over a trainer's heart rate), forget, pair a different one (spec 3.4.2) |
 | 16:13 | `0458314d` | Fly: no server bots for now, only Echo (--bots 0 --echo-bot); server rolled back to image main-9e72842f after an out-of-memory restart |
 | 16:54 | `eef8af8f` | Hairline thins with age: a Hairline row on the hair page, proposed by the age per base body until picked by hand (spec 7.34, 4N Q36 (c)) |
@@ -47,6 +48,7 @@
 | 20:23 | `9a0ca125` | Spec 6.1: the restart regression test listed |
 | 21:00 | `ec58ab31` | Rejoin: short HUD notices (at most 36 characters, one line on a phone, clear of the browser's Devices panel) |
 | 21:02 | `43e8c7ea` | deploy kit: a netcup key with an API password is a legacy CCP key – sent as NC_Apikey and NC_Apikey_Legacy (acme.sh 3.1.6 reads both); ocw-acme accepts either. First Let's Encrypt certificate for ocw.newk.it, ocw-art.newk.it, ocw-files.newk.it issued by DNS-01 |
+| 21:17 | `0bc2a4a8` | Desktop app stays in the foreground across its restarts (spec 3.2 Launch and restart, v7.36) |
 | 21:26 | `d4770377` | Server memory: jemalloc with background thread and no THP, world switch to the same package keeps its network, memory log line (spec 11.5 Memory, v7.36) |
 | 21:31 | `4e8e80b4` | Spec 7.36: the 52-minute show-mode ride ended at 98 MB |
 | 22:09 | `4bc78a59` | Spec: Phase 18 Q12 on hold – no adsb.lol key for now, live aircraft stay keyless |
@@ -64,6 +66,7 @@
 | 23:02 | `0456fede` (merge) | Merge worktree-agent-a8b22edd15250bb05: automatic rejoin after a lost connection (spec 6.2 Rejoin, v7.42) |
 | 23:07 | `769f6f20` | The HUD's key line names the photo key: "P: photo" on the desktop and in the browser (spec 3.2.5, v7.38) |
 | 23:30 | `bfe46c00` (merge) | Merge origin/main (face shapes, blinking, v7.36) into the hairline branch; hairline now v7.37, after Grey hair with age on the hair page |
+| 23:34 | `42f34e5f` | test-relaunch: the virtual trainer, Get-Process on Windows (CIM is refused over SSH) |
 | 23:57 | `3825abd4` | Hair page subtitle on one line, so the panel fits Grey hair with age and Hairline |
 
 ## Builds and build servers
@@ -939,10 +942,7 @@ Deploys:
 | 09:32:56 | [093256-web-web-world-teleport.jpg](093256-web-web-world-teleport.jpg) |
 | 09:32:56 | [093256-web-web-world.jpg](093256-web-web-world.jpg) |
 | 09:34:19 | [093419-web-web-world-cached-loading.jpg](093419-web-web-world-cached-loading.jpg) |
-| 09:34:19 | [093419-web-web-world-cached.jpg](093419-web-web-world-cached.jpg) |
 | 09:34:19 | [093419-web-web-world-first-loading.jpg](093419-web-web-world-first-loading.jpg) |
-| 09:34:19 | [093419-web-web-world-teleport.jpg](093419-web-web-world-teleport.jpg) |
-| 09:34:19 | [093419-web-web-world.jpg](093419-web-web-world.jpg) |
 | 09:39:01 | [093901-web-web-world-cached-loading.jpg](093901-web-web-world-cached-loading.jpg) |
 | 09:39:01 | [093901-web-web-world-cached.jpg](093901-web-web-world-cached.jpg) |
 | 09:39:01 | [093901-web-web-world-first-loading.jpg](093901-web-web-world-first-loading.jpg) |
@@ -990,10 +990,7 @@ Deploys:
 | 09:51:23 | [095123-web-web-workout-map.jpg](095123-web-web-workout-map.jpg) |
 | 09:51:23 | [095123-web-web.jpg](095123-web-web.jpg) |
 | 10:17:09 | [101709-web-web-world-cached-loading.jpg](101709-web-web-world-cached-loading.jpg) |
-| 10:17:09 | [101709-web-web-world-cached.jpg](101709-web-web-world-cached.jpg) |
 | 10:17:09 | [101709-web-web-world-first-loading.jpg](101709-web-web-world-first-loading.jpg) |
-| 10:17:09 | [101709-web-web-world-teleport.jpg](101709-web-web-world-teleport.jpg) |
-| 10:17:09 | [101709-web-web-world.jpg](101709-web-web-world.jpg) |
 | 10:25:50 | [102550-d081862c-shot-ocw.jpg](102550-d081862c-shot-ocw.jpg) |
 | 10:25:59 | [102559-d081862c-shot-wayland-ocw-wayland.jpg](102559-d081862c-shot-wayland-ocw-wayland.jpg) |
 | 10:38:08 | [103808-web-web-calendar-select.jpg](103808-web-web-calendar-select.jpg) |

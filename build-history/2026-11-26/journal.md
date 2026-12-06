@@ -1,6 +1,6 @@
 # OCW build diary – day 16, 2026-11-26
 
-113 commits (36 merges), +38985 / −1517 lines, 247 images, 6 videos, 1 sounds.
+113 commits (36 merges), +38985 / −1517 lines, 240 images, 6 videos, 1 sounds.
 
 ## Commits
 
@@ -659,16 +659,9 @@ Deploys:
 | 15:46:43 | [154643-2026-11-26-andorra-andorra-la-vella.jpg](154643-2026-11-26-andorra-andorra-la-vella.jpg) |
 | 15:51:15 | [155115-2026-11-26-andorra-studio.jpg](155115-2026-11-26-andorra-studio.jpg) |
 | 16:01:07 | [160107-2026-11-26-andorra-web-web-world-cached-loading.jpg](160107-2026-11-26-andorra-web-web-world-cached-loading.jpg) |
-| 16:01:07 | [160107-2026-11-26-andorra-web-web-world-cached.jpg](160107-2026-11-26-andorra-web-web-world-cached.jpg) |
 | 16:01:07 | [160107-2026-11-26-andorra-web-web-world-first-loading.jpg](160107-2026-11-26-andorra-web-web-world-first-loading.jpg) |
-| 16:01:07 | [160107-2026-11-26-andorra-web-web-world-teleport.jpg](160107-2026-11-26-andorra-web-web-world-teleport.jpg) |
-| 16:01:07 | [160107-2026-11-26-andorra-web-web-world.jpg](160107-2026-11-26-andorra-web-web-world.jpg) |
 | 16:02:01 | [160201-2026-11-26-andorra-web-memory-andorra-webgpu-web-world-first-loading.jpg](160201-2026-11-26-andorra-web-memory-andorra-webgpu-web-world-first-loading.jpg) |
-| 16:02:01 | [160201-2026-11-26-andorra-web-memory-andorra-webgpu-web-world-teleport.jpg](160201-2026-11-26-andorra-web-memory-andorra-webgpu-web-world-teleport.jpg) |
-| 16:02:01 | [160201-2026-11-26-andorra-web-memory-andorra-webgpu-web-world.jpg](160201-2026-11-26-andorra-web-memory-andorra-webgpu-web-world.jpg) |
 | 16:02:49 | [160249-2026-11-26-andorra-web-memory-andorra-webgl2-web-world-webgl2-first-loading.jpg](160249-2026-11-26-andorra-web-memory-andorra-webgl2-web-world-webgl2-first-loading.jpg) |
-| 16:02:49 | [160249-2026-11-26-andorra-web-memory-andorra-webgl2-web-world-webgl2-teleport.jpg](160249-2026-11-26-andorra-web-memory-andorra-webgl2-web-world-webgl2-teleport.jpg) |
-| 16:02:49 | [160249-2026-11-26-andorra-web-memory-andorra-webgl2-web-world-webgl2.jpg](160249-2026-11-26-andorra-web-memory-andorra-webgl2-web-world-webgl2.jpg) |
 | 16:04:10 | [160410-vr-merge-2026-11-26-00-monado-left-eye.jpg](160410-vr-merge-2026-11-26-00-monado-left-eye.jpg) |
 | 16:13:53 | [161353-98c46a0a-dirty-shot-ocw.jpg](161353-98c46a0a-dirty-shot-ocw.jpg) |
 | 16:14:03 | [161403-98c46a0a-dirty-shot-wayland-ocw-wayland.jpg](161403-98c46a0a-dirty-shot-wayland-ocw-wayland.jpg) |

@@ -347,6 +347,14 @@
    "removed": 2
   },
   {
+   "sha": "d7a49cb5",
+   "time": "11:29:19",
+   "merge": false,
+   "subject": "The newk.it kit: a designed rider kit after the user's own jersey and bib-shorts design, with each rider's own name on it (spec 14 Phase 8, 8E; 7.04)",
+   "added": 1788,
+   "removed": 11
+  },
+  {
    "sha": "31d0e557",
    "time": "11:56:00",
    "merge": false,
@@ -377,6 +385,14 @@
    "subject": "Rule: no tree or plant on a road surface in any world – the build fails if one does (7.14)",
    "added": 2047,
    "removed": 55
+  },
+  {
+   "sha": "1e272462",
+   "time": "12:07:19",
+   "merge": false,
+   "subject": "Live and simulated aircraft in one sky: with Aircraft: live the feed's aircraft fly with the simulated gliders, balloons and circuits, and with simulated small planes and helicopters where the feed shows none within 30 km (spec 7.14; 14 Phase 18 Q13 (c))",
+   "added": 1769,
+   "removed": 43
   },
   {
    "sha": "9e72842f",
@@ -715,12 +731,28 @@
    "removed": 23
   },
   {
+   "sha": "69cf827b",
+   "time": "16:51:43",
+   "merge": false,
+   "subject": "The newk.it kit: the chest wordmark reads in full from the front and the socks get their pink band (spec 14 Phase 8, 8E; 7.04)",
+   "added": 265,
+   "removed": 14
+  },
+  {
    "sha": "7b638dbf",
    "time": "16:54:12",
    "merge": false,
    "subject": "Tunnels: lit faces wound along their normals (the dark gallery roofs, decks and portals), the blending camera keeps a clear view of the rider past the portal mound",
    "added": 120,
    "removed": 34
+  },
+  {
+   "sha": "fb007d27",
+   "time": "16:56:51",
+   "merge": false,
+   "subject": "Industrial chimneys in the world packages, and a lens for photo-match scenes (camera.fov, camera.aim) (spec 8.15)",
+   "added": 474,
+   "removed": 18
   },
   {
    "sha": "a0064106",
@@ -1012,8 +1044,8 @@
   }
  ],
  "merges": 34,
- "lines_added": 51953,
- "lines_removed": 5361,
+ "lines_added": 56249,
+ "lines_removed": 5447,
  "spec_versions": [
   "7.04",
   "7.05",
@@ -1023,6 +1055,7 @@
   "3.2",
   "7.13",
   "7.13",
+  "7.14",
   "4.5",
   "7.15",
   "11.4",
@@ -1031,6 +1064,7 @@
   "2.5",
   "7.09",
   "7.15",
+  "8.15",
   "3.2",
   "7.1",
   "7.26",
@@ -5554,66 +5588,6 @@
    "file": "131317-terrain-shadow-merged-approach-morning-compare.mp4",
    "time": "13:13:17",
    "kind": "video"
-  },
-  {
-   "file": "132347-voice-hud-web-voice-hud-desktop-compact-icons.jpg",
-   "time": "13:23:47",
-   "kind": "image"
-  },
-  {
-   "file": "132347-voice-hud-web-voice-hud-desktop-failed.jpg",
-   "time": "13:23:47",
-   "kind": "image"
-  },
-  {
-   "file": "132347-voice-hud-web-voice-hud-desktop-idle.jpg",
-   "time": "13:23:47",
-   "kind": "image"
-  },
-  {
-   "file": "132347-voice-hud-web-voice-hud-desktop-lines-fps.jpg",
-   "time": "13:23:47",
-   "kind": "image"
-  },
-  {
-   "file": "132347-voice-hud-web-voice-hud-desktop-lines-notice.jpg",
-   "time": "13:23:47",
-   "kind": "image"
-  },
-  {
-   "file": "132347-voice-hud-web-voice-hud-desktop-lines-several.jpg",
-   "time": "13:23:47",
-   "kind": "image"
-  },
-  {
-   "file": "132347-voice-hud-web-voice-hud-desktop-mic-off.jpg",
-   "time": "13:23:47",
-   "kind": "image"
-  },
-  {
-   "file": "132347-voice-hud-web-voice-hud-desktop-no-voice.jpg",
-   "time": "13:23:47",
-   "kind": "image"
-  },
-  {
-   "file": "132347-voice-hud-web-voice-hud-desktop-nobody.jpg",
-   "time": "13:23:47",
-   "kind": "image"
-  },
-  {
-   "file": "132347-voice-hud-web-voice-hud-desktop-others.jpg",
-   "time": "13:23:47",
-   "kind": "image"
-  },
-  {
-   "file": "132347-voice-hud-web-voice-hud-desktop-reconnecting.jpg",
-   "time": "13:23:47",
-   "kind": "image"
-  },
-  {
-   "file": "132347-voice-hud-web-voice-hud-desktop-speaking.jpg",
-   "time": "13:23:47",
-   "kind": "image"
   },
   {
    "file": "132347-voice-hud-web-voice-hud-phone-compact-icons.jpg",
@@ -15276,7 +15250,7 @@
    "kind": "image"
   }
  ],
- "images": 2782,
+ "images": 2770,
  "videos": 64,
  "sounds": 1,
  "builds": {
@@ -17678,20 +17652,8 @@
    "time": "2026-11-28T07:51:40+01:00",
    "merge": true,
    "subject": "Merge config examples: commented examples in ocw.toml / secrets.toml, the rule and its tests, the ANT+ key how-to (7.09)",
-   "branch": "worktree-agent-a312a189392d49095",
-   "check": {
-    "machine": "marge",
-    "time": "2026-11-28T06:32:24+01:00",
-    "exit": 0,
-    "branch": "worktree-agent-a312a189392d49095",
-    "command": "source ~/.cargo/env; make check > /tmp/ocw-check-cfgex.log 2>&1; echo \"make check exit $?\"; grep -E \"^(error|warning)|FA",
-    "log": "063224-marge-1462217.log",
-    "how": "branch",
-    "suites": 0,
-    "passed": 0,
-    "failed": 0,
-    "failed_suites": 0
-   }
+   "branch": null,
+   "check": null
   },
   {
    "version": "7.10",
@@ -17701,7 +17663,7 @@
    "time": "2026-11-28T08:02:32+01:00",
    "merge": true,
    "subject": "Merge iPhone memory: near-tile reach, packed vertex formats, big base sections streamed (7.10)",
-   "branch": "worktree-agent-a36c13e222f88e868",
+   "branch": null,
    "check": {
     "machine": "marge",
     "time": "2026-11-28T08:44:25+01:00",
@@ -17724,7 +17686,7 @@
    "time": "2026-11-28T08:24:59+01:00",
    "merge": true,
    "subject": "Merge cleanup rules: one rule set for remote-gc and the janitor, every checkout class, daily routine pass (7.11)",
-   "branch": "worktree-agent-a9aeeadda1ad59f48",
+   "branch": null,
    "check": {
     "machine": "marge",
     "time": "2026-11-28T08:50:53+01:00",
@@ -17756,7 +17718,7 @@
    "time": "2026-11-28T11:06:59+01:00",
    "merge": true,
    "subject": "Merge aircraft follow-up: gear stowed in flight, six-pane cockpit glazing, real rotor speeds with blur discs (7.13)",
-   "branch": "worktree-agent-a16d7fab4d3f7679d",
+   "branch": null,
    "check": {
     "machine": "marge",
     "time": "2026-11-28T11:08:05+01:00",
@@ -17788,20 +17750,8 @@
    "time": "2026-11-28T13:23:21+01:00",
    "merge": true,
    "subject": "Merge the \"newk it\" bike: the user's aero road bike and livery, glitter flake material (7.15)",
-   "branch": "worktree-agent-a0dfbed30250614bf",
-   "check": {
-    "machine": "marge",
-    "time": "2026-11-28T10:43:45+01:00",
-    "exit": 0,
-    "branch": "worktree-agent-a0dfbed30250614bf",
-    "command": "cargo test -p ocw-ui --lib workshop:: 2>&1 | grep -E \"test result|FAILED|panicked|^error\" | head -10",
-    "log": "104345-marge-2069113.log",
-    "how": "branch",
-    "suites": 1,
-    "passed": 63,
-    "failed": 0,
-    "failed_suites": 0
-   }
+   "branch": null,
+   "check": null
   },
   {
    "version": "7.16",
@@ -17811,7 +17761,7 @@
    "time": "2026-11-28T13:23:22+01:00",
    "merge": true,
    "subject": "Merge test fixes: the world-switch and teleport tests wait for exactly what they assert (7.16)",
-   "branch": "worktree-agent-af0e0ad88dd2c79cc",
+   "branch": null,
    "check": {
     "machine": "marge",
     "time": "2026-11-28T15:21:08+01:00",
@@ -17834,20 +17784,8 @@
    "time": "2026-11-28T15:57:03+01:00",
    "merge": true,
    "subject": "Merge the folding bike: a fifth bike type after the user's photo, a starter bike in every garage (7.17)",
-   "branch": "worktree-agent-a5744a262e7be4abb",
-   "check": {
-    "machine": "marge",
-    "time": "2026-11-28T12:51:41+01:00",
-    "exit": 0,
-    "branch": "worktree-agent-a5744a262e7be4abb",
-    "command": "make check > /tmp/ocw-folding-check.log 2>&1; echo \"CHECK rc=$?\"; grep -E \"FAILED|panicked at|^error|^warning: \" /tmp/oc",
-    "log": "125141-marge-2361575.log",
-    "how": "branch",
-    "suites": 0,
-    "passed": 0,
-    "failed": 0,
-    "failed_suites": 0
-   }
+   "branch": null,
+   "check": null
   },
   {
    "version": "7.18",
@@ -17857,20 +17795,8 @@
    "time": "2026-11-28T15:59:26+01:00",
    "merge": true,
    "subject": "Merge wild mode steering: the rider goes where they lean downhill too, max lean 40° (7.18)",
-   "branch": "worktree-agent-afe7e31802299805f",
-   "check": {
-    "machine": "marge",
-    "time": "2026-11-28T11:00:37+01:00",
-    "exit": 0,
-    "branch": "worktree-agent-afe7e31802299805f",
-    "command": "echo AFTER-TESTS; cargo test -q -p ocw-sim -p ocw-client --no-fail-fast 2>&1 | grep -E \"^test .*FAILED|test result|panic",
-    "log": "110037-marge-2095039.log",
-    "how": "branch",
-    "suites": 9,
-    "passed": 877,
-    "failed": 4,
-    "failed_suites": 2
-   }
+   "branch": null,
+   "check": null
   },
   {
    "version": "7.19",
@@ -17880,7 +17806,7 @@
    "time": "2026-11-28T16:00:13+01:00",
    "merge": true,
    "subject": "Merge terrain shadows: the height field shades far terrain and iOS, the cascades fade out at their end (7.19)",
-   "branch": "worktree-agent-a2746c6bc015d1533",
+   "branch": null,
    "check": {
     "machine": "marge",
     "time": "2026-11-28T14:23:35+01:00",
@@ -17903,7 +17829,7 @@
    "time": "2026-11-28T16:00:46+01:00",
    "merge": true,
    "subject": "Merge no plant on any road: shared road_clear, world-builder plants-check in check/verify/publish (7.20)",
-   "branch": "worktree-agent-ab061ea9ffe2ca2f7",
+   "branch": null,
    "check": {
     "machine": "marge",
     "time": "2026-11-28T17:15:17+01:00",
@@ -17926,7 +17852,7 @@
    "time": "2026-11-28T17:55:57+01:00",
    "merge": true,
    "subject": "Merge touch controls: menu button, hide toggle, faster/slower screen zones, phone menu layout, keyboard bar (7.21)",
-   "branch": "worktree-agent-a2d6f8d98e5703fc5",
+   "branch": null,
    "check": {
     "machine": "marge",
     "time": "2026-11-28T19:29:32+01:00",
@@ -17949,20 +17875,8 @@
    "time": "2026-11-28T20:15:09+01:00",
    "merge": true,
    "subject": "Merge tunnels: bored / gallery / open / box sections, shaped into the terrain, checked at build time (7.22)",
-   "branch": "worktree-agent-a5d8a6e96d1785f46",
-   "check": {
-    "machine": "marge",
-    "time": "2026-11-28T16:54:12+01:00",
-    "exit": 0,
-    "branch": "worktree-agent-a5d8a6e96d1785f46",
-    "command": "set -u cargo fmt --all -- --check >/dev/null 2>&1; echo FMT_EXIT=$? cargo clippy -q -p ocw-render --all-targets -- -D wa",
-    "log": "165412-marge-2906411.log",
-    "how": "branch",
-    "suites": 0,
-    "passed": 0,
-    "failed": 0,
-    "failed_suites": 0
-   }
+   "branch": null,
+   "check": null
   },
   {
    "version": "7.23",
@@ -17972,20 +17886,8 @@
    "time": "2026-11-28T20:45:36+01:00",
    "merge": true,
    "subject": "Merge the compact voice status panel: HUD top right, Devices panel collapse, VR bike-computer line (7.23)",
-   "branch": "worktree-agent-a8048c728373a13ed",
-   "check": {
-    "machine": "marge",
-    "time": "2026-11-28T17:52:53+01:00",
-    "exit": 0,
-    "branch": "worktree-agent-a8048c728373a13ed",
-    "command": "(cargo test --workspace --no-fail-fast) > test-output/voice-hud/check-merged-tests.log 2>&1; echo TESTS=$?; grep -E \"^te",
-    "log": "175253-marge-3033208.log",
-    "how": "branch",
-    "suites": 3,
-    "passed": 3,
-    "failed": 0,
-    "failed_suites": 0
-   }
+   "branch": null,
+   "check": null
   },
   {
    "version": "7.24",
@@ -17995,20 +17897,8 @@
    "time": "2026-11-28T20:45:43+01:00",
    "merge": true,
    "subject": "Merge road holes fixed in the road mesher: mitred / round outer corners, junction caps, the hole detector and its tests (7.24)",
-   "branch": "worktree-agent-ae8e0e6a4cb5cc647",
-   "check": {
-    "machine": "marge",
-    "time": "2026-11-28T18:23:33+01:00",
-    "exit": 0,
-    "branch": "worktree-agent-ae8e0e6a4cb5cc647",
-    "command": "D=$HOME/src/OCW/data; OCW_HOLES_WORLD=$D/andorra/andorra.ocwpkg:$D/pilot/liechtenstein.ocwpkg cargo test -p ocw-render -",
-    "log": "182333-marge-3126202.log",
-    "how": "branch",
-    "suites": 2,
-    "passed": 7,
-    "failed": 0,
-    "failed_suites": 0
-   }
+   "branch": null,
+   "check": null
   },
   {
    "version": "7.25",
@@ -18036,7 +17926,7 @@
    "time": "2026-11-28T23:52:39+01:00",
    "merge": true,
    "subject": "Merge branch 'worktree-agent-a9619aaa1d682d342': Spec 7.27 tunnel lamps over the road's centre / lanes",
-   "branch": "worktree-agent-a9619aaa1d682d342",
+   "branch": null,
    "check": {
     "machine": "marge",
     "time": "2026-11-28T23:52:55+01:00",

@@ -1,0 +1,122 @@
+# OCW Build Diary – day 25 (docs/ART-PROJECT.md §4 describes every field).
+# Shots are files in build-history/2026-12-05/ (or ../DAY/ for another day).
+# Spec rows 8.15 – 8.40; the tokens came back at 9:00 after day 24.
+# Privacy check: see the day's commit message – no desktop captures (the
+# "desktop" shots are the desktop app's own window), no addresses, user names
+# or home paths (the join pages show the documentation address 192.0.2.10),
+# only test riders and bots; the coordinator's 151 garbled browser pictures of
+# 2026-11-19 – 12-03 and five more mosaics found by OCW's shot_check.py (three
+# browser videos, two of today's leela graph pictures) withheld.
+
+title = "The world on a globe"
+tagline = "In which the tokens come back, the world learns to stream, a globe of our own picks the regions to take along, the browser stops seeing static – and the roads are measured before they are built."
+hero = "180637-76ad895e-dirty-shot-globe-whole.jpg"
+bpm = 138
+key = "A"
+style = "trance"                   # day 21 liquid drum & bass, 22 garage, 23 darkchip, 24 ambient: uplifting trance for the day the world went round (not heard since day 11)
+mode = "minor"
+outro = "Streaming, a globe, regions to take along, measured roads and a browser without static. 1.31 billion tokens."
+teaser = "NEXT TIME: one height solve for every road?"
+# The browser suites' screenshot sets would flicker through the time-lapse:
+timelapse_skip = ["*web-screenshot-fix-*", "*-wayland-*-legacy-wayland*", "*-wayland-*-solve-wayland*"]
+
+[[chapter]]
+time = "09:32"
+title = "Chimneys and a lens"
+caption = "Industrial chimneys rise on the Rhine dike, and the camera gets a lens: a field of view and an aim for photo-match scenes."
+prompt = "yes, integrate it to main and send some test images using the new features."
+shots = [
+  { file = "100442-fb007d27-shot-wayland-chim-dike-default.jpg", seconds = 3.6, note = "the dike, default lens" },
+  { split = ["101147-fb007d27-shot-wayland-chim-dike-fov75.jpg", "101203-fb007d27-shot-wayland-chim-dike-fov25.jpg"], seconds = 4.8, note = "75° | 25°" },
+  { file = "102530-fb007d27-shot-wayland-chim-dusk.jpg", seconds = 3.6, note = "chimneys at dusk" },
+]
+
+[[chapter]]
+time = "10:03"
+title = "Every bike on the wall"
+caption = "The workshop shows every starter bike from the first frame – and Go Ride! waits on the garage door."
+prompt = "workshop bug: since the foldable bike became the only default, the other bikes are quickly shown when the room opens and are then later hidden"
+shots = [
+  { file = "104107-workshop-mouse-01-workshop-all-bikes.png", seconds = 3.8, note = "all bikes, from frame one" },
+  { file = "104107-workshop-mouse-03-go-ride-button.png", seconds = 3.6, focus = [0.06, 0.06, 2.0], note = "Go Ride!" },
+  { file = "104107-workshop-mouse-05-after-go-ride.png", seconds = 3.4, note = "… and off" },
+]
+
+[[chapter]]
+time = "10:14"
+title = "Stream the world"
+caption = "The big decision: no more world packages – the world streams in tiles, and regions can be kept for offline rides."
+prompt = "i like you proposal about the map streaming. convert it into a planning."
+shots = [
+  { card = true, seconds = 4.4, text = "4.7.4: streaming is the default, UTM zones, a globe of our own, dropdowns down to the districts, a 5 GB world cache." },
+  { file = "132313-streaming-s1-2026-12-05-wayland-streamed-tenerife.mp4", seconds = 5.0, start = 1.0, note = "Tenerife, streamed" },
+  { split = ["132313-streaming-s1-2026-12-05-junction-vaduz-whole.jpg", "132313-streaming-s1-2026-12-05-junction-vaduz-streamed.jpg"], seconds = 4.8, note = "whole | streamed" },
+]
+
+[[chapter]]
+time = "11:17"
+title = "The stopwatch, merged"
+caption = "Day 23's frame-rate tests come out of their worktree: five scenes on marge, a graph in the HUD, baselines that warn."
+shots = [
+  { file = "111756-perf-2026-12-05-valley-graph.jpg", seconds = 3.6, focus = [0.8, 0.08, 2.0], note = "Masca at 16.7 ms" },
+  { file = "112151-perf-2026-12-05-town-graph.jpg", seconds = 3.4, note = "Vaduz with traffic" },
+  { file = "113056-perf-2026-12-05-pass-fog-graph.jpg", seconds = 3.4, note = "the Teide in fog" },
+]
+
+[[chapter]]
+time = "12:13"
+title = "One GPU, no static"
+caption = "Why the browser saw static: leela's two GPUs crossed wires. Now the browser sees one, and every screenshot is checked."
+shots = [
+  { file = "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-unicorn-flight.jpg", seconds = 3.8, note = "one GPU: clean" },
+  { file = "121753-web-screenshot-fix-2026-12-05-leela-web-fix-onegpu-webgpu-web-weather.jpg", seconds = 3.4, note = "the weather machine" },
+  { card = true, seconds = 4.0, text = "151 garbled pictures from 11 runs, 2026-11-19 – 12-03: found, explained and left out of this diary." },
+]
+
+[[chapter]]
+time = "13:00"
+title = "Not on my speaker"
+caption = "A test's sound reached the user's own speaker. Since then no test plays on a real speaker or opens a real microphone."
+shots = [
+  { card = true, seconds = 4.2, text = "--no-audio for every perf scene and the soak, --mute-audio for the test browser; spec 11.4, v8.39." },
+]
+
+[[chapter]]
+time = "18:04"
+title = "A globe of our own"
+caption = "The region picker's globe: Natural Earth's coasts and borders, offline in both apps, the built tiles glowing."
+shots = [
+  { file = "180637-76ad895e-dirty-shot-globe-whole.jpg", seconds = 3.6, note = "the whole world" },
+  { file = "180704-76ad895e-dirty-shot-globe-blackforest.jpg", seconds = 3.6, note = "the Black Forest" },
+  { file = "185513-22e2bcbf-video-wayland-globe-tour.mp4", seconds = 7.0, start = 2.0, speed = 2, note = "a tour" },
+]
+
+[[chapter]]
+time = "18:32"
+title = "Regions to take along"
+caption = "Country, district, ready-made: pick an area, see its size and built share, and download it before the ride."
+shots = [
+  { file = "183225-b59ab212-shot-wayland-regions-downloading.jpg", seconds = 3.8, focus = [0.3, 0.45, 1.5], note = "927 MB, downloading" },
+  { file = "184248-b59ab212-dirty-shot-regions-dropdown.jpg", seconds = 3.8, focus = [0.35, 0.35, 1.5], note = "84 % built" },
+  { file = "185736-web-regions-web-regions-ready.jpg", seconds = 3.6, note = "in the browser too" },
+]
+
+[[chapter]]
+time = "20:57"
+title = "Offline, then cut"
+caption = "A downloaded region rides on with the network gone – the world is cached 12.9 km ahead."
+shots = [
+  { file = "205728-stream-http-offline-region.mp4", seconds = 5.5, start = 1.0, note = "no network" },
+  { file = "205728-stream-http-online-then-cut.jpg", seconds = 4.0, focus = [0.5, 0.15, 1.8], note = "cached for 12.9 km" },
+]
+
+[[chapter]]
+time = "21:08"
+title = "Measured roads"
+caption = "The world build gets its measures, and a height solve is tried against the old roads – at Balzers the dark wall goes."
+prompt = "in general i think we need to come up with a better way how the worlds are build"
+shots = [
+  { split = ["210819-d5a2771d-dirty-shot-balzers-vertex-rider-legacy.jpg", "210936-d5a2771d-dirty-shot-balzers-vertex-rider-solve.jpg"], seconds = 4.9, note = "before | solved" },
+  { split = ["210905-d5a2771d-dirty-shot-balzers-vertex-side-legacy.jpg", "211004-d5a2771d-dirty-shot-balzers-vertex-side-solve.jpg"], seconds = 4.9, note = "from the side" },
+  { file = "222302-d5a2771d-dirty-shot-bf-buehl-kink-rider-legacy.jpg", seconds = 3.6, note = "a kink near Bühl" },
+]

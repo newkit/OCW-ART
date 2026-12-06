@@ -1523,22 +1523,7 @@
    "kind": "image"
   },
   {
-   "file": "160107-2026-11-26-andorra-web-web-world-cached.jpg",
-   "time": "16:01:07",
-   "kind": "image"
-  },
-  {
    "file": "160107-2026-11-26-andorra-web-web-world-first-loading.jpg",
-   "time": "16:01:07",
-   "kind": "image"
-  },
-  {
-   "file": "160107-2026-11-26-andorra-web-web-world-teleport.jpg",
-   "time": "16:01:07",
-   "kind": "image"
-  },
-  {
-   "file": "160107-2026-11-26-andorra-web-web-world.jpg",
    "time": "16:01:07",
    "kind": "image"
   },
@@ -1548,27 +1533,7 @@
    "kind": "image"
   },
   {
-   "file": "160201-2026-11-26-andorra-web-memory-andorra-webgpu-web-world-teleport.jpg",
-   "time": "16:02:01",
-   "kind": "image"
-  },
-  {
-   "file": "160201-2026-11-26-andorra-web-memory-andorra-webgpu-web-world.jpg",
-   "time": "16:02:01",
-   "kind": "image"
-  },
-  {
    "file": "160249-2026-11-26-andorra-web-memory-andorra-webgl2-web-world-webgl2-first-loading.jpg",
-   "time": "16:02:49",
-   "kind": "image"
-  },
-  {
-   "file": "160249-2026-11-26-andorra-web-memory-andorra-webgl2-web-world-webgl2-teleport.jpg",
-   "time": "16:02:49",
-   "kind": "image"
-  },
-  {
-   "file": "160249-2026-11-26-andorra-web-memory-andorra-webgl2-web-world-webgl2.jpg",
    "time": "16:02:49",
    "kind": "image"
   },
@@ -2193,7 +2158,7 @@
    "kind": "image"
   }
  ],
- "images": 247,
+ "images": 240,
  "videos": 6,
  "sounds": 1,
  "builds": {
@@ -4786,7 +4751,7 @@
    "time": "2026-11-26T19:13:11+01:00",
    "merge": true,
    "subject": "Merge riding together on the public page: the Fly server's join info (/join.json with the current and next certificate hashes), voice over wss, the start page's Ride together (11.5, B8a; 6.56)",
-   "branch": "worktree-agent-a5aa4517aa9fcba7e",
+   "branch": null,
    "check": {
     "machine": "marge",
     "time": "2026-11-26T19:13:12+01:00",

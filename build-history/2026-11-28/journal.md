@@ -1,6 +1,6 @@
 # OCW build diary – day 18, 2026-11-28
 
-126 commits (34 merges), +51953 / −5361 lines, 2782 images, 64 videos, 1 sounds.
+130 commits (34 merges), +56249 / −5447 lines, 2770 images, 64 videos, 1 sounds.
 
 ## Commits
 
@@ -49,10 +49,12 @@
 | 10:50 | `33850a11` | newk it bike: the wallet test grants hearts for both aero framesets (spec 15Q) |
 | 11:06 | `23561a05` (merge) | Merge aircraft follow-up: gear stowed in flight, six-pane cockpit glazing, real rotor speeds with blur discs (7.13) |
 | 11:15 | `cac7c984` | Spec 7.13: tunnels measured per world, the check passes in all six packages |
+| 11:29 | `d7a49cb5` | The newk.it kit: a designed rider kit after the user's own jersey and bib-shorts design, with each rider's own name on it (spec 14 Phase 8, 8E; 7.04) |
 | 11:56 | `31d0e557` | Tunnel scenes on the Andorra routes (before / after the same camera), softer shotcrete grain, kerb texture not smeared |
 | 11:59 | `332613e8` | Tunnels: the lamps light the rider (a point light over the rider inside) |
 | 11:59 | `d0f899c9` | Spec 7.13: the tunnel light on the rider |
 | 12:02 | `a97f8526` | Rule: no tree or plant on a road surface in any world – the build fails if one does (7.14) |
+| 12:07 | `1e272462` | Live and simulated aircraft in one sky: with Aircraft: live the feed's aircraft fly with the simulated gliders, balloons and circuits, and with simulated small planes and helicopters where the feed shows none within 30 km (spec 7.14; 14 Phase 18 Q13 (c)) |
 | 12:30 | `9e72842f` | Fly server: 10 server bots at different strengths and the Echo rider (7.14) |
 | 12:35 | `7c2756e5` | Terrain shadows: the mountains shade the valleys at every distance (spec 4.5, 7.09) |
 | 12:35 | `a44804ed` | Riders' faces read as real up close: sculpted skin, eyes with iris in the rider's eye colour, lips coloured from the skin, beards and stubble that thin into the skin (4N Faces; 7.09) |
@@ -95,7 +97,9 @@
 | 16:17 | `9bd25ab2` | Spec: tunnel open stretches as road strips, gallery concrete, decks, camera envelope (version row follows with the main merge) |
 | 16:34 | `1dc7c0a0` | README: the browser link's public server is the Fly.io server – name it and link its status page |
 | 16:45 | `c893e30f` | Faces v2: rider-body.glb and the beard and moustache files re-exported on leela; the spec's v2 notes and budgets |
+| 16:51 | `69cf827b` | The newk.it kit: the chest wordmark reads in full from the front and the socks get their pink band (spec 14 Phase 8, 8E; 7.04) |
 | 16:54 | `7b638dbf` | Tunnels: lit faces wound along their normals (the dark gallery roofs, decks and portals), the blending camera keeps a clear view of the rider past the portal mound |
+| 16:56 | `fb007d27` | Industrial chimneys in the world packages, and a lens for photo-match scenes (camera.fov, camera.aim) (spec 8.15) |
 | 17:05 | `a0064106` | Faces v2: the chin's fillet 20 mm |
 | 17:19 | `105bf3d4` | Touch controls: the menu fits a phone in portrait (scaled to the width), the two buttons keep their place under the open menu, the page keeps its banner off the zone marks; tests green in WebKit and Chromium (spec 3.2.3) |
 | 17:19 | `f26dda96` (merge) | Merge origin/main into the touch controls branch (the touch controls' row renumbered 7.18) |
@@ -340,22 +344,22 @@ Longest runs:
 | 7.06 | With live aircraft on, the sky mixes them with the simulated gliders, balloons and small… | 07:15 `10ea2dc9` | – |
 | 7.07 | More detailed aircraft from the user's own apron photos, a second narrow-body and a mediu… | 07:21 `3a984fa5` (merge) | ok at 08:09, 4 suites, 227 passed, 0 failed (commit) |
 | 7.08 | Decided: 3 Q2 – the kiosk on marge is on again and rides Andorra on its own local server | 07:45 `796b5f84` | – |
-| 7.09 | ocw.toml and secrets.toml carry every known key as a commented-out example | 07:51 `4ab5c4ab` (merge) | ok at 06:32 (branch) |
+| 7.09 | ocw.toml and secrets.toml carry every known key as a commented-out example | 07:51 `4ab5c4ab` (merge) | – |
 | 7.10 | The first world tiles take a quarter of the GPU memory on iPhones | 08:02 `cb61f769` (merge) | ok at 08:44, 3 suites, 3 passed, 0 failed (commit) |
 | 7.11 | Stale build data on the build machines is removed automatically, on Linux, macOS and Wind… | 08:24 `0156d4e5` (merge) | ok at 08:50, 1 suites, 3 passed, 0 failed (commit) |
 | 7.12 | The kiosk on marge rides Liechtenstein on the public Fly server again, no longer Andorra… | 09:59 `c1ec03f2` | – |
 | 7.13 | Airliners stow their gear a few seconds after lift-off and lower it only on final, the co… | 11:06 `23561a05` (merge) | ok at 11:08, 1 suites, 402 passed, 1 failed (commit) |
 | 7.14 | The public Fly server runs 10 server bots, riding at different strengths through Liechten… | 12:30 `9e72842f` | – |
-| 7.15 | The "newk it" bike built | 13:23 `c69e4055` (merge) | ok at 10:43, 1 suites, 63 passed, 0 failed (branch) |
+| 7.15 | The "newk it" bike built | 13:23 `c69e4055` (merge) | – |
 | 7.16 | Two flaky tests wait for exactly what they assert | 13:23 `d33b1170` (merge) | ok at 15:21 (commit) |
-| 7.17 | A folding bike as the fifth bike type, after the user's photo | 15:57 `2ea7a589` (merge) | ok at 12:51 (branch) |
-| 7.18 | Fixed: in wild mode the rider goes where they lean at any speed and on any slope | 15:59 `3bd2ab2f` (merge) | ok at 11:00, 9 suites, 877 passed, 4 failed (branch) |
+| 7.17 | A folding bike as the fifth bike type, after the user's photo | 15:57 `2ea7a589` (merge) | – |
+| 7.18 | Fixed: in wild mode the rider goes where they lean at any speed and on any slope | 15:59 `3bd2ab2f` (merge) | – |
 | 7.19 | Fixed: the mountains shade the valleys at every distance | 16:00 `68cf9d47` (merge) | ok at 14:23 (commit) |
 | 7.20 | Rule: no tree or plant ever stands on a road surface in any world | 16:00 `79a773dc` (merge) | ok at 17:15 (commit) |
 | 7.21 | The on-screen touch controls reworked | 17:55 `10d9f9f4` (merge) | ok at 19:29 (commit) |
-| 7.22 | Tunnels stand in the mountain, not beside it, and look like real road tunnels | 20:15 `d5e6dc1d` (merge) | ok at 16:54 (branch) |
-| 7.23 | A compact voice status panel in the HUD, top right directly under the printed lines | 20:45 `53ba89c0` (merge) | ok at 17:52, 3 suites, 3 passed, 0 failed (branch) |
-| 7.24 | The road surface has no holes | 20:45 `8e107eb9` (merge) | ok at 18:23, 2 suites, 7 passed, 0 failed (branch) |
+| 7.22 | Tunnels stand in the mountain, not beside it, and look like real road tunnels | 20:15 `d5e6dc1d` (merge) | – |
+| 7.23 | A compact voice status panel in the HUD, top right directly under the printed lines | 20:45 `53ba89c0` (merge) | – |
+| 7.24 | The road surface has no holes | 20:45 `8e107eb9` (merge) | – |
 | 7.25 | The folding bike rides like a road bike | 22:04 `e87168a2` | – |
 | 7.26 | The six rebuilt worlds published | 22:44 `129019a9` | – |
 | 7.27 | Tunnel lamps hang on the ceiling over the road | 23:52 `14501c4c` (merge) | ok at 23:52 (commit) |
@@ -1387,18 +1391,6 @@ Deploys:
 | 13:12:55 | [131255-terrain-shadow-merged-morning-encamp-last.jpg](131255-terrain-shadow-merged-morning-encamp-last.jpg) |
 | 13:13:15 | [131315-terrain-shadow-merged-approach-evening-compare.mp4](131315-terrain-shadow-merged-approach-evening-compare.mp4) |
 | 13:13:17 | [131317-terrain-shadow-merged-approach-morning-compare.mp4](131317-terrain-shadow-merged-approach-morning-compare.mp4) |
-| 13:23:47 | [132347-voice-hud-web-voice-hud-desktop-compact-icons.jpg](132347-voice-hud-web-voice-hud-desktop-compact-icons.jpg) |
-| 13:23:47 | [132347-voice-hud-web-voice-hud-desktop-failed.jpg](132347-voice-hud-web-voice-hud-desktop-failed.jpg) |
-| 13:23:47 | [132347-voice-hud-web-voice-hud-desktop-idle.jpg](132347-voice-hud-web-voice-hud-desktop-idle.jpg) |
-| 13:23:47 | [132347-voice-hud-web-voice-hud-desktop-lines-fps.jpg](132347-voice-hud-web-voice-hud-desktop-lines-fps.jpg) |
-| 13:23:47 | [132347-voice-hud-web-voice-hud-desktop-lines-notice.jpg](132347-voice-hud-web-voice-hud-desktop-lines-notice.jpg) |
-| 13:23:47 | [132347-voice-hud-web-voice-hud-desktop-lines-several.jpg](132347-voice-hud-web-voice-hud-desktop-lines-several.jpg) |
-| 13:23:47 | [132347-voice-hud-web-voice-hud-desktop-mic-off.jpg](132347-voice-hud-web-voice-hud-desktop-mic-off.jpg) |
-| 13:23:47 | [132347-voice-hud-web-voice-hud-desktop-no-voice.jpg](132347-voice-hud-web-voice-hud-desktop-no-voice.jpg) |
-| 13:23:47 | [132347-voice-hud-web-voice-hud-desktop-nobody.jpg](132347-voice-hud-web-voice-hud-desktop-nobody.jpg) |
-| 13:23:47 | [132347-voice-hud-web-voice-hud-desktop-others.jpg](132347-voice-hud-web-voice-hud-desktop-others.jpg) |
-| 13:23:47 | [132347-voice-hud-web-voice-hud-desktop-reconnecting.jpg](132347-voice-hud-web-voice-hud-desktop-reconnecting.jpg) |
-| 13:23:47 | [132347-voice-hud-web-voice-hud-desktop-speaking.jpg](132347-voice-hud-web-voice-hud-desktop-speaking.jpg) |
 | 13:23:47 | [132347-voice-hud-web-voice-hud-phone-compact-icons.jpg](132347-voice-hud-web-voice-hud-phone-compact-icons.jpg) |
 | 13:23:47 | [132347-voice-hud-web-voice-hud-phone-failed.jpg](132347-voice-hud-web-voice-hud-phone-failed.jpg) |
 | 13:23:47 | [132347-voice-hud-web-voice-hud-phone-idle.jpg](132347-voice-hud-web-voice-hud-phone-idle.jpg) |

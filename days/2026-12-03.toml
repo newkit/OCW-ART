@@ -8,7 +8,8 @@
 # videos – no desktop captures (the soak clip is the app's own recorder, the
 # webm the browser app's own download), no addresses, user names or home
 # paths (the perf summaries hold only leela's name and numbers), no account
-# pages with names (the browser suite's pages came out as static).
+# pages with names; the browser suite's 41 garbled pictures (static instead
+# of the page) withheld on 2026-12-06 (withheld.txt).
 
 title = "Counting frames"
 tagline = "In which a stopwatch is put on every frame, the four test scenes are ridden on a real GPU, a soak runs through rain, snow and night – and the weekly limit ends the night before the first commit."
@@ -83,10 +84,9 @@ shots = [
 [[chapter]]
 time = "03:44"
 title = "Static, then silence"
-caption = "A relaunch with eleven riders, the browser suite's pages turned to static – and at 03:51 the weekly limit. S5 – S11 wait uncommitted."
+caption = "A relaunch with eleven riders, a buckled wheel in the browser – and at 03:51 the weekly limit. S5 – S11 wait uncommitted."
 shots = [
   { file = "034404-relaunch-relaunch-after-adapter-and-reset.jpg", seconds = 3.8, note = "eleven riders at 03:43" },
-  { file = "034637-web-web-menu.jpg", seconds = 3.2, note = "the menu, apparently" },
   { file = "034637-web-web-downloads-OCW-2026-12-03-03-48-11.jpg", seconds = 3.6, note = "front wheel buckled" },
   { card = true, seconds = 4.4, text = "03:51 – You've hit your weekly limit · resets Dec 5, 9am. The frame-rate tests stay in their worktree." },
 ]

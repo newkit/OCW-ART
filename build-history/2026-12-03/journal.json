@@ -114,18 +114,8 @@
    "kind": "image"
   },
   {
-   "file": "032805-perf-leela-web-web-chromium-webgpu-hills-graph-graph.jpg",
-   "time": "03:28:05",
-   "kind": "image"
-  },
-  {
    "file": "032808-perf-leela-web-web-chromium-webgpu-hills-graph-report.png",
    "time": "03:28:08",
-   "kind": "image"
-  },
-  {
-   "file": "033204-perf-leela-web-web-chromium-webgl2-hills-graph-graph.jpg",
-   "time": "03:32:04",
    "kind": "image"
   },
   {
@@ -164,41 +154,6 @@
    "kind": "image"
   },
   {
-   "file": "034637-web-web-calendar-select.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-calendar.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-console.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-damage-crash.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-damage-fresh.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-devices-collapsed.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-devices-expanded.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
    "file": "034637-web-web-downloads-OCW-2026-12-03-03-48-11.jpg",
    "time": "03:46:37",
    "kind": "image"
@@ -207,175 +162,10 @@
    "file": "034637-web-web-downloads-OCW-2026-12-03-03-48-15.jpg",
    "time": "03:46:37",
    "kind": "image"
-  },
-  {
-   "file": "034637-web-web-downloads-ocw-2026-12-03-03-48-42.webm",
-   "time": "03:46:37",
-   "kind": "video"
-  },
-  {
-   "file": "034637-web-web-gamepad.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-gps.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-history-delete.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-history-ride-file.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-history-ride-map.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-hud.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-input-mapping-capture.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-input-mapping-junctions.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-input-mapping-swapped.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-input-mapping.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-join.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-menu.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-pad-camera-after.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-pad-camera-before.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-photo-key-preview.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-photo-preview.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-ride.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-riders.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-settings.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-strava-recording-downloaded.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-strava-recording-saved-to-folder.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-strava-recording.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-strava-row.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-strava-steps.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-touch-hints.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-touch-hold.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-unicorn-flight.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-unicorn-inspect.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-unicorn-menu.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-weather.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web-workout-map.jpg",
-   "time": "03:46:37",
-   "kind": "image"
-  },
-  {
-   "file": "034637-web-web.jpg",
-   "time": "03:46:37",
-   "kind": "image"
   }
  ],
- "images": 71,
- "videos": 2,
+ "images": 30,
+ "videos": 1,
  "sounds": 0,
  "builds": {
   "runs": 15,

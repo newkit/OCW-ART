@@ -1,6 +1,6 @@
 # OCW build diary – day 23, 2026-12-03
 
-0 commits (0 merges), +0 / −0 lines, 71 images, 2 videos, 0 sounds.
+0 commits (0 merges), +0 / −0 lines, 30 images, 1 videos, 0 sounds.
 
 ## Commits
 
@@ -119,9 +119,7 @@ the journal's "Incidents" section.
 | 03:11:06 | [031106-perf-leela-soak-soak-shot-03.jpg](031106-perf-leela-soak-soak-shot-03.jpg) |
 | 03:12:37 | [031237-perf-leela-soak-soak-shot-04.jpg](031237-perf-leela-soak-soak-shot-04.jpg) |
 | 03:13:08 | [031308-perf-leela-soak-soak-frames.png](031308-perf-leela-soak-soak-frames.png) |
-| 03:28:05 | [032805-perf-leela-web-web-chromium-webgpu-hills-graph-graph.jpg](032805-perf-leela-web-web-chromium-webgpu-hills-graph-graph.jpg) |
 | 03:28:08 | [032808-perf-leela-web-web-chromium-webgpu-hills-graph-report.png](032808-perf-leela-web-web-chromium-webgpu-hills-graph-report.png) |
-| 03:32:04 | [033204-perf-leela-web-web-chromium-webgl2-hills-graph-graph.jpg](033204-perf-leela-web-web-chromium-webgl2-hills-graph-graph.jpg) |
 | 03:32:06 | [033206-perf-leela-web-web-chromium-webgl2-hills-graph-report.png](033206-perf-leela-web-web-chromium-webgl2-hills-graph-report.png) |
 | 03:34:37 | [033437-perf-leela-web-pictures-web-chromium-webgpu-hills-graph-graph.jpg](033437-perf-leela-web-pictures-web-chromium-webgpu-hills-graph-graph.jpg) |
 | 03:34:44 | [033444-perf-leela-web-pictures-web-chromium-webgpu-hills-graph-report.png](033444-perf-leela-web-pictures-web-chromium-webgpu-hills-graph-report.png) |
@@ -129,45 +127,5 @@ the journal's "Incidents" section.
 | 03:35:38 | [033538-perf-leela-web-pictures-web-chromium-webgl2-hills-graph-report.png](033538-perf-leela-web-pictures-web-chromium-webgl2-hills-graph-report.png) |
 | 03:35:39 | [033539-perf-leela-compare-hills-comparison.png](033539-perf-leela-compare-hills-comparison.png) |
 | 03:44:04 | [034404-relaunch-relaunch-after-adapter-and-reset.jpg](034404-relaunch-relaunch-after-adapter-and-reset.jpg) |
-| 03:46:37 | [034637-web-web-calendar-select.jpg](034637-web-web-calendar-select.jpg) |
-| 03:46:37 | [034637-web-web-calendar.jpg](034637-web-web-calendar.jpg) |
-| 03:46:37 | [034637-web-web-console.jpg](034637-web-web-console.jpg) |
-| 03:46:37 | [034637-web-web-damage-crash.jpg](034637-web-web-damage-crash.jpg) |
-| 03:46:37 | [034637-web-web-damage-fresh.jpg](034637-web-web-damage-fresh.jpg) |
-| 03:46:37 | [034637-web-web-devices-collapsed.jpg](034637-web-web-devices-collapsed.jpg) |
-| 03:46:37 | [034637-web-web-devices-expanded.jpg](034637-web-web-devices-expanded.jpg) |
 | 03:46:37 | [034637-web-web-downloads-OCW-2026-12-03-03-48-11.jpg](034637-web-web-downloads-OCW-2026-12-03-03-48-11.jpg) |
 | 03:46:37 | [034637-web-web-downloads-OCW-2026-12-03-03-48-15.jpg](034637-web-web-downloads-OCW-2026-12-03-03-48-15.jpg) |
-| 03:46:37 | [034637-web-web-downloads-ocw-2026-12-03-03-48-42.webm](034637-web-web-downloads-ocw-2026-12-03-03-48-42.webm) |
-| 03:46:37 | [034637-web-web-gamepad.jpg](034637-web-web-gamepad.jpg) |
-| 03:46:37 | [034637-web-web-gps.jpg](034637-web-web-gps.jpg) |
-| 03:46:37 | [034637-web-web-history-delete.jpg](034637-web-web-history-delete.jpg) |
-| 03:46:37 | [034637-web-web-history-ride-file.jpg](034637-web-web-history-ride-file.jpg) |
-| 03:46:37 | [034637-web-web-history-ride-map.jpg](034637-web-web-history-ride-map.jpg) |
-| 03:46:37 | [034637-web-web-hud.jpg](034637-web-web-hud.jpg) |
-| 03:46:37 | [034637-web-web-input-mapping-capture.jpg](034637-web-web-input-mapping-capture.jpg) |
-| 03:46:37 | [034637-web-web-input-mapping-junctions.jpg](034637-web-web-input-mapping-junctions.jpg) |
-| 03:46:37 | [034637-web-web-input-mapping-swapped.jpg](034637-web-web-input-mapping-swapped.jpg) |
-| 03:46:37 | [034637-web-web-input-mapping.jpg](034637-web-web-input-mapping.jpg) |
-| 03:46:37 | [034637-web-web-join.jpg](034637-web-web-join.jpg) |
-| 03:46:37 | [034637-web-web-menu.jpg](034637-web-web-menu.jpg) |
-| 03:46:37 | [034637-web-web-pad-camera-after.jpg](034637-web-web-pad-camera-after.jpg) |
-| 03:46:37 | [034637-web-web-pad-camera-before.jpg](034637-web-web-pad-camera-before.jpg) |
-| 03:46:37 | [034637-web-web-photo-key-preview.jpg](034637-web-web-photo-key-preview.jpg) |
-| 03:46:37 | [034637-web-web-photo-preview.jpg](034637-web-web-photo-preview.jpg) |
-| 03:46:37 | [034637-web-web-ride.jpg](034637-web-web-ride.jpg) |
-| 03:46:37 | [034637-web-web-riders.jpg](034637-web-web-riders.jpg) |
-| 03:46:37 | [034637-web-web-settings.jpg](034637-web-web-settings.jpg) |
-| 03:46:37 | [034637-web-web-strava-recording-downloaded.jpg](034637-web-web-strava-recording-downloaded.jpg) |
-| 03:46:37 | [034637-web-web-strava-recording-saved-to-folder.jpg](034637-web-web-strava-recording-saved-to-folder.jpg) |
-| 03:46:37 | [034637-web-web-strava-recording.jpg](034637-web-web-strava-recording.jpg) |
-| 03:46:37 | [034637-web-web-strava-row.jpg](034637-web-web-strava-row.jpg) |
-| 03:46:37 | [034637-web-web-strava-steps.jpg](034637-web-web-strava-steps.jpg) |
-| 03:46:37 | [034637-web-web-touch-hints.jpg](034637-web-web-touch-hints.jpg) |
-| 03:46:37 | [034637-web-web-touch-hold.jpg](034637-web-web-touch-hold.jpg) |
-| 03:46:37 | [034637-web-web-unicorn-flight.jpg](034637-web-web-unicorn-flight.jpg) |
-| 03:46:37 | [034637-web-web-unicorn-inspect.jpg](034637-web-web-unicorn-inspect.jpg) |
-| 03:46:37 | [034637-web-web-unicorn-menu.jpg](034637-web-web-unicorn-menu.jpg) |
-| 03:46:37 | [034637-web-web-weather.jpg](034637-web-web-weather.jpg) |
-| 03:46:37 | [034637-web-web-workout-map.jpg](034637-web-web-workout-map.jpg) |
-| 03:46:37 | [034637-web-web.jpg](034637-web-web.jpg) |

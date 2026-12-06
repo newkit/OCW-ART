@@ -131,6 +131,14 @@
    "removed": 0
   },
   {
+   "sha": "c2c6d550",
+   "time": "15:12:34",
+   "merge": false,
+   "subject": "Echo test page: the microphone's level in dBFS with peak hold, clip lamp and voice threshold, a scrolling waveform, record and play back, and a test via the server's Echo bot with the round trip (spec 7.1.14, v7.33)",
+   "added": 4299,
+   "removed": 47
+  },
+  {
    "sha": "c80b81d0",
    "time": "15:35:20",
    "merge": false,
@@ -331,6 +339,14 @@
    "removed": 2
   },
   {
+   "sha": "0bc2a4a8",
+   "time": "21:17:14",
+   "merge": false,
+   "subject": "Desktop app stays in the foreground across its restarts (spec 3.2 Launch and restart, v7.36)",
+   "added": 831,
+   "removed": 32
+  },
+  {
    "sha": "d4770377",
    "time": "21:26:46",
    "merge": false,
@@ -467,6 +483,14 @@
    "removed": 0
   },
   {
+   "sha": "42f34e5f",
+   "time": "23:34:13",
+   "merge": false,
+   "subject": "test-relaunch: the virtual trainer, Get-Process on Windows (CIM is refused over SSH)",
+   "added": 9,
+   "removed": 4
+  },
+  {
    "sha": "3825abd4",
    "time": "23:57:01",
    "merge": false,
@@ -476,8 +500,8 @@
   }
  ],
  "merges": 16,
- "lines_added": 22622,
- "lines_removed": 1652,
+ "lines_added": 27761,
+ "lines_removed": 1735,
  "spec_versions": [
   "7.28",
   "7.29",
@@ -487,6 +511,7 @@
   "7.32",
   "7.33",
   "3.2",
+  "7.1",
   "3.4",
   "7.34",
   "11.6",
@@ -498,6 +523,7 @@
   "6.2",
   "11.6",
   "6.1",
+  "3.2",
   "11.5",
   "7.36",
   "11.6",
@@ -3192,22 +3218,7 @@
    "kind": "image"
   },
   {
-   "file": "093419-web-web-world-cached.jpg",
-   "time": "09:34:19",
-   "kind": "image"
-  },
-  {
    "file": "093419-web-web-world-first-loading.jpg",
-   "time": "09:34:19",
-   "kind": "image"
-  },
-  {
-   "file": "093419-web-web-world-teleport.jpg",
-   "time": "09:34:19",
-   "kind": "image"
-  },
-  {
-   "file": "093419-web-web-world.jpg",
    "time": "09:34:19",
    "kind": "image"
   },
@@ -3447,22 +3458,7 @@
    "kind": "image"
   },
   {
-   "file": "101709-web-web-world-cached.jpg",
-   "time": "10:17:09",
-   "kind": "image"
-  },
-  {
    "file": "101709-web-web-world-first-loading.jpg",
-   "time": "10:17:09",
-   "kind": "image"
-  },
-  {
-   "file": "101709-web-web-world-teleport.jpg",
-   "time": "10:17:09",
-   "kind": "image"
-  },
-  {
-   "file": "101709-web-web-world.jpg",
    "time": "10:17:09",
    "kind": "image"
   },
@@ -8257,7 +8253,7 @@
    "kind": "image"
   }
  ],
- "images": 1535,
+ "images": 1529,
  "videos": 12,
  "sounds": 2,
  "builds": {
@@ -9689,7 +9685,7 @@
    "time": "2026-11-29T01:54:20+01:00",
    "merge": true,
    "subject": "Merge branch 'neck-fix': Spec 7.29 the neck without a gap, hands round the grips, glove cuffs on the forearm",
-   "branch": "worktree-agent-a5253d313ebe20123",
+   "branch": null,
    "check": null
   },
   {
@@ -9700,7 +9696,7 @@
    "time": "2026-11-29T01:55:56+01:00",
    "merge": true,
    "subject": "Merge branch 'worktree-agent-ae8839b536e6a2b9f': Spec 7.30 riders' faces v3 (eyes, lips, beards, sloped jaw, refitted helmet straps)",
-   "branch": "worktree-agent-ae8839b536e6a2b9f",
+   "branch": null,
    "check": null
   },
   {
@@ -9852,7 +9848,7 @@
    "time": "2026-11-29T22:22:36+01:00",
    "merge": true,
    "subject": "Merge: planning – on-the-fly world downloads from the files site (spec 4.7.1, v7.40; 4.7.1 Q1–Q11 open)",
-   "branch": "worktree-agent-abc95b36bb5346b01",
+   "branch": null,
    "check": null
   },
   {
