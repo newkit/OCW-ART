@@ -4490,6 +4490,209 @@
     "total": 176933249,
     "messages": 515
    }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 17.0749,
+     "central": 103.2244,
+     "high": 584.5552
+    },
+    "kg": {
+     "low": 4.3913,
+     "central": 39.4778,
+     "high": 262.9274
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 14.6233,
+     "central": 99.2155,
+     "high": 578.4325
+    },
+    "kg": {
+     "low": 3.6558,
+     "central": 38.0987,
+     "high": 260.2946
+    },
+    "models": {
+     "<synthetic>": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "kg": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      }
+     },
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 14.6233,
+       "central": 99.2155,
+       "high": 578.4325
+      },
+      "kg": {
+       "low": 3.6558,
+       "central": 38.0987,
+       "high": 260.2946
+      }
+     }
+    },
+    "model_factor": 1.0,
+    "features": {
+     "Planning & spec": {
+      "low": 0.8229,
+      "central": 7.731,
+      "high": 51.4284
+     },
+     "Multiplayer & server": {
+      "low": 0.076,
+      "central": 1.0173,
+      "high": 7.3216
+     },
+     "Build, release & infra": {
+      "low": 0.0561,
+      "central": 0.9312,
+      "high": 6.933
+     },
+     "Other": {
+      "low": 0.2092,
+      "central": 2.0872,
+      "high": 14.1071
+     },
+     "UI & menus": {
+      "low": 0.3105,
+      "central": 3.2827,
+      "high": 22.5047
+     },
+     "Art project": {
+      "low": 0.0479,
+      "central": 0.6557,
+      "high": 4.7373
+     },
+     "Riders & bikes": {
+      "low": 0.0193,
+      "central": 0.2043,
+      "high": 1.4012
+     },
+     "Materials & look": {
+      "low": 0.9004,
+      "central": 8.2491,
+      "high": 54.4969
+     },
+     "Audio & voice": {
+      "low": 0.109,
+      "central": 0.6699,
+      "high": 3.8108
+     },
+     "Worlds & terrain": {
+      "low": 0.8033,
+      "central": 9.9318,
+      "high": 70.4201
+     },
+     "Sky, time & weather": {
+      "low": 0.3014,
+      "central": 3.3386,
+      "high": 23.1336
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 2.4516,
+     "central": 4.0089,
+     "high": 6.1227
+    },
+    "kg": {
+     "low": 0.7355,
+     "central": 1.3791,
+     "high": 2.6328
+    },
+    "per_machine": {
+     "Win11Builder": {
+      "hours": 8.802,
+      "all_day": false,
+      "kwh": {
+       "low": 0.7042,
+       "central": 1.1443,
+       "high": 1.7605
+      },
+      "kg": {
+       "low": 0.2113,
+       "central": 0.3936,
+       "high": 0.757
+      }
+     },
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "leela": {
+      "hours": 0.469,
+      "all_day": false,
+      "kwh": {
+       "low": 0.0211,
+       "central": 0.0352,
+       "high": 0.0563
+      },
+      "kg": {
+       "low": 0.0063,
+       "central": 0.0121,
+       "high": 0.0242
+      }
+     },
+     "macos": {
+      "hours": 8.776,
+      "all_day": false,
+      "kwh": {
+       "low": 0.1755,
+       "central": 0.2633,
+       "high": 0.3423
+      },
+      "kg": {
+       "low": 0.0527,
+       "central": 0.0906,
+       "high": 0.1472
+      }
+     },
+     "marge": {
+      "hours": 13.108,
+      "all_day": false,
+      "kwh": {
+       "low": 1.3108,
+       "central": 1.9661,
+       "high": 2.8837
+      },
+      "kg": {
+       "low": 0.3932,
+       "central": 0.6764,
+       "high": 1.24
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "kettle",
+    "value": 1040.0,
+    "text": "about as much as 1,040 kettles of tea water boiled"
+   }
   }
  },
  "incidents": {

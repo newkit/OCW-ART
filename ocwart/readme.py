@@ -18,6 +18,7 @@ import re
 import tomllib
 from pathlib import Path
 
+from . import co2 as CO2
 from . import core as C
 from . import files as F
 from . import gallery as G
@@ -262,6 +263,9 @@ def day_section(day: str, site: Site, sizes: dict[str, int]) -> str:
     tok = ((j.get("tokens") or {}).get("total") or {}).get("total")
     if tok:
         nums.append(f"**{tokens_human(tok)}** tokens")
+    kg = (((j.get("tokens") or {}).get("co2") or {}).get("total") or {}).get("kg")
+    if kg and kg.get("central"):
+        nums.append(f"**{CO2.fmt_kg(kg)}** (estimate)")
     if num:
         nums.append(f"music: {style_for(num, sc.get('style'))}")
     lines += [" · ".join(nums), ""]
@@ -302,8 +306,10 @@ def totals(days: list[str], sizes: dict[str, int]) -> str:
     vids = sum(j.get("videos") or 0 for j in js)
     tok = sum(((j.get("tokens") or {}).get("total") or {}).get("total") or 0 for j in js)
     diary = sizes.get("ocw-build-diary.mp4")
+    co2 = CO2.total_line(js)
     return (f"**{len(days)} build days** · **{commits}** commits · **{pics}** pictures · **{vids}** videos · "
-            f"**{tokens_human(tok)}** tokens" + (f" · the diary video: {human(diary)}" if diary else ""))
+            f"**{tokens_human(tok)}** tokens" + (f" · **{co2}** (estimate, the days since it is kept)" if co2 else "")
+            + (f" · the diary video: {human(diary)}" if diary else ""))
 
 
 def build(sizes: dict[str, int] | None | bool = False, site: Site | None = None, secrets=None,

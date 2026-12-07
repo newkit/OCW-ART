@@ -66,3 +66,17 @@ the journal's "Incidents" section.
 | 12:00:00 | [120000-no-tokens-crab-pockets-2-pockets.jpg](120000-no-tokens-crab-pockets-2-pockets.jpg) |
 | 12:00:00 | [120000-no-tokens-crab-pockets-3-moth.jpg](120000-no-tokens-crab-pockets-3-moth.jpg) |
 | 12:00:00 | [120000-no-tokens-crab-pockets.mp4](120000-no-tokens-crab-pockets.mp4) |
+
+## CO2 footprint (estimate)
+
+**≈ 0.21 kg CO2e (0.072–0.46)** – about as much as what a young tree takes up in 0.034 years. 0.60 kWh (0.24–1.1). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 0 | 0 | 0–0 |
+| Build machines and coordinator | 0.60 | 0.21 | 0.072–0.46 |
+| **Total** | 0.60 | 0.21 | 0.072–0.46 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| deb | 24.0 (all day) | 0.60 | 0.21 |

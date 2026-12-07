@@ -1,0 +1,235 @@
+# The CO2 footprint estimate of the build (ART-PROJECT 2.4.1): the factors.
+#
+# Two parts, shown separately and as a total:
+#   tokens   – the model work counted in 2.4: Σ tokens of each kind × energy
+#              per million tokens of that kind (Wh/MTok, the servers' own
+#              energy) × the model's factor × the data centres' PUE × the
+#              data centres' grid intensity.
+#   machines – the build machines' busy time from OCW's remote.sh run log
+#              (2.2: the union of each machine's runs, without the waits for a
+#              build slot) × the machine's power while building, plus the
+#              coordinator's hours of the day × its power (it runs all day) ×
+#              the local grid's intensity.
+# Every factor is [low, central, high]. The range multiplies the lows with
+# the lows and the highs with the highs (the widest honest range); the
+# central value multiplies the central values. Change a value, bump
+# `version`, and `diary.py co2 DAY…` recomputes the days from their kept
+# tokens.json and run log (only the tracked text, never a video).
+#
+# OPEN (ART-PROJECT 2.4.1 Q1): which figures to use. The values below are
+# the proposal; any other answer is a change of this file.
+
+version = "2026-12-07.1"
+
+# ------------------------------------------------------------ the tokens
+#
+# Energy per million tokens at the servers (IT energy, before PUE).
+# Anthropic does not publish energy per token. Central: Simon P. Couch,
+# "Electricity use of AI coding agents" (2026-01-20,
+# https://www.simonpcouch.com/blog/2026-01-20-cc-impact/), 100k-context case:
+# 390 / 1950 / 490 / 39 Wh/MTok for input / output / cache writes / cache
+# reads, derived from Epoch AI's GPT-4o estimate (J. You, "How much energy
+# does ChatGPT use?", 2025-02-07, https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use:
+# 0.3 Wh per 500-token answer, 2.4 Wh with 10k input, ~40 Wh with 100k input;
+# 1500 W per H100 including server and 10–20 % data-centre overhead, 10 %
+# utilisation) split by Anthropic's price ratios (output 5 × input, cache
+# write 1.25 ×, cache read 0.1 ×). Couch's figures include Epoch's overhead,
+# so they are divided by the central PUE (1.15) here: × 1.15 gives his back.
+# Cross-check: Z. Hausfather (2026, eight weeks of Claude Code: 3.2 billion
+# tokens, 96 % cache reads, ≈ 170 kWh, 70–330 kWh) = 53 Wh/MTok blended;
+# these central factors give ≈ 55 Wh/MTok with the PUE for OCW's own mix
+# (2026-12-06: 1.16 billion tokens, 97 % cache reads → 64 kWh).
+# Low: Epoch's 10k-context case (about half), and cache reads at 1 % of
+# input (Hausfather's low case); Google's measured 0.24 Wh per median Gemini
+# prompt (0.10 Wh for the accelerators alone; Elsworth et al., arXiv
+# 2508.15734, 2025-08) supports a low end below Epoch.
+# High: twice the central (a frontier model larger than GPT-4o's assumed
+# 100 B active parameters; long agentic contexts), cache reads at 25 % of
+# input (Hausfather's high case).
+[tokens]
+input = [170, 340, 700]        # uncached input (prefill)
+output = [850, 1700, 3400]     # generated one by one (decode)
+cache_write = [210, 425, 870]  # written into the prompt cache (≈ 1.25 × input)
+cache_read = [1.7, 34, 170]    # read from the prompt cache: 1 % / 10 % / 25 % of input – most of our tokens
+
+# The model's factor on the token energy (first match in the model name
+# wins; `default` otherwise). The factors above are for the large (Opus)
+# class; smaller models by Anthropic's price ratio (Opus 4.5 : Sonnet 4.5 :
+# Haiku 4.5 = 5 : 3 : 1 per input token) – an assumption, not a measurement.
+[models]
+opus = 1.0
+sonnet = 0.6
+haiku = 0.2
+default = 1.0
+
+[datacentre]
+# Power usage effectiveness of the data centres (facility energy / IT energy).
+# Low: Google's fleet, 1.09 (Google Environmental Report 2025, for 2024).
+# Central: AWS, 1.15 (Amazon Sustainability Report 2024, global).
+# High: the industry average of large data centres, 1.56 (Uptime Institute
+# Global Data Center Survey 2024).
+pue = [1.09, 1.15, 1.56]
+
+# The data centres' grid (location based, g CO2e/kWh). Where the requests run
+# is not published; the US grid is assumed. Central: the US average 2024,
+# 384 g/kWh (Ember, Global Electricity Review 2025). Low: cleaner hyperscale
+# regions (~250, e.g. the US north-west). High: coal- and gas-heavy regions
+# such as PJM / Virginia (~450).
+grid = [250, 384, 450]
+
+# ------------------------------------------------------------ the machines
+#
+# The local grid of the build machines and the coordinator (Germany, g
+# CO2/kWh). Central: Umweltbundesamt, the German electricity mix 2025,
+# 344 g/kWh (direct emissions; 353 for 2024: UBA, "Entwicklung der
+# spezifischen Treibhausgas-Emissionen des deutschen Strommix 1990–2024",
+# Climate Change 13/2025, and its 2026 update). Low: 300 (a windier year,
+# 2026's trend). High: 430 (with the upstream chains and other greenhouse
+# gases, which UBA puts about a fifth higher).
+[grid]
+DE = [300, 344, 430]
+
+# Power while building (W, the whole machine at the wall: cargo keeps every
+# core busy). Estimates by machine type (no meter readings): desktops with a
+# discrete GPU 100–220 W under all-core load; gaming / workstation laptops
+# 45–120 W on mains; Apple M1 at most 39 W (Apple, Mac mini (M1, 2020)
+# power consumption: 6.8 W idle, 39 W maximum). `grid` names the [grid]
+# entry (default DE). `hours = "day"` counts every hour of the day (the
+# coordinator runs all day; today: until now), else only the busy time.
+[machines.marge]   # Linux desktop, 12 cores, AMD GPU
+build_w = [100, 150, 220]
+[machines.leela]   # Linux laptop, 16 cores, Radeon 780M + RX 7700S
+build_w = [45, 75, 120]
+[machines.macos]   # Mac M1, 8 cores
+build_w = [20, 30, 39]
+[machines.Win11Builder]  # Windows desktop
+build_w = [80, 130, 200]
+[machines.Weela]   # Windows laptop, 16 logical cores
+build_w = [45, 80, 120]
+[machines.deb]     # the coordinator: a virtual machine (8 cores) on a Ryzen 7 5700G host, all day
+build_w = [10, 25, 45]
+hours = "day"
+[machines.default] # a machine not named above
+build_w = [40, 100, 200]
+
+# ------------------------------------------------------------ the comparison
+#
+# Decided (ART-PROJECT 2.4.1 Q3, the user, 2026-12-07): "do a different
+# comparison for every day. also include funny ones." Every day gets the
+# next comparison of the list below, in this order, counted from `start`
+# (day N since `start` → item N mod the list's length): no comparison comes
+# twice until the list is used up, and re-rendering a day gives the same one.
+# `mode = "rotate"` (default), the key of one item for every day, or "none".
+# `total` is the key used for the sum of all days (README totals).
+# Each item: `kg` = kg CO2e of one unit, or `kwh` = kWh of one unit on the
+# German grid (central value of [grid] DE); `text` with {n} for the number.
+[comparison]
+mode = "rotate"
+start = "2026-11-11"
+total = "car"
+
+[[comparison.item]]
+key = "car"
+# A person travelling by car in Germany: 164 g CO2e per passenger km
+# (average car, 1.4 people per car, with the fuel's upstream emissions;
+# Umweltbundesamt, "Vergleich der durchschnittlichen Emissionen einzelner
+# Verkehrsmittel im Personenverkehr", reference year 2024, TREMOD 6.71B).
+kg = 0.164
+text = "{n} km by car"
+
+[[comparison.item]]
+key = "cow"
+# A dairy cow's burps: 126 kg methane a year (IPCC 2019 Refinement, vol. 4
+# ch. 10, table 10.11, dairy cattle, Western Europe) × 27 (GWP100 of
+# non-fossil methane, IPCC AR6 WG1 table 7.15) = 3.4 t CO2e a year.
+kg = 0.388
+text = "a dairy cow burping for {n} hours"
+
+[[comparison.item]]
+key = "kettle"
+# Boiling one litre of water from 15 °C: 4.19 kJ/(kg·K) × 85 K = 0.099 kWh,
+# ÷ 0.9 for the kettle's losses ≈ 0.11 kWh (physics).
+kwh = 0.11
+text = "{n} kettles of tea water boiled"
+
+[[comparison.item]]
+key = "balloons"
+# Party balloons filled with pure CO2: a 28 cm balloon holds 11.5 litres;
+# CO2 weighs 1.84 g per litre at 20 °C and 1 atm (NIST Chemistry WebBook).
+kg = 0.0211
+text = "{n} party balloons of pure CO2"
+
+[[comparison.item]]
+key = "burger"
+# A beef burger: 99.5 kg CO2e per kg of beef from a beef herd (Poore &
+# Nemecek, Science 360 (2018), via Our World in Data) × a 125 g patty.
+kg = 12.4
+text = "{n} beef burgers"
+
+[[comparison.item]]
+key = "phone"
+# Charging a smartphone: 0.019 kWh (US EPA, Greenhouse Gas Equivalencies
+# Calculator – Calculations and References).
+kwh = 0.019
+text = "charging a phone {n} times"
+
+[[comparison.item]]
+key = "shower"
+# A five-minute hot shower: 45 litres heated by 28 K = 1.47 kWh, ÷ 0.9 for
+# a gas boiler ≈ 1.63 kWh of natural gas × 0.201 kg CO2/kWh (BAFA,
+# Informationsblatt CO2-Faktoren, natural gas) ≈ 0.33 kg.
+kg = 0.33
+text = "{n} hot five-minute showers"
+
+[[comparison.item]]
+key = "astronaut"
+# An astronaut breathing out: 1.04 kg CO2 per crew member and day (NASA,
+# Life Support Baseline Values and Assumptions Document, NASA/TP-2015-218570).
+kg = 1.04
+text = "an astronaut breathing for {n} days"
+
+[[comparison.item]]
+key = "ecar"
+# A person in an electric car in Germany: 70 g CO2e per passenger km (UBA,
+# the same table as "car", reference year 2024, with the electricity's
+# upstream emissions).
+kg = 0.070
+text = "{n} km in an electric car"
+
+[[comparison.item]]
+key = "tree"
+# A young city tree's uptake: 0.060 t CO2 for a seedling grown for ten years
+# (US EPA, Greenhouse Gas Equivalencies Calculator), ≈ 6 kg a year.
+kg = 6.0
+text = "what a young tree takes up in {n} years"
+
+[[comparison.item]]
+key = "laptop"
+# A laptop at 30 W (a typical working draw) on the German grid.
+kwh = 0.030
+text = "{n} hours of a laptop"
+
+[[comparison.item]]
+key = "banana"
+# A banana: 80 g CO2e (Mike Berners-Lee, "How Bad Are Bananas?", 2010).
+kg = 0.080
+text = "{n} bananas"
+
+[[comparison.item]]
+key = "streaming"
+# An hour of streamed video: 0.077 kWh (G. Kamiya, IEA, "The carbon
+# footprint of streaming video: fact-checking the headlines", 2020).
+kwh = 0.077
+text = "{n} hours of video streaming"
+
+[[comparison.item]]
+key = "toaster"
+# A 1,000 W toaster (a common rating) on the German grid.
+kwh = 1.0
+text = "a toaster glowing for {n} hours"
+
+[[comparison.item]]
+key = "search"
+# A web search: 0.0003 kWh (Google, "Powering a Google search", 2009).
+kwh = 0.0003
+text = "{n} web searches"

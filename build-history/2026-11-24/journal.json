@@ -18256,6 +18256,171 @@
     "total": 133517295,
     "messages": 468
    }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 14.2757,
+     "central": 61.615,
+     "high": 310.3938
+    },
+    "kg": {
+     "low": 3.683,
+     "central": 23.5118,
+     "high": 139.5632
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 11.9954,
+     "central": 57.9077,
+     "high": 304.696
+    },
+    "kg": {
+     "low": 2.9989,
+     "central": 22.2365,
+     "high": 137.1132
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 11.9954,
+       "central": 57.9077,
+       "high": 304.696
+      },
+      "kg": {
+       "low": 2.9989,
+       "central": 22.2365,
+       "high": 137.1132
+      }
+     }
+    },
+    "model_factor": 1.0,
+    "features": {
+     "Other": {
+      "low": 2.1665,
+      "central": 15.418,
+      "high": 93.5765
+     },
+     "Planning & spec": {
+      "low": 0.1354,
+      "central": 1.5658,
+      "high": 10.9529
+     },
+     "UI & menus": {
+      "low": 0.079,
+      "central": 0.2599,
+      "high": 0.8498
+     },
+     "Riders & bikes": {
+      "low": 0.1576,
+      "central": 1.2995,
+      "high": 8.314
+     },
+     "Build, release & infra": {
+      "low": 0.2287,
+      "central": 1.162,
+      "high": 5.9317
+     },
+     "Worlds & terrain": {
+      "low": 0.2316,
+      "central": 2.5313,
+      "high": 17.4882
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 2.2803,
+     "central": 3.7073,
+     "high": 5.6978
+    },
+    "kg": {
+     "low": 0.6841,
+     "central": 1.2753,
+     "high": 2.45
+    },
+    "per_machine": {
+     "Win11Builder": {
+      "hours": 0.335,
+      "all_day": false,
+      "kwh": {
+       "low": 0.0268,
+       "central": 0.0435,
+       "high": 0.067
+      },
+      "kg": {
+       "low": 0.008,
+       "central": 0.015,
+       "high": 0.0288
+      }
+     },
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "leela": {
+      "hours": 5.804,
+      "all_day": false,
+      "kwh": {
+       "low": 0.2612,
+       "central": 0.4353,
+       "high": 0.6965
+      },
+      "kg": {
+       "low": 0.0784,
+       "central": 0.1498,
+       "high": 0.2995
+      }
+     },
+     "macos": {
+      "hours": 0.166,
+      "all_day": false,
+      "kwh": {
+       "low": 0.0033,
+       "central": 0.005,
+       "high": 0.0065
+      },
+      "kg": {
+       "low": 0.001,
+       "central": 0.0017,
+       "high": 0.0028
+      }
+     },
+     "marge": {
+      "hours": 17.49,
+      "all_day": false,
+      "kwh": {
+       "low": 1.749,
+       "central": 2.6235,
+       "high": 3.8478
+      },
+      "kg": {
+       "low": 0.5247,
+       "central": 0.9025,
+       "high": 1.6545
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "toaster",
+    "value": 68.35,
+    "text": "about as much as a toaster glowing for 68 hours"
+   }
   }
  },
  "incidents": {

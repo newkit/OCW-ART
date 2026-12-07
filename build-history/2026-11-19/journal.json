@@ -8383,6 +8383,204 @@
     "total": 247480412,
     "messages": 821
    }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 17.1132,
+     "central": 89.6684,
+     "high": 486.278
+    },
+    "kg": {
+     "low": 4.397,
+     "central": 34.2781,
+     "high": 218.7064
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 14.7403,
+     "central": 85.8042,
+     "high": 480.3427
+    },
+    "kg": {
+     "low": 3.6851,
+     "central": 32.9488,
+     "high": 216.1542
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 14.7403,
+       "central": 85.8042,
+       "high": 480.3427
+      },
+      "kg": {
+       "low": 3.6851,
+       "central": 32.9488,
+       "high": 216.1542
+      }
+     },
+     "<synthetic>": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "kg": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      }
+     }
+    },
+    "model_factor": 1.0,
+    "features": {
+     "Build, release & infra": {
+      "low": 0.116,
+      "central": 1.6177,
+      "high": 11.7233
+     },
+     "Planning & spec": {
+      "low": 0.0654,
+      "central": 0.7978,
+      "high": 5.6421
+     },
+     "Riders & bikes": {
+      "low": 0.8075,
+      "central": 6.4095,
+      "high": 40.4942
+     },
+     "Worlds & terrain": {
+      "low": 0.4396,
+      "central": 5.7772,
+      "high": 41.4372
+     },
+     "Other": {
+      "low": 1.6663,
+      "central": 11.0969,
+      "high": 65.5174
+     },
+     "Sky, time & weather": {
+      "low": 0.0052,
+      "central": 0.1167,
+      "high": 0.9005
+     },
+     "Art project": {
+      "low": 0.0398,
+      "central": 0.503,
+      "high": 3.5816
+     },
+     "Multiplayer & server": {
+      "low": 0.0033,
+      "central": 0.0696,
+      "high": 0.5328
+     },
+     "Materials & look": {
+      "low": 0.0947,
+      "central": 1.8184,
+      "high": 13.7911
+     },
+     "UI & menus": {
+      "low": 0.4472,
+      "central": 4.7421,
+      "high": 32.5339
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 2.3729,
+     "central": 3.8642,
+     "high": 5.9353
+    },
+    "kg": {
+     "low": 0.7119,
+     "central": 1.3293,
+     "high": 2.5522
+    },
+    "per_machine": {
+     "Win11Builder": {
+      "hours": 2.116,
+      "all_day": false,
+      "kwh": {
+       "low": 0.1692,
+       "central": 0.275,
+       "high": 0.4231
+      },
+      "kg": {
+       "low": 0.0508,
+       "central": 0.0946,
+       "high": 0.1819
+      }
+     },
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "leela": {
+      "hours": 5.83,
+      "all_day": false,
+      "kwh": {
+       "low": 0.2624,
+       "central": 0.4373,
+       "high": 0.6997
+      },
+      "kg": {
+       "low": 0.0787,
+       "central": 0.1504,
+       "high": 0.3009
+      }
+     },
+     "macos": {
+      "hours": 2.068,
+      "all_day": false,
+      "kwh": {
+       "low": 0.0414,
+       "central": 0.062,
+       "high": 0.0807
+      },
+      "kg": {
+       "low": 0.0124,
+       "central": 0.0213,
+       "high": 0.0347
+      }
+     },
+     "marge": {
+      "hours": 16.599,
+      "all_day": false,
+      "kwh": {
+       "low": 1.6599,
+       "central": 2.4899,
+       "high": 3.6518
+      },
+      "kg": {
+       "low": 0.498,
+       "central": 0.8565,
+       "high": 1.5703
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "ecar",
+    "value": 489.69,
+    "text": "about as much as 490 km in an electric car"
+   }
   }
  },
  "incidents": {

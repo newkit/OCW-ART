@@ -239,6 +239,38 @@ Longest runs:
 | coordination: bug: i noticed a difference between the resistance felt on the wahoo trainer to … | Other | 7.4 M | 15 k |
 | coordination: Ready to build: yes, start with them in suggested order | Build, release & infra | 7.2 M | 11 k |
 
+## CO2 footprint (estimate)
+
+**≈ 37 kg CO2e (4.6–239)** – about as much as charging a phone 5,680 times. 97 kWh (18–531). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 94 | 36 | 4.0–237 |
+| Build machines and coordinator | 3.2 | 1.1 | 0.58–2.1 |
+| **Total** | 97 | 37 | 4.6–239 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Win11Builder | 1.7 busy | 0.22 | 0.074 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 3.2 busy | 0.24 | 0.082 |
+| macos | 2.9 busy | 0.087 | 0.030 |
+| marge | 13.5 busy | 2.0 | 0.70 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 18 (1.8–120) |
+| Riders & bikes | 5.6 (0.67–36) |
+| Audio & voice | 3.9 (0.52–24) |
+| Worlds & terrain | 3.0 (0.49–17) |
+| Sky, time & weather | 1.6 (0.23–9.3) |
+| Planning & spec | 1.5 (0.15–10) |
+| Build, release & infra | 1.4 (0.065–10) |
+| UI & menus | 1.1 (0.11–7.4) |
+| Multiplayer & server | 0.22 (0.013–1.6) |
+| Art project | 0.091 (0.005–0.69) |
+| Materials & look | 0.043 (0.002–0.33) |
+
 ## Prompts
 
 63 prompts (full text: [prompts.md](prompts.md)).

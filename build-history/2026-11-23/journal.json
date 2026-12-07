@@ -5052,6 +5052,186 @@
     "total": 20074796,
     "messages": 95
    }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 12.7643,
+     "central": 73.0669,
+     "high": 407.3316
+    },
+    "kg": {
+     "low": 3.2919,
+     "central": 27.925,
+     "high": 183.1967
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 10.7484,
+     "central": 69.7504,
+     "high": 402.2071
+    },
+    "kg": {
+     "low": 2.6871,
+     "central": 26.7841,
+     "high": 180.9932
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 10.7484,
+       "central": 69.7504,
+       "high": 402.2071
+      },
+      "kg": {
+       "low": 2.6871,
+       "central": 26.7841,
+       "high": 180.9932
+      }
+     }
+    },
+    "model_factor": 1.0,
+    "features": {
+     "Materials & look": {
+      "low": 0.1052,
+      "central": 1.8068,
+      "high": 13.5129
+     },
+     "Sky, time & weather": {
+      "low": 0.0823,
+      "central": 0.7325,
+      "high": 4.7994
+     },
+     "Build, release & infra": {
+      "low": 0.0469,
+      "central": 0.6144,
+      "high": 4.4047
+     },
+     "Planning & spec": {
+      "low": 1.0922,
+      "central": 9.9529,
+      "high": 65.6529
+     },
+     "Worlds & terrain": {
+      "low": 0.3812,
+      "central": 4.1269,
+      "high": 28.4492
+     },
+     "Other": {
+      "low": 0.6102,
+      "central": 6.3196,
+      "high": 43.1122
+     },
+     "UI & menus": {
+      "low": 0.0112,
+      "central": 0.2659,
+      "high": 2.0618
+     },
+     "Riders & bikes": {
+      "low": 0.3211,
+      "central": 2.5783,
+      "high": 16.3532
+     },
+     "Art project": {
+      "low": 0.0369,
+      "central": 0.3868,
+      "high": 2.6469
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 2.0159,
+     "central": 3.3165,
+     "high": 5.1245
+    },
+    "kg": {
+     "low": 0.6048,
+     "central": 1.1409,
+     "high": 2.2035
+    },
+    "per_machine": {
+     "Win11Builder": {
+      "hours": 0.558,
+      "all_day": false,
+      "kwh": {
+       "low": 0.0446,
+       "central": 0.0725,
+       "high": 0.1116
+      },
+      "kg": {
+       "low": 0.0134,
+       "central": 0.025,
+       "high": 0.048
+      }
+     },
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "leela": {
+      "hours": 6.269,
+      "all_day": false,
+      "kwh": {
+       "low": 0.2821,
+       "central": 0.4702,
+       "high": 0.7523
+      },
+      "kg": {
+       "low": 0.0846,
+       "central": 0.1617,
+       "high": 0.3235
+      }
+     },
+     "macos": {
+      "hours": 1.519,
+      "all_day": false,
+      "kwh": {
+       "low": 0.0304,
+       "central": 0.0456,
+       "high": 0.0592
+      },
+      "kg": {
+       "low": 0.0091,
+       "central": 0.0157,
+       "high": 0.0255
+      }
+     },
+     "marge": {
+      "hours": 14.188,
+      "all_day": false,
+      "kwh": {
+       "low": 1.4188,
+       "central": 2.1282,
+       "high": 3.1214
+      },
+      "kg": {
+       "low": 0.4256,
+       "central": 0.7321,
+       "high": 1.3422
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "streaming",
+    "value": 1050.0,
+    "text": "about as much as 1,050 hours of video streaming"
+   }
   }
  },
  "incidents": {

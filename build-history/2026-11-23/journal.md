@@ -156,6 +156,36 @@ Longest runs:
 | coordination: q8 (a) | Other | 465 k | 1 k |
 | coordination: give me another quest | Other | 229 k | 0 k |
 
+## CO2 footprint (estimate)
+
+**≈ 28 kg CO2e (3.3–183)** – about as much as 1,050 hours of video streaming. 73 kWh (13–407). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 70 | 27 | 2.7–181 |
+| Build machines and coordinator | 3.3 | 1.1 | 0.60–2.2 |
+| **Total** | 73 | 28 | 3.3–183 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Win11Builder | 0.6 busy | 0.072 | 0.025 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 6.3 busy | 0.47 | 0.16 |
+| macos | 1.5 busy | 0.046 | 0.016 |
+| marge | 14.2 busy | 2.1 | 0.73 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Planning & spec | 10.0 (1.1–66) |
+| Other | 6.3 (0.61–43) |
+| Worlds & terrain | 4.1 (0.38–28) |
+| Riders & bikes | 2.6 (0.32–16) |
+| Materials & look | 1.8 (0.11–14) |
+| Sky, time & weather | 0.73 (0.082–4.8) |
+| Build, release & infra | 0.61 (0.047–4.4) |
+| Art project | 0.39 (0.037–2.6) |
+| UI & menus | 0.27 (0.011–2.1) |
+
 ## Prompts
 
 22 prompts (full text: [prompts.md](prompts.md)).

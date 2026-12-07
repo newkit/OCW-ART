@@ -15,6 +15,7 @@ from .archive import TIME_RE
 from .core import _next_day, AUDIO, day_number, git_lines, git_out, IMAGE, log, OCW_GH, run, VIDEO
 from .incidents import _jsonl, incidents_of
 from .mask import write_tracked
+from . import co2 as CO2
 from .prompts import fmt_tokens, prompts, tokens
 from . import private as P
 
@@ -233,7 +234,7 @@ def journal(day: str) -> dict:
         "sounds": sum(m["kind"] == "audio" for m in media),
         "builds": {k: v for k, v in builds.items() if k not in ("longest",)},
         "prompts": ps,
-        "tokens": {"total": tk["total"], "features": tk["features"]},
+        "tokens": {"total": tk["total"], "features": tk["features"], "co2": CO2.summary(tk["co2"])},
         "incidents": inc,
         "features": feat["features"],
         "deploys": feat["deploys"],
@@ -302,6 +303,8 @@ def journal(day: str) -> dict:
         md += ["", "| Task | Feature | Tokens | Output |", "|---|---|---|---|"]
         for name, v in sorted(tk["tasks"].items(), key=lambda kv: -kv[1]["total"])[:40]:
             md.append(f"| {name.replace('|', '/')} | {v['feature']} | {fmt_tokens(v['total'])} | {fmt_tokens(v['output'])} |")
+    if CO2.journal_lines(tk["co2"]):
+        md += [""] + CO2.journal_lines(tk["co2"])
     if ps:
         md += ["", "## Prompts", "", f"{len(ps)} prompts (full text: [prompts.md](prompts.md)).", "",
                "| Time | Prompt |", "|---|---|"]

@@ -16379,6 +16379,213 @@
     "total": 45476796,
     "messages": 110
    }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 31.1728,
+     "central": 158.8157,
+     "high": 852.9644
+    },
+    "kg": {
+     "low": 7.9588,
+     "central": 60.7704,
+     "high": 383.6692
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 27.8616,
+     "central": 153.4467,
+     "high": 844.7224
+    },
+    "kg": {
+     "low": 6.9654,
+     "central": 58.9235,
+     "high": 380.1251
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 21.7828,
+       "central": 130.7755,
+       "high": 738.597
+      },
+      "kg": {
+       "low": 5.4457,
+       "central": 50.2178,
+       "high": 332.3686
+      }
+     },
+     "user-fable-5-2": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 6.0788,
+       "central": 22.6711,
+       "high": 106.1255
+      },
+      "kg": {
+       "low": 1.5197,
+       "central": 8.7057,
+       "high": 47.7565
+      }
+     }
+    },
+    "model_factor": 1.0,
+    "features": {
+     "Materials & look": {
+      "low": 0.9853,
+      "central": 9.4029,
+      "high": 62.8224
+     },
+     "Riders & bikes": {
+      "low": 1.643,
+      "central": 12.0629,
+      "high": 74.1052
+     },
+     "Build, release & infra": {
+      "low": 0.0095,
+      "central": 0.1688,
+      "high": 1.2673
+     },
+     "Other": {
+      "low": 2.9789,
+      "central": 26.4631,
+      "high": 173.2736
+     },
+     "Art project": {
+      "low": 0.022,
+      "central": 0.4539,
+      "high": 3.4699
+     },
+     "Planning & spec": {
+      "low": 0.0085,
+      "central": 0.1561,
+      "high": 1.177
+     },
+     "Worlds & terrain": {
+      "low": 0.3798,
+      "central": 4.3553,
+      "high": 30.4091
+     },
+     "UI & menus": {
+      "low": 0.8559,
+      "central": 4.9892,
+      "high": 27.6274
+     },
+     "Multiplayer & server": {
+      "low": 0.0825,
+      "central": 0.8715,
+      "high": 5.9733
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 3.3112,
+     "central": 5.369,
+     "high": 8.242
+    },
+    "kg": {
+     "low": 0.9934,
+     "central": 1.8469,
+     "high": 3.5441
+    },
+    "per_machine": {
+     "Weela": {
+      "hours": 0.006,
+      "all_day": false,
+      "kwh": {
+       "low": 0.0003,
+       "central": 0.0004,
+       "high": 0.0007
+      },
+      "kg": {
+       "low": 0.0001,
+       "central": 0.0002,
+       "high": 0.0003
+      }
+     },
+     "Win11Builder": {
+      "hours": 2.748,
+      "all_day": false,
+      "kwh": {
+       "low": 0.2198,
+       "central": 0.3572,
+       "high": 0.5495
+      },
+      "kg": {
+       "low": 0.0659,
+       "central": 0.1229,
+       "high": 0.2363
+      }
+     },
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "leela": {
+      "hours": 17.942,
+      "all_day": false,
+      "kwh": {
+       "low": 0.8074,
+       "central": 1.3457,
+       "high": 2.153
+      },
+      "kg": {
+       "low": 0.2422,
+       "central": 0.4629,
+       "high": 0.9258
+      }
+     },
+     "macos": {
+      "hours": 7.51,
+      "all_day": false,
+      "kwh": {
+       "low": 0.1502,
+       "central": 0.2253,
+       "high": 0.2929
+      },
+      "kg": {
+       "low": 0.0451,
+       "central": 0.0775,
+       "high": 0.1259
+      }
+     },
+     "marge": {
+      "hours": 18.936,
+      "all_day": false,
+      "kwh": {
+       "low": 1.8936,
+       "central": 2.8404,
+       "high": 4.1659
+      },
+      "kg": {
+       "low": 0.5681,
+       "central": 0.9771,
+       "high": 1.7913
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "kettle",
+    "value": 1610.0,
+    "text": "about as much as 1,610 kettles of tea water boiled"
+   }
   }
  },
  "incidents": {

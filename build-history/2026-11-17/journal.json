@@ -7123,6 +7123,196 @@
     "total": 466610,
     "messages": 1
    }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 17.9322,
+     "central": 108.1382,
+     "high": 612.1571
+    },
+    "kg": {
+     "low": 4.6206,
+     "central": 41.3463,
+     "high": 275.3347
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 15.1816,
+     "central": 103.6704,
+     "high": 605.3591
+    },
+    "kg": {
+     "low": 3.7954,
+     "central": 39.8094,
+     "high": 272.4116
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 15.1816,
+       "central": 103.6704,
+       "high": 605.3591
+      },
+      "kg": {
+       "low": 3.7954,
+       "central": 39.8094,
+       "high": 272.4116
+      }
+     }
+    },
+    "model_factor": 1.0,
+    "features": {
+     "Other": {
+      "low": 1.1251,
+      "central": 13.1088,
+      "high": 91.8394
+     },
+     "UI & menus": {
+      "low": 0.5188,
+      "central": 6.0933,
+      "high": 42.7571
+     },
+     "Multiplayer & server": {
+      "low": 0.0026,
+      "central": 0.0376,
+      "high": 0.2741
+     },
+     "Riders & bikes": {
+      "low": 0.4369,
+      "central": 3.4406,
+      "high": 21.6771
+     },
+     "Planning & spec": {
+      "low": 0.6885,
+      "central": 8.9571,
+      "high": 64.1288
+     },
+     "Art project": {
+      "low": 0.2726,
+      "central": 2.1464,
+      "high": 13.5236
+     },
+     "Worlds & terrain": {
+      "low": 0.1567,
+      "central": 1.6365,
+      "high": 11.1857
+     },
+     "Materials & look": {
+      "low": 0.0053,
+      "central": 0.1191,
+      "high": 0.9185
+     },
+     "Build, release & infra": {
+      "low": 0.0031,
+      "central": 0.0583,
+      "high": 0.4405
+     },
+     "Audio & voice": {
+      "low": 0.5601,
+      "central": 4.1276,
+      "high": 25.3911
+     },
+     "Sky, time & weather": {
+      "low": 0.0256,
+      "central": 0.0843,
+      "high": 0.2757
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 2.7506,
+     "central": 4.4678,
+     "high": 6.798
+    },
+    "kg": {
+     "low": 0.8252,
+     "central": 1.5369,
+     "high": 2.9231
+    },
+    "per_machine": {
+     "Weela": {
+      "hours": 4.296,
+      "all_day": false,
+      "kwh": {
+       "low": 0.1933,
+       "central": 0.3437,
+       "high": 0.5155
+      },
+      "kg": {
+       "low": 0.058,
+       "central": 0.1182,
+       "high": 0.2217
+      }
+     },
+     "Win11Builder": {
+      "hours": 4.831,
+      "all_day": false,
+      "kwh": {
+       "low": 0.3865,
+       "central": 0.6281,
+       "high": 0.9662
+      },
+      "kg": {
+       "low": 0.1159,
+       "central": 0.2161,
+       "high": 0.4155
+      }
+     },
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "macos": {
+      "hours": 2.272,
+      "all_day": false,
+      "kwh": {
+       "low": 0.0454,
+       "central": 0.0682,
+       "high": 0.0886
+      },
+      "kg": {
+       "low": 0.0136,
+       "central": 0.0234,
+       "high": 0.0381
+      }
+     },
+     "marge": {
+      "hours": 18.853,
+      "all_day": false,
+      "kwh": {
+       "low": 1.8853,
+       "central": 2.828,
+       "high": 4.1477
+      },
+      "kg": {
+       "low": 0.5656,
+       "central": 0.9728,
+       "high": 1.7835
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "shower",
+    "value": 125.29,
+    "text": "about as much as 125 hot five-minute showers"
+   }
   }
  },
  "incidents": {

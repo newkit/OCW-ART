@@ -3305,6 +3305,171 @@
     "total": 44256240,
     "messages": 174
    }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 14.8318,
+     "central": 69.4392,
+     "high": 361.8292
+    },
+    "kg": {
+     "low": 3.8705,
+     "central": 26.4531,
+     "high": 162.6614
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 11.5822,
+     "central": 64.1489,
+     "high": 353.7447
+    },
+    "kg": {
+     "low": 2.8956,
+     "central": 24.6332,
+     "high": 159.1851
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 11.5822,
+       "central": 64.1489,
+       "high": 353.7447
+      },
+      "kg": {
+       "low": 2.8956,
+       "central": 24.6332,
+       "high": 159.1851
+      }
+     }
+    },
+    "model_factor": 1.0,
+    "features": {
+     "Other": {
+      "low": 1.4354,
+      "central": 13.6018,
+      "high": 90.6949
+     },
+     "Build, release & infra": {
+      "low": 0.454,
+      "central": 3.8315,
+      "high": 24.6973
+     },
+     "Art project": {
+      "low": 0.0012,
+      "central": 0.0157,
+      "high": 0.1121
+     },
+     "Multiplayer & server": {
+      "low": 0.5203,
+      "central": 3.9672,
+      "high": 24.714
+     },
+     "Riders & bikes": {
+      "low": 0.2236,
+      "central": 1.8192,
+      "high": 11.5894
+     },
+     "Planning & spec": {
+      "low": 0.261,
+      "central": 1.3978,
+      "high": 7.3774
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 3.2496,
+     "central": 5.2903,
+     "high": 8.0845
+    },
+    "kg": {
+     "low": 0.9749,
+     "central": 1.8199,
+     "high": 3.4763
+    },
+    "per_machine": {
+     "Weela": {
+      "hours": 2.289,
+      "all_day": false,
+      "kwh": {
+       "low": 0.103,
+       "central": 0.1832,
+       "high": 0.2747
+      },
+      "kg": {
+       "low": 0.0309,
+       "central": 0.063,
+       "high": 0.1181
+      }
+     },
+     "Win11Builder": {
+      "hours": 14.727,
+      "all_day": false,
+      "kwh": {
+       "low": 1.1781,
+       "central": 1.9145,
+       "high": 2.9454
+      },
+      "kg": {
+       "low": 0.3534,
+       "central": 0.6586,
+       "high": 1.2665
+      }
+     },
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "macos": {
+      "hours": 3.646,
+      "all_day": false,
+      "kwh": {
+       "low": 0.0729,
+       "central": 0.1094,
+       "high": 0.1422
+      },
+      "kg": {
+       "low": 0.0219,
+       "central": 0.0376,
+       "high": 0.0611
+      }
+     },
+     "marge": {
+      "hours": 16.555,
+      "all_day": false,
+      "kwh": {
+       "low": 1.6555,
+       "central": 2.4833,
+       "high": 3.6422
+      },
+      "kg": {
+       "low": 0.4967,
+       "central": 0.8543,
+       "high": 1.5661
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "laptop",
+    "value": 2560.0,
+    "text": "about as much as 2,560 hours of a laptop"
+   }
   }
  },
  "incidents": {

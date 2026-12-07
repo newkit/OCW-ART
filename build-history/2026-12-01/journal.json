@@ -9744,6 +9744,166 @@
     "total": 148882904,
     "messages": 430
    }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 13.379,
+     "central": 76.1245,
+     "high": 423.6356
+    },
+    "kg": {
+     "low": 3.4816,
+     "central": 29.0509,
+     "high": 190.4958
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 10.6415,
+     "central": 71.603,
+     "high": 416.6283
+    },
+    "kg": {
+     "low": 2.6604,
+     "central": 27.4955,
+     "high": 187.4827
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 10.6415,
+       "central": 71.603,
+       "high": 416.6283
+      },
+      "kg": {
+       "low": 2.6604,
+       "central": 27.4955,
+       "high": 187.4827
+      }
+     }
+    },
+    "model_factor": 1.0,
+    "features": {
+     "Other": {
+      "low": 2.0255,
+      "central": 21.482,
+      "high": 147.3865
+     },
+     "Build, release & infra": {
+      "low": 0.1276,
+      "central": 1.0089,
+      "high": 6.3656
+     },
+     "UI & menus": {
+      "low": 0.2096,
+      "central": 1.5386,
+      "high": 9.4517
+     },
+     "Planning & spec": {
+      "low": 0.1122,
+      "central": 0.8708,
+      "high": 5.4586
+     },
+     "Riders & bikes": {
+      "low": 0.1855,
+      "central": 2.5952,
+      "high": 18.8204
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 2.7375,
+     "central": 4.5215,
+     "high": 7.0073
+    },
+    "kg": {
+     "low": 0.8212,
+     "central": 1.5554,
+     "high": 3.0131
+    },
+    "per_machine": {
+     "Win11Builder": {
+      "hours": 11.842,
+      "all_day": false,
+      "kwh": {
+       "low": 0.9474,
+       "central": 1.5395,
+       "high": 2.3685
+      },
+      "kg": {
+       "low": 0.2842,
+       "central": 0.5296,
+       "high": 1.0184
+      }
+     },
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "leela": {
+      "hours": 7.578,
+      "all_day": false,
+      "kwh": {
+       "low": 0.341,
+       "central": 0.5684,
+       "high": 0.9094
+      },
+      "kg": {
+       "low": 0.1023,
+       "central": 0.1955,
+       "high": 0.391
+      }
+     },
+     "macos": {
+      "hours": 2.11,
+      "all_day": false,
+      "kwh": {
+       "low": 0.0422,
+       "central": 0.0633,
+       "high": 0.0823
+      },
+      "kg": {
+       "low": 0.0127,
+       "central": 0.0218,
+       "high": 0.0354
+      }
+     },
+     "marge": {
+      "hours": 11.669,
+      "all_day": false,
+      "kwh": {
+       "low": 1.1669,
+       "central": 1.7503,
+       "high": 2.5672
+      },
+      "kg": {
+       "low": 0.3501,
+       "central": 0.6021,
+       "high": 1.1039
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "phone",
+    "value": 4440.0,
+    "text": "about as much as charging a phone 4,440 times"
+   }
   }
  },
  "incidents": {

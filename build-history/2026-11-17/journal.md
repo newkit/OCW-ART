@@ -206,6 +206,38 @@ Longest runs:
 | coordination: what do you mean by "original narration text"? | Other | 7.9 M | 13 k |
 | agent: HUD photo preview for 3 s | UI & menus | 7.0 M | 51 k |
 
+## CO2 footprint (estimate)
+
+**≈ 41 kg CO2e (4.6–275)** – about as much as 125 hot five-minute showers. 108 kWh (18–612). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 104 | 40 | 3.8–272 |
+| Build machines and coordinator | 4.5 | 1.5 | 0.83–2.9 |
+| **Total** | 108 | 41 | 4.6–275 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Weela | 4.3 busy | 0.34 | 0.12 |
+| Win11Builder | 4.8 busy | 0.63 | 0.22 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| macos | 2.3 busy | 0.068 | 0.023 |
+| marge | 18.9 busy | 2.8 | 0.97 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 13 (1.1–92) |
+| Planning & spec | 9.0 (0.69–64) |
+| UI & menus | 6.1 (0.52–43) |
+| Audio & voice | 4.1 (0.56–25) |
+| Riders & bikes | 3.4 (0.44–22) |
+| Art project | 2.1 (0.27–14) |
+| Worlds & terrain | 1.6 (0.16–11) |
+| Materials & look | 0.12 (0.005–0.92) |
+| Sky, time & weather | 0.084 (0.026–0.28) |
+| Build, release & infra | 0.058 (0.003–0.44) |
+| Multiplayer & server | 0.038 (0.003–0.27) |
+
 ## Prompts
 
 86 prompts (full text: [prompts.md](prompts.md)).

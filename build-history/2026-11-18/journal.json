@@ -5894,6 +5894,167 @@
     "total": 49933526,
     "messages": 133
    }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 10.5726,
+     "central": 51.8212,
+     "high": 274.3104
+    },
+    "kg": {
+     "low": 2.7278,
+     "central": 19.7868,
+     "high": 123.3527
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 8.88,
+     "central": 49.0068,
+     "high": 269.9607
+    },
+    "kg": {
+     "low": 2.22,
+     "central": 18.8186,
+     "high": 121.4823
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 8.88,
+       "central": 49.0068,
+       "high": 269.9607
+      },
+      "kg": {
+       "low": 2.22,
+       "central": 18.8186,
+       "high": 121.4823
+      }
+     }
+    },
+    "model_factor": 1.0,
+    "features": {
+     "Other": {
+      "low": 1.0919,
+      "central": 7.9899,
+      "high": 49.0205
+     },
+     "Sky, time & weather": {
+      "low": 0.001,
+      "central": 0.016,
+      "high": 0.1179
+     },
+     "Build, release & infra": {
+      "low": 0.2519,
+      "central": 2.5211,
+      "high": 17.0539
+     },
+     "Art project": {
+      "low": 0.056,
+      "central": 0.4767,
+      "high": 3.081
+     },
+     "UI & menus": {
+      "low": 0.2285,
+      "central": 3.9392,
+      "high": 29.4759
+     },
+     "Worlds & terrain": {
+      "low": 0.2946,
+      "central": 1.8513,
+      "high": 10.6467
+     },
+     "Riders & bikes": {
+      "low": 0.071,
+      "central": 0.6574,
+      "high": 4.3567
+     },
+     "Planning & spec": {
+      "low": 0.2252,
+      "central": 1.367,
+      "high": 7.7297
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 1.6926,
+     "central": 2.8144,
+     "high": 4.3497
+    },
+    "kg": {
+     "low": 0.5078,
+     "central": 0.9682,
+     "high": 1.8704
+    },
+    "per_machine": {
+     "Win11Builder": {
+      "hours": 3.556,
+      "all_day": false,
+      "kwh": {
+       "low": 0.2845,
+       "central": 0.4623,
+       "high": 0.7112
+      },
+      "kg": {
+       "low": 0.0853,
+       "central": 0.159,
+       "high": 0.3058
+      }
+     },
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "macos": {
+      "hours": 2.259,
+      "all_day": false,
+      "kwh": {
+       "low": 0.0452,
+       "central": 0.0678,
+       "high": 0.0881
+      },
+      "kg": {
+       "low": 0.0136,
+       "central": 0.0233,
+       "high": 0.0379
+      }
+     },
+     "marge": {
+      "hours": 11.229,
+      "all_day": false,
+      "kwh": {
+       "low": 1.1229,
+       "central": 1.6844,
+       "high": 2.4704
+      },
+      "kg": {
+       "low": 0.3369,
+       "central": 0.5794,
+       "high": 1.0623
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "astronaut",
+    "value": 19.03,
+    "text": "about as much as an astronaut breathing for 19 days"
+   }
   }
  },
  "incidents": {

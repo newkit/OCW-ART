@@ -8246,6 +8246,189 @@
     "total": 67120854,
     "messages": 353
    }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 18.2302,
+     "central": 87.5314,
+     "high": 460.2533
+    },
+    "kg": {
+     "low": 4.7262,
+     "central": 33.3912,
+     "high": 206.9445
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 14.8558,
+     "central": 82.0101,
+     "high": 451.7802
+    },
+    "kg": {
+     "low": 3.7139,
+     "central": 31.4919,
+     "high": 203.3011
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 14.8543,
+       "central": 82.007,
+       "high": 451.7712
+      },
+      "kg": {
+       "low": 3.7136,
+       "central": 31.4907,
+       "high": 203.297
+      }
+     },
+     "user-haiku-5-5": {
+      "factor": 0.2,
+      "kwh": {
+       "low": 0.0014,
+       "central": 0.0031,
+       "high": 0.009
+      },
+      "kg": {
+       "low": 0.0004,
+       "central": 0.0012,
+       "high": 0.0041
+      }
+     }
+    },
+    "model_factor": 0.9998,
+    "features": {
+     "Build, release & infra": {
+      "low": 0.2362,
+      "central": 2.2221,
+      "high": 14.7901
+     },
+     "Multiplayer & server": {
+      "low": 0.1974,
+      "central": 1.1471,
+      "high": 6.3425
+     },
+     "Other": {
+      "low": 2.1646,
+      "central": 19.1195,
+      "high": 124.9743
+     },
+     "UI & menus": {
+      "low": 0.2656,
+      "central": 2.2157,
+      "high": 14.2308
+     },
+     "Art project": {
+      "low": 0.1008,
+      "central": 0.9571,
+      "high": 6.385
+     },
+     "Planning & spec": {
+      "low": 0.4912,
+      "central": 4.1237,
+      "high": 26.5357
+     },
+     "Riders & bikes": {
+      "low": 0.259,
+      "central": 1.7066,
+      "high": 10.028
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 3.3744,
+     "central": 5.5213,
+     "high": 8.4731
+    },
+    "kg": {
+     "low": 1.0123,
+     "central": 1.8993,
+     "high": 3.6434
+    },
+    "per_machine": {
+     "Win11Builder": {
+      "hours": 16.426,
+      "all_day": false,
+      "kwh": {
+       "low": 1.314,
+       "central": 2.1353,
+       "high": 3.2851
+      },
+      "kg": {
+       "low": 0.3942,
+       "central": 0.7346,
+       "high": 1.4126
+      }
+     },
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "leela": {
+      "hours": 7.391,
+      "all_day": false,
+      "kwh": {
+       "low": 0.3326,
+       "central": 0.5543,
+       "high": 0.887
+      },
+      "kg": {
+       "low": 0.0998,
+       "central": 0.1907,
+       "high": 0.3814
+      }
+     },
+     "macos": {
+      "hours": 10.394,
+      "all_day": false,
+      "kwh": {
+       "low": 0.2079,
+       "central": 0.3118,
+       "high": 0.4054
+      },
+      "kg": {
+       "low": 0.0624,
+       "central": 0.1073,
+       "high": 0.1743
+      }
+     },
+     "marge": {
+      "hours": 12.799,
+      "all_day": false,
+      "kwh": {
+       "low": 1.2799,
+       "central": 1.9198,
+       "high": 2.8157
+      },
+      "kg": {
+       "low": 0.384,
+       "central": 0.6604,
+       "high": 1.2107
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "burger",
+    "value": 2.69,
+    "text": "about as much as 2.7 beef burgers"
+   }
   }
  },
  "incidents": {

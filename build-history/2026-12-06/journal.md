@@ -197,6 +197,33 @@ Longest runs:
 | coordination: both in one repo is fine? could cou also carve out the relevent sections in the … | Multiplayer & server | 477 k | 3 k |
 | coordination: whats the difference begween the plain server and the one aplit into a seperate … | Multiplayer & server | 462 k | 2 k |
 
+## CO2 footprint (estimate)
+
+**≈ 26 kg CO2e (3.9–163)** – about as much as 2,560 hours of a laptop. 69 kWh (15–362). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 64 | 25 | 2.9–159 |
+| Build machines and coordinator | 5.3 | 1.8 | 0.97–3.5 |
+| **Total** | 69 | 26 | 3.9–163 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Weela | 2.3 busy | 0.18 | 0.063 |
+| Win11Builder | 14.7 busy | 1.9 | 0.66 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| macos | 3.6 busy | 0.11 | 0.038 |
+| marge | 16.6 busy | 2.5 | 0.85 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 14 (1.4–91) |
+| Multiplayer & server | 4.0 (0.52–25) |
+| Build, release & infra | 3.8 (0.45–25) |
+| Riders & bikes | 1.8 (0.22–12) |
+| Planning & spec | 1.4 (0.26–7.4) |
+| Art project | 0.016 (0.001–0.11) |
+
 ## Prompts
 
 22 prompts (full text: [prompts.md](prompts.md)).

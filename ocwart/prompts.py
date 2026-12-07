@@ -219,6 +219,9 @@ def tokens_of(day: str) -> dict:
 
 def tokens(day: str) -> dict:
     t = tokens_of(day)
+    # The CO2 footprint estimate of the tokens and the build (ART-PROJECT 2.4.1).
+    from .co2 import for_day
+    t["co2"] = for_day(day, t)
     d = C.HIST / day
     d.mkdir(parents=True, exist_ok=True)
     write_tracked(d / "tokens.json", json.dumps(t, indent=1, ensure_ascii=False))

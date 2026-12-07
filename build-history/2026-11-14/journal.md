@@ -273,6 +273,38 @@ Longest runs:
 | coordination: tell me, how are the 3d models implemented for drivers, bikes etc implemented? a… | Riders & bikes | 17.3 M | 21 k |
 | agent: README: web guide and doc gaps | Art project | 16.7 M | 52 k |
 
+## CO2 footprint (estimate)
+
+**≈ 60 kg CO2e (5.9–415)** – about as much as 2,860 party balloons of pure CO2. 158 kWh (23–923). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 153 | 59 | 5.1–412 |
+| Build machines and coordinator | 4.3 | 1.5 | 0.80–2.8 |
+| **Total** | 158 | 60 | 5.9–415 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Win11Builder | 3.2 busy | 0.41 | 0.14 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 0.6 busy | 0.042 | 0.014 |
+| macos | 5.3 busy | 0.16 | 0.055 |
+| marge | 20.4 busy | 3.1 | 1.1 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Planning & spec | 25 (2.1–178) |
+| Sky, time & weather | 9.4 (0.90–64) |
+| Other | 6.9 (0.56–49) |
+| Worlds & terrain | 3.5 (0.26–25) |
+| Audio & voice | 3.2 (0.29–22) |
+| UI & menus | 2.5 (0.17–18) |
+| Materials & look | 2.1 (0.16–15) |
+| Build, release & infra | 1.8 (0.22–12) |
+| Riders & bikes | 1.7 (0.13–12) |
+| Art project | 1.2 (0.12–8.5) |
+| Multiplayer & server | 1.2 (0.100–8.4) |
+
 ## Prompts
 
 54 prompts (full text: [prompts.md](prompts.md)).

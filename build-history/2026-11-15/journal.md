@@ -256,6 +256,37 @@ Longest runs:
 | coordination: bug: on mobile (iphone 15 with IOS 26.x.y) the web app does not work. I see the … | Audio & voice | 5.9 M | 11 k |
 | coordination: i've stopped the vms. check the worktrees and resume | Other | 5.7 M | 3 k |
 
+## CO2 footprint (estimate)
+
+**≈ 35 kg CO2e (4.2–226)** – about as much as 2.8 beef burgers. 91 kWh (16–503). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 88 | 34 | 3.7–224 |
+| Build machines and coordinator | 3.0 | 1.0 | 0.54–2.0 |
+| **Total** | 91 | 35 | 4.2–226 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Win11Builder | 1.7 busy | 0.22 | 0.074 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 0.8 busy | 0.059 | 0.020 |
+| macos | 2.7 busy | 0.080 | 0.028 |
+| marge | 13.4 busy | 2.0 | 0.69 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 15 (1.7–97) |
+| Planning & spec | 8.3 (0.92–55) |
+| UI & menus | 2.0 (0.25–13) |
+| Worlds & terrain | 2.0 (0.15–15) |
+| Art project | 2.0 (0.21–14) |
+| Riders & bikes | 2.0 (0.16–14) |
+| Multiplayer & server | 1.6 (0.18–11) |
+| Build, release & infra | 0.67 (0.040–5.0) |
+| Audio & voice | 0.26 (0.013–1.9) |
+| Sky, time & weather | 0.039 (0.003–0.27) |
+
 ## Prompts
 
 92 prompts (full text: [prompts.md](prompts.md)).

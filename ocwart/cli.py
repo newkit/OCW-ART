@@ -10,6 +10,10 @@
                                 archived PNG/MP4 that has none (gather does it)
     diary.py prompts [DAY...]   the user's prompts of the day (from the Claude
                                 Code transcripts, masked) – journal runs it
+    diary.py co2     [DAY...]   recompute the CO2 estimate (co2.toml, §2.4.1)
+                                from the kept tokens.json and the run log:
+                                tokens.json, journal.json, the journal's CO2
+                                section (tokens and journal compute it too)
     diary.py journal [DAY...]   write DAY/journal.md + journal.json (commits,
                                 merges, spec versions, tests, media; masked)
     diary.py sheet   DAY        contact sheets of the day's media (for
@@ -116,6 +120,7 @@ from .agents import agent_backfill, agent_event
 from .archive import fetch, gather, stamp
 from .collect import collect, iso_now, write_status
 from .core import all_days, art_lock, check_ocw, days_with_scripts, log
+from .co2 import co2
 from .crab import render_crab
 from .journal import journal
 from .mask import check_masked, tracked_files
@@ -131,7 +136,9 @@ COMMANDS = {
     "gather": "Collect every image, video, sound, text and log of the day into build-history/DAY/.",
     "stamp": "Write the ISO 8601 capture time into every archived PNG/MP4 that has none.",
     "prompts": "The user's prompts of the day (masked).",
-    "tokens": "The day's token counts.",
+    "tokens": "The day's token counts (with the CO2 estimate).",
+    "co2": "Recompute the days' CO2 estimate (co2.toml) from their tokens.json and the run log: only the "
+           "tracked text (tokens.json, journal.json, the journal's CO2 section), no video.",
     "journal": "Write DAY/journal.md + journal.json (masked).",
     "sheet": "Contact sheets of the day's media.",
     "render": "Render the day video(s) from days/DAY.toml.",
@@ -158,9 +165,9 @@ COMMANDS = {
 # The commands that take DAYs, and those whose default is every day with
 # commits (the others: every day with a script in days/; collect: yesterday
 # and today; lfs-commit: every finished day with new media).
-DAY_COMMANDS = {"fetch", "gather", "stamp", "prompts", "tokens", "journal", "sheet", "render", "publish", "all",
+DAY_COMMANDS = {"fetch", "gather", "stamp", "prompts", "tokens", "co2", "journal", "sheet", "render", "publish", "all",
                 "crab", "collect", "agent-backfill", "lfs-commit"}
-ALL_DAYS_DEFAULT = {"fetch", "gather", "journal", "stamp", "prompts", "tokens"}
+ALL_DAYS_DEFAULT = {"fetch", "gather", "journal", "stamp", "prompts", "tokens", "co2"}
 
 
 def build_parser(cmd: str) -> argparse.ArgumentParser | None:
@@ -371,7 +378,7 @@ def run_command(cmd: str, a: argparse.Namespace):
         return
     fn = {"fetch": fetch, "gather": gather, "journal": journal, "sheet": sheet,
           "render": render, "stamp": stamp, "prompts": prompts,
-          "tokens": tokens, "agent-backfill": agent_backfill, "crab": crab}[cmd]
+          "tokens": tokens, "co2": co2, "agent-backfill": agent_backfill, "crab": crab}[cmd]
     for d in days:
         fn(d)
 

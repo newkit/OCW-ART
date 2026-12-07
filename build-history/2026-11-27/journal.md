@@ -188,6 +188,36 @@ Longest runs:
 | coordination: when the landscape check, traffic implementarion and default server tasks are do… | Multiplayer & server | 4.3 M | 7 k |
 | coordination: 11.5 Q1: yes, show riders name | Riders & bikes | 3.8 M | 2 k |
 
+## CO2 footprint (estimate)
+
+**≈ 37 kg CO2e (4.3–243)** – about as much as a dairy cow burping for 95 hours. 97 kWh (17–541). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 92 | 35 | 3.5–240 |
+| Build machines and coordinator | 4.7 | 1.6 | 0.87–3.1 |
+| **Total** | 97 | 37 | 4.3–243 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Win11Builder | 0.5 busy | 0.063 | 0.022 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 16.4 busy | 1.2 | 0.42 |
+| macos | 1.1 busy | 0.033 | 0.011 |
+| marge | 18.5 busy | 2.8 | 0.96 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 19 (1.9–126) |
+| Build, release & infra | 3.4 (0.23–25) |
+| Multiplayer & server | 3.0 (0.26–21) |
+| Worlds & terrain | 2.6 (0.23–18) |
+| Riders & bikes | 2.3 (0.29–15) |
+| UI & menus | 1.6 (0.18–11) |
+| Materials & look | 1.5 (0.19–9.5) |
+| Audio & voice | 1.4 (0.099–9.8) |
+| Planning & spec | 0.98 (0.14–6.0) |
+
 ## Prompts
 
 28 prompts (full text: [prompts.md](prompts.md)).

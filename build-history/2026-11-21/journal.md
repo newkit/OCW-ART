@@ -68,6 +68,32 @@ Longest runs:
 | agent: Privacy review of day sheets | Other | 3.7 M | 11 k |
 | coordination: The cursor keys are double used, for steering and also for selecting which road … | UI & menus | 0 k | 0 k |
 
+## CO2 footprint (estimate)
+
+**≈ 6.8 kg CO2e (0.87–44)** – about as much as 657 hours of a laptop. 18 kWh (3.3–97). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 16 | 6.3 | 0.62–43 |
+| Build machines and coordinator | 1.5 | 0.52 | 0.25–1.1 |
+| **Total** | 18 | 6.8 | 0.87–44 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Win11Builder | 2.2 busy | 0.28 | 0.098 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 0.4 busy | 0.032 | 0.011 |
+| marge | 4.1 busy | 0.61 | 0.21 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Audio & voice | 2.6 (0.28–18) |
+| Planning & spec | 1.4 (0.10–10) |
+| Other | 1.2 (0.10–8.1) |
+| Art project | 0.73 (0.088–4.7) |
+| Build, release & infra | 0.29 (0.050–1.6) |
+| UI & menus | 0 (0–0) |
+
 ## Prompts
 
 3 prompts (full text: [prompts.md](prompts.md)).

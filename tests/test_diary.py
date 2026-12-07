@@ -717,7 +717,7 @@ class DefaultArchiveUntouchedTest(Fixture):
     def make_repos(self) -> tuple[Path, Path]:
         art, ocw = self.tmp / "OCW-ART", self.tmp / "OCW"
         art.mkdir()
-        files = ["diary.py", "bin/collect.sh", *(p.relative_to(REPO).as_posix() for p in (REPO / "ocwart").glob("*.py"))]
+        files = ["diary.py", "bin/collect.sh", "co2.toml", *(p.relative_to(REPO).as_posix() for p in (REPO / "ocwart").glob("*.py"))]
         for rel in files:
             (art / rel).parent.mkdir(parents=True, exist_ok=True)
             (art / rel).write_bytes((REPO / rel).read_bytes())

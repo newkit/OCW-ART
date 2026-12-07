@@ -4829,6 +4829,186 @@
     "total": 77782026,
     "messages": 450
    }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 16.7724,
+     "central": 96.7878,
+     "high": 541.1714
+    },
+    "kg": {
+     "low": 4.3377,
+     "central": 36.9783,
+     "high": 243.3819
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 13.8807,
+     "central": 92.0823,
+     "high": 533.9066
+    },
+    "kg": {
+     "low": 3.4702,
+     "central": 35.3596,
+     "high": 240.258
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 13.8807,
+       "central": 92.0823,
+       "high": 533.9066
+      },
+      "kg": {
+       "low": 3.4702,
+       "central": 35.3596,
+       "high": 240.258
+      }
+     }
+    },
+    "model_factor": 1.0,
+    "features": {
+     "Build, release & infra": {
+      "low": 0.2269,
+      "central": 3.4305,
+      "high": 25.1903
+     },
+     "Riders & bikes": {
+      "low": 0.2878,
+      "central": 2.2993,
+      "high": 14.5569
+     },
+     "Audio & voice": {
+      "low": 0.0987,
+      "central": 1.3538,
+      "high": 9.784
+     },
+     "Materials & look": {
+      "low": 0.1889,
+      "central": 1.4996,
+      "high": 9.4752
+     },
+     "Other": {
+      "low": 1.8536,
+      "central": 18.5722,
+      "high": 125.6622
+     },
+     "Planning & spec": {
+      "low": 0.1375,
+      "central": 0.9834,
+      "high": 5.9797
+     },
+     "Multiplayer & server": {
+      "low": 0.263,
+      "central": 3.0204,
+      "high": 21.0957
+     },
+     "Worlds & terrain": {
+      "low": 0.2298,
+      "central": 2.5763,
+      "high": 17.8988
+     },
+     "UI & menus": {
+      "low": 0.184,
+      "central": 1.6242,
+      "high": 10.6151
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 2.8917,
+     "central": 4.7055,
+     "high": 7.2648
+    },
+    "kg": {
+     "low": 0.8675,
+     "central": 1.6187,
+     "high": 3.1239
+    },
+    "per_machine": {
+     "Win11Builder": {
+      "hours": 0.488,
+      "all_day": false,
+      "kwh": {
+       "low": 0.039,
+       "central": 0.0634,
+       "high": 0.0976
+      },
+      "kg": {
+       "low": 0.0117,
+       "central": 0.0218,
+       "high": 0.042
+      }
+     },
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "leela": {
+      "hours": 16.422,
+      "all_day": false,
+      "kwh": {
+       "low": 0.739,
+       "central": 1.2317,
+       "high": 1.9707
+      },
+      "kg": {
+       "low": 0.2217,
+       "central": 0.4237,
+       "high": 0.8474
+      }
+     },
+     "macos": {
+      "hours": 1.086,
+      "all_day": false,
+      "kwh": {
+       "low": 0.0217,
+       "central": 0.0326,
+       "high": 0.0424
+      },
+      "kg": {
+       "low": 0.0065,
+       "central": 0.0112,
+       "high": 0.0182
+      }
+     },
+     "marge": {
+      "hours": 18.519,
+      "all_day": false,
+      "kwh": {
+       "low": 1.8519,
+       "central": 2.7778,
+       "high": 4.0741
+      },
+      "kg": {
+       "low": 0.5556,
+       "central": 0.9556,
+       "high": 1.7519
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "cow",
+    "value": 95.3,
+    "text": "about as much as a dairy cow burping for 95 hours"
+   }
   }
  },
  "incidents": {

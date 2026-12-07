@@ -1,6 +1,6 @@
 # OCW Build Diary – Art Project Specification
 
-Version 3.16 – 6 December 2026
+Version 3.17 – 7 December 2026
 
 | Version | Change |
 |---|---|
@@ -41,6 +41,7 @@ Version 3.16 – 6 December 2026
 | 3.14 | **Garbled browser pictures withheld** (day 25, 2026-12-05; OCW spec 11.4.4: leela's two GPUs made the test browser's 3D view a mosaic of static): the 151 pictures of 11 runs (2026-11-19 – 12-03) on the coordinator's list and five more found by OCW's `scripts/shot_check.py` (three browser videos by their first frame, two leela graph pictures of 2026-12-05) are in `withheld.txt` and `.withheld/`; the day videos whose time-lapse held some (days 16, 19, 20, 23) were rendered again and the affected days' zips (2026-11-19, 11-26, 11-28, 11-29, 11-30, 12-03) published again. Day 25 in `trance` |
 | 3.15 | **The growing diary video is paused; only day videos are made** (user 2026-12-06: "art project: pause updating the entire video for now, only day videos."): the end-of-day run renders and publishes the day video only, `make diary` / `diary.py diary` is not run; the published `ocw-build-diary.mp4` stays as it was until the user resumes it |
 | 3.16 | **The private hosting repository shows only counts** (OCW spec v8.59, 2026-12-06: the hosted server's extras, the accounts service and the deploy kit moved to the private repository newkit/ocw-server, proprietary): the journal gets one line – "Private hosting repository: N commits, M test runs (counts only)." – from `ocwart/private.py` (its commits of the day on any branch, by date only; the lines of its own `test-output/build-log/DAY/runs.jsonl`, written by OCW's `remote.sh` with `OCW_REMOTE_TREE`); no commit titles, file names, code, logs or media of it are read, its `test-output/` is never an archive source (`archive.sources`), and nothing of it goes into the videos or the site. Its checkout: `OCW_SERVER_DIR`, else `ocw_server_repo` in `ocw-art.toml`, else `../ocw-server`; without it nothing is shown. **The deploy kit is there now:** `make publish` / `diary.py sync` call its `scripts/deploy-server.sh art-sync` (`files.ocw_kit`) instead of OCW's |
+| 3.17 | **The CO2 footprint of the build, built** (§2.4.1; Q2 decided by the user, 2026-12-07: "token usage and local compile and build time should be taken into consideration"): two parts, separately and as a total, each low / central / high – the model work (tokens of each kind × Wh per million tokens × model factor × PUE × the data centres' grid) and the build machines' busy hours from the run log × their power plus the coordinator all day × the German grid; factors with their sources in `co2.toml` (version `2026-12-07.1`), `diary.py co2 DAY…` recomputes; in `tokens.json`, `journal.json`, the journal's *CO2 footprint (estimate)*, the README's day and total lines and the end card (KG CO2e after MILLION TOKENS, a line with the range and the day's comparison). Day 2026-12-06: ≈ 26 kg CO2e (3.9–163), model 25, machines 1.8. **Q3 decided** (the user, 2026-12-07: "do a different comparison for every day. also include funny ones."): 15 cited comparisons in `co2.toml`, sensible and funny, one per day in rotation (no repeat until the list is used up, stable per day), "– about as much as …" in the journal and on the end card. Days before recomputed in the tracked text only. Q1 (which figures) elaborated, still open |
 
 ## 1. The brief
 
@@ -202,54 +203,115 @@ How much model work went into the build is part of the record too.
 - Most of the total is cache reads (the conversation re-read from the cache
   on every step); output tokens are about 0.2 % of it.
 
-#### 2.4.1 The CO2 footprint of the tokens (planned, user 2026-11-18; not built)
+#### 2.4.1 The CO2 footprint of the build (built 2026-12-07; Q1 open)
 
 The user (2026-11-18): "estimate also the CO2 footprint for the token usage and
-log that and show it in the video".
+log that and show it in the video"; (2026-12-07, Q2): "token usage and
+local compile and build time should be taken into consideration."; and
+(2026-12-07, Q3): "do a different comparison for every day. also include
+funny ones."
 
-- **What is estimated:** the greenhouse-gas emissions (kg CO2e) of the model
-  work counted in §2.4 – per day, per task and feature, and in total. It is an
-  **estimate with a range**, never shown as an exact number: the provider does
-  not publish energy per token, so the result comes from published estimates
-  and assumptions, all of them written down.
-- **The model (proposal):** energy = Σ tokens of each kind × energy per million
-  tokens of that kind, per model; × the data centre's overhead (PUE); ×
-  the grid's carbon intensity (g CO2e per kWh) = CO2e.
-  - The token kinds of §2.4 cost very differently: output tokens (generated
-    one by one) far more than uncached input (processed in parallel), cache
-    writes about like input, **cache reads much less** (most of our total
-    is cache reads, so this factor decides most of the result).
-  - Each factor gets a **low / central / high** value with its source
-    (published measurements and estimates of inference energy per token or
-    per prompt for large models, e.g. papers and reports on LLM inference
-    energy, the providers' own disclosures where they exist; PUE and grid
-    intensity from the data-centre regions' public figures). The values are
-    researched and cited when this is built, kept in a small config file
-    (`co2.toml`, with the sources as comments), and the journal says which
-    version of the factors a day used, so later better figures can recompute
-    old days.
-- **Logged:** `DAY/tokens.json` gains the estimate (central, low, high; per
-  model, per task and feature, and the factors' version); the journal's
-  *Token usage* section shows it next to the tokens; `diary.py tokens DAY`
-  computes it; the README's totals line and the day's README section show
-  the day's and the project's total.
-- **In the video:** the end card shows it next to MILLION TOKENS, e.g. "≈ 12 kg
-  CO2e (5–30)" and a plain comparison (e.g. "≈ 80 km by car" or "≈ N hours
-  of a laptop", with the comparison's source); the diary video's end card
-  the running total.
-- **Tests:** the arithmetic per token kind and model, the range, a day without
-  transcripts, the recompute with new factors, the end card's text.
+- **What is estimated:** the greenhouse-gas emissions (kg CO2e) of the build,
+  in two parts shown separately and as a total: (1) the **model work** counted
+  in 2.4 and (2) the **electricity of the build machines and the
+  coordinator**. Always an **estimate with a range**, never an exact number:
+  the provider does not publish energy per token, so the result comes from
+  published estimates and assumptions, all written down in `co2.toml`.
+- **The model work:** energy = Σ tokens of each kind × energy per million
+  tokens of that kind (Wh/MTok at the servers) × the model's factor; × the
+  data centres' PUE; × the data centres' grid intensity (g CO2e/kWh) = CO2e.
+  - The token kinds cost very differently: output (generated one by one) far
+    more than uncached input (processed in parallel), cache writes about
+    like input, **cache reads much less** – and cache reads are about 97 % of
+    our tokens, so their factor decides most of the result.
+  - Per model (the factor by model name: `opus` 1, `sonnet` 0.6, `haiku`
+    0.2, by price ratio); per task and per feature with the day's
+    token-weighted model factor (the tasks carry no model).
+- **The machines:** each build machine's **busy hours** from OCW's run log
+  (`test-output/build-log/DAY/runs.jsonl` of the main checkout, the agent
+  worktrees' and the archive's copy, each run once; 2.2): the union of its
+  runs from the end of the build-slot wait to the end, so two parallel runs
+  count once; × the machine's power while building (W, by machine type) ×
+  the local grid (Germany). The coordinator (deb) counts **all day** (24 h;
+  today until now). A machine not in `co2.toml` gets `machines.default`. Only
+  machine names are used – never hosts, addresses or users.
+- **Range:** every factor is [low, central, high]; the low end multiplies
+  the lows, the high end the highs (the widest honest range); shown as
+  "≈ 26 kg CO2e (3.9–163)".
+- **Factors:** `co2.toml` (sources as comments, `version`). The journal and
+  `tokens.json` name the version a day used; `diary.py co2 DAY…` recomputes
+  days from their kept `tokens.json` and the run log with new factors (only
+  the tracked text: `tokens.json`, `journal.json`, the journal's section; no
+  transcript is read, no video or zip is made again).
+- **Logged:** `DAY/tokens.json` → `co2`: `tokens` (kWh, kg; per model, per
+  feature, per task), `machines` (kWh, kg; per machine with its hours),
+  `total`, `comparison`, `factors_version`, each as low / central / high;
+  `journal.json` → `tokens.co2` (without the tasks); the journal's section
+  **CO2 footprint (estimate)** after *Token usage* (the parts, the machines,
+  the features); `diary.py tokens DAY` (run by `journal`) computes it.
+- **The comparison** (Q3, decided): a different one every day. `co2.toml`
+  lists 15, each with its factor and source – sensible ones (km by car, km
+  in an electric car, kettles boiled, hot showers, laptop hours, video
+  streaming hours, phone charges, beef burgers, bananas) and funny ones (a
+  dairy cow burping for N hours, party balloons of pure CO2, an astronaut
+  breathing for N days, what a young tree takes up in N years, a toaster
+  glowing for N hours, web searches). Day N since `start` (2026-11-11) gets
+  item N mod 15, in the list's order: none comes twice until the list is
+  used up, and re-rendering a day gives the same one. Shown as
+  "≈ 26 kg CO2e (3.9–163) – about as much as 2,560 hours of a laptop";
+  numbers from 1,000 up to three digits. `mode` = "rotate", one item's key
+  for every day, or "none"; the total of all days uses `total` (car).
+- **README:** the day's line "**≈ 26 kg CO2e (3.9–163)** (estimate)", the
+  totals line the sum of the days that have one, with its comparison
+  (car).
+- **In the video:** the end card's stat **KG CO2e** right after MILLION
+  TOKENS (the central value counting up) and a line under the numbers:
+  "≈ 26 kg CO2e (3.9–163) – about as much as 2,560 hours of a laptop". A day
+  script's `stats` replaces both. The growing diary video is paused (3.15);
+  when it resumes, its end card gets the running total.
+- **Tests** (`tests/test_co2.py`): the arithmetic per token kind and model,
+  PUE and grid, the range, the machines' busy time (overlaps, waits), the
+  coordinator all day, the default machine, a day without tokens or run log,
+  the recompute with new factors (the journal section replaced, not added),
+  the comparisons, the end card's stat and text, the shipped `co2.toml`.
+- **Days before 2026-12-07** were recomputed in the tracked text only
+  (`diary.py co2`); their published videos and zips stay as they are.
+
+**Day 2026-12-06 with the proposed factors** (1.16 billion tokens: 1.124 B
+cache reads, 29 M cache writes, 3.1 M output, 11 k uncached input; 395 build
+runs): model work **≈ 25 kg CO2e (2.9–159)**, 64 kWh – cache reads 16.9 kg,
+cache writes 5.4 kg, output 2.3 kg; machines **≈ 1.8 kg (1.0–3.5)**, 5.3 kWh
+– marge 16.6 busy hours 0.85 kg, Win11Builder 14.7 h 0.66 kg, the Mac 3.6 h
+0.04 kg, Weela 2.3 h 0.06 kg, deb 24 h 0.21 kg; **total ≈ 26 kg CO2e
+(3.9–163)** – about as much as 2,560 hours of a laptop (the day's
+comparison), or 161 km by car. All 27 days so far (2026-11-11 – 12-07):
+≈ 708 kg CO2e (87–4,580), about as much as 4,320 km by car.
+
 - **Open questions:**
-  - **Q1 (open) – Which figures:** which published sources to use for energy
-    per token and for the data centres (to be researched and proposed with
-    citations before building), and whether to show only the range or a
-    central value with it.
-  - **Q2 (open) – Only the tokens, or the build too:** also estimate the
-    electricity of the build machines and the coordinator (compile hours of
-    §2.2 × each machine's typical power, the local grid's intensity), shown
-    separately?
-  - **Q3 (open) – The comparison:** car kilometres, laptop hours, kettle
-    boils, or none?
+  - **Q1 (open) – Which figures:** Anthropic publishes no energy per token,
+    so every number rests on outside estimates. The researched candidates:
+    Epoch AI (2025-02: ≈ 0.3 Wh per GPT-4o answer of 500 tokens, ≈ 2.4 Wh with
+    10 k input, ≈ 40 Wh with 100 k input; per GPU 1500 W with overhead);
+    S. P. Couch (2026-01, Claude Code: Epoch split by Anthropic's price
+    ratios – 390 / 1950 / 490 / 39 Wh/MTok for input / output / cache writes /
+    cache reads at 100 k context); Z. Hausfather (2026: eight weeks of Claude
+    Code, 3.2 billion tokens, 96 % cache reads, ≈ 170 kWh (70–330), cache reads
+    at 10 % (1–25 %) of input); Google's measured Gemini median prompt
+    (2025-08: 0.24 Wh, 0.10 Wh for the chips alone); PUE 1.09 (Google) /
+    1.15 (AWS) / 1.56 (industry, Uptime 2024); the US grid 384 g/kWh (Ember
+    2024); the German grid 344 g/kWh (UBA 2025, 353 for 2024); build power
+    by machine type (desktops 100–220 W, laptops 45–120 W, M1 at most 39 W).
+    What it changes for 2026-12-06's model work (≈ 25 kg as proposed): (a)
+    **the proposal** – Couch's 100 k-context factors with PUE 1.15 and the US
+    grid as central, the 10 k-context case and cache reads at 1 % as low, twice
+    the central and cache reads at 25 % as high: ≈ 25 kg (2.9–159); (b) Couch's
+    10 k-context factors (about half) as central: ≈ 12 kg; (c) cache reads at
+    1 % of input (a cache read as almost free): ≈ 8.6 kg; (d) cache reads at
+    25 %: ≈ 50 kg. Display: the central value with the range (as built), or
+    only the range. Proposal: (a), with the central value and the range.
+  - **Q3 (decided by the user, 2026-12-07) – The comparison:** "do a
+    different comparison for every day. also include funny ones." Built as
+    the rotating list above.
 
 ### 2.5 Text in git (decided by the user 2026-11-14)
 

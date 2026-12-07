@@ -220,6 +220,131 @@
     "total": 146833864,
     "messages": 462
    }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 1.5618,
+     "central": 8.4103,
+     "high": 45.0079
+    },
+    "kg": {
+     "low": 0.4076,
+     "central": 3.1987,
+     "high": 20.2264
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 1.2177,
+     "central": 7.6376,
+     "high": 43.6538
+    },
+    "kg": {
+     "low": 0.3044,
+     "central": 2.9329,
+     "high": 19.6442
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 1.2177,
+       "central": 7.6376,
+       "high": 43.6538
+      },
+      "kg": {
+       "low": 0.3044,
+       "central": 2.9329,
+       "high": 19.6442
+      }
+     },
+     "<synthetic>": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "kg": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      }
+     }
+    },
+    "model_factor": 1.0,
+    "features": {
+     "Other": {
+      "low": 0.3044,
+      "central": 2.9329,
+      "high": 19.6442
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 0.3441,
+     "central": 0.7727,
+     "high": 1.3541
+    },
+    "kg": {
+     "low": 0.1032,
+     "central": 0.2658,
+     "high": 0.5822
+    },
+    "per_machine": {
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "leela": {
+      "hours": 2.202,
+      "all_day": false,
+      "kwh": {
+       "low": 0.0991,
+       "central": 0.1651,
+       "high": 0.2642
+      },
+      "kg": {
+       "low": 0.0297,
+       "central": 0.0568,
+       "high": 0.1136
+      }
+     },
+     "macos": {
+      "hours": 0.253,
+      "all_day": false,
+      "kwh": {
+       "low": 0.0051,
+       "central": 0.0076,
+       "high": 0.0099
+      },
+      "kg": {
+       "low": 0.0015,
+       "central": 0.0026,
+       "high": 0.0042
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "astronaut",
+    "value": 3.08,
+    "text": "about as much as an astronaut breathing for 3.1 days"
+   }
   }
  },
  "incidents": {

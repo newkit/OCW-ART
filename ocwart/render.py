@@ -12,6 +12,7 @@ import shutil
 import tomllib
 from pathlib import Path
 
+from . import co2 as CO2
 from . import core as C
 from . import features as F
 from .core import ART, DAYS, ffmpeg, FONTS, FPS, H, log, LOGO, now_meta, PINK, probe_duration, RATE, VIDEO, VIOLET, W
@@ -232,6 +233,12 @@ def mosaic(day: str, seconds: float, out: Path, skip=()):
 # ------------------------------------------------------------------ render
 
 
+def end_co2(j: dict) -> tuple[int, str, str] | None:
+    """The CO2 estimate on the end card (ART-PROJECT 2.4.1): (kg, label, the
+    line under the numbers with the range, the parts and the comparison)."""
+    return CO2.end_card((j.get("tokens") or {}).get("co2"))
+
+
 def end_stats(j: dict, sc: dict) -> list[tuple[int, str]]:
     """The end card's numbers of the day: (value, label), in order. The day
     script's `stats` ([[value, "LABEL"], …], §4) replaces them, e.g. on a
@@ -250,6 +257,10 @@ def end_stats(j: dict, sc: dict) -> list[tuple[int, str]]:
         stats.append((len(j["prompts"]), "PROMPTS"))
     if (j.get("tokens") or {}).get("total", {}).get("total"):
         stats.append((round(j["tokens"]["total"]["total"] / 1e6), "MILLION TOKENS"))
+    co2 = end_co2(j)
+    if co2:
+        # Next to the tokens (ART-PROJECT 2.4.1): the day's estimate, central kg.
+        stats.append(co2[:2])
     b = j.get("builds") or {}
     if b.get("runs"):
         stats.append((b["runs"], "BUILD RUNS"))
@@ -481,6 +492,10 @@ def render(day: str) -> Path:
         sub.add(a, es + end_s - 0.2, "StatLabel",
                 f"{{\\pos({x:.0f},{ly:.0f})\\fad(200,300)}}{label}")
     sfx_events.append((es + 0.5 + len(stats) * 0.25 + 1.4, "ding"))
+    co2 = None if sc.get("stats") else end_co2(j)
+    if co2:
+        sub.add(es + 0.5 + len(stats) * 0.25 + 1.4, es + end_s - 0.2, "StatLabel",
+                f"{{\\pos(960,{outro_y - 70})\\fad(300,300)}}{esc(co2[2])}")
     sub.typed(es + 3.2, es + end_s - 0.2, "Outro", esc(sc["outro"]), pre=f"{{\\pos(960,{outro_y})\\fad(0,300)}}")
     if sc.get("teaser"):
         sub.add(es + 5.2, es + end_s - 0.1, "Teaser",

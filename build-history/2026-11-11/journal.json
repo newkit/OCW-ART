@@ -3124,6 +3124,143 @@
     "total": 35085632,
     "messages": 154
    }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 8.6029,
+     "central": 51.8446,
+     "high": 292.1092
+    },
+    "kg": {
+     "low": 2.1627,
+     "central": 19.8843,
+     "high": 131.4275
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 8.3629,
+     "central": 51.2446,
+     "high": 291.0292
+    },
+    "kg": {
+     "low": 2.0907,
+     "central": 19.6779,
+     "high": 130.9631
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 8.3629,
+       "central": 51.2446,
+       "high": 291.0292
+      },
+      "kg": {
+       "low": 2.0907,
+       "central": 19.6779,
+       "high": 130.9631
+      }
+     },
+     "<synthetic>": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "kg": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      }
+     }
+    },
+    "model_factor": 1.0,
+    "features": {
+     "Other": {
+      "low": 0.4058,
+      "central": 4.4116,
+      "high": 30.4381
+     },
+     "Art project": {
+      "low": 0.0577,
+      "central": 0.8,
+      "high": 5.7922
+     },
+     "Planning & spec": {
+      "low": 0.2147,
+      "central": 2.2864,
+      "high": 15.6984
+     },
+     "Materials & look": {
+      "low": 0.0485,
+      "central": 0.7339,
+      "high": 5.3891
+     },
+     "Build, release & infra": {
+      "low": 0.3895,
+      "central": 3.3379,
+      "high": 21.618
+     },
+     "UI & menus": {
+      "low": 0.4492,
+      "central": 3.8801,
+      "high": 25.1908
+     },
+     "Worlds & terrain": {
+      "low": 0.4199,
+      "central": 3.1619,
+      "high": 19.6049
+     },
+     "Riders & bikes": {
+      "low": 0.019,
+      "central": 0.322,
+      "high": 2.404
+     },
+     "Multiplayer & server": {
+      "low": 0.0864,
+      "central": 0.7441,
+      "high": 4.8275
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 0.24,
+     "central": 0.6,
+     "high": 1.08
+    },
+    "kg": {
+     "low": 0.072,
+     "central": 0.2064,
+     "high": 0.4644
+    },
+    "per_machine": {
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "car",
+    "value": 121.25,
+    "text": "about as much as 121 km by car"
+   }
   }
  },
  "incidents": {

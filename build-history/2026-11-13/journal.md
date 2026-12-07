@@ -253,6 +253,38 @@ Longest runs:
 | coordination: whats the hotkey of god mode? | Other | 5.6 M | 5 k |
 | coordination: also document the build status, the processes, buildtime, errors, status of buil… | Art project | 5.4 M | 8 k |
 
+## CO2 footprint (estimate)
+
+**≈ 39 kg CO2e (4.4–263)** – about as much as 1,040 kettles of tea water boiled. 103 kWh (17–585). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 99 | 38 | 3.7–260 |
+| Build machines and coordinator | 4.0 | 1.4 | 0.74–2.6 |
+| **Total** | 103 | 39 | 4.4–263 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Win11Builder | 8.8 busy | 1.1 | 0.39 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 0.5 busy | 0.035 | 0.012 |
+| macos | 8.8 busy | 0.26 | 0.091 |
+| marge | 13.1 busy | 2.0 | 0.68 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Worlds & terrain | 9.9 (0.80–70) |
+| Materials & look | 8.2 (0.90–54) |
+| Planning & spec | 7.7 (0.82–51) |
+| Sky, time & weather | 3.3 (0.30–23) |
+| UI & menus | 3.3 (0.31–23) |
+| Other | 2.1 (0.21–14) |
+| Multiplayer & server | 1.0 (0.076–7.3) |
+| Build, release & infra | 0.93 (0.056–6.9) |
+| Audio & voice | 0.67 (0.11–3.8) |
+| Art project | 0.66 (0.048–4.7) |
+| Riders & bikes | 0.20 (0.019–1.4) |
+
 ## Prompts
 
 94 prompts (full text: [prompts.md](prompts.md)).

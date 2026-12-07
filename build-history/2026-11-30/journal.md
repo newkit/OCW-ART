@@ -244,6 +244,34 @@ Longest runs:
 | coordination: add the accumulated altitude next the km ridden in the navi. is there a hotkey t… | Other | 9.1 M | 9 k |
 | agent: Opus: merge H3 + start release 0.2.9 | Build, release & infra | 8.1 M | 24 k |
 
+## CO2 footprint (estimate)
+
+**≈ 33 kg CO2e (4.7–207)** – about as much as 2.7 beef burgers. 88 kWh (18–460). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 82 | 31 | 3.7–203 |
+| Build machines and coordinator | 5.5 | 1.9 | 1.0–3.6 |
+| **Total** | 88 | 33 | 4.7–207 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Win11Builder | 16.4 busy | 2.1 | 0.73 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 7.4 busy | 0.55 | 0.19 |
+| macos | 10.4 busy | 0.31 | 0.11 |
+| marge | 12.8 busy | 1.9 | 0.66 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 19 (2.2–125) |
+| Planning & spec | 4.1 (0.49–27) |
+| Build, release & infra | 2.2 (0.24–15) |
+| UI & menus | 2.2 (0.27–14) |
+| Riders & bikes | 1.7 (0.26–10) |
+| Multiplayer & server | 1.1 (0.20–6.3) |
+| Art project | 0.96 (0.10–6.4) |
+
 ## Prompts
 
 41 prompts (full text: [prompts.md](prompts.md)).

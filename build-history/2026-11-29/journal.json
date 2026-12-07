@@ -9141,6 +9141,191 @@
     "total": 9451261,
     "messages": 48
    }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 16.7145,
+     "central": 85.7924,
+     "high": 461.7473
+    },
+    "kg": {
+     "low": 4.3039,
+     "central": 32.7783,
+     "high": 207.6575
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 14.2092,
+     "central": 81.6446,
+     "high": 455.3074
+    },
+    "kg": {
+     "low": 3.5523,
+     "central": 31.3515,
+     "high": 204.8883
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 14.2092,
+       "central": 81.6446,
+       "high": 455.3074
+      },
+      "kg": {
+       "low": 3.5523,
+       "central": 31.3515,
+       "high": 204.8883
+      }
+     }
+    },
+    "model_factor": 1.0,
+    "features": {
+     "Materials & look": {
+      "low": 0.0254,
+      "central": 0.2168,
+      "high": 1.4027
+     },
+     "Other": {
+      "low": 2.2615,
+      "central": 17.977,
+      "high": 113.6384
+     },
+     "Build, release & infra": {
+      "low": 0.0378,
+      "central": 0.4855,
+      "high": 3.469
+     },
+     "UI & menus": {
+      "low": 0.0405,
+      "central": 0.3298,
+      "high": 2.101
+     },
+     "Multiplayer & server": {
+      "low": 1.035,
+      "central": 10.2699,
+      "high": 69.3179
+     },
+     "Audio & voice": {
+      "low": 0.0122,
+      "central": 0.2302,
+      "high": 1.7426
+     },
+     "Worlds & terrain": {
+      "low": 0.0546,
+      "central": 0.7162,
+      "high": 5.1348
+     },
+     "Art project": {
+      "low": 0.0593,
+      "central": 0.8566,
+      "high": 6.2454
+     },
+     "Riders & bikes": {
+      "low": 0.0035,
+      "central": 0.0709,
+      "high": 0.5407
+     },
+     "Planning & spec": {
+      "low": 0.0225,
+      "central": 0.1984,
+      "high": 1.296
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 2.5053,
+     "central": 4.1478,
+     "high": 6.4399
+    },
+    "kg": {
+     "low": 0.7516,
+     "central": 1.4268,
+     "high": 2.7692
+    },
+    "per_machine": {
+     "Win11Builder": {
+      "hours": 4.771,
+      "all_day": false,
+      "kwh": {
+       "low": 0.3817,
+       "central": 0.6202,
+       "high": 0.9542
+      },
+      "kg": {
+       "low": 0.1145,
+       "central": 0.2134,
+       "high": 0.4103
+      }
+     },
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "leela": {
+      "hours": 13.629,
+      "all_day": false,
+      "kwh": {
+       "low": 0.6133,
+       "central": 1.0222,
+       "high": 1.6354
+      },
+      "kg": {
+       "low": 0.184,
+       "central": 0.3516,
+       "high": 0.7032
+      }
+     },
+     "macos": {
+      "hours": 4.87,
+      "all_day": false,
+      "kwh": {
+       "low": 0.0974,
+       "central": 0.1461,
+       "high": 0.1899
+      },
+      "kg": {
+       "low": 0.0292,
+       "central": 0.0503,
+       "high": 0.0817
+      }
+     },
+     "marge": {
+      "hours": 11.729,
+      "all_day": false,
+      "kwh": {
+       "low": 1.1729,
+       "central": 1.7593,
+       "high": 2.5803
+      },
+      "kg": {
+       "low": 0.3519,
+       "central": 0.6052,
+       "high": 1.1095
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "balloons",
+    "value": 1550.0,
+    "text": "about as much as 1,550 party balloons of pure CO2"
+   }
   }
  },
  "incidents": {

@@ -253,6 +253,36 @@ Longest runs:
 | coordination: yes, q7 d | Other | 6.6 M | 5 k |
 | coordination: i disnt mean to stop anything, continue everything | Other | 6.4 M | 13 k |
 
+## CO2 footprint (estimate)
+
+**≈ 33 kg CO2e (3.6–225)** – about as much as 204 km by car. 88 kWh (14–501). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 84 | 32 | 2.9–223 |
+| Build machines and coordinator | 4.1 | 1.4 | 0.74–2.7 |
+| **Total** | 88 | 33 | 3.6–225 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Win11Builder | 2.5 busy | 0.33 | 0.11 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 10.9 busy | 0.81 | 0.28 |
+| macos | 0.8 busy | 0.025 | 0.009 |
+| marge | 15.2 busy | 2.3 | 0.79 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 16 (1.4–115) |
+| Worlds & terrain | 4.2 (0.26–31) |
+| Planning & spec | 3.5 (0.40–23) |
+| Build, release & infra | 3.2 (0.30–22) |
+| Art project | 1.5 (0.16–10) |
+| Multiplayer & server | 1.4 (0.16–9.4) |
+| Audio & voice | 0.91 (0.088–6.2) |
+| UI & menus | 0.56 (0.063–3.7) |
+| Riders & bikes | 0.37 (0.044–2.4) |
+
 ## Prompts
 
 88 prompts (full text: [prompts.md](prompts.md)).

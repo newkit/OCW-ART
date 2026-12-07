@@ -189,6 +189,32 @@ Longest runs:
 | coordination: link the latest release for download in the account site. insteadt of having mul… | Build, release & infra | 2.9 M | 2 k |
 | coordination: the workflow on the homepage should be Login -> new formular: enter email and pa… | Other | 2.6 M | 2 k |
 
+## CO2 footprint (estimate)
+
+**≈ 29 kg CO2e (3.5–190)** – about as much as charging a phone 4,440 times. 76 kWh (13–424). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 72 | 27 | 2.7–187 |
+| Build machines and coordinator | 4.5 | 1.6 | 0.82–3.0 |
+| **Total** | 76 | 29 | 3.5–190 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Win11Builder | 11.8 busy | 1.5 | 0.53 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 7.6 busy | 0.57 | 0.20 |
+| macos | 2.1 busy | 0.063 | 0.022 |
+| marge | 11.7 busy | 1.8 | 0.60 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 21 (2.0–147) |
+| Riders & bikes | 2.6 (0.19–19) |
+| UI & menus | 1.5 (0.21–9.5) |
+| Build, release & infra | 1.0 (0.13–6.4) |
+| Planning & spec | 0.87 (0.11–5.5) |
+
 ## Prompts
 
 41 prompts (full text: [prompts.md](prompts.md)).

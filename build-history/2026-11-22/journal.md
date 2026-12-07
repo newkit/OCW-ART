@@ -133,6 +133,36 @@ Longest runs:
 | coordination: i only saw the jumping in the videos, didnt test the desktop app yet. | Other | 1.7 M | 1 k |
 | coordination: Answer open question: **3.2.5 Input mapping, and the junction's exits on Delete … | UI & menus | 1.5 M | 1 k |
 
+## CO2 footprint (estimate)
+
+**≈ 15 kg CO2e (1.5–100)** – about as much as 184 bananas. 38 kWh (5.9–222). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 37 | 14 | 1.2–98 |
+| Build machines and coordinator | 2.0 | 0.69 | 0.34–1.4 |
+| **Total** | 38 | 15 | 1.5–100 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Win11Builder | 1.8 busy | 0.23 | 0.078 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 1.6 busy | 0.12 | 0.041 |
+| macos | 0.2 busy | 0.007 | 0.002 |
+| marge | 6.9 busy | 1.0 | 0.36 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 5.8 (0.50–41) |
+| Planning & spec | 3.3 (0.32–22) |
+| Audio & voice | 1.8 (0.12–13) |
+| Materials & look | 1.3 (0.054–10) |
+| Riders & bikes | 0.93 (0.10–6.1) |
+| Build, release & infra | 0.40 (0.045–2.7) |
+| Art project | 0.25 (0.028–1.6) |
+| Worlds & terrain | 0.17 (0.008–1.3) |
+| UI & menus | 0.094 (0.004–0.72) |
+
 ## Prompts
 
 19 prompts (full text: [prompts.md](prompts.md)).

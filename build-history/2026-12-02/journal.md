@@ -142,6 +142,33 @@ Longest runs:
 | coordination: would it make sense zo wait with the release fir the running job? | Build, release & infra | 400 k | 0 k |
 | coordination: whats | Other | 399 k | 1 k |
 
+## CO2 footprint (estimate)
+
+**≈ 27 kg CO2e (3.8–166)** – about as much as 81 hot five-minute showers. 70 kWh (15–369). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 66 | 25 | 3.0–163 |
+| Build machines and coordinator | 4.2 | 1.5 | 0.78–2.8 |
+| **Total** | 70 | 27 | 3.8–166 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Win11Builder | 7.0 busy | 0.91 | 0.31 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 2.3 busy | 0.17 | 0.059 |
+| macos | 2.3 busy | 0.070 | 0.024 |
+| marge | 16.5 busy | 2.5 | 0.85 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 20 (2.6–126) |
+| Build, release & infra | 4.8 (0.31–35) |
+| UI & menus | 0.12 (0.006–0.90) |
+| Planning & spec | 0.096 (0.015–0.55) |
+| Riders & bikes | 0.080 (0.004–0.60) |
+| Worlds & terrain | 0.056 (0.003–0.42) |
+
 ## Prompts
 
 15 prompts (full text: [prompts.md](prompts.md)).

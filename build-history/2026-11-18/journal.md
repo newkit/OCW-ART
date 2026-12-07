@@ -178,6 +178,34 @@ Longest runs:
 | coordination: Remove the photo folder and just use the activities folder and put everything th… | Other | 1.2 M | 2 k |
 | coordination: is 3d acceleration used when the hw has it? | Other | 1.1 M | 1 k |
 
+## CO2 footprint (estimate)
+
+**≈ 20 kg CO2e (2.7–123)** – about as much as an astronaut breathing for 19 days. 52 kWh (11–274). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 49 | 19 | 2.2–121 |
+| Build machines and coordinator | 2.8 | 0.97 | 0.51–1.9 |
+| **Total** | 52 | 20 | 2.7–123 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Win11Builder | 3.6 busy | 0.46 | 0.16 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| macos | 2.3 busy | 0.068 | 0.023 |
+| marge | 11.2 busy | 1.7 | 0.58 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 8.0 (1.1–49) |
+| UI & menus | 3.9 (0.23–29) |
+| Build, release & infra | 2.5 (0.25–17) |
+| Worlds & terrain | 1.9 (0.29–11) |
+| Planning & spec | 1.4 (0.23–7.7) |
+| Riders & bikes | 0.66 (0.071–4.4) |
+| Art project | 0.48 (0.056–3.1) |
+| Sky, time & weather | 0.016 (0.001–0.12) |
+
 ## Prompts
 
 23 prompts (full text: [prompts.md](prompts.md)).

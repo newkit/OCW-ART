@@ -5230,6 +5230,196 @@
     "total": 62697789,
     "messages": 200
    }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 17.9672,
+     "central": 97.0207,
+     "high": 531.033
+    },
+    "kg": {
+     "low": 4.5881,
+     "central": 37.1292,
+     "high": 238.8672
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 16.041,
+     "central": 93.8509,
+     "high": 526.1511
+    },
+    "kg": {
+     "low": 4.0102,
+     "central": 36.0388,
+     "high": 236.768
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 16.041,
+       "central": 93.8509,
+       "high": 526.1511
+      },
+      "kg": {
+       "low": 4.0102,
+       "central": 36.0388,
+       "high": 236.768
+      }
+     }
+    },
+    "model_factor": 1.0,
+    "features": {
+     "Other": {
+      "low": 1.7564,
+      "central": 17.6651,
+      "high": 119.6439
+     },
+     "Planning & spec": {
+      "low": 0.1505,
+      "central": 1.4966,
+      "high": 10.1063
+     },
+     "UI & menus": {
+      "low": 0.106,
+      "central": 1.0824,
+      "high": 7.3596
+     },
+     "Worlds & terrain": {
+      "low": 0.4894,
+      "central": 2.9879,
+      "high": 16.9412
+     },
+     "Riders & bikes": {
+      "low": 0.6735,
+      "central": 5.6173,
+      "high": 36.076
+     },
+     "Audio & voice": {
+      "low": 0.5167,
+      "central": 3.9063,
+      "high": 24.2586
+     },
+     "Build, release & infra": {
+      "low": 0.0648,
+      "central": 1.3633,
+      "high": 10.4457
+     },
+     "Multiplayer & server": {
+      "low": 0.0134,
+      "central": 0.2187,
+      "high": 1.6233
+     },
+     "Art project": {
+      "low": 0.0047,
+      "central": 0.0909,
+      "high": 0.6897
+     },
+     "Materials & look": {
+      "low": 0.002,
+      "central": 0.0427,
+      "high": 0.3281
+     },
+     "Sky, time & weather": {
+      "low": 0.233,
+      "central": 1.5676,
+      "high": 9.2957
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 1.9262,
+     "central": 3.1698,
+     "high": 4.8819
+    },
+    "kg": {
+     "low": 0.5779,
+     "central": 1.0904,
+     "high": 2.0992
+    },
+    "per_machine": {
+     "Win11Builder": {
+      "hours": 1.666,
+      "all_day": false,
+      "kwh": {
+       "low": 0.1333,
+       "central": 0.2165,
+       "high": 0.3331
+      },
+      "kg": {
+       "low": 0.04,
+       "central": 0.0745,
+       "high": 0.1432
+      }
+     },
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "leela": {
+      "hours": 3.183,
+      "all_day": false,
+      "kwh": {
+       "low": 0.1432,
+       "central": 0.2387,
+       "high": 0.382
+      },
+      "kg": {
+       "low": 0.043,
+       "central": 0.0821,
+       "high": 0.1643
+      }
+     },
+     "macos": {
+      "hours": 2.899,
+      "all_day": false,
+      "kwh": {
+       "low": 0.058,
+       "central": 0.087,
+       "high": 0.1131
+      },
+      "kg": {
+       "low": 0.0174,
+       "central": 0.0299,
+       "high": 0.0486
+      }
+     },
+     "marge": {
+      "hours": 13.517,
+      "all_day": false,
+      "kwh": {
+       "low": 1.3517,
+       "central": 2.0275,
+       "high": 2.9737
+      },
+      "kg": {
+       "low": 0.4055,
+       "central": 0.6975,
+       "high": 1.2787
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "phone",
+    "value": 5680.0,
+    "text": "about as much as charging a phone 5,680 times"
+   }
   }
  },
  "incidents": {

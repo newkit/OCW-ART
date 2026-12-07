@@ -57,7 +57,71 @@
  "prompts": [],
  "tokens": {
   "total": {},
-  "features": {}
+  "features": {},
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 0.24,
+     "central": 0.6,
+     "high": 1.08
+    },
+    "kg": {
+     "low": 0.072,
+     "central": 0.2064,
+     "high": 0.4644
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 0.0,
+     "central": 0.0,
+     "high": 0.0
+    },
+    "kg": {
+     "low": 0.0,
+     "central": 0.0,
+     "high": 0.0
+    },
+    "models": {},
+    "model_factor": 1.0,
+    "features": {}
+   },
+   "machines": {
+    "kwh": {
+     "low": 0.24,
+     "central": 0.6,
+     "high": 1.08
+    },
+    "kg": {
+     "low": 0.072,
+     "central": 0.2064,
+     "high": 0.4644
+    },
+    "per_machine": {
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "tree",
+    "value": 0.03,
+    "text": "about as much as what a young tree takes up in 0.034 years"
+   }
+  }
  },
  "incidents": {
   "auto": [

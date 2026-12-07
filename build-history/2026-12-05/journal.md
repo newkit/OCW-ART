@@ -174,6 +174,37 @@ Longest runs:
 | coordination: the tests you are running send their sound to my sonos speaker. for your teste, … | Audio & voice | 3.2 M | 11 k |
 | coordination: why are we changing the hight of terrain instead of changeing the height of the … | Worlds & terrain | 2.8 M | 2 k |
 
+## CO2 footprint (estimate)
+
+**≈ 29 kg CO2e (4.1–183)** – about as much as what a young tree takes up in 4.9 years. 77 kWh (16–407). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 72 | 28 | 3.2–180 |
+| Build machines and coordinator | 4.6 | 1.6 | 0.83–3.0 |
+| **Total** | 77 | 29 | 4.1–183 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Weela | 4.2 busy | 0.34 | 0.12 |
+| Win11Builder | 11.2 busy | 1.5 | 0.50 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 2.6 busy | 0.19 | 0.066 |
+| macos | 3.6 busy | 0.11 | 0.037 |
+| marge | 12.4 busy | 1.9 | 0.64 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 17 (1.8–111) |
+| Riders & bikes | 3.4 (0.37–22) |
+| Worlds & terrain | 2.7 (0.33–18) |
+| Audio & voice | 1.7 (0.33–8.4) |
+| UI & menus | 1.4 (0.22–8.5) |
+| Planning & spec | 1.2 (0.13–8.1) |
+| Multiplayer & server | 0.44 (0.045–2.9) |
+| Art project | 0.088 (0.004–0.67) |
+| Build, release & infra | 0.070 (0.011–0.40) |
+
 ## Prompts
 
 51 prompts (full text: [prompts.md](prompts.md)).

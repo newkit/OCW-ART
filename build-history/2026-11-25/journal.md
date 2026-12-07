@@ -145,6 +145,34 @@ Longest runs:
 | coordination: 16H Q14: yes, a | Other | 505 k | 0 k |
 | coordination: yes | Other | 438 k | 2 k |
 
+## CO2 footprint (estimate)
+
+**≈ 18 kg CO2e (2.2–116)** – about as much as 173,000 web searches. 47 kWh (8.5–258). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 43 | 17 | 1.6–114 |
+| Build machines and coordinator | 3.6 | 1.2 | 0.65–2.4 |
+| **Total** | 47 | 18 | 2.2–116 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Weela | 0.0 busy | 0.000 | 0.000 |
+| Win11Builder | 1.7 busy | 0.22 | 0.076 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 7.7 busy | 0.57 | 0.20 |
+| macos | 2.4 busy | 0.071 | 0.024 |
+| marge | 14.1 busy | 2.1 | 0.73 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 13 (1.2–86) |
+| Worlds & terrain | 1.6 (0.23–9.9) |
+| Planning & spec | 1.1 (0.047–8.6) |
+| Riders & bikes | 0.92 (0.071–6.6) |
+| Build, release & infra | 0.45 (0.068–2.6) |
+| Art project | 0.011 (0.001–0.073) |
+
 ## Prompts
 
 39 prompts (full text: [prompts.md](prompts.md)).

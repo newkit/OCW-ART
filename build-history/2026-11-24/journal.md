@@ -138,6 +138,33 @@ Longest runs:
 | agent: WebXR W0 + W1 spike (Quest 1) | Other | 361 k | 0 k |
 | agent: Strava: record now, upload when set up | Other | 343 k | 0 k |
 
+## CO2 footprint (estimate)
+
+**≈ 24 kg CO2e (3.7–140)** – about as much as a toaster glowing for 68 hours. 62 kWh (14–310). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 58 | 22 | 3.0–137 |
+| Build machines and coordinator | 3.7 | 1.3 | 0.68–2.5 |
+| **Total** | 62 | 24 | 3.7–140 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Win11Builder | 0.3 busy | 0.043 | 0.015 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 5.8 busy | 0.44 | 0.15 |
+| macos | 0.2 busy | 0.005 | 0.002 |
+| marge | 17.5 busy | 2.6 | 0.90 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 15 (2.2–94) |
+| Worlds & terrain | 2.5 (0.23–17) |
+| Planning & spec | 1.6 (0.14–11) |
+| Riders & bikes | 1.3 (0.16–8.3) |
+| Build, release & infra | 1.2 (0.23–5.9) |
+| UI & menus | 0.26 (0.079–0.85) |
+
 ## Prompts
 
 15 prompts (full text: [prompts.md](prompts.md)).

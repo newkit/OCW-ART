@@ -174,6 +174,37 @@ Longest runs:
 | coordination: i see 2026-11-29T19:14:41.295147Z WARN ocw_desktop::ride::join: join failed: no … | Multiplayer & server | 4.6 M | 5 k |
 | agent: Opus: merge trainer power fix | Other | 4.6 M | 19 k |
 
+## CO2 footprint (estimate)
+
+**≈ 33 kg CO2e (4.3–208)** – about as much as 1,550 party balloons of pure CO2. 86 kWh (17–462). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 82 | 31 | 3.6–205 |
+| Build machines and coordinator | 4.1 | 1.4 | 0.75–2.8 |
+| **Total** | 86 | 33 | 4.3–208 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Win11Builder | 4.8 busy | 0.62 | 0.21 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 13.6 busy | 1.0 | 0.35 |
+| macos | 4.9 busy | 0.15 | 0.050 |
+| marge | 11.7 busy | 1.8 | 0.61 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 18 (2.3–114) |
+| Multiplayer & server | 10 (1.0–69) |
+| Art project | 0.86 (0.059–6.2) |
+| Worlds & terrain | 0.72 (0.055–5.1) |
+| Build, release & infra | 0.49 (0.038–3.5) |
+| UI & menus | 0.33 (0.041–2.1) |
+| Audio & voice | 0.23 (0.012–1.7) |
+| Materials & look | 0.22 (0.025–1.4) |
+| Planning & spec | 0.20 (0.022–1.3) |
+| Riders & bikes | 0.071 (0.004–0.54) |
+
 ## Prompts
 
 80 prompts (full text: [prompts.md](prompts.md)).

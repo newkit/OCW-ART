@@ -42,6 +42,26 @@ Longest runs:
 | agent: Opus: day 22 video + publish | Other | 10.0 M | 34 k |
 | agent: Privacy sweep day-22 sheets | Other | 3.6 M | 9 k |
 
+## CO2 footprint (estimate)
+
+**≈ 3.2 kg CO2e (0.41–20)** – about as much as an astronaut breathing for 3.1 days. 8.4 kWh (1.6–45). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 7.6 | 2.9 | 0.30–20 |
+| Build machines and coordinator | 0.77 | 0.27 | 0.10–0.58 |
+| **Total** | 8.4 | 3.2 | 0.41–20 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 2.2 busy | 0.17 | 0.057 |
+| macos | 0.3 busy | 0.008 | 0.003 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 2.9 (0.30–20) |
+
 ## Agent jobs
 
 2 jobs (coordinator log agents.jsonl).

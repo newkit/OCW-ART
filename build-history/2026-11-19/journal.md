@@ -206,6 +206,37 @@ Longest runs:
 | agent: Rewrite all open questions elaborated | Planning & spec | 3.2 M | 40 k |
 | coordination: elaborate the following questions with more details, i dont undestand what they … | Worlds & terrain | 2.4 M | 2 k |
 
+## CO2 footprint (estimate)
+
+**≈ 34 kg CO2e (4.4–219)** – about as much as 490 km in an electric car. 90 kWh (17–486). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 86 | 33 | 3.7–216 |
+| Build machines and coordinator | 3.9 | 1.3 | 0.71–2.6 |
+| **Total** | 90 | 34 | 4.4–219 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Win11Builder | 2.1 busy | 0.28 | 0.095 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 5.8 busy | 0.44 | 0.15 |
+| macos | 2.1 busy | 0.062 | 0.021 |
+| marge | 16.6 busy | 2.5 | 0.86 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 11 (1.7–66) |
+| Riders & bikes | 6.4 (0.81–40) |
+| Worlds & terrain | 5.8 (0.44–41) |
+| UI & menus | 4.7 (0.45–33) |
+| Materials & look | 1.8 (0.095–14) |
+| Build, release & infra | 1.6 (0.12–12) |
+| Planning & spec | 0.80 (0.065–5.6) |
+| Art project | 0.50 (0.040–3.6) |
+| Sky, time & weather | 0.12 (0.005–0.90) |
+| Multiplayer & server | 0.070 (0.003–0.53) |
+
 ## Prompts
 
 22 prompts (full text: [prompts.md](prompts.md)).

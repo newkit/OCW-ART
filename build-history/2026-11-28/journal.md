@@ -258,6 +258,37 @@ Longest runs:
 | coordination: switch the marge kiosk to fly.io server on lichtenstein, | UI & menus | 15.4 M | 15 k |
 | agent: Opus: publish the six rebuilt worlds | Worlds & terrain | 13.2 M | 43 k |
 
+## CO2 footprint (estimate)
+
+**≈ 61 kg CO2e (8.0–384)** – about as much as 1,610 kettles of tea water boiled. 159 kWh (31–853). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 153 | 59 | 7.0–380 |
+| Build machines and coordinator | 5.4 | 1.8 | 0.99–3.5 |
+| **Total** | 159 | 61 | 8.0–384 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| Weela | 0.0 busy | 0.000 | 0.000 |
+| Win11Builder | 2.7 busy | 0.36 | 0.12 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+| leela | 17.9 busy | 1.3 | 0.46 |
+| macos | 7.5 busy | 0.23 | 0.077 |
+| marge | 18.9 busy | 2.8 | 0.98 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 26 (3.0–173) |
+| Riders & bikes | 12 (1.6–74) |
+| Materials & look | 9.4 (0.99–63) |
+| UI & menus | 5.0 (0.86–28) |
+| Worlds & terrain | 4.4 (0.38–30) |
+| Multiplayer & server | 0.87 (0.083–6.0) |
+| Art project | 0.45 (0.022–3.5) |
+| Build, release & infra | 0.17 (0.009–1.3) |
+| Planning & spec | 0.16 (0.009–1.2) |
+
 ## Prompts
 
 64 prompts (full text: [prompts.md](prompts.md)).

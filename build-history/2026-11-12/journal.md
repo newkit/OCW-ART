@@ -181,6 +181,34 @@
 | coordination: you can use the mac and windows build machines too. they are a bit slower so mig… | Build, release & infra | 2.1 M | 2 k |
 | coordination: Your question: Weather physics: should wind and wet roads change the physics, an… | Sky, time & weather | 1.9 M | 7 k |
 
+## CO2 footprint (estimate)
+
+**≈ 18 kg CO2e (1.9–117)** – about as much as a dairy cow burping for 45 hours. 46 kWh (7.4–261). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+
+| Part | kWh | kg CO2e | Range (kg) |
+|---|---|---|---|
+| Model work (tokens) | 45 | 17 | 1.8–117 |
+| Build machines and coordinator | 0.60 | 0.21 | 0.072–0.46 |
+| **Total** | 46 | 18 | 1.9–117 |
+
+| Machine | Hours | kWh | kg CO2e |
+|---|---|---|---|
+| deb | 24.0 (all day) | 0.60 | 0.21 |
+
+| Feature | kg CO2e (model work) |
+|---|---|
+| Other | 3.9 (0.45–25) |
+| Audio & voice | 2.7 (0.33–17) |
+| UI & menus | 2.3 (0.25–15) |
+| Worlds & terrain | 2.1 (0.17–15) |
+| Multiplayer & server | 2.1 (0.18–14) |
+| Art project | 1.6 (0.13–11) |
+| Riders & bikes | 1.4 (0.15–9.3) |
+| Materials & look | 0.62 (0.059–4.3) |
+| Build, release & infra | 0.43 (0.045–2.8) |
+| Sky, time & weather | 0.18 (0.013–1.3) |
+| Planning & spec | 0.035 (0.003–0.25) |
+
 ## Prompts
 
 41 prompts (full text: [prompts.md](prompts.md)).
