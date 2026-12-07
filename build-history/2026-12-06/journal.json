@@ -1,0 +1,4269 @@
+{
+ "day": "2026-12-06",
+ "number": 26,
+ "commits": [
+  {
+   "sha": "ae6453a4",
+   "time": "00:05:47",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-a621af6a56ad5b6ed",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "230b1f1b",
+   "time": "00:05:58",
+   "merge": true,
+   "subject": "Merge W3: road heights from one joint solve per graph block – one height per vertex (I5 fails a build), nothing writes a road height after the solve, the same bits on Linux, macOS and Windows (spec 4.8.10 W3, v8.41)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "2e1867cd",
+   "time": "00:08:28",
+   "merge": true,
+   "subject": "Merge origin/main into the S-2 branch (spec version 8.42)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "235941cb",
+   "time": "00:17:07",
+   "merge": false,
+   "subject": "W2 (spec 4.8.10): no plan surface over any other road but a bridge or a tunnel",
+   "added": 10,
+   "removed": 8
+  },
+  {
+   "sha": "b143c77d",
+   "time": "00:22:26",
+   "merge": true,
+   "subject": "Merge S-2: the desktop streams a world over HTTP into a disk cache limited by world.cache_gb, rides on offline in what is cached and turns at its edge, keeps regions for offline rides, downloads a missing world on join; the signed world catalogue, publish-worlds --packages, the preview root trusted by both apps (spec 4.7.4 S-2, 4.7.1 W1, v8.42)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "9bf4b7e1",
+   "time": "00:25:43",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-a1c95c82e01515e3f",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "47912446",
+   "time": "00:25:46",
+   "merge": false,
+   "subject": "W2 (spec 4.8.10): the plan's surfaces feed W3's surface_plan; I4 and I14 fail beside I5",
+   "added": 50,
+   "removed": 11
+  },
+  {
+   "sha": "ce427165",
+   "time": "00:25:46",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-a1c95c82e01515e3f",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "c3b2ec3e",
+   "time": "00:34:09",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-ae2059f6cef99699d",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "15f30d73",
+   "time": "00:55:24",
+   "merge": false,
+   "subject": "W2 (spec 4.8.10): a path going on from a bridge or a tunnel is never a side path – Balzers' cycleway bridge link is drawn, the rider no longer rides over nothing beside the deck",
+   "added": 48,
+   "removed": 2
+  },
+  {
+   "sha": "05e3cfa2",
+   "time": "00:56:17",
+   "merge": false,
+   "subject": "Regions download from the files site: S-2's HttpRegionSource behind R-2's RegionSource, the Regions page's and the World menu's Download use it (spec 4.7.4 R-2, S-2)",
+   "added": 318,
+   "removed": 19
+  },
+  {
+   "sha": "c0f4797e",
+   "time": "01:02:19",
+   "merge": false,
+   "subject": "W2 (spec 4.8.10): render-layer test – a path going on from a bridge is drawn",
+   "added": 39,
+   "removed": 0
+  },
+  {
+   "sha": "fa940f6d",
+   "time": "01:02:55",
+   "merge": false,
+   "subject": "W2 (spec 4.8.10): Balzers bridge scenes, before / after packages for w2-scenes.sh",
+   "added": 26,
+   "removed": 3
+  },
+  {
+   "sha": "d2c7d9b5",
+   "time": "01:26:31",
+   "merge": false,
+   "subject": "Spec 4.7.4 R-2: downloads from the files site over S-2's HttpRegionSource, make test-regions-http end to end; the test's page shot on Wayland (v8.43)",
+   "added": 10,
+   "removed": 9
+  },
+  {
+   "sha": "eb09fcd9",
+   "time": "01:28:06",
+   "merge": true,
+   "subject": "Merge: e-mail sign-in is offered at every place a rider signs in – only release 0.2.9's apps lacked it; tests guard it (spec 9.1.1, 9.2 H5, v8.43)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "468d441b",
+   "time": "01:46:33",
+   "merge": false,
+   "subject": "W2 (spec 4.8.10): no plan surface where two arms run beside each other at different heights beyond it (a street on a terrace above the main road)",
+   "added": 104,
+   "removed": 0
+  },
+  {
+   "sha": "c526a769",
+   "time": "01:59:16",
+   "merge": false,
+   "subject": "The one-time sign-in code is built: apps launched from the account page sign in as that page's account (spec 9.2, v8.45)",
+   "added": 2325,
+   "removed": 80
+  },
+  {
+   "sha": "c2842163",
+   "time": "02:03:55",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-ae2059f6cef99699d",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "6f9927d6",
+   "time": "02:06:42",
+   "merge": true,
+   "subject": "Merge R-2: World → Download worlds – the region picker's page in both apps beside the globe (R-3), reached from the World menu, with a Download link on each listed world not kept; the ready-made regions, the country › state › Regierungsbezirk › district dropdowns, download / pause / resume / cancel / update / delete; downloads from this computer's packages, else from the files site over S-2's HttpRegionSource, tested end to end against world-builder serve (spec 4.7.4 R-2, v8.44)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "c02f7a9b",
+   "time": "02:09:03",
+   "merge": false,
+   "subject": "W2 (spec 4.8.10): two leaning mouths share the edge between them (a strip between two surfaces no longer folds); the holes probe names where carriageway folds",
+   "added": 84,
+   "removed": 2
+  },
+  {
+   "sha": "9f4c6c40",
+   "time": "02:15:30",
+   "merge": false,
+   "subject": "W2 (spec 4.8.10): after the height solve the plan keeps to the solve's vertices (no surface the solve did not lay its arms onto)",
+   "added": 73,
+   "removed": 2
+  },
+  {
+   "sha": "ebc5b38b",
+   "time": "03:28:00",
+   "merge": false,
+   "subject": "W2 built (spec 4.8.10, v8.43): every junction gets a surface where the junction rules gave none; I4 and I14 fail a build",
+   "added": 30,
+   "removed": 11
+  },
+  {
+   "sha": "abab36ce",
+   "time": "03:28:43",
+   "merge": true,
+   "subject": "Merge origin/main into W2 (the W2 version row becomes 8.45)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "b943094a",
+   "time": "04:08:19",
+   "merge": false,
+   "subject": "Global grid S-3a: zone frames, grid names, world-builder grid (.ocwtile files, graph blocks), riding from grid files (spec 4.7.4 S-3a)",
+   "added": 4193,
+   "removed": 64
+  },
+  {
+   "sha": "047152b1",
+   "time": "04:38:03",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3a built with the block sizes and the zone frame's accuracy, Q11 (a tile's own parts in its tile file only); a page's grid.json#ZONE is a URL; fmt (v8.46)",
+   "added": 288,
+   "removed": 93
+  },
+  {
+   "sha": "261c727c",
+   "time": "04:50:37",
+   "merge": false,
+   "subject": "A desktop without the public server's world can join it again: the world comes from the public world mirror when neither the join info nor the files site's catalogue offers it, checked to be the server's build before any package byte (spec 4.7.4 S-2 / 4.7.1 W1 as built, 11.6, v8.46)",
+   "added": 374,
+   "removed": 15
+  },
+  {
+   "sha": "04519be3",
+   "time": "06:17:11",
+   "merge": false,
+   "subject": "Withheld art files can be deleted from the files site: deploy-server.sh art-prune MACHINE [--not-in-plan] [--dry-run] removes every file of OCW-ART's withheld.txt (by day and name, in every area) from www/files/art/ and, asked, media/gallery/days files the publish plan does not name; then SHA256SUMS, the indexes and MANIFEST.tsv again (spec 11.6, v8.47)",
+   "added": 261,
+   "removed": 3
+  },
+  {
+   "sha": "dc7c3dce",
+   "time": "06:17:23",
+   "merge": true,
+   "subject": "Merge art prune: deploy-server.sh art-prune deletes withheld art files from the files site's www/files/art/ (OCW-ART withheld.txt, by day and name in every area; --not-in-plan also media/gallery/days files the publish plan does not name), rewrites SHA256SUMS, the indexes and MANIFEST.tsv; --dry-run lists them (spec 11.6, v8.47)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "7adb5b75",
+   "time": "06:21:19",
+   "merge": false,
+   "subject": "Art project: the growing diary video is paused, only day videos at the end of the day",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "61b8b4ec",
+   "time": "06:33:30",
+   "merge": false,
+   "subject": "The browser app's public home is the deploy server: https://ocw.newk.it:44433/ride/, deployed with deploy-server.sh web-deploy (checked by SHA-256 on both sides, switched in one step, web-rollback), served by Caddy with the headers of make web-serve; the account page, the accounts' redirect URIs, the home page, the README, the status page and the desktop's bridge link point there; GitHub Pages stays as a mirror (spec 11.6, 9.2 Q8 (a), 14 Phase 10 B8, v8.48)",
+   "added": 701,
+   "removed": 87
+  },
+  {
+   "sha": "e3090eb7",
+   "time": "06:49:42",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3a: the browser rides one zone of a grid",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "aa9d2f27",
+   "time": "07:29:58",
+   "merge": false,
+   "subject": "deploy-server.sh web-deploy --dry-run: the plan lines before rsync's list (flushed)",
+   "added": 3,
+   "removed": 2
+  },
+  {
+   "sha": "88df4113",
+   "time": "07:57:43",
+   "merge": true,
+   "subject": "Merge origin/main into W2 (the W2 version row becomes 8.49)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "0e16ff34",
+   "time": "08:08:46",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-ae48b8ec65ce80480",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "f9ac72e1",
+   "time": "08:10:13",
+   "merge": false,
+   "subject": "WIP spec 4.7.4 S-3b: L1 / L2 pyramid, far view, loader, region far view, globe near view",
+   "added": 5527,
+   "removed": 112
+  },
+  {
+   "sha": "f9426946",
+   "time": "08:20:10",
+   "merge": true,
+   "subject": "Merge origin/main into W2 (the W2 version row becomes 8.50)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "d2784214",
+   "time": "08:40:45",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3b: level-0 ground without land use takes the land cover's class; far.goto, the far-view scenes, clippy",
+   "added": 204,
+   "removed": 10
+  },
+  {
+   "sha": "c307b054",
+   "time": "09:32:35",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3b: far.goto takes the far view's height where the level-0 tiles are not loaded; far.status counts the wanted tiles here and the held ones",
+   "added": 90,
+   "removed": 4
+  },
+  {
+   "sha": "45215d6c",
+   "time": "09:32:37",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-af3df90ddc8698abe",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "4046cc03",
+   "time": "09:32:50",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3b built: the L1 / L2 pyramid, the far view in both apps, region downloads with the far view, the globe's near 3D view; new Q12 (fog reach and curvature) (v8.51)",
+   "added": 20,
+   "removed": 5
+  },
+  {
+   "sha": "faf3f025",
+   "time": "09:39:01",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3b: clippy (collapsible if)",
+   "added": 4,
+   "removed": 5
+  },
+  {
+   "sha": "ff3d57c5",
+   "time": "10:22:23",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3b: the unicorn flies over the far view (a streamed world's loaded tiles no longer hold it)",
+   "added": 43,
+   "removed": 6
+  },
+  {
+   "sha": "97809293",
+   "time": "10:22:29",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3b as built: the unicorn's bounds over the far view",
+   "added": 2,
+   "removed": 2
+  },
+  {
+   "sha": "872d4f16",
+   "time": "11:55:39",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3c: a grid world version is signed and pinned per ride (v8.52)",
+   "added": 3031,
+   "removed": 339
+  },
+  {
+   "sha": "ccda7f85",
+   "time": "14:18:58",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3e: the grid hosted on the files site (publish-grid, rollback-grid, Caddy rules), the catalogue's grid versions, the desktop rides a hosted grid and the session's version (WIP)",
+   "added": 1772,
+   "removed": 56
+  },
+  {
+   "sha": "0280a4fa",
+   "time": "14:26:34",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3d: the incremental world build – osm-changes, the dirty-tile rule, grid-update --verify, lod --update, grid-compare; tile files keep strip edges by stable id",
+   "added": 3506,
+   "removed": 44
+  },
+  {
+   "sha": "cd245ecc",
+   "time": "15:10:57",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3d: only road-height changes touch through-roads; a relation's member-list change counts its changed members; week script tolerates comma decimals",
+   "added": 169,
+   "removed": 22
+  },
+  {
+   "sha": "0effe913",
+   "time": "15:13:51",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3d: the dirty-tile map clipped, with a readable legend",
+   "added": 23,
+   "removed": 18
+  },
+  {
+   "sha": "0ddc7690",
+   "time": "15:30:04",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3d: the week script's shot step (a ride over a rebuilt tile of a day's signed version)",
+   "added": 35,
+   "removed": 1
+  },
+  {
+   "sha": "1b26b091",
+   "time": "15:51:03",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3d: a changed road graph cuts every graph block (they hold the whole graph's numbering; day 5 of the week found it)",
+   "added": 17,
+   "removed": 2
+  },
+  {
+   "sha": "25c5e2c2",
+   "time": "15:54:46",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3e: the desktop joins the session again on a new connection after loading its grid version (was stuck at Connecting...); test-grid-http without SwiftShader in the browser, a switch to skip the desktop stages",
+   "added": 26,
+   "removed": 11
+  },
+  {
+   "sha": "fc4ac48c",
+   "time": "16:26:30",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3d as built (v8.53): a grid version built incrementally from the day's OSM changes – a week of Black Forest diffs: 5 – 22 % of the tiles dirty, 0 – 5 tile files changed, none missed; the graph blocks still change daily (Q11 has the numbers)",
+   "added": 33,
+   "removed": 5
+  },
+  {
+   "sha": "142ff9a8",
+   "time": "17:34:45",
+   "merge": false,
+   "subject": "Desktop tests: two Windows flakes made deterministic (bridge port slots, Strava start-up sync)",
+   "added": 27,
+   "removed": 0
+  },
+  {
+   "sha": "277bfdc4",
+   "time": "18:54:14",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-a263fa9f540c9bf4f",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "0fb49363",
+   "time": "19:04:01",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-a263fa9f540c9bf4f",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "8ce4dba6",
+   "time": "19:13:19",
+   "merge": false,
+   "subject": "Accounts: read an unrouted request's body before the 404 / 405 (Windows ConnectionAborted in photo_wall_in_the_account)",
+   "added": 58,
+   "removed": 0
+  },
+  {
+   "sha": "0c98037a",
+   "time": "19:33:50",
+   "merge": false,
+   "subject": "Accounts tests: the fake mail reader ends a MIME part only at the message's boundary (flaky every_sign_in_page_offers_email_beside_google)",
+   "added": 71,
+   "removed": 2
+  },
+  {
+   "sha": "7a9bde49",
+   "time": "19:33:52",
+   "merge": true,
+   "subject": "Merge origin/main",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "d4d267cb",
+   "time": "20:37:03",
+   "merge": false,
+   "subject": "Spec 4.8.10 Q7 decided (a): a stage W2b with all seven junction leftovers before W4 (v8.55)",
+   "added": 4,
+   "removed": 7
+  },
+  {
+   "sha": "d203bd3d",
+   "time": "20:43:31",
+   "merge": false,
+   "subject": "Spec 4.7.4 Q12 decided: the far view follows the render distance, blended level switches, the Earth's curvature, a 400 km slider with a new level L3 (v8.56)",
+   "added": 4,
+   "removed": 4
+  },
+  {
+   "sha": "4155c9a0",
+   "time": "20:47:00",
+   "merge": false,
+   "subject": "Spec 4.7.4 Q11 decided (a): a grid tile's details only in its tile file, blocks keep the road network (v8.57)",
+   "added": 4,
+   "removed": 7
+  },
+  {
+   "sha": "710e1552",
+   "time": "20:52:45",
+   "merge": false,
+   "subject": "Spec 11.8 planned: the hosting goes to a private repository, the game logic stays public; open Q1 – Q4 (v8.58)",
+   "added": 32,
+   "removed": 2
+  },
+  {
+   "sha": "fc5015f8",
+   "time": "20:57:33",
+   "merge": false,
+   "subject": "Revert \"Spec 11.8 planned: the hosting goes to a private repository …\" – still in planning (v8.58 withdrawn)",
+   "added": 2,
+   "removed": 32
+  },
+  {
+   "sha": "04974a4e",
+   "time": "20:59:08",
+   "merge": false,
+   "subject": "World build: its own measure of holes on the meshes both apps draw – I14 fails a build on them (spec 4.8.10 W2b (6))",
+   "added": 787,
+   "removed": 154
+  },
+  {
+   "sha": "796de022",
+   "time": "20:59:16",
+   "merge": true,
+   "subject": "Merge origin/main",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "36489029",
+   "time": "21:59:40",
+   "merge": false,
+   "subject": "Spec 4.7.4 Q11 (a): a grid tile's details only in its tile file, the stream decodes them as the tile arrives (work in progress)",
+   "added": 2418,
+   "removed": 163
+  },
+  {
+   "sha": "09106bc1",
+   "time": "22:31:31",
+   "merge": false,
+   "subject": "Spec 4.7.4 Q11 (a) as built: the tiles' details only in the tile files, measured on Liechtenstein and the S-3d week (v8.58)",
+   "added": 54,
+   "removed": 7
+  },
+  {
+   "sha": "9f9b1d1f",
+   "time": "22:31:32",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-ac155a0c7f03ef7ef",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "aae3b240",
+   "time": "22:45:13",
+   "merge": false,
+   "subject": "Spec 4.7.4 Q11 (a) as built: the pictures",
+   "added": 1,
+   "removed": 1
+  }
+ ],
+ "merges": 21,
+ "lines_added": 26903,
+ "lines_removed": 1434,
+ "spec_versions": [
+  "4.8",
+  "4.8",
+  "4.7",
+  "4.8",
+  "4.8",
+  "4.7",
+  "4.8",
+  "4.8",
+  "4.7",
+  "9.1",
+  "4.8",
+  "9.2",
+  "4.7",
+  "4.8",
+  "4.8",
+  "4.8",
+  "4.7",
+  "4.7",
+  "4.7",
+  "11.6",
+  "11.6",
+  "11.6",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.7",
+  "4.8",
+  "4.7",
+  "4.7",
+  "11.8",
+  "11.8",
+  "4.8",
+  "4.7",
+  "4.7",
+  "4.7"
+ ],
+ "tests": null,
+ "media": [
+  {
+   "file": "000809-join-preview-together.jpg",
+   "time": "00:08:09",
+   "kind": "image"
+  },
+  {
+   "file": "001607-join-preview-together.jpg",
+   "time": "00:16:07",
+   "kind": "image"
+  },
+  {
+   "file": "001850-both-desktop.jpg",
+   "time": "00:18:50",
+   "kind": "image"
+  },
+  {
+   "file": "003456-cdf79471-shot-regions-world-entry.jpg",
+   "time": "00:34:56",
+   "kind": "image"
+  },
+  {
+   "file": "003512-join-noworld-desktop.jpg",
+   "time": "00:35:12",
+   "kind": "image"
+  },
+  {
+   "file": "003607-cdf79471-shot-regions-world-download.jpg",
+   "time": "00:36:07",
+   "kind": "image"
+  },
+  {
+   "file": "003706-cdf79471-shot-regions-district.jpg",
+   "time": "00:37:06",
+   "kind": "image"
+  },
+  {
+   "file": "003813-cdf79471-shot-regions-downloading.jpg",
+   "time": "00:38:13",
+   "kind": "image"
+  },
+  {
+   "file": "003934-web-regions-web-regions-web-regions-district.jpg",
+   "time": "00:39:34",
+   "kind": "image"
+  },
+  {
+   "file": "003934-web-regions-web-regions-web-regions-dropdown.jpg",
+   "time": "00:39:34",
+   "kind": "image"
+  },
+  {
+   "file": "003934-web-regions-web-regions-web-regions-phone.jpg",
+   "time": "00:39:34",
+   "kind": "image"
+  },
+  {
+   "file": "003934-web-regions-web-regions-web-regions-pick.jpg",
+   "time": "00:39:34",
+   "kind": "image"
+  },
+  {
+   "file": "003934-web-regions-web-regions-web-regions-ready.jpg",
+   "time": "00:39:34",
+   "kind": "image"
+  },
+  {
+   "file": "003934-web-regions-web-regions-web-regions-regions.jpg",
+   "time": "00:39:34",
+   "kind": "image"
+  },
+  {
+   "file": "003934-web-regions-web-regions-web-regions-world.jpg",
+   "time": "00:39:34",
+   "kind": "image"
+  },
+  {
+   "file": "012440-05e3cfa2-shot-regions-page-x11.jpg",
+   "time": "01:24:40",
+   "kind": "image"
+  },
+  {
+   "file": "012456-05e3cfa2-shot-wayland-regions-download-page-wayland.jpg",
+   "time": "01:24:56",
+   "kind": "image"
+  },
+  {
+   "file": "012549-05e3cfa2-shot-ride-from-region-x11.jpg",
+   "time": "01:25:49",
+   "kind": "image"
+  },
+  {
+   "file": "013401-d2c7d9b5-shot-wayland-regions-page-wayland.jpg",
+   "time": "01:34:01",
+   "kind": "image"
+  },
+  {
+   "file": "013441-d2c7d9b5-shot-regions-download-page-x11.jpg",
+   "time": "01:34:41",
+   "kind": "image"
+  },
+  {
+   "file": "013532-d2c7d9b5-shot-ride-from-region-x11.jpg",
+   "time": "01:35:32",
+   "kind": "image"
+  },
+  {
+   "file": "015214-join-preview-together.jpg",
+   "time": "01:52:14",
+   "kind": "image"
+  },
+  {
+   "file": "015737-account-launch-01-account-ada.jpg",
+   "time": "01:57:37",
+   "kind": "image"
+  },
+  {
+   "file": "015737-account-launch-02-app-ada.jpg",
+   "time": "01:57:37",
+   "kind": "image"
+  },
+  {
+   "file": "015737-account-launch-03-account-bea.jpg",
+   "time": "01:57:37",
+   "kind": "image"
+  },
+  {
+   "file": "015737-account-launch-04-before-app-ada-on-bea-page.jpg",
+   "time": "01:57:37",
+   "kind": "image"
+  },
+  {
+   "file": "015737-account-launch-05-after-app-bea.jpg",
+   "time": "01:57:37",
+   "kind": "image"
+  },
+  {
+   "file": "015737-account-launch-06-used-code-refused.jpg",
+   "time": "01:57:37",
+   "kind": "image"
+  },
+  {
+   "file": "015737-account-launch-07-workshop-bea.jpg",
+   "time": "01:57:37",
+   "kind": "image"
+  },
+  {
+   "file": "015737-account-launch-08-account-kiosk-code.jpg",
+   "time": "01:57:37",
+   "kind": "image"
+  },
+  {
+   "file": "015737-account-launch-09-app-code-typed.jpg",
+   "time": "01:57:37",
+   "kind": "image"
+  },
+  {
+   "file": "015737-account-launch-10-app-kiosk-bea.jpg",
+   "time": "01:57:37",
+   "kind": "image"
+  },
+  {
+   "file": "020614-join-ask-desktop.jpg",
+   "time": "02:06:14",
+   "kind": "image"
+  },
+  {
+   "file": "021504-join-preview-together.jpg",
+   "time": "02:15:04",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-01-login-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-01-login-phone.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-02-account-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-02-account-phone.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-02b-portrait-light-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-02b-portrait-light-phone.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-02c-portrait-dark-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-02c-portrait-dark-phone.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-04-workshop-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-04-workshop-phone.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-04a-first-uncovered-frame-phone.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-05-account-bikes-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-05-account-bikes-phone.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-06-mirror-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-06-mirror-phone.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-06b-mirror-torso-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-06c-mirror-designs-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-06d-mirror-legs-tap-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-07-mirror-jersey-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-08-account-after-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-08-account-after-phone.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-09-phone-mirror-torso-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-09-portrait-after-change-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-10-conflict-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-10-phone-mirror-shorts-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-11-phone-workshop-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-12-phone-dress-markers-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-13-phone-room-one-back-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-14-phone-photo-wall-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-14a-phone-tap-to-fly-1-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-14b-phone-tap-to-fly-2-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-14c-phone-tap-to-fly-3-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-16-phone-bench-turned-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-17-phone-part-desktop.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-fly-in-frames-f0000.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-fly-in-frames-f0001.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-fly-in-frames-f0002.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-fly-in-frames-f0003.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-fly-in-frames-f0004.jpg",
+   "time": "02:15:50",
+   "kind": "image"
+  },
+  {
+   "file": "021550-account-workshop-fly-in-phone.mp4",
+   "time": "02:15:50",
+   "kind": "video"
+  },
+  {
+   "file": "023455-junctions-w2-before-wayland-w2-adlerkreisel-rider.jpg",
+   "time": "02:34:55",
+   "kind": "image"
+  },
+  {
+   "file": "023506-junctions-w2-before-wayland-w2-adlerkreisel-top.jpg",
+   "time": "02:35:06",
+   "kind": "image"
+  },
+  {
+   "file": "023517-junctions-w2-before-wayland-w2-landstrasse-split-rider.jpg",
+   "time": "02:35:17",
+   "kind": "image"
+  },
+  {
+   "file": "023529-junctions-w2-before-wayland-w2-landstrasse-split-top.jpg",
+   "time": "02:35:29",
+   "kind": "image"
+  },
+  {
+   "file": "023541-junctions-w2-after-wayland-w2-adlerkreisel-rider.jpg",
+   "time": "02:35:41",
+   "kind": "image"
+  },
+  {
+   "file": "023553-junctions-w2-after-wayland-w2-adlerkreisel-top.jpg",
+   "time": "02:35:53",
+   "kind": "image"
+  },
+  {
+   "file": "023604-junctions-w2-after-wayland-w2-landstrasse-split-rider.jpg",
+   "time": "02:36:04",
+   "kind": "image"
+  },
+  {
+   "file": "023616-junctions-w2-after-wayland-w2-landstrasse-split-top.jpg",
+   "time": "02:36:16",
+   "kind": "image"
+  },
+  {
+   "file": "023632-junctions-w2-before-x11-w2-adlerkreisel-rider.jpg",
+   "time": "02:36:32",
+   "kind": "image"
+  },
+  {
+   "file": "023701-junctions-w2-before-x11-w2-adlerkreisel-top.jpg",
+   "time": "02:37:01",
+   "kind": "image"
+  },
+  {
+   "file": "023722-junctions-w2-before-x11-w2-landstrasse-split-rider.jpg",
+   "time": "02:37:22",
+   "kind": "image"
+  },
+  {
+   "file": "023746-junctions-w2-before-x11-w2-landstrasse-split-top.jpg",
+   "time": "02:37:46",
+   "kind": "image"
+  },
+  {
+   "file": "023812-junctions-w2-after-x11-w2-adlerkreisel-rider.jpg",
+   "time": "02:38:12",
+   "kind": "image"
+  },
+  {
+   "file": "023841-junctions-w2-after-x11-w2-adlerkreisel-top.jpg",
+   "time": "02:38:41",
+   "kind": "image"
+  },
+  {
+   "file": "023912-junctions-w2-after-x11-w2-landstrasse-split-rider.jpg",
+   "time": "02:39:12",
+   "kind": "image"
+  },
+  {
+   "file": "023936-junctions-w2-after-x11-w2-landstrasse-split-top.jpg",
+   "time": "02:39:36",
+   "kind": "image"
+  },
+  {
+   "file": "023954-junctions-w2-bridge-before-wayland-w2-balzers-bridge-side.jpg",
+   "time": "02:39:54",
+   "kind": "image"
+  },
+  {
+   "file": "024006-junctions-w2-bridge-before-wayland-w2-balzers-bridge-rider.jpg",
+   "time": "02:40:06",
+   "kind": "image"
+  },
+  {
+   "file": "024018-junctions-w2-bridge-after-wayland-w2-balzers-bridge-side.jpg",
+   "time": "02:40:18",
+   "kind": "image"
+  },
+  {
+   "file": "024029-junctions-w2-bridge-after-wayland-w2-balzers-bridge-rider.jpg",
+   "time": "02:40:29",
+   "kind": "image"
+  },
+  {
+   "file": "024045-junctions-w2-bridge-before-x11-w2-balzers-bridge-side.jpg",
+   "time": "02:40:45",
+   "kind": "image"
+  },
+  {
+   "file": "024110-junctions-w2-bridge-before-x11-w2-balzers-bridge-rider.jpg",
+   "time": "02:41:10",
+   "kind": "image"
+  },
+  {
+   "file": "024134-junctions-w2-bridge-after-x11-w2-balzers-bridge-side.jpg",
+   "time": "02:41:34",
+   "kind": "image"
+  },
+  {
+   "file": "024201-junctions-w2-bridge-after-x11-w2-balzers-bridge-rider.jpg",
+   "time": "02:42:01",
+   "kind": "image"
+  },
+  {
+   "file": "024457-public-join-preview-together.jpg",
+   "time": "02:44:57",
+   "kind": "image"
+  },
+  {
+   "file": "024847-public-join-after-desktop.jpg",
+   "time": "02:48:47",
+   "kind": "image"
+  },
+  {
+   "file": "024847-public-join-before-desktop.jpg",
+   "time": "02:48:47",
+   "kind": "image"
+  },
+  {
+   "file": "030043-w2-web-web-world-first-loading.jpg",
+   "time": "03:00:43",
+   "kind": "image"
+  },
+  {
+   "file": "030043-w2-web-web-world-teleport.jpg",
+   "time": "03:00:43",
+   "kind": "image"
+  },
+  {
+   "file": "030043-w2-web-web-world.jpg",
+   "time": "03:00:43",
+   "kind": "image"
+  },
+  {
+   "file": "033829-6f9927d6-dirty-shot-wayland-grid-zone-edge.jpg",
+   "time": "03:38:29",
+   "kind": "image"
+  },
+  {
+   "file": "033849-6f9927d6-dirty-shot-wayland-grid-block-edge.jpg",
+   "time": "03:38:49",
+   "kind": "image"
+  },
+  {
+   "file": "033943-6f9927d6-dirty-video-wayland-grid-block-edge-video.jpg",
+   "time": "03:39:43",
+   "kind": "image"
+  },
+  {
+   "file": "033943-6f9927d6-dirty-video-wayland-grid-block-edge-video.mp4",
+   "time": "03:39:43",
+   "kind": "video"
+  },
+  {
+   "file": "034237-6f9927d6-dirty-shot-wayland-zone-after.jpg",
+   "time": "03:42:37",
+   "kind": "image"
+  },
+  {
+   "file": "034252-6f9927d6-dirty-shot-wayland-zone-top.jpg",
+   "time": "03:42:52",
+   "kind": "image"
+  },
+  {
+   "file": "034307-6f9927d6-dirty-shot-wayland-li-12.6.jpg",
+   "time": "03:43:07",
+   "kind": "image"
+  },
+  {
+   "file": "034320-6f9927d6-dirty-shot-wayland-li-13.2.jpg",
+   "time": "03:43:20",
+   "kind": "image"
+  },
+  {
+   "file": "034445-6f9927d6-dirty-shot-wayland-pkg-top.jpg",
+   "time": "03:44:45",
+   "kind": "image"
+  },
+  {
+   "file": "034501-6f9927d6-dirty-shot-wayland-grid-alone-top.jpg",
+   "time": "03:45:01",
+   "kind": "image"
+  },
+  {
+   "file": "034516-6f9927d6-dirty-shot-wayland-pkg-alone-top.jpg",
+   "time": "03:45:16",
+   "kind": "image"
+  },
+  {
+   "file": "034714-6f9927d6-dirty-shot-wayland-same-zone-top.jpg",
+   "time": "03:47:14",
+   "kind": "image"
+  },
+  {
+   "file": "034730-6f9927d6-dirty-shot-wayland-two-zone-top.jpg",
+   "time": "03:47:30",
+   "kind": "image"
+  },
+  {
+   "file": "035148-6f9927d6-dirty-shot-wayland-two-zone-nojunctions.jpg",
+   "time": "03:51:48",
+   "kind": "image"
+  },
+  {
+   "file": "035644-6f9927d6-dirty-shot-wayland-grid-zone-edge.jpg",
+   "time": "03:56:44",
+   "kind": "image"
+  },
+  {
+   "file": "035701-6f9927d6-dirty-shot-wayland-grid-block-edge.jpg",
+   "time": "03:57:01",
+   "kind": "image"
+  },
+  {
+   "file": "035736-6f9927d6-dirty-video-wayland-grid-block-edge-video.jpg",
+   "time": "03:57:36",
+   "kind": "image"
+  },
+  {
+   "file": "035736-6f9927d6-dirty-video-wayland-grid-block-edge-video.mp4",
+   "time": "03:57:36",
+   "kind": "video"
+  },
+  {
+   "file": "035836-6f9927d6-dirty-shot-wayland-probe.jpg",
+   "time": "03:58:36",
+   "kind": "image"
+  },
+  {
+   "file": "035959-6f9927d6-dirty-shot-wayland-probe.jpg",
+   "time": "03:59:59",
+   "kind": "image"
+  },
+  {
+   "file": "040120-6f9927d6-dirty-shot-wayland-grid-zone-edge.jpg",
+   "time": "04:01:20",
+   "kind": "image"
+  },
+  {
+   "file": "040138-6f9927d6-dirty-shot-wayland-grid-block-edge.jpg",
+   "time": "04:01:38",
+   "kind": "image"
+  },
+  {
+   "file": "040212-6f9927d6-dirty-video-wayland-grid-block-edge-video.jpg",
+   "time": "04:02:12",
+   "kind": "image"
+  },
+  {
+   "file": "040212-6f9927d6-dirty-video-wayland-grid-block-edge-video.mp4",
+   "time": "04:02:12",
+   "kind": "video"
+  },
+  {
+   "file": "040314-6f9927d6-dirty-shot-grid-zone-edge.jpg",
+   "time": "04:03:14",
+   "kind": "image"
+  },
+  {
+   "file": "040400-6f9927d6-dirty-shot-grid-block-edge.jpg",
+   "time": "04:04:00",
+   "kind": "image"
+  },
+  {
+   "file": "044639-2026-12-06-s3a-grid-grid-block-edge-browser.jpg",
+   "time": "04:46:39",
+   "kind": "image"
+  },
+  {
+   "file": "044639-2026-12-06-s3a-grid-grid-zone-31n-browser.jpg",
+   "time": "04:46:39",
+   "kind": "image"
+  },
+  {
+   "file": "044642-2026-12-06-s3a-grid-grid-block-edge-video-1280.mp4",
+   "time": "04:46:42",
+   "kind": "video"
+  },
+  {
+   "file": "072843-web-ride-preview-preview-credits.jpg",
+   "time": "07:28:43",
+   "kind": "image"
+  },
+  {
+   "file": "072843-web-ride-preview-preview-hills.jpg",
+   "time": "07:28:43",
+   "kind": "image"
+  },
+  {
+   "file": "072843-web-ride-preview-preview-untrusted.jpg",
+   "time": "07:28:43",
+   "kind": "image"
+  },
+  {
+   "file": "072843-web-ride-preview-preview-webgl2.jpg",
+   "time": "07:28:43",
+   "kind": "image"
+  },
+  {
+   "file": "072843-web-ride-preview-preview-world-world-loading.jpg",
+   "time": "07:28:43",
+   "kind": "image"
+  },
+  {
+   "file": "072843-web-ride-preview-preview-world-world.jpg",
+   "time": "07:28:43",
+   "kind": "image"
+  },
+  {
+   "file": "072843-web-ride-preview-preview-world.jpg",
+   "time": "07:28:43",
+   "kind": "image"
+  },
+  {
+   "file": "073515-web-ride-account-launch-02-app-ada.jpg",
+   "time": "07:35:15",
+   "kind": "image"
+  },
+  {
+   "file": "073515-web-ride-account-launch-07-workshop-bea.jpg",
+   "time": "07:35:15",
+   "kind": "image"
+  },
+  {
+   "file": "073515-web-ride-account-launch-08-account-kiosk-code.jpg",
+   "time": "07:35:15",
+   "kind": "image"
+  },
+  {
+   "file": "075950-web-ride-regions-web-regions-phone.jpg",
+   "time": "07:59:50",
+   "kind": "image"
+  },
+  {
+   "file": "082320-web-ride-account-launch-dev-02-app-ada.jpg",
+   "time": "08:23:20",
+   "kind": "image"
+  },
+  {
+   "file": "082320-web-ride-account-launch-dev-04-before-app-ada-on-bea-page.jpg",
+   "time": "08:23:20",
+   "kind": "image"
+  },
+  {
+   "file": "082320-web-ride-account-launch-dev-05-after-app-bea.jpg",
+   "time": "08:23:20",
+   "kind": "image"
+  },
+  {
+   "file": "082320-web-ride-account-launch-dev-06-used-code-refused.jpg",
+   "time": "08:23:20",
+   "kind": "image"
+  },
+  {
+   "file": "082320-web-ride-account-launch-dev-07-workshop-bea.jpg",
+   "time": "08:23:20",
+   "kind": "image"
+  },
+  {
+   "file": "082320-web-ride-account-launch-dev-08-account-kiosk-code.jpg",
+   "time": "08:23:20",
+   "kind": "image"
+  },
+  {
+   "file": "082320-web-ride-account-launch-dev-09-app-code-typed.jpg",
+   "time": "08:23:20",
+   "kind": "image"
+  },
+  {
+   "file": "082320-web-ride-account-launch-dev-10-app-kiosk-bea.jpg",
+   "time": "08:23:20",
+   "kind": "image"
+  },
+  {
+   "file": "082428-web-ride-regions-dev-web-regions-district.jpg",
+   "time": "08:24:28",
+   "kind": "image"
+  },
+  {
+   "file": "082428-web-ride-regions-dev-web-regions-dropdown.jpg",
+   "time": "08:24:28",
+   "kind": "image"
+  },
+  {
+   "file": "082428-web-ride-regions-dev-web-regions-phone.jpg",
+   "time": "08:24:28",
+   "kind": "image"
+  },
+  {
+   "file": "082428-web-ride-regions-dev-web-regions-pick.jpg",
+   "time": "08:24:28",
+   "kind": "image"
+  },
+  {
+   "file": "082428-web-ride-regions-dev-web-regions-ready.jpg",
+   "time": "08:24:28",
+   "kind": "image"
+  },
+  {
+   "file": "082428-web-ride-regions-dev-web-regions-regions.jpg",
+   "time": "08:24:28",
+   "kind": "image"
+  },
+  {
+   "file": "082428-web-ride-regions-dev-web-regions-world.jpg",
+   "time": "08:24:28",
+   "kind": "image"
+  },
+  {
+   "file": "082757-f9ac72e1-dirty-shot-wayland-fv-feldberg-south.jpg",
+   "time": "08:27:57",
+   "kind": "image"
+  },
+  {
+   "file": "082822-f9ac72e1-dirty-shot-wayland-fv-feldberg-south-before.jpg",
+   "time": "08:28:22",
+   "kind": "image"
+  },
+  {
+   "file": "082845-f9ac72e1-dirty-shot-wayland-fv-teide-west.jpg",
+   "time": "08:28:45",
+   "kind": "image"
+  },
+  {
+   "file": "082908-f9ac72e1-dirty-shot-wayland-fv-teide-west-before.jpg",
+   "time": "08:29:08",
+   "kind": "image"
+  },
+  {
+   "file": "082926-f9ac72e1-dirty-shot-wayland-fv-grid-ride.jpg",
+   "time": "08:29:26",
+   "kind": "image"
+  },
+  {
+   "file": "082946-f9ac72e1-dirty-shot-wayland-fv-grid-above.jpg",
+   "time": "08:29:46",
+   "kind": "image"
+  },
+  {
+   "file": "083006-f9ac72e1-dirty-shot-wayland-fv-grid-above-before.jpg",
+   "time": "08:30:06",
+   "kind": "image"
+  },
+  {
+   "file": "083035-f9ac72e1-dirty-video-wayland-fv-level-switch.jpg",
+   "time": "08:30:35",
+   "kind": "image"
+  },
+  {
+   "file": "083035-f9ac72e1-dirty-video-wayland-fv-level-switch.mp4",
+   "time": "08:30:35",
+   "kind": "video"
+  },
+  {
+   "file": "083056-f9ac72e1-dirty-shot-wayland-fv-globe-near.jpg",
+   "time": "08:30:56",
+   "kind": "image"
+  },
+  {
+   "file": "083118-f9ac72e1-dirty-shot-wayland-fv-globe-near-high.jpg",
+   "time": "08:31:18",
+   "kind": "image"
+  },
+  {
+   "file": "083726-f9ac72e1-dirty-shot-wayland-fv-feldberg-south.jpg",
+   "time": "08:37:26",
+   "kind": "image"
+  },
+  {
+   "file": "083751-f9ac72e1-dirty-shot-wayland-fv-feldberg-south-before.jpg",
+   "time": "08:37:51",
+   "kind": "image"
+  },
+  {
+   "file": "083814-f9ac72e1-dirty-shot-wayland-fv-teide-west.jpg",
+   "time": "08:38:14",
+   "kind": "image"
+  },
+  {
+   "file": "083836-f9ac72e1-dirty-shot-wayland-fv-teide-west-before.jpg",
+   "time": "08:38:36",
+   "kind": "image"
+  },
+  {
+   "file": "083854-f9ac72e1-dirty-shot-wayland-fv-grid-ride.jpg",
+   "time": "08:38:54",
+   "kind": "image"
+  },
+  {
+   "file": "083914-f9ac72e1-dirty-shot-wayland-fv-grid-above.jpg",
+   "time": "08:39:14",
+   "kind": "image"
+  },
+  {
+   "file": "083934-f9ac72e1-dirty-shot-wayland-fv-grid-above-before.jpg",
+   "time": "08:39:34",
+   "kind": "image"
+  },
+  {
+   "file": "084003-f9ac72e1-dirty-video-wayland-fv-level-switch.jpg",
+   "time": "08:40:03",
+   "kind": "image"
+  },
+  {
+   "file": "084003-f9ac72e1-dirty-video-wayland-fv-level-switch.mp4",
+   "time": "08:40:03",
+   "kind": "video"
+  },
+  {
+   "file": "084025-f9ac72e1-dirty-shot-wayland-fv-globe-near.jpg",
+   "time": "08:40:25",
+   "kind": "image"
+  },
+  {
+   "file": "084047-f9ac72e1-dirty-shot-wayland-fv-globe-near-high.jpg",
+   "time": "08:40:47",
+   "kind": "image"
+  },
+  {
+   "file": "084248-d2784214-dirty-shot-fv-feldberg-south.jpg",
+   "time": "08:42:48",
+   "kind": "image"
+  },
+  {
+   "file": "084329-d2784214-dirty-shot-fv-feldberg-south-before.jpg",
+   "time": "08:43:29",
+   "kind": "image"
+  },
+  {
+   "file": "084416-d2784214-dirty-shot-fv-teide-west.jpg",
+   "time": "08:44:16",
+   "kind": "image"
+  },
+  {
+   "file": "084458-d2784214-dirty-shot-fv-teide-west-before.jpg",
+   "time": "08:44:58",
+   "kind": "image"
+  },
+  {
+   "file": "084537-d2784214-dirty-shot-fv-grid-ride.jpg",
+   "time": "08:45:37",
+   "kind": "image"
+  },
+  {
+   "file": "084621-d2784214-dirty-shot-fv-grid-above.jpg",
+   "time": "08:46:21",
+   "kind": "image"
+  },
+  {
+   "file": "084702-d2784214-dirty-shot-fv-grid-above-before.jpg",
+   "time": "08:47:02",
+   "kind": "image"
+  },
+  {
+   "file": "085233-d2784214-dirty-video-fv-level-switch.jpg",
+   "time": "08:52:33",
+   "kind": "image"
+  },
+  {
+   "file": "085233-d2784214-dirty-video-fv-level-switch.mp4",
+   "time": "08:52:33",
+   "kind": "video"
+  },
+  {
+   "file": "085317-d2784214-dirty-shot-fv-globe-near.jpg",
+   "time": "08:53:17",
+   "kind": "image"
+  },
+  {
+   "file": "085402-d2784214-dirty-shot-fv-globe-near-high.jpg",
+   "time": "08:54:02",
+   "kind": "image"
+  },
+  {
+   "file": "085639-d2784214-dirty-shot-fv-feldberg-south.jpg",
+   "time": "08:56:39",
+   "kind": "image"
+  },
+  {
+   "file": "085809-d2784214-dirty-shot-fv-feldberg-south-before.jpg",
+   "time": "08:58:09",
+   "kind": "image"
+  },
+  {
+   "file": "085934-d2784214-dirty-shot-fv-teide-west.jpg",
+   "time": "08:59:34",
+   "kind": "image"
+  },
+  {
+   "file": "090057-d2784214-dirty-shot-fv-teide-west-before.jpg",
+   "time": "09:00:57",
+   "kind": "image"
+  },
+  {
+   "file": "090225-d2784214-dirty-shot-fv-grid-ride.jpg",
+   "time": "09:02:25",
+   "kind": "image"
+  },
+  {
+   "file": "090351-d2784214-dirty-shot-fv-grid-above.jpg",
+   "time": "09:03:51",
+   "kind": "image"
+  },
+  {
+   "file": "090511-d2784214-dirty-shot-fv-grid-above-before.jpg",
+   "time": "09:05:11",
+   "kind": "image"
+  },
+  {
+   "file": "090641-d2784214-dirty-shot-fv-globe-near.jpg",
+   "time": "09:06:41",
+   "kind": "image"
+  },
+  {
+   "file": "090812-d2784214-dirty-shot-fv-globe-near-high.jpg",
+   "time": "09:08:12",
+   "kind": "image"
+  },
+  {
+   "file": "092226-web-farview-web-world-above-far.jpg",
+   "time": "09:22:26",
+   "kind": "image"
+  },
+  {
+   "file": "092226-web-farview-web-world-above.jpg",
+   "time": "09:22:26",
+   "kind": "image"
+  },
+  {
+   "file": "092226-web-farview-web-world-first-loading.jpg",
+   "time": "09:22:26",
+   "kind": "image"
+  },
+  {
+   "file": "092226-web-farview-web-world-globe-near.jpg",
+   "time": "09:22:26",
+   "kind": "image"
+  },
+  {
+   "file": "092226-web-farview-web-world-ride.jpg",
+   "time": "09:22:26",
+   "kind": "image"
+  },
+  {
+   "file": "092226-web-farview-web-world.jpg",
+   "time": "09:22:26",
+   "kind": "image"
+  },
+  {
+   "file": "092348-web-farview-web-world-above-before.jpg",
+   "time": "09:23:48",
+   "kind": "image"
+  },
+  {
+   "file": "092348-web-farview-web-world-first-loading.jpg",
+   "time": "09:23:48",
+   "kind": "image"
+  },
+  {
+   "file": "092348-web-farview-web-world.jpg",
+   "time": "09:23:48",
+   "kind": "image"
+  },
+  {
+   "file": "092429-web-farview-web-world-feldberg-status.jpg",
+   "time": "09:24:29",
+   "kind": "image"
+  },
+  {
+   "file": "092429-web-farview-web-world-feldberg.jpg",
+   "time": "09:24:29",
+   "kind": "image"
+  },
+  {
+   "file": "092429-web-farview-web-world-first-loading.jpg",
+   "time": "09:24:29",
+   "kind": "image"
+  },
+  {
+   "file": "092429-web-farview-web-world.jpg",
+   "time": "09:24:29",
+   "kind": "image"
+  },
+  {
+   "file": "092527-web-farview-web-world-feldberg-before.jpg",
+   "time": "09:25:27",
+   "kind": "image"
+  },
+  {
+   "file": "092527-web-farview-web-world-first-loading.jpg",
+   "time": "09:25:27",
+   "kind": "image"
+  },
+  {
+   "file": "092527-web-farview-web-world.jpg",
+   "time": "09:25:27",
+   "kind": "image"
+  },
+  {
+   "file": "092618-web-farview-web-world-first-loading.jpg",
+   "time": "09:26:18",
+   "kind": "image"
+  },
+  {
+   "file": "092618-web-farview-web-world-teide-status.jpg",
+   "time": "09:26:18",
+   "kind": "image"
+  },
+  {
+   "file": "092618-web-farview-web-world-teide.jpg",
+   "time": "09:26:18",
+   "kind": "image"
+  },
+  {
+   "file": "092618-web-farview-web-world.jpg",
+   "time": "09:26:18",
+   "kind": "image"
+  },
+  {
+   "file": "092714-web-farview-web-world-first-loading.jpg",
+   "time": "09:27:14",
+   "kind": "image"
+  },
+  {
+   "file": "092714-web-farview-web-world-teide-before.jpg",
+   "time": "09:27:14",
+   "kind": "image"
+  },
+  {
+   "file": "092714-web-farview-web-world.jpg",
+   "time": "09:27:14",
+   "kind": "image"
+  },
+  {
+   "file": "095532-web-farview2-web-world-above-far.jpg",
+   "time": "09:55:32",
+   "kind": "image"
+  },
+  {
+   "file": "095532-web-farview2-web-world-above.jpg",
+   "time": "09:55:32",
+   "kind": "image"
+  },
+  {
+   "file": "095532-web-farview2-web-world-first-loading.jpg",
+   "time": "09:55:32",
+   "kind": "image"
+  },
+  {
+   "file": "095532-web-farview2-web-world-globe-near.jpg",
+   "time": "09:55:32",
+   "kind": "image"
+  },
+  {
+   "file": "095532-web-farview2-web-world-ride.jpg",
+   "time": "09:55:32",
+   "kind": "image"
+  },
+  {
+   "file": "095532-web-farview2-web-world.jpg",
+   "time": "09:55:32",
+   "kind": "image"
+  },
+  {
+   "file": "095702-web-farview2-web-world-above-before.jpg",
+   "time": "09:57:02",
+   "kind": "image"
+  },
+  {
+   "file": "095702-web-farview2-web-world-first-loading.jpg",
+   "time": "09:57:02",
+   "kind": "image"
+  },
+  {
+   "file": "095702-web-farview2-web-world.jpg",
+   "time": "09:57:02",
+   "kind": "image"
+  },
+  {
+   "file": "095747-web-farview2-web-world-feldberg-status.jpg",
+   "time": "09:57:47",
+   "kind": "image"
+  },
+  {
+   "file": "095747-web-farview2-web-world-feldberg.jpg",
+   "time": "09:57:47",
+   "kind": "image"
+  },
+  {
+   "file": "095747-web-farview2-web-world-first-loading.jpg",
+   "time": "09:57:47",
+   "kind": "image"
+  },
+  {
+   "file": "095747-web-farview2-web-world.jpg",
+   "time": "09:57:47",
+   "kind": "image"
+  },
+  {
+   "file": "095910-web-farview2-web-world-feldberg-before.jpg",
+   "time": "09:59:10",
+   "kind": "image"
+  },
+  {
+   "file": "095910-web-farview2-web-world-first-loading.jpg",
+   "time": "09:59:10",
+   "kind": "image"
+  },
+  {
+   "file": "095910-web-farview2-web-world.jpg",
+   "time": "09:59:10",
+   "kind": "image"
+  },
+  {
+   "file": "100008-web-farview2-web-world-first-loading.jpg",
+   "time": "10:00:08",
+   "kind": "image"
+  },
+  {
+   "file": "100008-web-farview2-web-world-teide-status.jpg",
+   "time": "10:00:08",
+   "kind": "image"
+  },
+  {
+   "file": "100008-web-farview2-web-world-teide.jpg",
+   "time": "10:00:08",
+   "kind": "image"
+  },
+  {
+   "file": "100008-web-farview2-web-world.jpg",
+   "time": "10:00:08",
+   "kind": "image"
+  },
+  {
+   "file": "100117-web-farview2-web-world-first-loading.jpg",
+   "time": "10:01:17",
+   "kind": "image"
+  },
+  {
+   "file": "100117-web-farview2-web-world-teide-before.jpg",
+   "time": "10:01:17",
+   "kind": "image"
+  },
+  {
+   "file": "100117-web-farview2-web-world.jpg",
+   "time": "10:01:17",
+   "kind": "image"
+  },
+  {
+   "file": "101145-web-farview3-web-world-above-far.jpg",
+   "time": "10:11:45",
+   "kind": "image"
+  },
+  {
+   "file": "101145-web-farview3-web-world-above-go.jpg",
+   "time": "10:11:45",
+   "kind": "image"
+  },
+  {
+   "file": "101145-web-farview3-web-world-above.jpg",
+   "time": "10:11:45",
+   "kind": "image"
+  },
+  {
+   "file": "101145-web-farview3-web-world-first-loading.jpg",
+   "time": "10:11:45",
+   "kind": "image"
+  },
+  {
+   "file": "101145-web-farview3-web-world-globe-near.jpg",
+   "time": "10:11:45",
+   "kind": "image"
+  },
+  {
+   "file": "101145-web-farview3-web-world-ride.jpg",
+   "time": "10:11:45",
+   "kind": "image"
+  },
+  {
+   "file": "101145-web-farview3-web-world.jpg",
+   "time": "10:11:45",
+   "kind": "image"
+  },
+  {
+   "file": "101314-web-farview3-web-world-above-before-go.jpg",
+   "time": "10:13:14",
+   "kind": "image"
+  },
+  {
+   "file": "101314-web-farview3-web-world-above-before.jpg",
+   "time": "10:13:14",
+   "kind": "image"
+  },
+  {
+   "file": "101314-web-farview3-web-world-first-loading.jpg",
+   "time": "10:13:14",
+   "kind": "image"
+  },
+  {
+   "file": "101314-web-farview3-web-world.jpg",
+   "time": "10:13:14",
+   "kind": "image"
+  },
+  {
+   "file": "101358-web-farview3-web-world-feldberg-go.jpg",
+   "time": "10:13:58",
+   "kind": "image"
+  },
+  {
+   "file": "101358-web-farview3-web-world-feldberg-status.jpg",
+   "time": "10:13:58",
+   "kind": "image"
+  },
+  {
+   "file": "101358-web-farview3-web-world-feldberg.jpg",
+   "time": "10:13:58",
+   "kind": "image"
+  },
+  {
+   "file": "101358-web-farview3-web-world-first-loading.jpg",
+   "time": "10:13:58",
+   "kind": "image"
+  },
+  {
+   "file": "101358-web-farview3-web-world.jpg",
+   "time": "10:13:58",
+   "kind": "image"
+  },
+  {
+   "file": "101517-web-farview3-web-world-feldberg-before-go.jpg",
+   "time": "10:15:17",
+   "kind": "image"
+  },
+  {
+   "file": "101517-web-farview3-web-world-feldberg-before.jpg",
+   "time": "10:15:17",
+   "kind": "image"
+  },
+  {
+   "file": "101517-web-farview3-web-world-first-loading.jpg",
+   "time": "10:15:17",
+   "kind": "image"
+  },
+  {
+   "file": "101517-web-farview3-web-world.jpg",
+   "time": "10:15:17",
+   "kind": "image"
+  },
+  {
+   "file": "101612-web-farview3-web-world-first-loading.jpg",
+   "time": "10:16:12",
+   "kind": "image"
+  },
+  {
+   "file": "101612-web-farview3-web-world-teide-go.jpg",
+   "time": "10:16:12",
+   "kind": "image"
+  },
+  {
+   "file": "101612-web-farview3-web-world-teide-status.jpg",
+   "time": "10:16:12",
+   "kind": "image"
+  },
+  {
+   "file": "101612-web-farview3-web-world-teide.jpg",
+   "time": "10:16:12",
+   "kind": "image"
+  },
+  {
+   "file": "101612-web-farview3-web-world.jpg",
+   "time": "10:16:12",
+   "kind": "image"
+  },
+  {
+   "file": "101712-web-farview3-web-world-first-loading.jpg",
+   "time": "10:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "101712-web-farview3-web-world-teide-before-go.jpg",
+   "time": "10:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "101712-web-farview3-web-world-teide-before.jpg",
+   "time": "10:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "101712-web-farview3-web-world.jpg",
+   "time": "10:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "102832-web-farview4-web-world-above-far.jpg",
+   "time": "10:28:32",
+   "kind": "image"
+  },
+  {
+   "file": "102832-web-farview4-web-world-above-go.jpg",
+   "time": "10:28:32",
+   "kind": "image"
+  },
+  {
+   "file": "102832-web-farview4-web-world-above.jpg",
+   "time": "10:28:32",
+   "kind": "image"
+  },
+  {
+   "file": "102832-web-farview4-web-world-first-loading.jpg",
+   "time": "10:28:32",
+   "kind": "image"
+  },
+  {
+   "file": "102832-web-farview4-web-world-globe-near.jpg",
+   "time": "10:28:32",
+   "kind": "image"
+  },
+  {
+   "file": "102832-web-farview4-web-world-ride.jpg",
+   "time": "10:28:32",
+   "kind": "image"
+  },
+  {
+   "file": "102832-web-farview4-web-world.jpg",
+   "time": "10:28:32",
+   "kind": "image"
+  },
+  {
+   "file": "103000-web-farview4-web-world-above-before-go.jpg",
+   "time": "10:30:00",
+   "kind": "image"
+  },
+  {
+   "file": "103000-web-farview4-web-world-above-before.jpg",
+   "time": "10:30:00",
+   "kind": "image"
+  },
+  {
+   "file": "103000-web-farview4-web-world-first-loading.jpg",
+   "time": "10:30:00",
+   "kind": "image"
+  },
+  {
+   "file": "103000-web-farview4-web-world.jpg",
+   "time": "10:30:00",
+   "kind": "image"
+  },
+  {
+   "file": "103045-web-farview4-web-world-feldberg-go.jpg",
+   "time": "10:30:45",
+   "kind": "image"
+  },
+  {
+   "file": "103045-web-farview4-web-world-feldberg-status.jpg",
+   "time": "10:30:45",
+   "kind": "image"
+  },
+  {
+   "file": "103045-web-farview4-web-world-feldberg.jpg",
+   "time": "10:30:45",
+   "kind": "image"
+  },
+  {
+   "file": "103045-web-farview4-web-world-first-loading.jpg",
+   "time": "10:30:45",
+   "kind": "image"
+  },
+  {
+   "file": "103045-web-farview4-web-world.jpg",
+   "time": "10:30:45",
+   "kind": "image"
+  },
+  {
+   "file": "103205-web-farview4-web-world-feldberg-before-go.jpg",
+   "time": "10:32:05",
+   "kind": "image"
+  },
+  {
+   "file": "103205-web-farview4-web-world-feldberg-before.jpg",
+   "time": "10:32:05",
+   "kind": "image"
+  },
+  {
+   "file": "103205-web-farview4-web-world-first-loading.jpg",
+   "time": "10:32:05",
+   "kind": "image"
+  },
+  {
+   "file": "103205-web-farview4-web-world.jpg",
+   "time": "10:32:05",
+   "kind": "image"
+  },
+  {
+   "file": "103300-web-farview4-web-world-first-loading.jpg",
+   "time": "10:33:00",
+   "kind": "image"
+  },
+  {
+   "file": "103300-web-farview4-web-world-teide-go.jpg",
+   "time": "10:33:00",
+   "kind": "image"
+  },
+  {
+   "file": "103300-web-farview4-web-world-teide-status.jpg",
+   "time": "10:33:00",
+   "kind": "image"
+  },
+  {
+   "file": "103300-web-farview4-web-world-teide.jpg",
+   "time": "10:33:00",
+   "kind": "image"
+  },
+  {
+   "file": "103300-web-farview4-web-world.jpg",
+   "time": "10:33:00",
+   "kind": "image"
+  },
+  {
+   "file": "103404-web-farview4-web-world-first-loading.jpg",
+   "time": "10:34:04",
+   "kind": "image"
+  },
+  {
+   "file": "103404-web-farview4-web-world-teide-before-go.jpg",
+   "time": "10:34:04",
+   "kind": "image"
+  },
+  {
+   "file": "103404-web-farview4-web-world-teide-before.jpg",
+   "time": "10:34:04",
+   "kind": "image"
+  },
+  {
+   "file": "103404-web-farview4-web-world.jpg",
+   "time": "10:34:04",
+   "kind": "image"
+  },
+  {
+   "file": "120723-web-s3c-web-world-cached-loading.jpg",
+   "time": "12:07:23",
+   "kind": "image"
+  },
+  {
+   "file": "120723-web-s3c-web-world-cached.jpg",
+   "time": "12:07:23",
+   "kind": "image"
+  },
+  {
+   "file": "120723-web-s3c-web-world-first-loading.jpg",
+   "time": "12:07:23",
+   "kind": "image"
+  },
+  {
+   "file": "120723-web-s3c-web-world.jpg",
+   "time": "12:07:23",
+   "kind": "image"
+  },
+  {
+   "file": "144839-grid-http-desktop-x11.jpg",
+   "time": "14:48:39",
+   "kind": "image"
+  },
+  {
+   "file": "145004-grid-http-desktop-wayland.jpg",
+   "time": "14:50:04",
+   "kind": "image"
+  },
+  {
+   "file": "150622-grid-http-desktop-ride.jpg",
+   "time": "15:06:22",
+   "kind": "image"
+  },
+  {
+   "file": "150634-grid-http-desktop-ride.mp4",
+   "time": "15:06:34",
+   "kind": "video"
+  },
+  {
+   "file": "151006-grid-http-desktop-session-version.jpg",
+   "time": "15:10:06",
+   "kind": "image"
+  },
+  {
+   "file": "152641-s3d-d1-ride-rebuilt-tile-442-5403.jpg",
+   "time": "15:26:41",
+   "kind": "image"
+  },
+  {
+   "file": "153004-s3d-d2-dirty-tiles-map.png",
+   "time": "15:30:04",
+   "kind": "image"
+  },
+  {
+   "file": "153044-grid-http-web-world-teleport.jpg",
+   "time": "15:30:44",
+   "kind": "image"
+  },
+  {
+   "file": "153953-grid-http-web-world-cached-loading.jpg",
+   "time": "15:39:53",
+   "kind": "image"
+  },
+  {
+   "file": "153953-grid-http-web-world-cached.jpg",
+   "time": "15:39:53",
+   "kind": "image"
+  },
+  {
+   "file": "153953-grid-http-web-world-first-loading.jpg",
+   "time": "15:39:53",
+   "kind": "image"
+  },
+  {
+   "file": "153953-grid-http-web-world-teleport.jpg",
+   "time": "15:39:53",
+   "kind": "image"
+  },
+  {
+   "file": "153953-grid-http-web-world.jpg",
+   "time": "15:39:53",
+   "kind": "image"
+  },
+  {
+   "file": "154418-grid-http-desktop-x11.jpg",
+   "time": "15:44:18",
+   "kind": "image"
+  },
+  {
+   "file": "154516-grid-http-desktop-wayland.jpg",
+   "time": "15:45:16",
+   "kind": "image"
+  },
+  {
+   "file": "155236-grid-http-desktop-ride.jpg",
+   "time": "15:52:36",
+   "kind": "image"
+  },
+  {
+   "file": "155245-grid-http-desktop-ride.mp4",
+   "time": "15:52:45",
+   "kind": "video"
+  },
+  {
+   "file": "155354-grid-http-desktop-session-version.jpg",
+   "time": "15:53:54",
+   "kind": "image"
+  },
+  {
+   "file": "162509-s3d-d5-dirty-tiles-map.png",
+   "time": "16:25:09",
+   "kind": "image"
+  },
+  {
+   "file": "221558-2026-12-06-q11-tile-details-li-before-x11.jpg",
+   "time": "22:15:58",
+   "kind": "image"
+  },
+  {
+   "file": "221656-2026-12-06-q11-tile-details-li-before-wayland.jpg",
+   "time": "22:16:56",
+   "kind": "image"
+  },
+  {
+   "file": "221757-2026-12-06-q11-tile-details-li-after-x11.jpg",
+   "time": "22:17:57",
+   "kind": "image"
+  },
+  {
+   "file": "221904-2026-12-06-q11-tile-details-li-after-wayland.jpg",
+   "time": "22:19:04",
+   "kind": "image"
+  },
+  {
+   "file": "224226-2026-12-06-q11-tile-details-web-before-web-world-first-loading.jpg",
+   "time": "22:42:26",
+   "kind": "image"
+  },
+  {
+   "file": "224226-2026-12-06-q11-tile-details-web-before-web-world-teleport.jpg",
+   "time": "22:42:26",
+   "kind": "image"
+  },
+  {
+   "file": "224226-2026-12-06-q11-tile-details-web-before-web-world.jpg",
+   "time": "22:42:26",
+   "kind": "image"
+  },
+  {
+   "file": "224318-2026-12-06-q11-tile-details-web-after-web-world-first-loading.jpg",
+   "time": "22:43:18",
+   "kind": "image"
+  },
+  {
+   "file": "224318-2026-12-06-q11-tile-details-web-after-web-world-teleport.jpg",
+   "time": "22:43:18",
+   "kind": "image"
+  },
+  {
+   "file": "224318-2026-12-06-q11-tile-details-web-after-web-world.jpg",
+   "time": "22:43:18",
+   "kind": "image"
+  },
+  {
+   "file": "231440-1701d94a-dirty-shot-q12-li-unicorn-2600-x11.jpg",
+   "time": "23:14:40",
+   "kind": "image"
+  },
+  {
+   "file": "231947-q12-q12-li-unicorn-2600-x11.jpg",
+   "time": "23:19:47",
+   "kind": "image"
+  },
+  {
+   "file": "233704-q12-q12-li-unicorn-2600-x11.jpg",
+   "time": "23:37:04",
+   "kind": "image"
+  },
+  {
+   "file": "233755-q12-q12-li-unicorn-2600-wayland.jpg",
+   "time": "23:37:55",
+   "kind": "image"
+  },
+  {
+   "file": "233840-q12-q12-li-unicorn-2600-hard-x11.jpg",
+   "time": "23:38:40",
+   "kind": "image"
+  },
+  {
+   "file": "233932-q12-q12-li-unicorn-2600-hard-wayland.jpg",
+   "time": "23:39:32",
+   "kind": "image"
+  },
+  {
+   "file": "234026-q12-q12-feldberg-south-clear-x11.jpg",
+   "time": "23:40:26",
+   "kind": "image"
+  },
+  {
+   "file": "234123-q12-q12-feldberg-south-clear-wayland.jpg",
+   "time": "23:41:23",
+   "kind": "image"
+  },
+  {
+   "file": "234220-q12-q12-feldberg-south-weather-x11.jpg",
+   "time": "23:42:20",
+   "kind": "image"
+  },
+  {
+   "file": "234322-q12-q12-feldberg-south-weather-wayland.jpg",
+   "time": "23:43:22",
+   "kind": "image"
+  },
+  {
+   "file": "234419-q12-q12-feldberg-south-hard-x11.jpg",
+   "time": "23:44:19",
+   "kind": "image"
+  },
+  {
+   "file": "234517-q12-q12-feldberg-south-hard-wayland.jpg",
+   "time": "23:45:17",
+   "kind": "image"
+  },
+  {
+   "file": "234611-q12-q12-teide-west-clear-x11.jpg",
+   "time": "23:46:11",
+   "kind": "image"
+  },
+  {
+   "file": "234703-q12-q12-teide-west-clear-wayland.jpg",
+   "time": "23:47:03",
+   "kind": "image"
+  },
+  {
+   "file": "234755-q12-q12-teide-west-hard-x11.jpg",
+   "time": "23:47:55",
+   "kind": "image"
+  },
+  {
+   "file": "234848-q12-q12-teide-west-hard-wayland.jpg",
+   "time": "23:48:48",
+   "kind": "image"
+  },
+  {
+   "file": "234942-q12-q12-road-feldberg-x11.jpg",
+   "time": "23:49:42",
+   "kind": "image"
+  },
+  {
+   "file": "235040-q12-q12-road-feldberg-wayland.jpg",
+   "time": "23:50:40",
+   "kind": "image"
+  },
+  {
+   "file": "235917-2026-12-07-w2b-b-crossing-from-below-before.jpg",
+   "time": "23:59:17",
+   "kind": "image"
+  },
+  {
+   "file": "235941-2026-12-07-w2b-b-crossing-from-below-before-wayland.jpg",
+   "time": "23:59:41",
+   "kind": "image"
+  }
+ ],
+ "images": 348,
+ "videos": 10,
+ "sounds": 0,
+ "builds": {
+  "runs": 395,
+  "seconds": 282817.3,
+  "cargo_s": 12376.2,
+  "compiled": 2131,
+  "wait_s": 66661.0,
+  "failed": [
+   {
+    "start": "2026-12-06T01:59:23+01:00",
+    "seconds": 3551.6,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a4e556ba160de8a4d",
+    "branch": "worktree-agent-a4e556ba160de8a4d",
+    "commit": "a0e809dc",
+    "command": "cargo test --workspace 2>&1 | Select-String -Pattern \"^test result|FAILED|panicked|^error\" | Select-Object -First 120; echo WIN_DONE",
+    "exit": 101,
+    "log": "015923-Win11Builder-1965542.log",
+    "sync_s": 16.4,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T02:58:44+01:00",
+    "seconds": 1236.3,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a4e556ba160de8a4d",
+    "branch": "worktree-agent-a4e556ba160de8a4d",
+    "commit": "a0e809dc",
+    "command": "cargo test --workspace --no-fail-fast 2>&1 | Select-String -Pattern \"^test result: FAILED|FAILED|panicked|^error|called .Result::unwrap\" -Context 0,2 | Select-Object -First 80; echo WIN_DONE",
+    "exit": 255,
+    "log": "025844-Win11Builder-2126687.log",
+    "sync_s": 23.0,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T03:43:53+01:00",
+    "seconds": 17.1,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a2d5ec1eece432551",
+    "branch": "worktree-agent-a2d5ec1eece432551",
+    "commit": "6f9927d6-dirty",
+    "command": "bash test-output/grid-debug.sh",
+    "exit": 127,
+    "log": "034353-marge-2268137.log",
+    "sync_s": 10.2,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T04:04:58+01:00",
+    "seconds": 251.6,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a2d5ec1eece432551",
+    "branch": "worktree-agent-a2d5ec1eece432551",
+    "commit": "6f9927d6-dirty",
+    "command": "echo IyEvdXNyL2Jpbi9lbnYgYmFzaAojIFNjcmF0Y2ggKFMtM2EpOiB0aGUgYnJvd3NlciBhcHAgcmlkZXMgZnJvbSBncmlkIGZpbGVzICh0ZXN0IGJ1aWxkcywgbmV2ZXIgcHVibGlzaGVkKS4Kc2V0IC1lCmV4cG9ydCBPQ1dfQVVESU89b2ZmCldFQl9QUk9G...",
+    "exit": 1,
+    "log": "040458-marge-2337880.log",
+    "sync_s": 10.1,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T04:38:08+01:00",
+    "seconds": 4608.4,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a2d5ec1eece432551",
+    "branch": "worktree-agent-a2d5ec1eece432551",
+    "commit": "91819230",
+    "command": "cargo test --workspace 2>&1 | Select-String -Pattern \"test result|FAILED|panicked|error\\[|error:\" | Select-Object -Last 40",
+    "exit": 101,
+    "log": "043808-Win11Builder-2417127.log",
+    "sync_s": 80.4,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 451
+   },
+   {
+    "start": "2026-12-06T06:34:53+01:00",
+    "seconds": 17.3,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-ae48b8ec65ce80480",
+    "branch": "worktree-agent-ae48b8ec65ce80480",
+    "commit": "61b8b4ec",
+    "command": "docker run --rm -v \"$PWD/target/caddy-check/files/etc/caddy:/c:ro\" caddy:2 sh -c \"caddy adapt --adapter caddyfile --config /c/Caddyfile >/tmp/a.json && echo ADAPT-OK && caddy validate --adapter cad...",
+    "exit": 1,
+    "log": "063453-marge-2685469.log",
+    "sync_s": 10.5,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T05:59:04+01:00",
+    "seconds": 2805.0,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a1c95c82e01515e3f",
+    "branch": "worktree-agent-a1c95c82e01515e3f",
+    "commit": "abab36ce",
+    "command": "$env:OCW_AUDIO=\"off\"; cmd /c \"cargo test --workspace > w2-wintest.log 2>&1\"; \"EXIT=$LASTEXITCODE\"; Get-Content w2-wintest.log | Where-Object { $_ -match \"test result|FAILED|panicked|^error\" } | Whe...",
+    "exit": 101,
+    "log": "055904-Win11Builder-2586843.log",
+    "sync_s": 34.8,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 1572
+   },
+   {
+    "start": "2026-12-06T06:46:01+01:00",
+    "seconds": 19.9,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a1c95c82e01515e3f",
+    "branch": "worktree-agent-a1c95c82e01515e3f",
+    "commit": "abab36ce",
+    "command": "cmd /c \"cargo test -p ocw-studio --bin ocw-studio a_chain_runs > w2-wintest2.log 2>&1\"; \"EXIT=$LASTEXITCODE\"; Get-Content w2-wintest2.log | Where-Object { $_ -match \"test result|panicked\" }",
+    "exit": 1,
+    "log": "064601-Win11Builder-2696694.log",
+    "sync_s": 18.5,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T06:46:24+01:00",
+    "seconds": 28.1,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a1c95c82e01515e3f",
+    "branch": "worktree-agent-a1c95c82e01515e3f",
+    "commit": "abab36ce",
+    "command": "cmd /c \"cargo test -p ocw-studio --bin ocw-studio a_chain_runs > w2-wintest2.log 2>&1\"; \"EXIT=$LASTEXITCODE\"; Get-Content w2-wintest2.log | Where-Object { $_ -match \"test result|panicked\" }",
+    "exit": 1,
+    "log": "064624-Win11Builder-2697309.log",
+    "sync_s": 26.7,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T06:31:49+01:00",
+    "seconds": 983.2,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a2d5ec1eece432551",
+    "branch": "worktree-agent-a2d5ec1eece432551",
+    "commit": "91819230",
+    "command": "cargo test --workspace 2>&1 | Select-String -Pattern \"test result|FAILED|panicked|^error|-->\" | Select-Object -Last 60",
+    "exit": 101,
+    "log": "063149-Win11Builder-2681036.log",
+    "sync_s": 12.8,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T07:34:12+01:00",
+    "seconds": 37.4,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-af3df90ddc8698abe",
+    "branch": "worktree-agent-af3df90ddc8698abe",
+    "commit": "e3090eb7-dirty",
+    "command": "cargo build --release -p world-builder 2>&1 | grep -E \"^(error|warning)|-->\" | head; D=$HOME/src/OCW/data; WB=target/release/world-builder; F=$D/far-sources; /usr/bin/time -v $WB lod --world $D/lod...",
+    "exit": 1,
+    "log": "073412-marge-2842227.log",
+    "sync_s": 10.1,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T08:20:41+01:00",
+    "seconds": 51.8,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-af3df90ddc8698abe",
+    "branch": "worktree-agent-af3df90ddc8698abe",
+    "commit": "f9ac72e1-dirty",
+    "command": "scripts/render-scenes.sh --out test-output/scenes/fv-wayland --world 'li-grid=~/src/OCW/data/lod-test/li-utm/grid/grid.json' --scenes scripts/far-view-scenes.toml",
+    "exit": 1,
+    "log": "082041-marge-2938317.log",
+    "sync_s": 10.1,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T09:33:06+01:00",
+    "seconds": 3946.4,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-af3df90ddc8698abe",
+    "branch": "worktree-agent-af3df90ddc8698abe",
+    "commit": "4046cc03",
+    "command": "$env:OCW_AUDIO=\"off\"; cargo test --workspace 2>&1 | Select-String -Pattern \"test result|FAILED|panicked|^error\" | Select-Object -First 80",
+    "exit": 255,
+    "log": "093306-Win11Builder-3154249.log",
+    "sync_s": 10.6,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T11:25:33+01:00",
+    "seconds": 17.1,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a754ffd25e2d5ff4d",
+    "branch": "worktree-agent-a754ffd25e2d5ff4d",
+    "commit": "97809293-dirty",
+    "command": "ls data/pilot 2>/dev/null | head; ls ~/src/OCW/data/pilot | grep -E \"liechtenstein\\.(osm|poly)|N47E009\" ; ls data/grid-test 2>/dev/null",
+    "exit": 2,
+    "log": "112533-marge-3415095.log",
+    "sync_s": 10.2,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T11:32:26+01:00",
+    "seconds": 17.0,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a754ffd25e2d5ff4d",
+    "branch": "worktree-agent-a754ffd25e2d5ff4d",
+    "commit": "97809293-dirty",
+    "command": "V=data/grid-test/li/grid/test-li; S=$HOME/src/OCW/data/far-sources; WB=target/release/world-builder; /usr/bin/time -f \"lod %e s\" $WB lod --world $V --dem $S/srtm --cover $S/worldcover --out $V --ve...",
+    "exit": 1,
+    "log": "113226-marge-3422535.log",
+    "sync_s": 10.2,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T11:55:47+01:00",
+    "seconds": 950.1,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-a754ffd25e2d5ff4d",
+    "branch": "worktree-agent-a754ffd25e2d5ff4d",
+    "commit": "872d4f16",
+    "command": "cargo test -q --no-fail-fast -p ocw-world -p ocw-worldstore -p ocw-protocol -p ocw-client -p ocw-server 2>&1 | grep -E \"FAILED|panicked|^error|test result\" | sort | uniq -c | head -30; echo ===MAC",
+    "exit": 1,
+    "log": "115547-macos-3447127.log",
+    "sync_s": 1.2,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T12:20:09+01:00",
+    "seconds": 3822.7,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a754ffd25e2d5ff4d",
+    "branch": "worktree-agent-a754ffd25e2d5ff4d",
+    "commit": "872d4f16",
+    "command": "cargo test -q --workspace --no-fail-fast 2>&1 | Select-String -Pattern \"FAILED\",\"panicked\",\"^error\",\"test result: FAILED\" | Select-Object -First 40; \"===WIN\"",
+    "exit": 255,
+    "log": "122009-Win11Builder-3516813.log",
+    "sync_s": 19.0,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T13:23:59+01:00",
+    "seconds": 771.8,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a754ffd25e2d5ff4d",
+    "branch": "worktree-agent-a754ffd25e2d5ff4d",
+    "commit": "872d4f16",
+    "command": "$o = cargo test -q --workspace --no-fail-fast 2>&1 | Out-String -Stream; $r = $o | Select-String -CaseSensitive -Pattern \"test result\"; \"binaries: \" + $r.Count; ($o | Select-String -CaseSensitive -...",
+    "exit": 101,
+    "log": "132359-Win11Builder-3624500.log",
+    "sync_s": 8.5,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T13:57:45+01:00",
+    "seconds": 22.6,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a23d61116db014e21",
+    "branch": "worktree-agent-a23d61116db014e21",
+    "commit": "872d4f16-dirty",
+    "command": "cargo test -p ocw-accounts --test workshop unrouted 2>&1 | Select-Object -Last 15",
+    "exit": 101,
+    "log": "135745-Win11Builder-3712554.log",
+    "sync_s": 7.2,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T14:10:25+01:00",
+    "seconds": 194.8,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a286218e35f197993",
+    "branch": "worktree-agent-a286218e35f197993",
+    "commit": "872d4f16-dirty",
+    "command": "scripts/test-grid-http.sh",
+    "exit": 127,
+    "log": "141025-marge-3773195.log",
+    "sync_s": 10.3,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T14:15:28+01:00",
+    "seconds": 35.3,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a286218e35f197993",
+    "branch": "worktree-agent-a286218e35f197993",
+    "commit": "872d4f16-dirty",
+    "command": "scripts/test-grid-http.sh",
+    "exit": 141,
+    "log": "141528-marge-3779413.log",
+    "sync_s": 10.7,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T13:54:21+01:00",
+    "seconds": 1356.7,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a263fa9f540c9bf4f",
+    "branch": "worktree-agent-a263fa9f540c9bf4f",
+    "commit": "872d4f16",
+    "command": "scripts/grid-incremental-week.sh package 0 && scripts/grid-incremental-week.sh package 0 d0b && scripts/grid-incremental-week.sh package 1 && D=$HOME/src/OCW/data/s3d && for p in d0 d0b d1; do rm -...",
+    "exit": 143,
+    "log": "135421-marge-3708141.log",
+    "sync_s": 14.3,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T14:18:45+01:00",
+    "seconds": 19.4,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a286218e35f197993",
+    "branch": "worktree-agent-a286218e35f197993",
+    "commit": "872d4f16-dirty",
+    "command": "scripts/test-grid-http.sh",
+    "exit": 1,
+    "log": "141845-marge-3783688.log",
+    "sync_s": 10.3,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T14:50:52+01:00",
+    "seconds": 803.7,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a263fa9f540c9bf4f",
+    "branch": "worktree-agent-a263fa9f540c9bf4f",
+    "commit": "0280a4fa-dirty",
+    "command": "scripts/grid-incremental-week.sh base && scripts/grid-incremental-week.sh day 1",
+    "exit": 1,
+    "log": "145052-marge-3820137.log",
+    "sync_s": 8.4,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 726
+   },
+   {
+    "start": "2026-12-06T14:19:19+01:00",
+    "seconds": 4758.3,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a286218e35f197993",
+    "branch": "worktree-agent-a286218e35f197993",
+    "commit": "ccda7f85-dirty",
+    "command": "scripts/test-grid-http.sh",
+    "exit": 1,
+    "log": "141919-marge-3784659.log",
+    "sync_s": 10.7,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 899
+   },
+   {
+    "start": "2026-12-06T15:16:39+01:00",
+    "seconds": 3435.7,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a286218e35f197993",
+    "branch": "worktree-agent-a286218e35f197993",
+    "commit": "ccda7f85-dirty",
+    "command": "cargo test -q --workspace 2>&1 | Select-String -Pattern \"test result|FAILED|panicked|error\" | Select-Object -First 80; \"exit: $LASTEXITCODE\"",
+    "exit": 101,
+    "log": "151639-Win11Builder-3894527.log",
+    "sync_s": 25.4,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T14:17:38+01:00",
+    "seconds": 7569.3,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a263fa9f540c9bf4f",
+    "branch": "worktree-agent-a263fa9f540c9bf4f",
+    "commit": "872d4f16-dirty",
+    "command": "scripts/grid-incremental-week.sh week && scripts/grid-incremental-week.sh determinism",
+    "exit": 123,
+    "log": "141738-marge-3782291.log",
+    "sync_s": 10.4,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T16:14:20+01:00",
+    "seconds": 1101.9,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a286218e35f197993",
+    "branch": "worktree-agent-a286218e35f197993",
+    "commit": "25c5e2c2",
+    "command": "cargo test -q --workspace --no-fail-fast 2>&1 | Select-String -Pattern \"test result|FAILED|panicked|assert|left|right\" -Context 0,2 | Select-Object -First 80; \"exit: $LASTEXITCODE\"",
+    "exit": 255,
+    "log": "161420-Win11Builder-4002991.log",
+    "sync_s": 15.6,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T16:32:57+01:00",
+    "seconds": 2337.4,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a286218e35f197993",
+    "branch": "worktree-agent-a286218e35f197993",
+    "commit": "25c5e2c2",
+    "command": "$r = cargo test -q --workspace --no-fail-fast 2>&1 | Out-String; $code = $LASTEXITCODE; $l = $r -split \"`n\"; \"results: \" + ($l | Select-String \"test result\").Count; $l | Select-String -Pattern \"FAI...",
+    "exit": 101,
+    "log": "163257-Win11Builder-4022953.log",
+    "sync_s": 25.3,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T16:26:42+01:00",
+    "seconds": 3503.4,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a263fa9f540c9bf4f",
+    "branch": "worktree-agent-a263fa9f540c9bf4f",
+    "commit": "fc4ac48c",
+    "command": "cargo test --workspace 2>&1 | Select-String -Pattern \"^test result|FAILED|panicked|error\\[\" | Group-Object | Select-Object Count,Name | Format-Table -AutoSize | Out-String -Width 300",
+    "exit": 101,
+    "log": "162642-Win11Builder-4016428.log",
+    "sync_s": 14.6,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T17:25:15+01:00",
+    "seconds": 4218.0,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a263fa9f540c9bf4f",
+    "branch": "worktree-agent-a263fa9f540c9bf4f",
+    "commit": "fc4ac48c",
+    "command": "cargo test --workspace --no-fail-fast 2>&1 | Select-String -Pattern \"^test result: FAILED|FAILED|panicked|error:|status|left:|right:\" | ForEach-Object { $_.Line } | Select-Object -First 40",
+    "exit": 255,
+    "log": "172515-Win11Builder-4171424.log",
+    "sync_s": 27.3,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 3940
+   },
+   {
+    "start": "2026-12-06T19:13:19+01:00",
+    "seconds": 53.9,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a23d61116db014e21",
+    "branch": "worktree-agent-a23d61116db014e21",
+    "commit": "8ce4dba6",
+    "command": "cargo test -p ocw-accounts --test email --no-run 2>&1 | Out-Null; $exe = (Get-ChildItem target\\debug\\deps\\email-*.exe | Sort-Object LastWriteTime | Select-Object -Last 1).FullName; for ($i=0; $i -l...",
+    "exit": 101,
+    "log": "191319-Win11Builder-229218.log",
+    "sync_s": 9.1,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T19:20:40+01:00",
+    "seconds": 12.1,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-a23d61116db014e21",
+    "branch": "worktree-agent-a23d61116db014e21",
+    "commit": "8ce4dba6",
+    "command": "$tw = { (netstat -an -p tcp | Select-String \"WARTEND\").Count }; \"TW before: $(& $tw)\"; $exe = (Get-ChildItem target\\debug\\deps\\email-*.exe | Sort-Object LastWriteTime | Select-Object -Last 1).FullN...",
+    "exit": 255,
+    "log": "192040-Win11Builder-237259.log",
+    "sync_s": 6.9,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T21:57:27+01:00",
+    "seconds": 415.3,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-aadd275b95bba58e6",
+    "branch": "worktree-agent-aadd275b95bba58e6",
+    "commit": "1701d94a-dirty",
+    "command": "source ~/.cargo/env; set -e; cargo build --release -p world-builder 2>&1 | tail -2; D=$HOME/src/OCW/data; S=$D/far-sources; O=$D/lod-test-q12; mkdir -p $O; WB=target/release/world-builder; /usr/bin...",
+    "exit": 1,
+    "log": "215727-marge-516785.log",
+    "sync_s": 9.7,
+    "cargo_s": 141.0,
+    "cargo_builds": 1,
+    "compiled": 1,
+    "wait_s": 257
+   },
+   {
+    "start": "2026-12-06T22:34:34+01:00",
+    "seconds": 2099.4,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-aadd275b95bba58e6",
+    "branch": "worktree-agent-aadd275b95bba58e6",
+    "commit": "1701d94a-dirty",
+    "command": "chmod +x q12-scenes.sh; source ~/.cargo/env; cargo build -q --release -p ocw-desktop 2>&1 | tail -3; ./q12-scenes.sh x11 q12-li-unicorn-2600",
+    "exit": 127,
+    "log": "223434-marge-632300.log",
+    "sync_s": 10.2,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 1096
+   },
+   {
+    "start": "2026-12-06T23:10:44+01:00",
+    "seconds": 258.8,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-a3e45944b5df5baf9",
+    "branch": "worktree-agent-a3e45944b5df5baf9",
+    "commit": "0f4be1d8-dirty",
+    "command": "OCW_W2B_DEBUG=254,97,55,1172 cargo run -q --release -p ocw-worldgen --example plan_dump -- data/w2b-test/li-before.ocwpkg /dev/null 2>&1 | grep 'W2B' | cut -c1-1800 | head -40; echo ===AD; OCW_W2B_...",
+    "exit": 1,
+    "log": "231044-macos-715943.log",
+    "sync_s": 1.6,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T23:55:22+01:00",
+    "seconds": 632.2,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-a3e45944b5df5baf9",
+    "branch": "worktree-agent-a3e45944b5df5baf9",
+    "commit": "98f63070",
+    "command": "scripts/w2b-measure.sh ad",
+    "exit": 101,
+    "log": "235522-macos-832291.log",
+    "sync_s": 1.4,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T22:45:16+01:00",
+    "seconds": 4998.7,
+    "machine": "Win11Builder",
+    "os": "windows",
+    "checkout": "agent-ac155a0c7f03ef7ef",
+    "branch": "worktree-agent-ac155a0c7f03ef7ef",
+    "commit": "aae3b240-dirty",
+    "command": "cargo test --workspace 2>&1 | Select-String -Pattern \"^error|test result|FAILED|panicked\" | Select-Object -First 80; \"WIN_END\"",
+    "exit": 255,
+    "log": "224516-Win11Builder-665728.log",
+    "sync_s": 30.9,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-06T23:34:38+01:00",
+    "seconds": 2563.4,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a3e45944b5df5baf9",
+    "branch": "worktree-agent-a3e45944b5df5baf9",
+    "commit": "0f4be1d8-dirty",
+    "command": "scripts/w2b-measure.sh li ad",
+    "exit": 101,
+    "log": "233438-marge-806762.log",
+    "sync_s": 10.5,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 1843
+   },
+   {
+    "start": "2026-12-06T23:17:44+01:00",
+    "seconds": 4047.5,
+    "machine": "Weela",
+    "os": "windows",
+    "checkout": "agent-a0f53e6d795c2a0d1",
+    "branch": "worktree-agent-a0f53e6d795c2a0d1",
+    "commit": "e570e3f8",
+    "command": "cargo test --workspace --no-fail-fast 2>&1 | Select-String -Pattern \"^test result|FAILED|panicked|^error\" | Select-Object -First 80; \"WIN-DONE\"",
+    "exit": 255,
+    "log": "231744-Weela-786134.log",
+    "sync_s": 8.4,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   }
+  ],
+  "machines": {
+   "macos": {
+    "runs": 82,
+    "seconds": 15529.5,
+    "failed": 3,
+    "cargo_s": 199.1,
+    "compiled": 270,
+    "wait_s": 320.0
+   },
+   "marge": {
+    "runs": 273,
+    "seconds": 187433.50000000003,
+    "failed": 17,
+    "cargo_s": 6488.1,
+    "compiled": 1811,
+    "wait_s": 59661.0
+   },
+   "Win11Builder": {
+    "runs": 38,
+    "seconds": 71612.2,
+    "failed": 19,
+    "cargo_s": 5689.0,
+    "compiled": 50,
+    "wait_s": 6680.0
+   },
+   "Weela": {
+    "runs": 2,
+    "seconds": 8242.1,
+    "failed": 1,
+    "cargo_s": 0.0,
+    "compiled": 0,
+    "wait_s": 0.0
+   }
+  },
+  "online": {
+   "leela": 0.0,
+   "marge": 1.0,
+   "Weela": 1.0,
+   "Win11Builder": 0.9916666666666667,
+   "macos": 1.0
+  },
+  "samples": 1440
+ },
+ "prompts": [
+  {
+   "time": "06:11:47",
+   "iso": "2026-12-06T06:11:47+01:00",
+   "text": "deploy, delete garbled files, backup: u need mecsetting a key for that, no?"
+  },
+  {
+   "time": "06:20:50",
+   "iso": "2026-12-06T06:20:50+01:00",
+   "text": "art project: pause updating the entire video for now, only day videos."
+  },
+  {
+   "time": "06:22:32",
+   "iso": "2026-12-06T06:22:32+01:00",
+   "text": "where to put/create the age1 key?rebuilt the browser app, deploy to gh and ocw deploy server. use the deploy server now as default."
+  },
+  {
+   "time": "06:23:09",
+   "iso": "2026-12-06T06:23:09+01:00",
+   "text": "is the map built done?"
+  },
+  {
+   "time": "06:23:19",
+   "iso": "2026-12-06T06:23:19+01:00",
+   "text": "imesn the tiling stream?"
+  },
+  {
+   "time": "06:28:03",
+   "iso": "2026-12-06T06:28:03+01:00",
+   "text": "what happend if the rider approsches a region where no tiles sre, either bc the do not exist or ste not doenloaded due to network issues?"
+  },
+  {
+   "time": "20:28:59",
+   "iso": "2026-12-06T20:28:59+01:00",
+   "text": "4.8.10 Q7: elaborate, 4.7.4 Q11: elaborate"
+  },
+  {
+   "time": "20:36:47",
+   "iso": "2026-12-06T20:36:47+01:00",
+   "text": "4.8.10 Q7: a"
+  },
+  {
+   "time": "20:38:20",
+   "iso": "2026-12-06T20:38:20+01:00",
+   "text": "4.7.4 Q11:  why do we need blocks? couldnt we do all with tiles?"
+  },
+  {
+   "time": "20:42:50",
+   "iso": "2026-12-06T20:42:50+01:00",
+   "text": "Q12: yes, as proposed with one little question: what would be a correct range for the static render distance slider? 60 km seems to low"
+  },
+  {
+   "time": "20:46:47",
+   "iso": "2026-12-06T20:46:47+01:00",
+   "text": "Q11: a"
+  },
+  {
+   "time": "20:47:43",
+   "iso": "2026-12-06T20:47:43+01:00",
+   "text": "planning: i would like to move to ocw-server to its own repository. would that be possible or are there many dependencies?"
+  },
+  {
+   "time": "20:51:49",
+   "iso": "2026-12-06T20:51:49+01:00",
+   "text": "The reason.\n: A different licence or access (for example keeping the hosting code private): (a), with accounts and deploy moving too."
+  },
+  {
+   "time": "20:57:23",
+   "iso": "2026-12-06T20:57:23+01:00",
+   "text": "dont, revert the push, its still in planning"
+  },
+  {
+   "time": "21:04:26",
+   "iso": "2026-12-06T21:04:26+01:00",
+   "text": "whats the difference begween the plain server and the one aplit into a seperate repo"
+  },
+  {
+   "time": "21:29:37",
+   "iso": "2026-12-06T21:29:37+01:00",
+   "text": "to carve out the account page too, what would be required? would carvong out both and changeing the license be possible?"
+  },
+  {
+   "time": "21:35:14",
+   "iso": "2026-12-06T21:35:14+01:00",
+   "text": "both in one repo is fine? could cou also carve out the relevent sections in the spec? i also want to remove the carved out code ( server and account ) from the git repos history when there is a good point in time for that."
+  },
+  {
+   "time": "21:43:21",
+   "iso": "2026-12-06T21:43:21+01:00",
+   "text": "i've created the private repo newkit/ocw-server for the server and the account. i think recreating the git hashes is too much risk and work. can we still remove the code from the repo?"
+  },
+  {
+   "time": "21:46:38",
+   "iso": "2026-12-06T21:46:38+01:00",
+   "text": "does weela have no git repo access via key? what will be in git history ofter the switch as planned currently?"
+  },
+  {
+   "time": "21:49:47",
+   "iso": "2026-12-06T21:49:47+01:00",
+   "text": "so is the history in OCW gone after the split ? does the code still exist in the older repo?"
+  },
+  {
+   "time": "21:51:00",
+   "iso": "2026-12-06T21:51:00+01:00",
+   "text": "whats the implication of the history rewrite?"
+  },
+  {
+   "time": "21:53:05",
+   "iso": "2026-12-06T21:53:05+01:00",
+   "text": "do the split as proposed."
+  }
+ ],
+ "tokens": {
+  "total": {
+   "input": 11004,
+   "cache_write": 28970082,
+   "cache_read": 1123691530,
+   "output": 3094174,
+   "total": 1155766790,
+   "messages": 5274
+  },
+  "features": {
+   "Other": {
+    "input": 6250,
+    "cache_write": 12075802,
+    "cache_read": 660305933,
+    "output": 1891954,
+    "total": 674279939,
+    "messages": 3032
+   },
+   "Build, release & infra": {
+    "input": 1938,
+    "cache_write": 4390469,
+    "cache_read": 173927762,
+    "output": 527242,
+    "total": 178847411,
+    "messages": 935
+   },
+   "Art project": {
+    "input": 12,
+    "cache_write": 6148,
+    "cache_read": 867455,
+    "output": 2003,
+    "total": 875618,
+    "messages": 5
+   },
+   "Multiplayer & server": {
+    "input": 1538,
+    "cache_write": 6006884,
+    "cache_read": 167819127,
+    "output": 426125,
+    "total": 174253674,
+    "messages": 733
+   },
+   "Riders & bikes": {
+    "input": 854,
+    "cache_write": 2462832,
+    "cache_read": 80594684,
+    "output": 195538,
+    "total": 83253908,
+    "messages": 395
+   },
+   "Planning & spec": {
+    "input": 412,
+    "cache_write": 4027947,
+    "cache_read": 40176569,
+    "output": 51312,
+    "total": 44256240,
+    "messages": 174
+   }
+  }
+ },
+ "incidents": {
+  "auto": [
+   {
+    "time": "00:00:05",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (no route to host)"
+   },
+   {
+    "time": "00:12:16",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a621af6a56ad5b6ed/target (6.3 GB)"
+   },
+   {
+    "time": "00:12:18",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Weela",
+    "text": "janitor delete OCW-worktree-agent-a621af6a56ad5b6ed/target (1.8 GB)"
+   },
+   {
+    "time": "00:12:26",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a621af6a56ad5b6ed/target (45.3 GB)"
+   },
+   {
+    "time": "00:14:52",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a621af6a56ad5b6ed/target (20.8 GB)"
+   },
+   {
+    "time": "00:26:02",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a8b28450e9380dd55/target (21.6 GB)"
+   },
+   {
+    "time": "00:26:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a8b28450e9380dd55/target (96.8 GB)"
+   },
+   {
+    "time": "00:28:49",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a8b28450e9380dd55/target (20.1 GB)"
+   },
+   {
+    "time": "01:32:17",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-aa61235c36dc6b328/target (3.9 GB)"
+   },
+   {
+    "time": "01:32:27",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-aa61235c36dc6b328/target (50.7 GB)"
+   },
+   {
+    "time": "01:33:57",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-aa61235c36dc6b328/target (20.7 GB)"
+   },
+   {
+    "time": "02:10:17",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-ae2059f6cef99699d/target (26.0 GB)"
+   },
+   {
+    "time": "02:10:21",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-ae2059f6cef99699d/target (121.9 GB)"
+   },
+   {
+    "time": "02:13:29",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-ae2059f6cef99699d/target (33.3 GB)"
+   },
+   {
+    "time": "03:31:13",
+    "kind": "disk-full",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "disk C: on Win11Builder at 92 %"
+   },
+   {
+    "time": "03:52:55",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a4e556ba160de8a4d/target (85.4 GB)"
+   },
+   {
+    "time": "04:53:24",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-ae47329d6e873d393/target (63.3 GB)"
+   },
+   {
+    "time": "05:29:12",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "05:39:13",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "06:55:19",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "06:56:19",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "07:05:34",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a2d5ec1eece432551/target (10.5 GB)"
+   },
+   {
+    "time": "07:05:43",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a2d5ec1eece432551/target (62.0 GB)"
+   },
+   {
+    "time": "07:08:34",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a2d5ec1eece432551/target (27.8 GB)"
+   },
+   {
+    "time": "07:15:20",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "07:16:20",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "07:17:20",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "07:18:20",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "07:23:20",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "07:24:20",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "08:27:31",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a1c95c82e01515e3f/target (8.5 GB)"
+   },
+   {
+    "time": "08:27:36",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Weela",
+    "text": "janitor delete OCW-worktree-agent-a1c95c82e01515e3f/target (7.8 GB)"
+   },
+   {
+    "time": "08:27:40",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a1c95c82e01515e3f/target (81.2 GB)"
+   },
+   {
+    "time": "08:28:39",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a1c95c82e01515e3f/target (21.0 GB)"
+   },
+   {
+    "time": "08:30:44",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-ae48b8ec65ce80480/target (57.0 GB)"
+   },
+   {
+    "time": "08:32:23",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-ae48b8ec65ce80480/target (21.0 GB)"
+   },
+   {
+    "time": "10:42:40",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-af3df90ddc8698abe/target (9.2 GB)"
+   },
+   {
+    "time": "10:42:50",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-af3df90ddc8698abe/target (79.7 GB)"
+   },
+   {
+    "time": "10:43:58",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-af3df90ddc8698abe/target (21.2 GB)"
+   },
+   {
+    "time": "13:42:51",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a754ffd25e2d5ff4d/target (12.6 GB)"
+   },
+   {
+    "time": "13:43:00",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a754ffd25e2d5ff4d/target (77.1 GB)"
+   },
+   {
+    "time": "13:44:15",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a754ffd25e2d5ff4d/target (21.3 GB)"
+   },
+   {
+    "time": "17:04:36",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "17:05:36",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "17:07:36",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (ssh error)"
+   },
+   {
+    "time": "17:09:36",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "17:14:36",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (ssh error)"
+   },
+   {
+    "time": "17:15:35",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a286218e35f197993/target (3.8 GB)"
+   },
+   {
+    "time": "17:15:36",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "17:15:44",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a286218e35f197993/target (67.5 GB)"
+   },
+   {
+    "time": "17:17:36",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "17:18:36",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "19:00:33",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a893f81bce2d7d588/target (11.6 GB)"
+   },
+   {
+    "time": "19:01:05",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a893f81bce2d7d588/target (9.6 GB)"
+   },
+   {
+    "time": "19:07:17",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a263fa9f540c9bf4f/target (9.5 GB)"
+   },
+   {
+    "time": "19:07:25",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a263fa9f540c9bf4f/target (41.5 GB)"
+   },
+   {
+    "time": "19:08:33",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a263fa9f540c9bf4f/target (21.4 GB)"
+   },
+   {
+    "time": "19:38:41",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a23d61116db014e21/target (4.7 GB)"
+   },
+   {
+    "time": "19:39:00",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a23d61116db014e21/target (4.5 GB)"
+   },
+   {
+    "time": "21:23:42",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "21:26:43",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "22:50:10",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "23:00:10",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "23:17:44",
+    "kind": "runs-failed",
+    "source": "remote.sh",
+    "machine": "Weela, Win11Builder, macos, marge",
+    "text": "40 failed remote.sh runs (Weela 1, Win11Builder 19, macos 3, marge 17)"
+   }
+  ],
+  "notes": "",
+  "noted": []
+ },
+ "features": [
+  {
+   "version": "8.42",
+   "title": "The desktop streams a world from a files site into a cache on disk, rides on offline in w…",
+   "commit": "eb09fcd9",
+   "sha": "eb09fcd94b0507213e3a104d61afd30ab7d5e8a4",
+   "time": "2026-12-06T01:28:06+01:00",
+   "merge": true,
+   "subject": "Merge: e-mail sign-in is offered at every place a rider signs in – only release 0.2.9's apps lacked it; tests guard it (spec 9.1.1, 9.2 H5, v8.43)",
+   "branch": null,
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-06T01:40:00+01:00",
+    "exit": 0,
+    "branch": "worktree-agent-ae47329d6e873d393",
+    "command": "source ~/.cargo/env; cargo fmt --all; cargo test -p ocw-desktop downloads_the_public 2>&1 | grep -E \"^test |FAILED|panic",
+    "log": "014000-marge-1943634.log",
+    "how": "commit",
+    "suites": 2,
+    "passed": 1,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "8.43",
+   "title": "E-mail sign-in is offered at every place a rider signs in",
+   "commit": "eb09fcd9",
+   "sha": "eb09fcd94b0507213e3a104d61afd30ab7d5e8a4",
+   "time": "2026-12-06T01:28:06+01:00",
+   "merge": true,
+   "subject": "Merge: e-mail sign-in is offered at every place a rider signs in – only release 0.2.9's apps lacked it; tests guard it (spec 9.1.1, 9.2 H5, v8.43)",
+   "branch": null,
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-06T01:40:00+01:00",
+    "exit": 0,
+    "branch": "worktree-agent-ae47329d6e873d393",
+    "command": "source ~/.cargo/env; cargo fmt --all; cargo test -p ocw-desktop downloads_the_public 2>&1 | grep -E \"^test |FAILED|panic",
+    "log": "014000-marge-1943634.log",
+    "how": "commit",
+    "suites": 2,
+    "passed": 1,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "8.44",
+   "title": "World → Download worlds is built",
+   "commit": "6f9927d6",
+   "sha": "6f9927d6e334fbcb6f0b6825a818fae084ce19b5",
+   "time": "2026-12-06T02:06:42+01:00",
+   "merge": true,
+   "subject": "Merge R-2: World → Download worlds – the region picker's page in both apps beside the globe (R-3), reached from the World menu, with a Download link on each listed world not kept; the ready-made regions, the country › state › Regierungsbezirk › district dropdowns, download / pause / resume / cancel / update / delete; downloads from this computer's packages, else from the files site over S-2's HttpRegionSource, tested end to end against world-builder serve (spec 4.7.4 R-2, v8.44)",
+   "branch": "worktree-agent-ae2059f6cef99699d",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-06T03:54:06+01:00",
+    "exit": 0,
+    "branch": "worktree-agent-a2d5ec1eece432551",
+    "command": "scripts/grid-test-world.sh madeup 2>&1 | grep -E \"context|blocks|zone|wrote|route|error\" | head; SEAM_W=$PWD/data/grid-t",
+    "log": "035406-marge-2324216.log",
+    "how": "commit",
+    "suites": 0,
+    "passed": 0,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "8.45",
+   "title": "The one-time sign-in code is built",
+   "commit": "c526a769",
+   "sha": "c526a769cb8840a17da2271abb3c2172e7de5ff7",
+   "time": "2026-12-06T01:59:16+01:00",
+   "merge": false,
+   "subject": "The one-time sign-in code is built: apps launched from the account page sign in as that page's account (spec 9.2, v8.45)"
+  },
+  {
+   "version": "8.46",
+   "title": "A desktop without the public server's world can join it again",
+   "commit": "261c727c",
+   "sha": "261c727ca1c2efc55c76413f537367640df9772d",
+   "time": "2026-12-06T04:50:37+01:00",
+   "merge": false,
+   "subject": "A desktop without the public server's world can join it again: the world comes from the public world mirror when neither the join info nor the files site's catalogue offers it, checked to be the server's build before any package byte (spec 4.7.4 S-2 / 4.7.1 W1 as built, 11.6, v8.46)"
+  },
+  {
+   "version": "8.47",
+   "title": "Withheld art files can be deleted from the files site",
+   "commit": "dc7c3dce",
+   "sha": "dc7c3dceb9fc4c0eb46b66aba3603e77626fdf83",
+   "time": "2026-12-06T06:17:23+01:00",
+   "merge": true,
+   "subject": "Merge art prune: deploy-server.sh art-prune deletes withheld art files from the files site's www/files/art/ (OCW-ART withheld.txt, by day and name in every area; --not-in-plan also media/gallery/days files the publish plan does not name), rewrites SHA256SUMS, the indexes and MANIFEST.tsv; --dry-run lists them (spec 11.6, v8.47)",
+   "branch": "worktree-agent-a09a1c6f99c5a19b5",
+   "check": null
+  },
+  {
+   "version": "8.48",
+   "title": "The global grid's first part is built",
+   "commit": "047152b1",
+   "sha": "047152b13db8f142b5e871c1174eb4555d987526",
+   "time": "2026-12-06T04:38:03+01:00",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3a built with the block sizes and the zone frame's accuracy, Q11 (a tile's own parts in its tile file only); a page's grid.json#ZONE is a URL; fmt (v8.46)"
+  },
+  {
+   "version": "8.49",
+   "title": "The browser app's public home is the deploy server",
+   "commit": "45215d6c",
+   "sha": "45215d6cc0e5fd2e935ca94b494c9b41d0bab79b",
+   "time": "2026-12-06T09:32:37+01:00",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-af3df90ddc8698abe",
+   "branch": "worktree-agent-a1c95c82e01515e3f",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-06T03:14:51+01:00",
+    "exit": 0,
+    "branch": "worktree-agent-a1c95c82e01515e3f",
+    "command": "source ~/.cargo/env; OCW_HOLES_WORLD=$PWD/data/w2-test/andorra.ocwpkg OCW_HOLES_FULL=1 OCW_HOLES_REPORT=1 cargo test --r",
+    "log": "031451-marge-2191086.log",
+    "how": "branch",
+    "suites": 1,
+    "passed": 1,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "8.50",
+   "title": "Every junction gets a surface where the junction rules gave none",
+   "commit": "45215d6c",
+   "sha": "45215d6cc0e5fd2e935ca94b494c9b41d0bab79b",
+   "time": "2026-12-06T09:32:37+01:00",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-af3df90ddc8698abe",
+   "branch": "worktree-agent-a1c95c82e01515e3f",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-06T03:14:51+01:00",
+    "exit": 0,
+    "branch": "worktree-agent-a1c95c82e01515e3f",
+    "command": "source ~/.cargo/env; OCW_HOLES_WORLD=$PWD/data/w2-test/andorra.ocwpkg OCW_HOLES_FULL=1 OCW_HOLES_REPORT=1 cargo test --r",
+    "log": "031451-marge-2191086.log",
+    "how": "branch",
+    "suites": 1,
+    "passed": 1,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "8.51",
+   "title": "The far view comes from the global grid's L1 / L2 pyramid",
+   "commit": "4046cc03",
+   "sha": "4046cc03befa98d74b05fa835c50ae4459e7063a",
+   "time": "2026-12-06T09:32:50+01:00",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3b built: the L1 / L2 pyramid, the far view in both apps, region downloads with the far view, the globe's near 3D view; new Q12 (fog reach and curvature) (v8.51)"
+  },
+  {
+   "version": "8.52",
+   "title": "A grid world version is signed and pinned per ride",
+   "commit": "872d4f16",
+   "sha": "872d4f160cd0f87080886f16c08e1c928e8e1d7c",
+   "time": "2026-12-06T11:55:39+01:00",
+   "merge": false,
+   "subject": "Spec 4.7.4 S-3c: a grid world version is signed and pinned per ride (v8.52)"
+  },
+  {
+   "version": "8.53",
+   "title": "The global grid is hosted on the files site and published with deploy-server.sh publish-g…",
+   "commit": "7a9bde49",
+   "sha": "7a9bde49287991217a5115952ea8613755d060e7",
+   "time": "2026-12-06T19:33:52+01:00",
+   "merge": true,
+   "subject": "Merge origin/main",
+   "branch": "worktree-agent-a263fa9f540c9bf4f",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-06T19:33:59+01:00",
+    "exit": 0,
+    "branch": "worktree-agent-a23d61116db014e21",
+    "command": "cargo test -p ocw-accounts 2>&1 | grep -E \"test result|FAILED|panicked\"; cargo clippy -p ocw-accounts --all-targets -- -",
+    "log": "193359-marge-251664.log",
+    "how": "commit",
+    "suites": 7,
+    "passed": 159,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "8.54",
+   "title": "A grid world version is built incrementally from the day's OSM changes",
+   "commit": "7a9bde49",
+   "sha": "7a9bde49287991217a5115952ea8613755d060e7",
+   "time": "2026-12-06T19:33:52+01:00",
+   "merge": true,
+   "subject": "Merge origin/main",
+   "branch": "worktree-agent-a263fa9f540c9bf4f",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-06T19:33:59+01:00",
+    "exit": 0,
+    "branch": "worktree-agent-a23d61116db014e21",
+    "command": "cargo test -p ocw-accounts 2>&1 | grep -E \"test result|FAILED|panicked\"; cargo clippy -p ocw-accounts --all-targets -- -",
+    "log": "193359-marge-251664.log",
+    "how": "commit",
+    "suites": 7,
+    "passed": 159,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "8.55",
+   "title": "A stage W2b before W4 fixes all of W2's junction leftovers",
+   "commit": "d4d267cb",
+   "sha": "d4d267cb493db9dc36c1ab4a6096a390a02e77a7",
+   "time": "2026-12-06T20:37:03+01:00",
+   "merge": false,
+   "subject": "Spec 4.8.10 Q7 decided (a): a stage W2b with all seven junction leftovers before W4 (v8.55)"
+  },
+  {
+   "version": "8.56",
+   "title": "The far view follows the render distance, the detail levels blend without a visible line,…",
+   "commit": "d203bd3d",
+   "sha": "d203bd3d1cbd79baefc38c0d052abdd0c898cd5e",
+   "time": "2026-12-06T20:43:31+01:00",
+   "merge": false,
+   "subject": "Spec 4.7.4 Q12 decided: the far view follows the render distance, blended level switches, the Earth's curvature, a 400 km slider with a new level L3 (v8.56)"
+  },
+  {
+   "version": "8.57",
+   "title": "A grid tile's details live only in its tile file",
+   "commit": "4155c9a0",
+   "sha": "4155c9a0928d0a53e05d9e2f5dd36c8532dd88ce",
+   "time": "2026-12-06T20:47:00+01:00",
+   "merge": false,
+   "subject": "Spec 4.7.4 Q11 decided (a): a grid tile's details only in its tile file, blocks keep the road network (v8.57)"
+  },
+  {
+   "version": "8.58",
+   "title": "The hosted server's extras, the accounts service and the deploy kit are developed in a pr…",
+   "commit": "f224b99c",
+   "sha": "f224b99ccf836d8e2f17ea5a84da84035d436480",
+   "time": "2026-12-06T22:25:36+01:00",
+   "merge": false,
+   "subject": "The hosted server's extras, the accounts service and the deploy kit are developed in a private repository; the game library and a plain server stay public (v8.58)"
+  }
+ ],
+ "deploys": [],
+ "releases": [],
+ "agent_jobs": [
+  {
+   "agent": "a621af6a",
+   "task": "4.8.10 W3 joint height solve",
+   "branch": "worktree-agent-a621af6a56ad5b6ed",
+   "start": "2026-12-06T00:15:37+01:00",
+   "end": "2026-12-06T00:15:37+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a8b28450",
+   "task": "S-2: worlds over HTTP, disk cache, offline edge, regions; 4.7.1 W1",
+   "branch": "worktree-agent-a8b28450e9380dd55",
+   "start": "2026-12-06T00:22:43+01:00",
+   "end": "2026-12-06T00:29:35+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": "b143c77d",
+   "events": 2
+  },
+  {
+   "agent": "acb48699",
+   "task": "Art days 23-25",
+   "branch": "art-days",
+   "start": "2026-12-06T01:18:42+01:00",
+   "end": "2026-12-06T01:18:42+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "aa61235c",
+   "task": "E-mail sign-in everywhere a rider signs in",
+   "branch": "worktree-agent-aa61235c36dc6b328",
+   "start": "2026-12-06T01:29:09+01:00",
+   "end": "2026-12-06T01:34:41+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": "eb09fcd9",
+   "events": 2
+  },
+  {
+   "agent": "ae2059f6",
+   "task": "R-2: World → Download worlds (region picker page, downloads over HTTP)",
+   "branch": "worktree-agent-ae2059f6cef99699d",
+   "start": "2026-12-06T02:06:58+01:00",
+   "end": "2026-12-06T02:16:55+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": "6f9927d6",
+   "events": 2
+  },
+  {
+   "agent": "a2d5ec1e",
+   "task": "S-3a global grid",
+   "branch": "worktree-agent-a2d5ec1eece432551",
+   "start": "2026-12-06T02:17:53+01:00",
+   "end": "2026-12-06T07:09:05+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": "b943094a 047152b1 e3090eb7",
+   "events": 4
+  },
+  {
+   "agent": "a4e556ba",
+   "task": "One-time sign-in code from the account page",
+   "branch": "worktree-agent-a4e556ba160de8a4d",
+   "start": "2026-12-06T03:43:44+01:00",
+   "end": "2026-12-06T04:03:55+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": "c526a769",
+   "events": 2
+  },
+  {
+   "agent": "ae47329d",
+   "task": "Fix joining the hosted server on the deploy server",
+   "branch": "worktree-agent-ae47329d6e873d393",
+   "start": "2026-12-06T04:51:09+01:00",
+   "end": "2026-12-06T04:58:13+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a09a1c6f",
+   "task": "art prune",
+   "branch": "worktree-agent-a09a1c6f99c5a19b5",
+   "start": "2026-12-06T06:13:21+01:00",
+   "end": "2026-12-06T06:17:57+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 3
+  },
+  {
+   "agent": "ae48b8ec",
+   "task": "browser app on deploy server",
+   "branch": "worktree-agent-ae48b8ec65ce80480",
+   "start": "2026-12-06T06:23:00+01:00",
+   "end": "2026-12-06T08:36:12+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": "61b8b4ec aa9d2f27 0e16ff34",
+   "events": 4
+  },
+  {
+   "agent": "af3df90d",
+   "task": "S-3b LOD pyramid",
+   "branch": "worktree-agent-af3df90ddc8698abe",
+   "start": "2026-12-06T07:09:35+01:00",
+   "end": "2026-12-06T10:45:22+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": "97809293",
+   "events": 4
+  },
+  {
+   "agent": "a1c95c82",
+   "task": "W2 road surface plan (spec 4.8.10)",
+   "branch": "worktree-agent-a1c95c82e01515e3f",
+   "start": "2026-12-06T08:20:23+01:00",
+   "end": "2026-12-06T08:29:14+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": "f9426946",
+   "events": 2
+  },
+  {
+   "agent": "a754ffd2",
+   "task": "S-3c",
+   "branch": "worktree-agent-a754ffd25e2d5ff4d",
+   "start": "2026-12-06T10:45:50+01:00",
+   "end": "2026-12-06T13:45:08+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 3
+  },
+  {
+   "agent": "a286218e",
+   "task": "S-3e",
+   "branch": "worktree-agent-a286218e35f197993",
+   "start": "2026-12-06T13:45:53+01:00",
+   "end": "2026-12-06T17:19:22+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 3
+  },
+  {
+   "agent": "a263fa9f",
+   "task": "S-3d",
+   "branch": "worktree-agent-a263fa9f540c9bf4f",
+   "start": "2026-12-06T13:45:53+01:00",
+   "end": "2026-12-06T19:12:36+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": "0fb49363",
+   "events": 3
+  },
+  {
+   "agent": "a23d6111",
+   "task": "win-accounts-test",
+   "branch": "worktree-agent-a23d61116db014e21",
+   "start": "2026-12-06T13:46:00+01:00",
+   "end": "2026-12-06T19:39:07+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "8ce4dba6,0c98037a",
+   "events": 2
+  },
+  {
+   "agent": "a893f81b",
+   "task": "win-flakes",
+   "branch": "worktree-agent-a893f81bce2d7d588",
+   "start": "2026-12-06T17:19:53+01:00",
+   "end": "2026-12-06T19:01:07+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "ad9eb25f",
+   "task": "W2b-B",
+   "branch": "worktree-agent-ad9eb25fc8408f873",
+   "start": "2026-12-06T20:37:44+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a3e45944",
+   "task": "W2b-A",
+   "branch": "worktree-agent-a3e45944b5df5baf9",
+   "start": "2026-12-06T20:37:50+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "aadd275b",
+   "task": "Q12-far-view",
+   "branch": "worktree-agent-aadd275b95bba58e6",
+   "start": "2026-12-06T20:44:09+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "ac155a0c",
+   "task": "Q11-tile-details",
+   "branch": "worktree-agent-ac155a0c7f03ef7ef",
+   "start": "2026-12-06T20:47:34+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a0f53e6d",
+   "task": "server-split",
+   "branch": "worktree-agent-a0f53e6d795c2a0d1",
+   "start": "2026-12-06T21:54:06+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  }
+ ],
+ "private": {
+  "commits": 14,
+  "test_runs": 6
+ }
+}

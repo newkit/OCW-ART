@@ -217,3 +217,8 @@ caption = "Day 23 – frame-rate tests: the performance graph in the HUD on the 
 day = "2026-12-05"
 file = "180704-76ad895e-dirty-shot-globe-blackforest.jpg"
 caption = "Day 25 – the region picker's own globe: the Black Forest's built tiles, ready to download for offline rides"
+
+[[pic]]
+day = "2026-12-06"
+file = "084047-f9ac72e1-dirty-shot-wayland-fv-globe-near-high.jpg"
+caption = "Day 26 – the far view: coarser tiles draw the land beyond the loaded world, here the Alps from the globe's near view"

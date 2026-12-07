@@ -1,6 +1,8 @@
 # OCW build diary – day 25, 2026-12-05
 
-61 commits (20 merges), +38347 / −1569 lines, 358 images, 7 videos, 0 sounds.
+72 commits (21 merges), +45971 / −2228 lines, 358 images, 7 videos, 0 sounds.
+
+Private hosting repository: 9 commits, 0 test runs (counts only).
 
 ## Commits
 
@@ -47,14 +49,18 @@
 | 16:06 | `76ad895e` (merge) | Merge R-1: the area index of the region picker – world-builder areas-index, ocw_world::area_index, the measured index of today's worlds (spec 4.7.4, v8.33) |
 | 17:39 | `26d76fb3` | Weela becomes a build server: its VR kiosk is stopped and disabled for now (user, 2026-12-05) |
 | 18:11 | `849b5da8` | Partly built districts are listed with their built share and size in the region picker (spec 4.7.4 Q9 (a)) |
+| 18:11 | `fa70698c` | World → Regions is built (R-2): the region picker's page in both apps – ready-made regions, the country › state › Regierungsbezirk › district dropdowns, download / pause / resume / cancel / update / delete, the selection API for the globe, downloads behind a source / store trait (spec 4.7.4, v8.35) |
 | 18:12 | `6d3274c5` | The region picker's globe is built (R-3): Natural Earth's public-domain coasts and borders shipped in both apps, the built tiles, the dropdowns' areas, the selection, partly built areas grey with their built part highlighted (Q9 (a)) and the cached states, turned and zoomed by mouse, keys, pad and touch, picking the deepest area shown, in sync with the dropdowns through RegionSelection (spec 4.7.4, v8.38) |
 | 18:16 | `4bfb39a1` | The beta downloads worlds signed with the preview root; a production root before the first release with downloads (spec 4.7.1 Q5 (c)) |
 | 18:46 | `5c89646e` | WIP S-2: catalogue, download engine, HTTP range fetch, disk chunk cache, offline stream, preview root in the beta (spec 4.7.1 W1, 4.7.4 S-2) |
+| 18:58 | `78b724d4` | Regions: "regions none" when nothing is kept; scenes on time with valid ages (spec 4.7.4 R-2) |
 | 19:14 | `9f8824c5` (merge) | Merge origin/main into the W1 branch (UTM projections: findings and plants-check use the package's projection; lint --set kept; spec 8.36) |
 | 19:14 | `d5a2771d` (merge) | Merge the world build quality measures (spec 4.8.10 W1, v8.36): junctions without a surface, the cause of every height mismatch, one occupancy map, invariants after every build stage, findings with a quality level per world, the golden set and the dashboard's World quality panel |
 | 19:21 | `ed6874c2` | WIP S-2: desktop and browser over HTTP, offline cached area, download on join, catalogue writer, region keep |
 | 19:27 | `25e24fd6` (merge) | Merge origin/main into the S-2 branch |
+| 19:46 | `968e8cc0` | W2 (spec 4.8.10): the road surface plan – every junction a surface, the plan check, stored surfaces for the ride (work in progress) |
 | 19:47 | `41f4b5b6` (merge) | Merge: workshop – every bike on the wall from the first frame, Go Ride! 🚴🏻 on the garage door, the Dressing room click tested end to end (spec 8.37; 4C, 4E, 4O) |
+| 20:25 | `4d69a39a` | W2 (spec 4.8.10): union outline drops blocking arms, plan report, wheel contact fixtures for the plan, before / after scenes (work in progress) |
 | 20:57 | `9484f86e` | S-2: the site counts as unreachable until it answers, the offline note from the route plan, the E2E with a probe for the edge, clippy and fmt |
 | 20:57 | `30bcbe71` (merge) | Merge origin/main into the S-2 branch |
 | 20:58 | `2056e545` | Spec 8.38: S-2 and 4.7.1 W1 as built, with the tests, the measured numbers and the switch to a production root |
@@ -66,7 +72,14 @@
 | 22:19 | `417acab7` (merge) | Merge remote-tracking branch 'origin/main' into worktree-agent-a621af6a56ad5b6ed |
 | 22:23 | `a7af3089` | Web test: after the teleport the road ahead comes back over the strip |
 | 22:54 | `84062812` | Apps launched from the account page sign in with a one-time code (spec 9.2) |
+| 23:04 | `d03705d6` | W2 (spec 4.8.10): plan surfaces follow the arms' real centre lines and must cover them, no partial surface with an arm's strip drawn through it, no kerb round a plan surface; tests at the render layer (work in progress) |
+| 23:16 | `2e034b08` | World → Download worlds: the region picker docked beside R-3's globe, reached from the World menu, with a Download link on each listed world not kept (spec 4.7.4 R-2, v8.39) |
+| 23:17 | `eb582efa` (merge) | Merge remote-tracking branch 'origin/main' into worktree-agent-ae2059f6cef99699d |
 | 23:31 | `fcd0adc5` (merge) | Merge origin/main into the S-2 branch (spec version 8.41) |
+| 23:32 | `cdf79471` | Regions: the panel docks right only beside the globe (on a phone in portrait it ran off the screen); the browser test checks the pick's answer, not the page text (spec 4.7.4 R-2) |
+| 23:34 | `2d30d0d8` | W2 (spec 4.8.10): a plan surface stays within 1 m of its arms' profiles and never covers another road (edge grid) |
+| 23:37 | `62a59dca` | W2 (spec 4.8.10): the W1 test of junctions without a surface on the real package again (a 3° fork keeps none) |
+| 23:39 | `c4361f72` | E-mail sign-in is offered at every place a rider signs in – only release 0.2.9's apps lacked it; tests guard it (spec 9.1.1, 9.2 H5, v8.41) |
 
 ## Builds and build servers
 
@@ -221,7 +234,7 @@ Longest runs:
 
 ## Features
 
-26 spec versions added, 11 landed by a merge; 1 deploys, 0 releases.
+27 spec versions added, 11 landed by a merge; 1 deploys, 0 releases.
 
 | Spec | Feature | Landed | Check (marge) |
 |---|---|---|---|
@@ -251,6 +264,7 @@ Longest runs:
 | 8.38 | The region picker's globe is built | 21:22 `a3a43fda` (merge) | ok at 20:55 (commit) |
 | 8.39 | Tests and test runs never play sound on a real speaker and never open a real microphone | 21:53 `6a08b70d` (merge) | ok at 22:56, 1 suites, 0 passed, 1 failed (commit) |
 | 8.40 | Apps launched from the account page sign in with a one-time code | 22:54 `84062812` | – |
+| 8.41 | E-mail sign-in is offered at every place a rider signs in | 23:39 `c4361f72` | – |
 
 Deploys:
 

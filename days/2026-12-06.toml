@@ -1,0 +1,130 @@
+# OCW Build Diary – day 26 (docs/ART-PROJECT.md §4 describes every field).
+# Shots are files in build-history/2026-12-06/ (or ../DAY/ for another day).
+# Spec rows 8.41 – 8.58.
+# Privacy check: see the day's commit message – no desktop captures (the
+# "desktop" shots are the desktop app's own window, "phone" a browser
+# viewport), no addresses, user names or home paths (the grid runs serve
+# 127.0.0.1; the text files are masked in the zip), the account pages show
+# only the made-up Ada Rider and Bea Climber; OCW's shot_check.py finds no
+# garbled picture (stills and every video's first frame). The private hosting
+# repository appears only as counts in the journal (ART-PROJECT 3.16).
+
+title = "As far as the eye can see"
+tagline = "In which every junction gets its surface, the world is cut into a grid around the globe, the far view reaches the horizon, a world version is built from a day's map changes – and the hosting code moves out."
+hero = "084047-f9ac72e1-dirty-shot-wayland-fv-globe-near-high.jpg"
+bpm = 104
+key = "C"
+style = "synthwave"                # day 21 liquid drum & bass, 22 garage, 23 darkchip, 24 ambient, 25 trance: synthwave – a neon horizon for the day the far view reached it (not heard since day 16)
+mode = "minor"
+outro = "Junction surfaces, a grid around the globe, the far view, signed and hosted world versions, four answers. 1.16 billion tokens."
+teaser = "NEXT TIME: 400 km to the horizon?"
+# Loading screens and the browser suites' repeated sets would flicker through the time-lapse:
+timelapse_skip = ["*first-loading*", "*-loading.jpg", "*fly-in-frames*", "*web-farview-*", "*web-farview2-*", "*web-farview3-*", "*w2b-b-crossing*"]
+
+[[chapter]]
+time = "00:05"
+title = "A surface for every junction"
+caption = "W2: where the junction rules gave no surface, the world build lays one – and a cycleway going on from a bridge is drawn again."
+shots = [
+  { split = ["023506-junctions-w2-before-wayland-w2-adlerkreisel-top.jpg", "023553-junctions-w2-after-wayland-w2-adlerkreisel-top.jpg"], seconds = 4.8, note = "before | after" },
+  { split = ["023529-junctions-w2-before-wayland-w2-landstrasse-split-top.jpg", "023616-junctions-w2-after-wayland-w2-landstrasse-split-top.jpg"], seconds = 4.6, note = "a split, before | after" },
+  { file = "024029-junctions-w2-bridge-after-wayland-w2-balzers-bridge-rider.jpg", seconds = 3.6, note = "Balzers, off the bridge" },
+]
+
+[[chapter]]
+time = "00:22"
+title = "Regions from the files site"
+caption = "World → Download worlds: pick a country or a district, see its size and built share, and the download comes from the files site."
+shots = [
+  { file = "003934-web-regions-web-regions-web-regions-district.jpg", seconds = 3.8, focus = [0.35, 0.3, 1.5], note = "Lörrach, 130 MB" },
+  { file = "003813-cdf79471-shot-regions-downloading.jpg", seconds = 3.4, note = "downloading" },
+  { file = "012549-05e3cfa2-shot-ride-from-region-x11.jpg", seconds = 3.4, note = "riding the region" },
+]
+
+[[chapter]]
+time = "01:59"
+title = "Sign in with a code"
+caption = "The account page shows a one-time code; type it on the kiosk, and the app rides as that account."
+shots = [
+  { file = "015737-account-launch-08-account-kiosk-code.jpg", seconds = 3.6, note = "a code for two minutes" },
+  { file = "015737-account-launch-10-app-kiosk-bea.jpg", seconds = 3.6, focus = [0.5, 0.3, 1.6], note = "signed in as Bea Climber" },
+]
+
+[[chapter]]
+time = "04:08"
+title = "A grid around the globe"
+caption = "S-3a: the world is cut into zone frames and grid tiles – the rider crosses from one zone into the next without a seam."
+shots = [
+  { file = "034730-6f9927d6-dirty-shot-wayland-two-zone-top.jpg", seconds = 3.4, note = "two zones" },
+  { file = "040212-6f9927d6-dirty-video-wayland-grid-block-edge-video.mp4", seconds = 5.5, start = 1.0, note = "across a block edge" },
+  { file = "034237-6f9927d6-dirty-shot-wayland-zone-after.jpg", seconds = 3.2, note = "over the zone edge" },
+]
+
+[[chapter]]
+time = "06:33"
+title = "The browser's new home"
+caption = "The browser app moves to the deploy server: ride in the browser at ocw.newk.it, checked by SHA-256 on both sides."
+prompt = "rebuilt the browser app, deploy to gh and ocw deploy server. use the deploy server now as default."
+shots = [
+  { file = "072843-web-ride-preview-preview-world.jpg", seconds = 4.0, note = "the browser preview" },
+]
+
+[[chapter]]
+time = "08:10"
+title = "As far as the eye can see"
+caption = "S-3b: a pyramid of coarser tiles draws the land beyond the loaded world – in both apps, and from the globe down."
+shots = [
+  { file = "084025-f9ac72e1-dirty-shot-wayland-fv-globe-near.jpg", seconds = 3.6, note = "the globe, near" },
+  { file = "084047-f9ac72e1-dirty-shot-wayland-fv-globe-near-high.jpg", seconds = 3.6, note = "… and higher" },
+  { file = "084003-f9ac72e1-dirty-video-wayland-fv-level-switch.mp4", seconds = 5.5, start = 1.0, note = "a level switch" },
+  { file = "102832-web-farview4-web-world-above-far.jpg", seconds = 3.6, note = "the unicorn over the far view" },
+]
+
+[[chapter]]
+time = "11:55"
+title = "Signed, rebuilt, hosted"
+caption = "S-3c/d/e: a grid version is signed and pinned per ride, rebuilt each day from the map's changes, and served from the files site."
+prompt = "what happend if the rider approsches a region where no tiles sre, either bc the do not exist or ste not doenloaded due to network issues?"
+shots = [
+  { file = "153004-s3d-d2-dirty-tiles-map.png", seconds = 4.4, note = "a day's changes: 22 % dirty" },
+  { file = "162509-s3d-d5-dirty-tiles-map.png", seconds = 3.6, note = "another day: 6 %" },
+  { file = "155245-grid-http-desktop-ride.mp4", seconds = 5.5, start = 1.0, note = "riding a hosted grid" },
+]
+
+[[chapter]]
+time = "17:34"
+title = "Flakes made firm"
+caption = "Three tests that failed now and then – two on Windows – are made deterministic."
+shots = [
+  { card = true, seconds = 4.2, text = "Bridge port slots, the Strava start-up sync, an unrouted request's body, a MIME boundary: no more flakes." },
+]
+
+[[chapter]]
+time = "20:28"
+title = "Four answers"
+caption = "Q7, Q11 and Q12 decided in twenty minutes – and the hosting code moves to a private repository."
+prompt = "Q12: yes, as proposed with one little question: what would be a correct range for the static render distance slider? 60 km seems to low"
+shots = [
+  { card = true, seconds = 4.6, text = "4.8.10 Q7 (a): a stage W2b for the seven junction leftovers. 4.7.4 Q11 (a): a tile's details only in its tile file." },
+  { card = true, seconds = 4.6, text = "4.7.4 Q12: the far view follows the render distance, blends its levels, bends with the Earth – a slider up to 400 km." },
+  { card = true, seconds = 3.8, text = "The hosting code moves to a private repository; the game stays open." },
+]
+
+[[chapter]]
+time = "21:59"
+title = "Details where they belong"
+caption = "Q11 as built: a grid tile's details live only in its tile file, decoded as the tile arrives – the same road, less to download."
+shots = [
+  { split = ["221656-2026-12-06-q11-tile-details-li-before-wayland.jpg", "221904-2026-12-06-q11-tile-details-li-after-wayland.jpg"], seconds = 4.8, note = "before | after" },
+  { file = "224318-2026-12-06-q11-tile-details-web-after-web-world.jpg", seconds = 3.4, note = "in the browser" },
+]
+
+[[chapter]]
+time = "23:19"
+title = "Towards the horizon"
+caption = "Q12 starts at night: the far view from Liechtenstein, the Feldberg and the Teide, before it reaches further."
+shots = [
+  { file = "233755-q12-q12-li-unicorn-2600-wayland.jpg", seconds = 3.6, note = "2,600 m over Liechtenstein" },
+  { file = "234123-q12-q12-feldberg-south-clear-wayland.jpg", seconds = 3.4, note = "the Feldberg, south" },
+  { file = "234611-q12-q12-teide-west-clear-x11.jpg", seconds = 3.4, note = "the Teide, west" },
+]

@@ -331,6 +331,14 @@
    "removed": 4
   },
   {
+   "sha": "fa70698c",
+   "time": "18:11:36",
+   "merge": false,
+   "subject": "World → Regions is built (R-2): the region picker's page in both apps – ready-made regions, the country › state › Regierungsbezirk › district dropdowns, download / pause / resume / cancel / update / delete, the selection API for the globe, downloads behind a source / store trait (spec 4.7.4, v8.35)",
+   "added": 4021,
+   "removed": 26
+  },
+  {
    "sha": "6d3274c5",
    "time": "18:12:06",
    "merge": false,
@@ -353,6 +361,14 @@
    "subject": "WIP S-2: catalogue, download engine, HTTP range fetch, disk chunk cache, offline stream, preview root in the beta (spec 4.7.1 W1, 4.7.4 S-2)",
    "added": 3850,
    "removed": 28
+  },
+  {
+   "sha": "78b724d4",
+   "time": "18:58:49",
+   "merge": false,
+   "subject": "Regions: \"regions none\" when nothing is kept; scenes on time with valid ages (spec 4.7.4 R-2)",
+   "added": 23,
+   "removed": 9
   },
   {
    "sha": "9f8824c5",
@@ -387,12 +403,28 @@
    "removed": 0
   },
   {
+   "sha": "968e8cc0",
+   "time": "19:46:06",
+   "merge": false,
+   "subject": "W2 (spec 4.8.10): the road surface plan – every junction a surface, the plan check, stored surfaces for the ride (work in progress)",
+   "added": 1527,
+   "removed": 30
+  },
+  {
    "sha": "41f4b5b6",
    "time": "19:47:21",
    "merge": true,
    "subject": "Merge: workshop – every bike on the wall from the first frame, Go Ride! 🚴🏻 on the garage door, the Dressing room click tested end to end (spec 8.37; 4C, 4E, 4O)",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "4d69a39a",
+   "time": "20:25:25",
+   "merge": false,
+   "subject": "W2 (spec 4.8.10): union outline drops blocking arms, plan report, wheel contact fixtures for the plan, before / after scenes (work in progress)",
+   "added": 193,
+   "removed": 19
   },
   {
    "sha": "9484f86e",
@@ -483,17 +515,73 @@
    "removed": 1
   },
   {
+   "sha": "d03705d6",
+   "time": "23:04:32",
+   "merge": false,
+   "subject": "W2 (spec 4.8.10): plan surfaces follow the arms' real centre lines and must cover them, no partial surface with an arm's strip drawn through it, no kerb round a plan surface; tests at the render layer (work in progress)",
+   "added": 352,
+   "removed": 168
+  },
+  {
+   "sha": "2e034b08",
+   "time": "23:16:42",
+   "merge": false,
+   "subject": "World → Download worlds: the region picker docked beside R-3's globe, reached from the World menu, with a Download link on each listed world not kept (spec 4.7.4 R-2, v8.39)",
+   "added": 695,
+   "removed": 359
+  },
+  {
+   "sha": "eb582efa",
+   "time": "23:17:06",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-ae2059f6cef99699d",
+   "added": 0,
+   "removed": 0
+  },
+  {
    "sha": "fcd0adc5",
    "time": "23:31:53",
    "merge": true,
    "subject": "Merge origin/main into the S-2 branch (spec version 8.41)",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "cdf79471",
+   "time": "23:32:16",
+   "merge": false,
+   "subject": "Regions: the panel docks right only beside the globe (on a phone in portrait it ran off the screen); the browser test checks the pick's answer, not the page text (spec 4.7.4 R-2)",
+   "added": 18,
+   "removed": 10
+  },
+  {
+   "sha": "2d30d0d8",
+   "time": "23:34:33",
+   "merge": false,
+   "subject": "W2 (spec 4.8.10): a plan surface stays within 1 m of its arms' profiles and never covers another road (edge grid)",
+   "added": 177,
+   "removed": 9
+  },
+  {
+   "sha": "62a59dca",
+   "time": "23:37:56",
+   "merge": false,
+   "subject": "W2 (spec 4.8.10): the W1 test of junctions without a surface on the real package again (a 3° fork keeps none)",
+   "added": 5,
+   "removed": 24
+  },
+  {
+   "sha": "c4361f72",
+   "time": "23:39:05",
+   "merge": false,
+   "subject": "E-mail sign-in is offered at every place a rider signs in – only release 0.2.9's apps lacked it; tests guard it (spec 9.1.1, 9.2 H5, v8.41)",
+   "added": 613,
+   "removed": 5
   }
  ],
- "merges": 20,
- "lines_added": 38347,
- "lines_removed": 1569,
+ "merges": 21,
+ "lines_added": 45971,
+ "lines_removed": 2228,
  "spec_versions": [
   "4.7",
   "8.16",
@@ -524,15 +612,25 @@
   "4.7",
   "4.7",
   "4.7",
+  "4.7",
+  "4.7",
   "8.36",
   "4.8",
+  "4.8",
   "8.37",
+  "4.8",
   "8.38",
   "4.7",
   "4.8",
   "11.4",
   "8.38",
-  "9.2"
+  "9.2",
+  "4.8",
+  "4.7",
+  "4.7",
+  "4.8",
+  "4.8",
+  "9.1"
  ],
  "tests": null,
  "media": [
@@ -3975,6 +4073,15 @@
    "time": "2026-12-05T22:54:05+01:00",
    "merge": false,
    "subject": "Apps launched from the account page sign in with a one-time code (spec 9.2)"
+  },
+  {
+   "version": "8.41",
+   "title": "E-mail sign-in is offered at every place a rider signs in",
+   "commit": "c4361f72",
+   "sha": "c4361f72e6eacb45b861410c9c563d427e29f25c",
+   "time": "2026-12-05T23:39:05+01:00",
+   "merge": false,
+   "subject": "E-mail sign-in is offered at every place a rider signs in – only release 0.2.9's apps lacked it; tests guard it (spec 9.1.1, 9.2 H5, v8.41)"
   }
  ],
  "deploys": [
@@ -4241,5 +4348,9 @@
    "merged": null,
    "events": 3
   }
- ]
+ ],
+ "private": {
+  "commits": 9,
+  "test_runs": 0
+ }
 }
