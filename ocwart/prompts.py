@@ -11,6 +11,7 @@ from pathlib import Path
 
 from . import core as C
 from .core import log
+from . import private as P
 from .mask import _secrets, mask, write_tracked
 
 # ----------------------------------------------------------------- prompts
@@ -82,8 +83,10 @@ def prompts_of(day: str) -> list[dict]:
             out.append({"time": local.strftime("%H:%M:%S"), "iso": local.isoformat(timespec="seconds"),
                         "text": text})
     secrets = _secrets()
+    if P.on(day):  # a prompt that mentions a private source is left out (3.18)
+        out = [p_ for p_ in out if not P.mentions(p_["text"])]
     for p_ in out:
-        p_["text"] = mask(p_["text"], secrets)
+        p_["text"] = mask(p_["text"], secrets, day=day)
     out.sort(key=lambda p_: p_["time"])
     return out
 
@@ -208,7 +211,9 @@ def tokens_of(day: str) -> dict:
                 task = "agent: " + agent
             else:
                 p = " ".join((last_prompt or "(session start)").split())
-                task = "coordination: " + mask(p[:80] + ("…" if len(p) > 80 else ""), secrets)
+                short = "" if P.on(day) and P.mentions(p) else \
+                    mask(p[:80] + ("…" if len(p) > 80 else ""), secrets, day=day)
+                task = "coordination: " + short if short else "coordination"
             feat = feature_of(agent if agent is not None else (last_prompt or ""))
             _add(total, u)
             _add(per_task.setdefault(task, {"feature": feat}), u)

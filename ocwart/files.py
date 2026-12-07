@@ -10,7 +10,7 @@ standalone site for the artproject served on ocw-art.newk.it").
           diary videos), gallery/ (the gallery zips), media/DAY/ (every
           published picture, video and sound) – each with its SHA256SUMS
           and a plain index; the site (the gallery pages) at `site_base_url`
-          (https://ocw-art.newk.it:44433/). The private hosting repository's `scripts/deploy-server.sh
+          (https://ocw-art.newk.it:44433/). The deploy kit's `scripts/deploy-server.sh
           art-sync MACHINE` sends both from build-history/.work/server/.
   github  the former way: the GitHub release `build-history`, Git LFS and
           GitHub Pages (kept for a machine without the deploy server).
@@ -277,10 +277,13 @@ def stage(gallery_zips: Path | None = None, hashes: Hashes | None = None, secret
 
 
 def ocw_kit() -> Path:
-    """The deploy kit: the private hosting repository's (ocwart/private.py;
-    OCW_SERVER_DIR, `ocw_server_repo`, ../ocw-server) since 2026-12-06."""
-    from .private import server_repo
-    return server_repo() / "scripts" / "deploy-server.sh"
+    """The deploy kit: the private checkout's (ocwart/private.py;
+    OCW_ART_PRIVATE_DIR, `private_repo` in ocw-art.toml) since 2026-12-06."""
+    from .private import private_dir
+    d = private_dir()
+    if d is None:
+        raise SystemExit("no deploy kit: set `private_repo` in ocw-art.toml (or OCW_ART_PRIVATE_DIR)")
+    return d / "scripts" / "deploy-server.sh"
 
 
 def sync(what: str = "all", dry_run: bool = False):
@@ -288,9 +291,8 @@ def sync(what: str = "all", dry_run: bool = False):
     staged files (what = "files"), the site ("site") or both ("all")."""
     kit = ocw_kit()
     if not kit.is_file():
-        raise SystemExit(f"no {kit}: no deploy kit – the private hosting repository's checkout "
-                         f"(newkit/ocw-server) belongs at {kit.parent.parent} (or set OCW_SERVER_DIR / "
-                         f"`ocw_server_repo` in ocw-art.toml)")
+        raise SystemExit(f"no {kit}: no deploy kit – the private checkout belongs at {kit.parent.parent} "
+                         f"(`private_repo` in ocw-art.toml, or OCW_ART_PRIVATE_DIR)")
     cmd = [str(kit), "art-sync", machine(), "--art", str(ART), "--plan", str(C.WORK / "server" / "publish.json")]
     if what == "files":
         cmd.append("--files")

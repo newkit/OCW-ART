@@ -1,92 +1,123 @@
-"""The private hosting repository (ART-PROJECT 3.16): counts only.
+"""Private sources (ART-PROJECT 3.16, 3.18): never collected, never shown.
 
-Since 2026-12-06 the hosted server's extras, the accounts service and the
-deploy kit are developed in a private repository (newkit/ocw-server,
-proprietary; OCW spec 10 *The hosting is private*). The diary shows how
-much happened there – commits and test runs per day – and nothing else: no
-commit titles, file names, code, logs or media of it are read into the
-journal, the archive or the videos.
+Some work of the project happens in places the diary does not show. Nothing
+of them is read into the journal, the archive, the videos or the site – no
+counts either – and from day 27 (2026-12-07, REPO_FROM) on a line, prompt or
+commit that mentions one is left out entirely (`mentions`, `drop_lines`,
+`drop_json`, applied by ocwart/mask.py and the journal).
 
-Its checkout: OCW_SERVER_DIR, else `ocw_server_repo` in ocw-art.toml (relative
-to this checkout), else ../ocw-server next to this checkout. Without it the
-counts are None and nothing is shown. The deploy kit (`files.sync`) is its
-`scripts/deploy-server.sh`.
+What is private is configured only in the git-ignored ocw-art.toml, never in
+this repository:
+
+    private_repo = "PATH"           # a private checkout (relative to this one);
+                                    # its deploy kit publishes, its test-output
+                                    # is never an archive source
+    mask_private_repos = ["OWNER/NAME", ...]   # names whose mentions are left out
+
+OCW_ART_PRIVATE_DIR overrides `private_repo`.
 """
 
 from __future__ import annotations
 
-import json
 import os
-import subprocess
+import re
 import tomllib
 from pathlib import Path
 
 from . import core as C
 
+REPO_FROM = "2026-12-07"
 
-def server_repo() -> Path:
-    """The private repository's checkout (OCW_SERVER_DIR, ocw-art.toml, ../ocw-server)."""
-    env = os.environ.get("OCW_SERVER_DIR")
+
+def _conf() -> dict:
+    if not C.CONFIG.is_file():
+        return {}
+    try:
+        return tomllib.loads(C.CONFIG.read_text())
+    except tomllib.TOMLDecodeError as e:
+        raise SystemExit(f"{C.CONFIG.name}: {e}") from None
+
+
+def private_dir() -> Path | None:
+    """The private checkout (OCW_ART_PRIVATE_DIR, else `private_repo` in
+    ocw-art.toml), or None."""
+    env = os.environ.get("OCW_ART_PRIVATE_DIR")
     if env:
         return Path(env).expanduser().resolve()
-    if C.CONFIG.is_file():
-        try:
-            v = tomllib.loads(C.CONFIG.read_text()).get("ocw_server_repo")
-        except tomllib.TOMLDecodeError as e:
-            raise SystemExit(f"{C.CONFIG.name}: {e}") from None
-        if v:
-            return (C.ART / Path(v).expanduser()).resolve()
-    return (C.ART.parent / "ocw-server").resolve()
+    v = _conf().get("private_repo")
+    return (C.ART / Path(v).expanduser()).resolve() if v else None
 
 
-def commits(day: str, repo: Path | None = None) -> int | None:
-    """Commits authored on `day` (local time) on any branch; None without
-    the checkout. Only the dates are read."""
-    repo = repo or server_repo()
-    if not (repo / ".git").exists():
-        return None
-    try:
-        r = subprocess.run(["git", "-C", str(repo), "log", "--all", "--format=%ad",
-                            "--date=format-local:%Y-%m-%d"], capture_output=True, text=True, timeout=60)
-    except (OSError, subprocess.TimeoutExpired):
-        return None
-    if r.returncode != 0:
-        return None
-    return sum(1 for line in r.stdout.split() if line == day)
+# Compiled patterns of the configured names; tests set it directly.
+_RES: list[re.Pattern] | None = None
 
 
-def test_runs(day: str, repo: Path | None = None) -> int | None:
-    """Build and test runs on the build machines on `day` (the lines of its
-    own test-output/build-log/DAY/runs.jsonl, written by OCW's remote.sh with
-    OCW_REMOTE_TREE); None without the checkout. Only counted."""
-    repo = repo or server_repo()
-    if not repo.is_dir():
-        return None
-    p = repo / "test-output" / "build-log" / day / "runs.jsonl"
-    if not p.is_file():
-        return 0
-    n = 0
-    for line in p.read_text(errors="replace").splitlines():
-        try:
-            json.loads(line)
-        except ValueError:
+def name_res(names: list[str]) -> list[re.Pattern]:
+    """The patterns that mean the repository OWNER/NAME: OWNER/NAME (also in
+    a github.com URL and with .git), NAME.git, its checkout paths
+    (~/src/NAME, ~/NAME, /home/U/src/NAME, /Users/U/src/NAME, ../NAME,
+    X:\\src\\NAME) and NAME next to "repo" / "repository". The bare NAME is
+    not matched: it may also be a public program's name."""
+    out = []
+    for full in names:
+        if "/" not in full:
             continue
-        n += 1
-    return n
+        owner, name = (re.escape(x) for x in full.strip("/").split("/", 1))
+        out += [
+            re.compile(r"(?i)(?<![\w-])" + owner + "/" + name + r"(?![\w-])"),
+            re.compile(r"(?i)(?<![\w./])" + name + r"\.git(?![\w-])"),
+            re.compile(r"(?i)(?:~/(?:src/)?|(?:/home|/Users)/[^/\s]+/(?:src/)?|(?<![\w.])\.\./"
+                       r"|\b[A-Za-z]:(?:\\\\|\\|/)src(?:\\\\|\\|/))" + name + r"(?![\w-])"),
+            re.compile(r"(?i)\b(?:repo|repository)\s+`?" + name + r"(?![\w-])"),
+            re.compile(r"(?i)(?<![\w./-])`?" + name + r"`?\s+(?:git(?:hub)?\s+)?(?:repo|repository)\b"),
+        ]
+    return out
 
 
-def counts(day: str, repo: Path | None = None) -> dict | None:
-    """{"commits", "test_runs"} of `day`, or None without the checkout."""
-    repo = repo or server_repo()
-    c = commits(day, repo)
-    if c is None:
-        return None
-    return {"commits": c, "test_runs": test_runs(day, repo) or 0}
+def _res() -> list[re.Pattern]:
+    global _RES
+    if _RES is None:
+        _RES = name_res([n for n in _conf().get("mask_private_repos", []) if isinstance(n, str)])
+    return _RES
 
 
-def line(cnt: dict | None) -> str | None:
-    """The journal's one line about it (counts only), or None."""
-    if not cnt or not (cnt["commits"] or cnt["test_runs"]):
-        return None
-    return (f"Private hosting repository: {cnt['commits']} commits, {cnt['test_runs']} test runs "
-            "(counts only).")
+def on(day: str | None) -> bool:
+    """Whether mentions are left out of a text of `day` (None: made now).
+    Day 26 (2026-12-06) and earlier stay as published."""
+    return day is None or day >= REPO_FROM
+
+
+def mentions(text: str) -> bool:
+    """Whether `text` mentions a private repository."""
+    d = private_dir()
+    if d is not None and str(d) in text:
+        return True
+    return any(rx.search(text) for rx in _res())
+
+
+def drop_lines(text: str) -> str:
+    """`text` without the lines that mention a private repository."""
+    if not mentions(text):
+        return text
+    return "".join(line for line in text.splitlines(keepends=True) if not mentions(line))
+
+
+def drop_json(obj):
+    """`obj` without what mentions a private repository: a list item that
+    mentions one anywhere is left out, a dict key that does is left out,
+    any other string that does becomes ""."""
+    if isinstance(obj, list):
+        return [drop_json(x) for x in obj if not mentions(_flat(x))]
+    if isinstance(obj, dict):
+        return {k: drop_json(v) for k, v in obj.items() if not mentions(str(k))}
+    if isinstance(obj, str) and mentions(obj):
+        return ""
+    return obj
+
+
+def _flat(x) -> str:
+    if isinstance(x, dict):
+        return "\n".join(f"{k}\n{_flat(v)}" for k, v in x.items())
+    if isinstance(x, list):
+        return "\n".join(_flat(v) for v in x)
+    return str(x)

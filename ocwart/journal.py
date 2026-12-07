@@ -202,6 +202,8 @@ def incident_text(j: dict, at: str, text: str | None = None) -> str:
 
 def journal(day: str) -> dict:
     commits = commits_of(day)
+    if P.on(day):  # a commit that mentions a private source is left out (3.18)
+        commits = [c for c in commits if not P.mentions(c["subject"])]
     builds = builds_of(day)
     ps = prompts(day)
     tk = tokens(day)
@@ -240,8 +242,6 @@ def journal(day: str) -> dict:
         "deploys": feat["deploys"],
         "releases": feat["releases"],
         "agent_jobs": jobs,
-        # The private hosting repository: counts only (ART-PROJECT 3.16).
-        "private": P.counts(day),
     }
     d = C.HIST / day
     d.mkdir(parents=True, exist_ok=True)
@@ -254,8 +254,6 @@ def journal(day: str) -> dict:
         f"{j['sounds']} sounds" + (f", {j['tests']} tests" if j["tests"] else "") + ".",
         "",
     ]
-    if P.line(j["private"]):
-        md += [P.line(j["private"]), ""]
     md += [
         "## Commits",
         "",

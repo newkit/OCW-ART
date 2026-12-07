@@ -1,15 +1,18 @@
 """Masking (ART-PROJECT §2.3, §2.5): build machines' hosts and users, home
-directories, e-mail and private IP addresses, API tokens and keys; the tracked
-text files and check-masked."""
+directories, e-mail and private IP addresses, API tokens and keys; from day 27
+on what mentions a private source is left out (ocwart/private.py, ART-PROJECT
+3.18); the tracked text files and check-masked."""
 
 from __future__ import annotations
 
+import json
 import os
 import tomllib
 import re
 from pathlib import Path
 
 from . import core as C
+from . import private as P
 from .core import log, run
 
 TRACKED_TOP = ("index.md", "SHA256SUMS", "MANIFEST.tsv")
@@ -25,9 +28,28 @@ def tracked_files() -> list[Path]:
 
 
 def write_tracked(path: Path, text: str, secrets=None):
-    """Writes a tracked text file of the archive, masked (§2.3)."""
+    """Writes a tracked text file of the archive, masked (§2.3); a day
+    folder's file is masked as of its day (3.18)."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(mask(text, secrets))
+    path.write_text(mask(text, secrets, day=day_of(path)))
+
+
+def day_of(path: Path) -> str | None:
+    """The day (YYYY-MM-DD) of a day folder's file or of a day script
+    (days/YYYY-MM-DD*.toml), else None."""
+    for part in (path.parent.name, path.stem[:10]):
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", part):
+            return part
+    return None
+
+
+def day_scripts() -> list[Path]:
+    """The day scripts (days/*.toml) from day 27 (private.REPO_FROM) on:
+    their texts become subtitles and cards (3.18); older ones stay as
+    published. Only next to the archive checked (a test patches core.DAYS)."""
+    if C.DAYS.parent != C.HIST.parent or not C.DAYS.is_dir():
+        return []
+    return [f for f in sorted(C.DAYS.glob("????-??-??*.toml")) if P.on(day_of(f))]
 
 
 MEDIA_NAMES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".mp4", ".webm", ".mkv", ".mov", ".wav"}
@@ -39,16 +61,18 @@ def check_masked(fix: bool = False, secrets=None) -> list[str]:
     place first (a file name is never renamed). Never prints a private value."""
     secrets = secrets if secrets is not None else _secrets()
     out = []
-    for f in tracked_files():
+    for f in [*tracked_files(), *day_scripts()]:
         text = f.read_text(errors="replace")
+        day = day_of(f)
+        rel = f.relative_to(C.HIST) if f.is_relative_to(C.HIST) else f.relative_to(C.DAYS.parent)
         if fix:
-            masked = mask(text, secrets)
+            masked = mask(text, secrets, day=day)
             if masked != text:
                 f.write_text(masked)
-                log(f"masked {f.relative_to(C.HIST)}")
+                log(f"masked {rel}")
                 text = masked
-        for n, kind in private_findings(text, secrets):
-            out.append(f"{f.relative_to(C.HIST)}:{n}: {kind}")
+        for n, kind in private_findings(text, secrets, day=day):
+            out.append(f"{rel}:{n}: {kind}")
     # The generated README (public on github.com).
     readme = C.ART / "README.md"
     if readme.is_file() and C.HIST == C.ART / "build-history":
@@ -61,8 +85,9 @@ def check_masked(fix: bool = False, secrets=None) -> list[str]:
             continue
         for f in sorted(d.iterdir()):
             if f.is_file() and f.suffix.lower() in MEDIA_NAMES:
-                for _, kind in private_findings(f.name, secrets):
-                    out.append(f"{d.name}/{mask(f.name, secrets)}: {kind} in the file name")
+                for _, kind in private_findings(f.name, secrets, day=d.name):
+                    shown = mask(f.name, secrets, day=d.name) or "(name withheld)"
+                    out.append(f"{d.name}/{shown}: {kind} in the file name")
     return out
 
 
@@ -237,18 +262,46 @@ def _mask_steps(secrets):
             ("private IP address", lambda t: PRIVATE_IP_RE.sub("<ip>", t))]
 
 
-def mask(text: str, secrets=None) -> str:
+PRIVATE_KIND = "a private source"
+
+
+def leave_out(text: str) -> str:
+    """`text` without what mentions a private source (3.18): a JSON document
+    without the list items, keys and strings that do (written again in its
+    style: indent 1 when it spans lines, else one line), any other text
+    without the lines that do."""
+    if not P.mentions(text):
+        return text
+    body = text.strip()
+    if body[:1] in ("{", "["):
+        try:
+            obj = json.loads(body)
+        except ValueError:
+            pass
+        else:
+            out = json.dumps(P.drop_json(obj), ensure_ascii=False, indent=1 if "\n" in body else None)
+            return out + ("\n" if text.endswith("\n") else "")
+    return P.drop_lines(text)
+
+
+def mask(text: str, secrets=None, day: str | None = None) -> str:
+    """`text` masked; `day`: its day (default: made now). From day 27 on
+    what mentions a private source is left out first (3.18)."""
+    if P.on(day):
+        text = leave_out(text)
     for _, f in _mask_steps(secrets if secrets is not None else _secrets()):
         text = f(text)
     return text
 
 
-def private_findings(text: str, secrets=None) -> list[tuple[int, str]]:
+def private_findings(text: str, secrets=None, day: str | None = None) -> list[tuple[int, str]]:
     """(line number, kind) of every private pattern in the text: what mask()
     would change. The values themselves are never reported."""
     steps = _mask_steps(secrets if secrets is not None else _secrets())
     out = []
     for n, line in enumerate(text.splitlines(), 1):
+        if P.on(day) and P.mentions(line):
+            out.append((n, PRIVATE_KIND))
         for kind, f in steps:
             if f(line) != line and (n, kind) not in out:
                 out.append((n, kind))

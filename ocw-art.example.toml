@@ -6,10 +6,13 @@
 # (a relative path is relative to this checkout).
 ocw_repo = "../OCW"
 
-# The private hosting repository's checkout (newkit/ocw-server, ART-PROJECT
-# 3.16): its deploy kit publishes, its commits and test runs are counted
-# (counts only). Default ../ocw-server next to this one; OCW_SERVER_DIR wins.
-# ocw_server_repo = "../ocw-server"
+# A private checkout (ART-PROJECT 3.16): its deploy kit publishes, nothing of
+# it is collected or shown (relative to this checkout; OCW_ART_PRIVATE_DIR
+# wins). No default.
+# private_repo = "../private-checkout"
+# Private repositories (OWNER/NAME) whose mentions are left out of everything
+# made from day 27 (2026-12-07) on (ART-PROJECT 3.18; never printed).
+# mask_private_repos = ["example-owner/example-private"]
 
 # Git LFS (docs/ART-PROJECT.md §2.8): which media go into LFS, "all"
 # (pictures and videos) or "pictures", and the budget in GiB (at most the
