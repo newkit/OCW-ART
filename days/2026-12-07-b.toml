@@ -1,0 +1,199 @@
+# Day 27, variant B: "Who Wants to Be a Junction?" (ART-PROJECT 4.2).
+# The day's decisions as a TV quiz: the build machines are the contestants,
+# the user is the quizmaster, and every answer is the user's real reply
+# (their prompt, word for word). The machines never decide anything.
+# Rendered by ocwart/concepts/quiz.py: ./diary.py render 2026-12-07-b
+
+concept = "quiz"
+title = "Who Wants to Be a Junction?"
+tagline = "In which five machines play and only the quizmaster answers"
+hero = "153454-road-rules-w2c-after-wayland-w2c-punta-rider.jpg"
+bpm = 104
+key = "E"
+style = "funk"
+mode = "dorian"
+xfade = 0.4
+transitions = ["circleopen", "pixelize", "slideleft", "radial", "wipeup", "smoothleft"]
+outro = "Thank you, quizmaster. Same studio, next junction."
+teaser = "NEXT TIME: ONE OUTLINE PER PLACE, BUILT?"
+
+# --- 1. The studio opening -------------------------------------------------
+[studio]
+seconds = 14.0
+show = "WHO WANTS TO BE A JUNCTION?"
+host = "YOUR QUIZMASTER: THE USER"
+rule = "The machines play. Only the quizmaster answers."
+# Contestants: name as in the journal (builds.machines), emoji, shown name.
+# Their stats (runs, hours, online) come from the journal.
+contestants = [
+  { machine = "marge", emoji = "🐘", name = "MARGE" },
+  { machine = "macos", emoji = "🍏", name = "THE MAC" },
+  { machine = "Win11Builder", emoji = "🪟", name = "WIN11BUILDER" },
+  { machine = "Weela", emoji = "🔋", name = "WEELA" },
+  { machine = "leela", emoji = "💤", name = "LEELA" },
+]
+
+# --- 2. Question rounds, the user's own replies -----------------------------
+# Options word for word from the spec (OCW SPECIFICATION.md); `proposal` and
+# `answer` are 0-based option numbers.
+
+[[round]]
+kind = "question"
+label = "QUESTION 1 · SPEC 4.8.10 Q8"
+time = "05:01"
+q = "How low may a bridge be?"
+options = [
+  "4.5 m for every crossing",
+  "by the lower way's class",
+  "(b), but the OSM maxheight of the lower way where it is tagged",
+]
+proposal = 2
+joker = 0                          # the 50:50 joker strikes this option
+reply = ["05:01", "4.8.10 Q8: yes, as proposed"]
+answer = 2
+seconds = 10.5
+
+[[round.reveal]]
+fifty = ["055807-2026-12-07-w2b-q8-q8pics-q8-track-under-primary-before.jpg",
+         "055807-2026-12-07-w2b-q8-q8pics-q8-track-under-primary-after.jpg"]
+seconds = 4.8
+title = "50:50 · TRACK UNDER THE PRIMARY"
+caption = "Headroom by the lower way: 3.0 m under a track, 2.5 m under a cycleway"
+
+[[round.reveal]]
+fifty = ["055807-2026-12-07-w2b-q8-q8pics-q8-cycleway-tunnel-low-before.jpg",
+         "055807-2026-12-07-w2b-q8-q8pics-q8-cycleway-tunnel-low-after.jpg"]
+seconds = 4.2
+title = "50:50 · CYCLEWAY TUNNEL"
+caption = "The cycleway digs 1.63 m down, not 3.51 m"
+
+[[round]]
+kind = "question"
+label = "QUESTION 2 · SPEC 4.7.4 Q13"
+time = "05:05"
+q = "How far does a clear day see?"
+asked = ["05:05", "4.7.4 Q13: what arte the options?"]
+options = [
+  "keep 40 km",
+  "raise the bound to 400 km and give the weather a longer clear air",
+  "no clear-air fog at all",
+]
+proposal = 1
+reply = ["05:11", "4.7.4 Q13:b"]
+answer = 1
+seconds = 10.5
+
+[[round.reveal]]
+file = "063341-q13-web-web-world-very-clear.jpg"
+seconds = 3.6
+title = "IN THE BROWSER: VERY CLEAR"
+caption = "Clear air 150 km, very clear 300 km, the bound 400 km"
+
+[[round.reveal]]
+file = "053652-c8e620f1-dirty-shot-feldberg-south-very-clear-x11.jpg"
+seconds = 3.8
+title = "THE FELDBERG, LOOKING SOUTH"
+caption = "A clear day sees farther"
+
+# --- 3. The picture round ----------------------------------------------------
+[[round]]
+kind = "picture"
+label = "PICTURE ROUND"
+q = "Spot the difference!"
+flicker = ["080200-2026-12-07-w2c0-road-rules-w2c-before-wayland-w2c-punta-rider.jpg",
+           "153454-road-rules-w2c-after-wayland-w2c-punta-rider.jpg"]
+times = ["08:02", "15:35"]
+seconds = 8.5
+answer = "Level across the whole width"
+answer_note = "R1 · a joining road meets the other road kerb to kerb"
+answer_seconds = 4.0
+
+# --- 4. The speed round -------------------------------------------------------
+# Decisions without formal options: statements, each with the user's words
+# (or, without a prompt, the commit's), about 2.4 s each.
+[[round]]
+kind = "speed"
+label = "SPEED ROUND"
+item_seconds = 2.5
+[[round.items]]
+time = "05:50"
+who = "YOU"
+said = "always compress the app."
+fact = "15 MB → 52 MB in the browser? Served compressed."
+file = "072325-workshop-web-workshop-web-webgpu-workshop.jpg"
+
+[[round.items]]
+time = "06:51"
+who = "YOU"
+said = "i confirm r1-r10."
+fact = "Road rules R1 – R10: roads never lie on each other"
+file = "080320-2026-12-07-w2c0-road-rules-w2c-before-wayland-w2c-adlerkreisel-top.jpg"
+
+[[round.items]]
+time = "09:21"
+who = "YOU"
+said = "yes, close everything smaller than 1m"
+fact = "R11: no slivers between roads"
+file = "193316-road-rules-w2c-after-w2c2-wayland-w2c-landstrasse-split-top.jpg"
+
+[[round.items]]
+time = "16:55"
+who = "COMMIT"
+said = "Kerbs run through"
+fact = "R7: a kerb follows the merged outline round every mouth"
+file = "193337-road-rules-w2c-after-w2c2-wayland-w2c-adlerkreisel-top.jpg"
+
+# --- 5. Phone a friend ---------------------------------------------------------
+[[round]]
+kind = "phone"
+label = "PHONE A FRIEND"
+friend = "🐘 MARGE'S KIOSK"
+line_seconds = 2.3
+lines = [
+  ["20:42", "the kiosk on marge always looses the connection to the trainer"],
+  ["20:44", "i ride on the trainer bit nothing happens"],
+  ["20:46", "pedaling now"],
+  ["20:54", "what do u see?"],
+  ["21:03", "now?"],
+]
+fixed = ["22:51", "after restarting the BT stack it worked."]
+fixed_seconds = 3.6
+
+# --- 6. The jackpot question ------------------------------------------------------
+[[round]]
+kind = "jackpot"
+label = "THE JACKPOT QUESTION · 23:17"
+q = "One outline per place?"
+prompt = ["23:17", "Before i agree, build 3. one outline per place. This is key i think."]
+reply = ["23:29", "i agree"]
+seconds = 9.0
+confetti = "193305-road-rules-w2c-after-w2c2-wayland-w2c-landstrasse-split-rider.jpg"
+confetti_seconds = 5.5
+
+# --- 7. The cheque and the credits ----------------------------------------------------
+[[round]]
+kind = "cheque"
+seconds = 8.0
+
+[[round]]
+kind = "credits"
+label = "TONIGHT'S WINNERS"
+seconds = 12.0
+winners = [
+  "A grid tile's details live only in its tile file",
+  "The far view follows the render distance",
+  "The build measures the holes in the road surface",
+  "W2b part A built",
+  "Headroom at grade-separated crossings by the lower way",
+  "A clear day sees farther",
+  "The workshop and dressing room as a small browser app of its own",
+  "Roads never lie on each other",
+  "The road rules counted",
+  "A joining road meets the other road level across its whole width",
+  "No slivers between roads",
+  "Go Ride! hangs on the workshop room's exit door",
+  "Workshop door",
+  "Kerbs run through",
+  "Touching roads drawn as one surface",
+  "One outline per place is the design principle",
+]
