@@ -21,7 +21,7 @@ from unittest import mock
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-from ocwart import archive, core, files, journal, mask, private, prompts  # noqa: E402
+from ocwart import archive, core, files, incidents, journal, mask, private, prompts  # noqa: E402
 
 # A made-up private repository; its NAME is also a made-up public binary.
 NAME = "acme-tool"
@@ -41,6 +41,18 @@ LEAKS = [
     f"the `{NAME}` repository",
     f"the private repository {NAME}",
     f"{REPO.upper()} in capitals",
+    # Day 27's forms (no name, or the name as a checkout / a job's title).
+    "keep the video as it is but #mask the private repo in the future.",
+    "redeploy the server from the privare repo.",
+    "agent: Split server/accounts to private repo",
+    "agent: Art: mask private repo name",
+    "the private hosting repository",
+    "| art-mask-private | art-mask | 05:04 | 17:20 | reported |",
+    f"| 06:34 | janitor-delete | marge | janitor delete {NAME}-web-compress/target (3.7 GB) |",
+    f'"path": "{NAME}-workshop-redirect/target", "bytes": 3658473472',
+    rf"deleted {NAME}-old\\target",
+    f'"task": "{NAME} workshop redirect", "event": "merged"',
+    f"| {NAME} workshop redirect | workshop | 10:59 | 11:04 | merged |",
 ]
 PUBLIC = [
     f"cargo run -p {NAME} -- --bots 3 --seconds 10 --fast",
@@ -52,6 +64,13 @@ PUBLIC = [
     f"planning: i would like to move {NAME} to its own repository",
     f"the {NAME} crate and the {NAME} binary",
     "the repository of OCW and its other repo",
+    f"building (release): {NAME} + ocw-bot on marge",
+    f'{{"command": "cargo build --release -p {NAME} -p ocw-bot", "{NAME}": "active"}}',
+    f"{NAME} --listen 0.0.0.0:47800 --bots 0",
+    f"Fly: {NAME} out of memory after 2.5 h",
+    "mask_private_repos = []",
+    "private sources are never shown",
+    f"releases/{NAME}-linux-x86_64.tar.gz",
 ]
 
 
@@ -225,6 +244,18 @@ class LeaveOutCheckTest(Fixture):
         self.write(self.hist / "2026-12-07" / f"090000-clone-{NAME}.git.png", "x")
         found = mask.check_masked()
         self.assertEqual(found, [f"2026-12-07/(name withheld): {mask.PRIVATE_KIND} in the file name"])
+
+    def test_janitor_rows_and_total_leave_out_its_checkouts(self):
+        rows = [{"time": "2026-12-07T06:34:06+01:00", "action": "delete", "machine": "marge",
+                 "path": f"{NAME}-web-compress/target", "bytes": 3_700_000_000},
+                {"time": "2026-12-07T00:34:00+01:00", "action": "delete", "machine": "marge",
+                 "path": "OCW-worktree-agent-a/target", "bytes": 73_200_000_000}]
+        for day, want in (("2026-12-07", [73.2]), ("2026-12-06", [3.7, 73.2])):
+            bl = self.tmp / "bl" / day
+            self.write(bl / "janitor.jsonl", "".join(json.dumps(r) + "\n" for r in rows))
+            got = incidents.build_log_incidents(day, bl)
+            self.assertEqual(sorted(float(e["text"].split("(")[1].split()[0]) for e in got), want)
+            self.assertAlmostEqual(incidents.janitor_bytes(got), sum(want))
 
 
 if __name__ == "__main__":

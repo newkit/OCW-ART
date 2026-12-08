@@ -10,6 +10,7 @@ import subprocess
 from pathlib import Path
 
 from . import core as C
+from . import private as P
 from .core import log, run
 from .mask import _secrets, mask
 
@@ -131,6 +132,10 @@ def build_log_incidents(day: str, build_log: Path) -> list[dict]:
                 elif pct < DISK_FULL_PCT - 5:
                     full.discard(key)
     for e in _jsonl(build_log / "janitor.jsonl"):
+        # A private checkout's deletion is left out from day 27 on (3.18),
+        # from the rows and from every total made of them.
+        if P.on(day) and P.mentions(json.dumps(e, ensure_ascii=False)):
+            continue
         size = e.get("bytes") or 0
         out.append({"time": str(e.get("time", ""))[11:19], "kind": "janitor-delete", "source": "janitor",
                     "machine": e.get("machine", "?"),
@@ -153,6 +158,8 @@ def incidents(day: str, journal_text: list[str] | None = None) -> list[dict]:
     build_log = C.TEST_OUTPUT / "build-log" / day
     lines = journal_lines(day) if journal_text is None else journal_text
     out = parse_journal(lines) + build_log_incidents(day, build_log)
+    if P.on(day):  # an incident that mentions a private source is left out (3.18)
+        out = [e for e in out if not P.mentions(json.dumps(e, ensure_ascii=False))]
     out.sort(key=lambda e: e["time"])
     secrets = _secrets()
     text = "".join(mask(json.dumps(e, ensure_ascii=False), secrets) + "\n" for e in out)
@@ -162,12 +169,23 @@ def incidents(day: str, journal_text: list[str] | None = None) -> list[dict]:
     return [json.loads(x) for x in text.splitlines()]
 
 
+def janitor_bytes(events: list[dict]) -> float:
+    """The GB the janitor deleted, summed from incident rows ("… (3.7 GB)")."""
+    total = 0.0
+    for e in events:
+        m = re.search(r"\(([\d.]+) GB\)", str(e.get("text", ""))) if e.get("kind") == "janitor-delete" else None
+        total += float(m.group(1)) if m else 0.0
+    return total
+
+
 def incidents_of(day: str) -> dict:
     """The day's incidents for the journal: the collected ones (test-output,
     else the archive's copy) and the coordinator's notes (incidents.md)."""
     auto = _jsonl(C.TEST_OUTPUT / "build-log" / day / INCIDENTS_NAME)
     if not auto:
         auto = _jsonl(C.HIST / day / "logs" / "build-log" / INCIDENTS_NAME)
+    if P.on(day):
+        auto = [e for e in auto if not P.mentions(json.dumps(e, ensure_ascii=False))]
     notes_p = C.HIST / day / "incidents.md"
     notes = mask(notes_p.read_text(errors="replace")) if notes_p.exists() else ""
     heads = [h.strip("# ").strip() for h in notes.splitlines() if h.startswith("## ")]

@@ -56,8 +56,9 @@ def name_res(names: list[str]) -> list[re.Pattern]:
     """The patterns that mean the repository OWNER/NAME: OWNER/NAME (also in
     a github.com URL and with .git), NAME.git, its checkout paths
     (~/src/NAME, ~/NAME, /home/U/src/NAME, /Users/U/src/NAME, ../NAME,
-    X:\\src\\NAME) and NAME next to "repo" / "repository". The bare NAME is
-    not matched: it may also be a public program's name."""
+    X:\\src\\NAME), NAME next to "repo" / "repository", its build-machine
+    checkouts (NAME-BRANCH/…) and a title that begins with NAME and a word.
+    The bare NAME is not matched: it may also be a public program's name."""
     out = []
     for full in names:
         if "/" not in full:
@@ -70,8 +71,25 @@ def name_res(names: list[str]) -> list[re.Pattern]:
                        r"|\b[A-Za-z]:(?:\\\\|\\|/)src(?:\\\\|\\|/))" + name + r"(?![\w-])"),
             re.compile(r"(?i)\b(?:repo|repository)\s+`?" + name + r"(?![\w-])"),
             re.compile(r"(?i)(?<![\w./-])`?" + name + r"`?\s+(?:git(?:hub)?\s+)?(?:repo|repository)\b"),
+            # Its checkouts on the build machines (NAME-BRANCH/target, the
+            # janitor's rows); a public program's path never has NAME-X/.
+            re.compile(r"(?i)(?<![\w./-])" + name + r"-[\w.-]+(?=[/\\])"),
+            # A title that begins with NAME and a word ("NAME workshop
+            # redirect": an agent job, a task, a table cell); a command
+            # ("NAME --listen", "-p NAME") or "NAME:" stays.
+            re.compile(r"(?im)(?:^|\|\s*|\"\s*|\b(?:agent|coordination|task):\s*)`?" + name
+                       + r"`?\s+(?=[a-z])"),
         ]
     return out
+
+
+# Mentions without a name (3.18, extended for day 27): "the private repo",
+# "privare repo" (typed so), "private hosting repository", "mask private
+# repo name", "art-mask-private". Not the config keys (mask_private_repos).
+GENERIC_RES = [
+    re.compile(r"(?i)\bpriva[a-z]*\s+(?:[a-z-]+\s+)?repo(?:s|sitory|sitories)?\b"),
+    re.compile(r"(?i)\bmask(?:ing|ed)?[-\s]+(?:the\s+)?private\b"),
+]
 
 
 def _res() -> list[re.Pattern]:
@@ -92,7 +110,7 @@ def mentions(text: str) -> bool:
     d = private_dir()
     if d is not None and str(d) in text:
         return True
-    return any(rx.search(text) for rx in _res())
+    return any(rx.search(text) for rx in (*_res(), *GENERIC_RES))
 
 
 def drop_lines(text: str) -> str:
