@@ -1,6 +1,6 @@
 # OCW Build Diary – Art Project Specification
 
-Version 3.20 – 8 December 2026
+Version 3.21 – 8 December 2026
 
 | Version | Change |
 |---|---|
@@ -45,6 +45,7 @@ Version 3.20 – 8 December 2026
 | 3.18 | **From day 27 on a private source is not mentioned at all** (user 2026-12-07: "keep the day video as it is" and "do not mention it at all"): from 2026-12-07 (`private.REPO_FROM`) a journal line, quoted prompt, OCW commit, token task, day-script line, subtitle, card, caption, README or gallery line or a line of the day zip's text that mentions a private source is **left out entirely**, not reworded (`mask.mask` / `write_tracked` drop the line; in a JSON file the list item, key or string; the journal leaves out the commit and the prompt). A mention is a configured name as owner/name (also in a URL or with `.git`), `name.git`, its checkout paths (`~/src/…`, `/home/…/src/…`, `/Users/…/src/…`, `../…`, `X:\src\…`, the configured checkout) or the name next to "repo" / "repository"; the same word alone – e.g. a public program's crate, binary or service name in OCW's commits and commands – stays. `make check` (`check-masked`, also run by the hourly collector) reports "a private source" for such a line in the tracked files of days from 2026-12-07 on, in the top-level tracked files, the README and the day scripts from 2026-12-07 on (`FIX=1` leaves them out). Day 26 (2026-12-06) and earlier keep their published text and are not rendered, published or rewritten again |
 | 3.19 | **CO2 figures: the proposal (a), as built** (§2.4.1 Q1, decided by the user 2026-12-07: "CO2 Q1: a"): the factors of `co2.toml` version `2026-12-07.1` stay – Couch's 100 k-context Wh per million tokens with PUE 1.15 and the US grid as central, the 10 k-context case and cache reads at 1 % of input as low, twice the central and cache reads at 25 % as high; journals, README and end cards show the central value with the range. No change to the code or the figures |
 | 3.20 | **More forms of a private source are left out from day 27 on** (3.18, extended 2026-12-08 after day 27's journal still showed some): mentions without the name – "the private repo" (also typed "privare repo"), "private hosting repository", "mask private repo name", "art-mask-private" – and the name as a build-machine checkout (`NAME-BRANCH/…`, the janitor's rows) or at the start of a title (an agent job, a task: "NAME workshop redirect"); commands ("NAME --listen", "-p NAME"), "NAME:" and the config keys stay (`private.GENERIC_RES`, `name_res`). The incidents leave out such a janitor deletion, also from every total made of them (`incidents.janitor_bytes`): day 27's janitor total is 1,078 GB (without: 1,089 GB). Day 27's journal was written again; day 26 stays as published |
+| 3.21 | **Alternative day videos: variants, concept modules and shared blocks** (§4.2; for the three concepts of day 27, 2026-12-07): `days/DAY-NAME.toml` renders with `diary.py render DAY-NAME` into `diary/variants/` (never the regular video, the diary, publishing, the README or the gallery; no archive lock, reads the written journal); `concept = "NAME"` loads `ocwart/concepts/NAME.py` with the hooks `setup`, `SHOTS`, `overlay`, `music`, `render` (`render.Ctx`, `render.assemble`); colour emoji as pictures (`ocwart/emoji.py`: Noto Emoji SVGs pinned by commit and SHA-256 in `assets/emoji/`, Apache-2.0, rasterised by ffmpeg's librsvg; `Overlay` with fade and pop; `diary.py emoji fetch`); the shot forms `flicker` (pictures alternating on the beat), `chat` (lines one by one in the prompt bubble style) and `emoji`, chapter `section`, script `xfade` / `transitions`. The regular render is unchanged (same filter graph and text layer) |
 
 ## 1. The brief
 
@@ -768,6 +769,71 @@ pictures. Such a day still gets its journal, its README entry and its video
 - **The day number:** a day with a day script but no commits counts in the journal's
   day number, so 2026-11-20 is day 10 and the next build day day 11.
 
+### 4.2 Alternative day videos: variants, concepts and shared blocks (2026-12-08)
+
+A day can get more than one video: alternative concepts of the same day,
+built side by side (first for day 27, 2026-12-07: "Dear Diary, I am a
+junction", "Who Wants to Be a Junction?", "Diff Rave"). Media only from the
+day's real material; the privacy rules (§2.3, 3.16, 3.18) apply unchanged.
+
+- **Variants:** `days/DAY-NAME.toml` (NAME: lower-case letters, digits,
+  `_`; e.g. `days/2026-12-07-a.toml`) is a variant of DAY.
+  `./diary.py render 2026-12-07-a` renders it into
+  `build-history/diary/variants/ocw-diary-day-27-2026-12-07-a.mp4`, with
+  its work files in `build-history/.work/2026-12-07/render-a/`. A variant
+  never overwrites the regular day video, is not chained into the diary,
+  not published and not in the README or the gallery; it is not a day of its
+  own (`days_with_scripts`). It reads the written (masked) `journal.json`
+  instead of writing the journal, and takes no archive lock, so variants
+  can render beside the collector and each other. The mask check covers
+  variant scripts like day scripts.
+- **Concepts:** `concept = "NAME"` in a script loads
+  `ocwart/concepts/NAME.py`; one module per concept, so concepts never edit
+  the same file. A module defines any of `setup(ctx)` (change the script,
+  e.g. chapters from the run log), `SHOTS = {"kind": fn(ctx, shot, seconds,
+  out, at)}` (shot kinds of its own, `kind = "…"` in a shot), `overlay(ctx)`
+  (text, emoji and sounds after the standard text), `music(ctx, total,
+  sections)` (its own soundtrack) and `render(ctx)` (the whole video, ending
+  with `render.assemble(ctx, total)`). `ctx` (`render.Ctx`) holds the day,
+  script, journal, the segments and their start times, the beat (`60/bpm`),
+  the ASS layer `sub`, `sfx` (time, kind or samples, gain), `emoji`,
+  `duck` and `audio`. The API is in `ocwart/concepts/__init__.py`.
+- **Colour emoji** (`ocwart/emoji.py`): libass and drawtext draw no colour
+  emoji, so the videos overlay pictures – Noto Emoji SVGs from
+  googlefonts/noto-emoji (`2D/svg/`), pinned by commit and SHA-256 in
+  `assets/emoji/emoji.toml`, kept in `assets/emoji/` (Apache-2.0),
+  rasterised by ffmpeg's librsvg into `build-history/.work/emoji/SIZE/`.
+  `emoji.Overlay(char or name, x, y, size, start, end, fade_in, fade_out,
+  pop, pop_from)` – (x, y) the centre – goes into `ctx.emoji` (times of the
+  video) or, burnt into one file, through `emoji.apply`. `./diary.py emoji
+  fetch` downloads a missing pinned file again; a new emoji gets a manifest
+  entry with its hash first.
+- **New shot forms** in any script:
+
+```toml
+  { flicker = ["a.jpg", "b.jpg"], seconds = 4.0, beats = 1 },  # alternate on the beat
+                                                               # (beats per picture; zoom = 0.04)
+  { chat = [["YOU", "is it done?"], ["CLAUDE", "Yes.", "✅"]], seconds = 5.0 },
+                                                               # lines one by one, prompt-bubble
+                                                               # style; YOU left, others right;
+                                                               # optional emoji beside a line
+  { file = "x.jpg", seconds = 4, emoji = [["😐", 1700, 200, 180]] },
+                                                               # emoji over a shot (whole shot), or
+                                                               # { char, x, y, size, from, to, fade, pop }
+  { kind = "quiz_card", seconds = 4, q = "…" },                # the concept's own shot kind
+```
+
+  A chapter may set `section = "drive"` (the music section, default
+  `groove`) and leave out `title`; a script may set `xfade = 0` (hard cuts
+  instead of the 0.5 s cross-transitions) and `transitions = ["fade", …]`
+  (ffmpeg xfade names).
+- **Rendering:** on deb (8 cores, 15 GB); a 2–3 minute video takes about 3–5
+  minutes, most of it in the shots and the final encode (ffmpeg uses all
+  cores). Two variants at once are fine, three at once slow each other down
+  but fit in memory; every emoji overlay costs a little per frame, so keep
+  them to a few dozen per video (or burn them into the shot with
+  `emoji.apply`).
+
 ## 5. Workflow
 
 Needs Python 3.11+ (`/usr/bin/python3` on Debian 13; the pyenv default 3.8
@@ -799,6 +865,8 @@ OCW-ART/
 │   ├── journal.py         #   the day's journal (§2)
 │   ├── render.py          #   contact sheets, the day and diary videos (§3)
 │   ├── crab.py            #   a day without tokens: the ASCII crab (§4.1)
+│   ├── emoji.py           #   colour emoji as pictures (§4.2)
+│   ├── concepts/          #   one module per concept of an alternative day video (§4.2)
 │   ├── subtitles.py       #   the ASS layer of the videos
 │   ├── music.py, sfx.py   #   the music and the effects (§3.2)
 │   ├── publish.py         #   day zips and videos → the files server (or the release)
@@ -812,8 +880,8 @@ OCW-ART/
 ├── systemd/               # ocw-art-collect.service / .timer
 ├── site/                  # the gallery's templates: page.html, gallery.css, gallery.js
 ├── .github/workflows/gallery.yml   # deploys the gallery to GitHub Pages
-├── days/YYYY-MM-DD.toml   # the day scripts (§4)
-├── assets/                # the OCW logo and Fira Mono (copies, assets/README.md)
+├── days/YYYY-MM-DD.toml   # the day scripts (§4); YYYY-MM-DD-NAME.toml: a variant (§4.2)
+├── assets/                # the OCW logo, the fonts, the pinned emoji (assets/README.md)
 ├── docs/ART-PROJECT.md    # this document; docs/readme/: the README's template (§5.3)
 ├── tests/                 # unit tests (hermetic: fixture archives and repositories)
 └── build-history/         # the archive (§2): text tracked, media in LFS or local

@@ -6,14 +6,20 @@ from __future__ import annotations
 import datetime as dt
 import fnmatch
 import hashlib
+import importlib
+import json
+import os
 import random
 import re
 import shutil
+import time
 import tomllib
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import co2 as CO2
 from . import core as C
+from . import emoji as E
 from . import features as F
 from .core import ART, DAYS, ffmpeg, FONTS, FPS, H, log, LOGO, now_meta, PINK, probe_duration, RATE, VIDEO, VIOLET, W
 from .fonts import render_fonts_dir
@@ -36,7 +42,10 @@ def norm_still(src: Path, day: str) -> Path:
     pre = []
     if src.suffix.lower() in VIDEO:
         pre = ["-ss", f"{max(0.0, probe_duration(src) / 2):.2f}"]
-    ffmpeg(*pre, "-i", src, "-frames:v", "1", "-filter_complex", FIT, "-q:v", "3", out)
+    # Written under a temporary name: variant renders share the cache (4.2).
+    tmp = out.with_name(f".{os.getpid()}-{out.name}")
+    ffmpeg(*pre, "-i", src, "-frames:v", "1", "-filter_complex", FIT, "-q:v", "3", tmp)
+    tmp.replace(out)
     return out
 
 
@@ -220,7 +229,7 @@ def mosaic(day: str, seconds: float, out: Path, skip=()):
     filt.append("".join(f"[t{k}]" for k in range(24)) + "xstack=inputs=24:layout=" + "|".join(
         f"{(k % 6) * 320}_{(k // 6) * 180}" for k in range(24)) + ",scale=1920:720[m]")
     n = max(1, round(seconds * FPS))
-    tile = C.WORK / day / "mosaic.jpg"
+    tile = out.with_name(out.stem + "-tile.jpg")
     ffmpeg(*inputs, "-filter_complex", ";".join(filt), "-map", "[m]", "-frames:v", "1", tile)
     ffmpeg("-loop", "1", "-i", tile, "-filter_complex",
            f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
@@ -272,89 +281,299 @@ def end_stats(j: dict, sc: dict) -> list[tuple[int, str]]:
     return stats
 
 
-def load_script(day: str) -> dict:
-    p = DAYS / f"{day}.toml"
+VARIANT_RE = re.compile(r"(\d{4}-\d{2}-\d{2})(?:-([a-z0-9][a-z0-9_]{0,23}))?")
+
+
+def split_variant(arg: str) -> tuple[str, str | None]:
+    """"2026-12-07" → ("2026-12-07", None); "2026-12-07-a" → ("2026-12-07",
+    "a"): an alternative day video (4.2), script days/2026-12-07-a.toml."""
+    m = VARIANT_RE.fullmatch(arg)
+    if not m:
+        raise SystemExit(f"not a day or day variant: {arg} (YYYY-MM-DD or YYYY-MM-DD-NAME)")
+    return m.group(1), m.group(2)
+
+
+def script_path(day: str, variant: str | None = None) -> Path:
+    return C.DAYS / (f"{day}-{variant}.toml" if variant else f"{day}.toml")
+
+
+def load_script(day: str, variant: str | None = None) -> dict:
+    p = script_path(day, variant)
     if not p.exists():
-        raise SystemExit(f"no script for {day}: write days/{day}.toml (see docs/ART-PROJECT.md §4)")
+        raise SystemExit(f"no script for {day}{'-' + variant if variant else ''}: write "
+                         f"days/{p.name} (see docs/ART-PROJECT.md §4)")
     return tomllib.loads(p.read_text())
 
 
-def render(day: str) -> Path:
-    sc = load_script(day)
-    j = journal(day)
-    work = C.WORK / day / "render"
+def video_path(day: str, num: int, variant: str | None = None) -> Path:
+    """The day video's file; a variant's goes to diary/variants/ (never
+    chained into the diary, published or shown in the README)."""
+    if variant:
+        return C.OUT / "variants" / f"ocw-diary-day-{num:02d}-{day}-{variant}.mp4"
+    return C.OUT / f"ocw-diary-day-{num:02d}-{day}.mp4"
+
+
+def journal_for(day: str, variant: str | None) -> dict:
+    """The day's journal: written anew for the regular video; a variant
+    reads the written (masked) journal.json, so parallel variant renders
+    never write the tracked files (4.2)."""
+    if not variant:
+        return journal(day)
+    p = C.HIST / day / "journal.json"
+    if not p.is_file():
+        return journal(day)
+    for _ in range(3):
+        try:
+            return json.loads(p.read_text())
+        except ValueError:  # being rewritten by the collector right now
+            time.sleep(2)
+    return json.loads(p.read_text())
+
+
+# ---------------------------------------------------------------- concepts
+
+
+@dataclass
+class Ctx:
+    """What a render knows and collects (4.2): the concept modules get it.
+
+    Times are seconds of the finished video. `segs`: (file, seconds, music
+    section) in order; `at()` is where the next one starts (segments overlap
+    by `xf`). `sub`: the ASS text layer; `sfx`: (time, kind) with kind
+    "bell", "pop", "tick", "ding", "whoosh" or a list of samples at RATE
+    (mono floats, e.g. from ocwart.sfx), optionally a third item, the gain;
+    `emoji`: emoji.Overlay on the finished video; `duck`: (start, end, music
+    level) for the music; `audio`: (file, start, gain) sounds mixed in."""
+    day: str
+    variant: str | None
+    sc: dict
+    j: dict
+    work: Path
+    out: Path
+    module: object = None
+    xf: float = XF
+    sub: Subs = field(default_factory=Subs)
+    sfx: list = field(default_factory=list)
+    emoji: list = field(default_factory=list)
+    duck: list = field(default_factory=list)
+    audio: list = field(default_factory=list)
+    segs: list = field(default_factory=list)
+    starts: list = field(default_factory=list)
+    chapters: list = field(default_factory=list)
+    ch_shots: list = field(default_factory=list)  # per chapter: [(seconds, shot, start)]
+    ch0: int = 0
+    tl_rows: list = field(default_factory=list)
+    roll: list = field(default_factory=list)  # the features roll's pages
+
+    @property
+    def num(self) -> int:
+        return int(self.j["number"])
+
+    @property
+    def bpm(self) -> int:
+        return int(self.sc.get("bpm", 108))
+
+    @property
+    def beat(self) -> float:
+        return 60.0 / self.bpm
+
+    def at(self) -> float:
+        return sum(d - self.xf for _, d, _ in self.segs)
+
+    def timeline(self) -> float:
+        """Fills `starts`; returns the total length."""
+        self.starts, t = [], 0.0
+        for _, d, _ in self.segs:
+            self.starts.append(t)
+            t += d - self.xf
+        return t + self.xf
+
+    def hook(self, name: str):
+        return getattr(self.module, name, None) if self.module else None
+
+
+def concept(sc: dict):
+    """The day script's concept module (`concept = "NAME"` →
+    ocwart/concepts/NAME.py), or None (4.2)."""
+    name = sc.get("concept")
+    if not name:
+        return None
+    if not re.fullmatch(r"[a-z][a-z0-9_]*", str(name)):
+        raise SystemExit(f"concept: not a module name: {name!r}")
+    return importlib.import_module(f"ocwart.concepts.{name}")
+
+
+def flicker(paths: list[Path], seconds: float, out: Path, day: str, period: float,
+            at: float = 0.0, zoom: float = 0.04):
+    """Two or more pictures alternating every `period` s (a beat) in one shot;
+    `at`: the shot's start in the video, so the swaps fall on the beat grid
+    (the first picture holds until the next beat). A slow push in over all."""
+    n = max(1, round(seconds * FPS))
+    stills = [norm_still(p, day) for p in paths]
+    first = (period - (at % period)) % period or period
+    lines, t, k = [], 0.0, 0
+    while t < seconds:
+        d = min(first if k == 0 else period, seconds - t)
+        lines.append(f"file '{stills[k % len(stills)]}'\nduration {d:.4f}\n")
+        t += d
+        k += 1
+    lines.append(f"file '{stills[(k - 1) % len(stills)]}'\n")
+    lst = out.with_suffix(".txt")
+    lst.write_text("".join(lines))
+    ffmpeg("-f", "concat", "-safe", "0", "-i", lst, "-vf",
+           f"fps={FPS},scale={W * 2}:{H * 2},zoompan=z='1+{zoom}*on/{n}':x='(iw-iw/zoom)/2':"
+           f"y='(ih-ih/zoom)/2':d=1:s={W}x{H}:fps={FPS},setsar=1,format=yuv420p",
+           "-frames:v", str(n), *ENC, out)
+
+
+CHAT_TOP, CHAT_LINE_PX, CHAT_WHO_PX, CHAT_GAP_PX = 120, 52, 50, 34
+
+
+def chat_layout(lines: list, seconds: float, start: float = 0.0) -> list[dict]:
+    """Where and when each line of a chat card appears: lines are [who, text]
+    or [who, text, emoji]; "YOU" (and "USER") on the left, everyone else on
+    the right; one after the other over the first 70 % of the shot, then
+    all held. Returns dicts with who, text (wrapped for the bubble), emoji,
+    left, y (top of the name), text_y, t (appears), x_emoji, y_emoji."""
+    out, y = [], CHAT_TOP
+    step = (seconds * 0.7 - 0.3) / max(1, len(lines))
+    for i, line in enumerate(lines):
+        who, text = str(line[0]), str(line[1])
+        em = str(line[2]) if len(line) > 2 and line[2] else None
+        wrapped = prompt_lines(mask(text), width=46, lines=3)
+        rows = wrapped.count("\\N") + 1
+        left = who.upper() in ("YOU", "USER")
+        # The bubble's width, estimated (Lato Semibold 38: ~15 px a character).
+        w = max(len(r) for r in wrapped.replace("\\N", "\n").split("\n")) * 15 + 40
+        out.append({"who": who, "text": wrapped, "emoji": em, "left": left, "y": y,
+                    "text_y": y + CHAT_WHO_PX, "t": start + 0.3 + i * step,
+                    "x_emoji": 60 + w + 70 if left else 1860 - w - 70,
+                    "y_emoji": y + CHAT_WHO_PX + rows * CHAT_LINE_PX // 2})
+        y += CHAT_WHO_PX + rows * CHAT_LINE_PX + 30 + CHAT_GAP_PX
+    return out
+
+
+def chat_subs(ctx: "Ctx", lines: list, start: float, seconds: float):
+    """A chat card's text (4.2): the bubbles in the prompt style, a pop each,
+    an emoji beside a bubble when the line has one."""
+    end = start + seconds - 0.15
+    for b in chat_layout(lines, seconds, start):
+        an, x = ("\\an7", 60) if b["left"] else ("\\an9", 1860)
+        ctx.sub.add(b["t"], end, "PromptWho", f"{{{an}\\pos({x},{b['y']})\\fad(80,150)}}{esc(b['who'].upper())}")
+        ctx.sub.add(b["t"], end, "Prompt", f"{{{an}\\pos({x},{b['text_y']})\\fad(80,150)}}{b['text']}")
+        ctx.sfx.append((b["t"], "pop"))
+        if b["emoji"]:
+            ctx.emoji.append(E.Overlay(b["emoji"], b["x_emoji"], b["y_emoji"], 110, b["t"] + 0.1, end,
+                                       fade_out=0.15, pop=0.2))
+
+
+def render(day: str, variant: str | None = None) -> Path:
+    """The day video from days/DAY.toml, or a variant from
+    days/DAY-VARIANT.toml (4.2) into diary/variants/."""
+    sc = load_script(day, variant)
+    j = journal_for(day, variant)
+    work = C.WORK / day / (f"render-{variant}" if variant else "render")
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True)
-    num = j["number"]
-    date = dt.date.fromisoformat(day)
-    segs: list[tuple[Path, float, str]] = []  # (file, seconds, music section)
+    ctx = Ctx(day=day, variant=variant, sc=sc, j=j, work=work, out=video_path(day, int(j["number"]), variant),
+              module=concept(sc), xf=float(sc.get("xfade", XF)))
+    if ctx.hook("setup"):
+        ctx.module.setup(ctx)
+    if ctx.hook("render"):  # the concept makes the whole video itself (with assemble())
+        return ctx.module.render(ctx)
+    standard_segments(ctx)
+    total = ctx.timeline()
+    standard_text(ctx)
+    if ctx.hook("overlay"):
+        ctx.module.overlay(ctx)
+    return assemble(ctx, total)
+
+
+def render_shot(ctx: Ctx, shot: dict, secs: float, out: Path, at: float):
+    day = ctx.day
+    shots = getattr(ctx.module, "SHOTS", {}) if ctx.module else {}
+    if shot.get("kind"):
+        if shot["kind"] not in shots:
+            raise SystemExit(f"{day}: shot kind {shot['kind']!r} not in the concept's SHOTS")
+        shots[shot["kind"]](ctx, shot, secs, out, at)
+    elif "split" in shot:
+        a, b = shot["split"]
+        split(media_path(day, a), media_path(day, b), secs, out, day)
+    elif "flicker" in shot:
+        period = float(shot.get("beats", 1)) * ctx.beat
+        flicker([media_path(day, f) for f in shot["flicker"]], secs, out, day, period, at,
+                float(shot.get("zoom", 0.04)))
+    elif "card" in shot or "chat" in shot:
+        card(secs, out, shot.get("color", VIOLET))
+    else:
+        src = media_path(day, shot["file"])
+        if src.suffix.lower() in VIDEO:
+            clip(src, float(shot.get("start", 0)), secs, float(shot.get("speed", 1)), out)
+        else:
+            kenburns(src, secs, out, day, shot.get("focus"))
+
+
+def standard_segments(ctx: Ctx):
+    """Title, time-lapse, chapters, features roll, end card (§3, §4)."""
+    day, sc, work, j = ctx.day, ctx.sc, ctx.work, ctx.j
 
     # 1. Title.
     title_s = float(sc.get("title_seconds", 6.5))
     t1 = work / "00-title.mp4"
     kenburns(media_path(day, sc["hero"]), title_s, t1, day)
-    segs.append((t1, title_s, "intro"))
+    ctx.segs.append((t1, title_s, "intro"))
 
     # 2. Time-lapse of the whole day (`timelapse = false`: none, e.g. a day
     # without a build, whose only pictures are the diary's own, §4).
-    tl_s, tl_rows = 0.0, []
     if sc.get("timelapse", True):
         t2 = work / "01-timelapse.mp4"
-        tl_s, tl_rows = timelapse(day, t2, sc.get("timelapse_skip", []))
-        segs.append((t2, tl_s, "drive"))
-    ch0 = len(segs)  # the first chapter's segment
+        tl_s, ctx.tl_rows = timelapse(day, t2, sc.get("timelapse_skip", []))
+        ctx.segs.append((t2, tl_s, "drive"))
+    ctx.ch0 = len(ctx.segs)  # the first chapter's segment
 
     # 3. Chapters.
-    chapters = sc.get("chapter", [])
-    ch_shots = []
-    for ci, ch in enumerate(chapters):
+    ctx.chapters = sc.get("chapter", [])
+    for ci, ch in enumerate(ctx.chapters):
         parts, shots = [], []
+        at = ctx.at()
         for si, shot in enumerate(ch["shots"]):
             out = work / f"ch{ci:02d}-{si:02d}.mp4"
             secs = float(shot.get("seconds", 3.5))
-            if "split" in shot:
-                a, b = shot["split"]
-                split(media_path(day, a), media_path(day, b), secs, out, day)
-            elif "card" in shot:
-                card(secs, out, shot.get("color", VIOLET))
-            else:
-                src = media_path(day, shot["file"])
-                if src.suffix.lower() in VIDEO:
-                    clip(src, float(shot.get("start", 0)), secs, float(shot.get("speed", 1)), out)
-                else:
-                    kenburns(src, secs, out, day, shot.get("focus"))
+            render_shot(ctx, shot, secs, out, at)
             parts.append(out)
-            shots.append((secs, shot))
+            shots.append((secs, shot, at))
+            at += secs
         seg = work / f"ch{ci:02d}.mp4"
         concat(parts, seg)
-        segs.append((seg, sum(s for s, _ in shots), "groove"))
-        ch_shots.append(shots)
+        ctx.segs.append((seg, sum(s for s, _, _ in shots), ch.get("section", "groove")))
+        ctx.ch_shots.append(shots)
 
     # 3b. "Today's features": a paged roll of the merged spec rows (§4 features_roll).
     roll = F.roll_pages(j.get("features") or []) if sc.get("features_roll", True) else []
-    roll_s = ROLL_PAGE_S * len(roll)
+    ctx.roll = roll
     if roll:
         t3 = work / "98-features.mp4"
-        card(roll_s, t3)
-        segs.append((t3, roll_s, "groove"))
+        card(ROLL_PAGE_S * len(roll), t3)
+        ctx.segs.append((t3, ROLL_PAGE_S * len(roll), "groove"))
 
     # 4. End card.
     end_s = float(sc.get("end_seconds", 9))
     t4 = work / "99-end.mp4"
     mosaic(day, end_s, t4, sc.get("timelapse_skip", []))
-    segs.append((t4, end_s, "outro"))
+    ctx.segs.append((t4, end_s, "outro"))
 
-    # Timeline: segment i starts at start[i]; xfades overlap by XF.
-    starts, t = [], 0.0
-    for _, d, _ in segs:
-        starts.append(t)
-        t += d - XF
-    total = t + XF
 
-    # ---- overlay text
-    sub = Subs()
-    # Title.
+def standard_text(ctx: Ctx):
+    """The text layer of the standard parts (title, time-lapse ticker and
+    prompts, chapters, roll, end card) and their sound effects."""
+    sub, sc, j, day, starts, segs = ctx.sub, ctx.sc, ctx.j, ctx.day, ctx.starts, ctx.segs
+    num, date = ctx.num, dt.date.fromisoformat(day)
+    title_s, tl_rows, chapters, ch0 = segs[0][1], ctx.tl_rows, ctx.chapters, ctx.ch0
+    tl_s = segs[1][1] if tl_rows else 0.0
+    roll = ctx.roll
+    roll_s = ROLL_PAGE_S * len(roll)
+    end_s = segs[-1][1]
     sub.add(0.4, title_s - 0.3, "Kicker",
             "{\\fad(300,300)\\pos(960,300)}OCW BUILD DIARY")
     sub.add(0.7, title_s - 0.3, "Title",
@@ -367,7 +586,7 @@ def render(day: str) -> Path:
                 f"{{\\fad(300,300)\\pos(960,880)}}{esc(sc['title'])}")
 
     # Time-lapse: clock, counters and the commit ticker.
-    t0 = starts[1]
+    t0 = starts[1] if len(starts) > 1 else 0.0
     commits = j["commits"]
     if tl_rows:
         sub.add(t0 + 0.2, t0 + tl_s - 0.2, "Kicker",
@@ -406,15 +625,15 @@ def render(day: str) -> Path:
         sub.add(t0 + a, end, "Prompt", f"{{\\pos(60,380)\\fad(80,150)}}{txt}")
 
     # Chapters.
-    sfx_events = [(0.25, "bell")]
-    duck = []
+    ctx.sfx.append((0.25, "bell"))
     for ci, ch in enumerate(chapters):
         cs = starts[ch0 + ci]
         cd = segs[ch0 + ci][1]
-        sub.add(cs + 0.25, cs + min(cd, 3.6), "ChTime",
-                f"{{\\move(-300,700,80,700,0,260)\\fad(0,250)}}{esc(ch.get('time', ''))}")
-        sub.add(cs + 0.35, cs + min(cd, 3.6), "ChTitle",
-                f"{{\\move(-1400,830,80,830,40,330)\\fad(0,250)}}{esc(ch['title'])}")
+        if ch.get("title"):
+            sub.add(cs + 0.25, cs + min(cd, 3.6), "ChTime",
+                    f"{{\\move(-300,700,80,700,0,260)\\fad(0,250)}}{esc(ch.get('time', ''))}")
+            sub.add(cs + 0.35, cs + min(cd, 3.6), "ChTitle",
+                    f"{{\\move(-1400,830,80,830,40,330)\\fad(0,250)}}{esc(ch['title'])}")
         if ch.get("prompt"):
             ptxt = prompt_lines(mask(ch["prompt"]))
             sub.add(cs + 0.4, cs + min(cd, 4.5), "PromptWho", "{\\pos(60,300)\\fad(150,200)}YOU ASKED")
@@ -422,13 +641,14 @@ def render(day: str) -> Path:
         if ch.get("caption"):
             sub.typed(cs + min(cd - 1.0, 2.4), cs + cd - 0.25, "Caption", esc(ch["caption"]),
                       pre="{\\fad(0,200)}")
-        tt = cs
-        for secs, shot in ch_shots[ci]:
+        for secs, shot, tt in ctx.ch_shots[ci]:
             if shot.get("incident"):  # an incident card: "HH:MM" of the incident, its text centred
                 inc_txt = incident_text(j, str(shot["incident"]), shot.get("text"))
                 sub.add(tt + 0.2, tt + secs - 0.15, "Kicker",
                         f"{{\\pos(960,380)\\fad(150,150)}}INCIDENT · {esc(str(shot['incident']))}")
                 sub.typed(tt + 0.5, tt + secs - 0.15, "Outro", esc(inc_txt), pre="{\\pos(960,560)\\fad(0,150)}")
+            elif shot.get("chat"):  # a chat card: the lines one by one (4.2)
+                chat_subs(ctx, shot["chat"], tt, secs)
             elif shot.get("card") and shot.get("text"):  # a plain card with its own text, centred
                 sub.typed(tt + 0.3, tt + secs - 0.15, "Outro", esc(mask(str(shot["text"]))),
                           pre="{\\pos(960,520)\\fad(0,150)}")
@@ -437,18 +657,20 @@ def render(day: str) -> Path:
                         f"{{\\pos(1860,70)\\frz{seeded(shot['note']).uniform(-5, 5):.1f}"
                         f"\\fscx40\\fscy40\\t(0,180,\\fscx112\\fscy112)\\t(180,280,\\fscx100\\fscy100)"
                         f"\\fad(0,150)}}{esc(shot['note'])}")
-                sfx_events.append((tt + 0.5, "pop"))
+                ctx.sfx.append((tt + 0.5, "pop"))
+            for em in shot.get("emoji", []):  # [char, x, y, size] or a table (4.2)
+                ctx.emoji.append(shot_emoji(em, tt, secs))
             spd = float(shot.get("speed", 1))
             if spd > 1:
                 sub.add(tt + 0.2, tt + secs - 0.1, "Badge",
                         f"{{\\pos(1880,1040)}}▶▶ TIME-LAPSE ×{spd:g}")
-            tt += secs
         if ch.get("sound"):
-            duck.append((cs, cs + cd, 0.35))
-        sfx_events.append((cs - XF / 2, "whoosh"))
+            ctx.duck.append((cs, cs + cd, 0.35))
+            ctx.audio.append((media_path(day, ch["sound"]), cs, float(ch.get("sound_gain", 1.0)), cd))
+        ctx.sfx.append((cs - ctx.xf / 2, "whoosh"))
     if tl_rows:
-        sfx_events.append((starts[1] - XF / 2, "whoosh"))
-    sfx_events.append((starts[-1] - XF / 2, "whoosh"))
+        ctx.sfx.append((starts[1] - ctx.xf / 2, "whoosh"))
+    ctx.sfx.append((starts[-1] - ctx.xf / 2, "whoosh"))
 
     # The features roll: a kicker, then one page of lines after the other.
     if roll:
@@ -459,10 +681,27 @@ def render(day: str) -> Path:
             for li, line in enumerate(page):
                 sub.add(a + 0.15 + li * 0.12, a + ROLL_PAGE_S - 0.1, "Counter",
                         f"{{\\an4\\pos(260,{300 + li * 100})\\fad(180,180)}}{esc(line)}")
-        sfx_events.append((rs - XF / 2, "whoosh"))
+        ctx.sfx.append((rs - ctx.xf / 2, "whoosh"))
+    end_card_text(ctx, starts[-1], end_s)
 
-    # End card: count-up stats.
-    es = starts[-1]
+
+def shot_emoji(em, start: float, secs: float) -> "E.Overlay":
+    """A shot's `emoji` entry: ["😐", x, y, size] (the whole shot) or
+    {char, x, y, size, from, to, fade, pop} with from / to in s of the shot."""
+    if isinstance(em, dict):
+        a = start + float(em.get("from", 0.0))
+        b = start + float(em.get("to", secs))
+        fade = float(em.get("fade", 0.15))
+        return E.Overlay(str(em["char"]), float(em["x"]), float(em["y"]), int(em.get("size", 160)),
+                         a, b, fade_in=fade, fade_out=fade, pop=float(em.get("pop", 0.0)))
+    ch, x, y, size = em
+    return E.Overlay(str(ch), float(x), float(y), int(size), start, start + secs, fade_in=0.15, fade_out=0.15)
+
+
+def end_card_text(ctx: Ctx, es: float, end_s: float):
+    """The end card's count-up numbers, CO2 line, outro, teaser and kicker."""
+    sub, sc, j = ctx.sub, ctx.sc, ctx.j
+    num, date = ctx.num, dt.date.fromisoformat(ctx.day)
     stats = end_stats(j, sc)
     # One row for up to five numbers, else two rows with smaller numbers.
     rows = [stats] if len(stats) <= 5 else [stats[: (len(stats) + 1) // 2],
@@ -484,14 +723,14 @@ def render(day: str) -> Path:
             sub.add(a + k / FPS * 1.4, a + (k + 1) / FPS * 1.4, "StatNum",
                     f"{{\\pos({x:.0f},{y}){fs}}}{num_fmt(v)}")
             if k % 3 == 0:
-                sfx_events.append((a + k / FPS * 1.4, "tick"))
+                ctx.sfx.append((a + k / FPS * 1.4, "tick"))
         sub.add(a + steps / FPS * 1.4, es + end_s - 0.2, "StatNum",
                 f"{{\\pos({x:.0f},{y}){fs}\\t(0,120,\\fscx{scl * 1.15:.0f}\\fscy{scl * 1.15:.0f})"
                 f"\\t(120,260,\\fscx{scl}\\fscy{scl})\\fad(0,300)}}"
                 f"{num_fmt(val)}")
         sub.add(a, es + end_s - 0.2, "StatLabel",
                 f"{{\\pos({x:.0f},{ly:.0f})\\fad(200,300)}}{label}")
-    sfx_events.append((es + 0.5 + len(stats) * 0.25 + 1.4, "ding"))
+    ctx.sfx.append((es + 0.5 + len(stats) * 0.25 + 1.4, "ding"))
     co2 = None if sc.get("stats") else end_co2(j)
     if co2:
         sub.add(es + 0.5 + len(stats) * 0.25 + 1.4, es + end_s - 0.2, "StatLabel",
@@ -503,66 +742,98 @@ def render(day: str) -> Path:
     sub.add(es + 0.3, es + end_s - 0.1, "Kicker",
             f"{{\\pos(960,170)\\fad(300,300)}}DAY {num}  ·  {date.strftime('%d.%m.%Y')}  ·  "
             "OPEN CYCLING WORLD")
-    ass = work / "overlay.ass"
-    sub.write(ass)
 
-    # ---- soundtrack
-    band = Music(bpm=int(sc.get("bpm", 108)), key=sc.get("key", "C"), seed=num,
-                 style=sc.get("style"), mode=sc.get("mode"))
-    log(f"{day}: music {band.describe()}")
-    music = band.render(total, [(starts[i], segs[i][2]) for i in range(len(segs))], duck)
+
+def soundtrack(ctx: Ctx, total: float) -> Path:
+    """The music (the concept's `music(ctx, total, sections)` if it has one,
+    else the day's band) with the sound effects mixed in."""
+    sc, num = ctx.sc, ctx.num
+    sections = [(ctx.starts[i], ctx.segs[i][2]) for i in range(len(ctx.segs))]
+    music = ctx.module.music(ctx, total, sections) if ctx.hook("music") else None
+    if music is None:
+        band = Music(bpm=ctx.bpm, key=sc.get("key", "C"), seed=num, style=sc.get("style"), mode=sc.get("mode"))
+        log(f"{ctx.day}: music {band.describe()}")
+        music = band.render(total, sections, ctx.duck)
+    music = list(music)
     rng = random.Random(num)
     fx = {"bell": sfx_bell(), "pop": sfx_pop(), "tick": sfx_tick(), "ding": sfx_ding()}
-    for at, kind in sfx_events:
-        data = sfx_whoosh(rng) if kind == "whoosh" else fx[kind]
+    for ev in ctx.sfx:
+        at, kind = ev[0], ev[1]
+        if isinstance(kind, str):
+            data = sfx_whoosh(rng) if kind == "whoosh" else fx[kind]
+            gain = ev[2] if len(ev) > 2 else (0.5 if kind == "whoosh" else 1.0)
+        else:
+            data, gain = kind, (ev[2] if len(ev) > 2 else 1.0)
         s = round(max(0.0, at) * RATE)
         for i, v in enumerate(data):
             if s + i < len(music):
-                music[s + i] += v * (0.5 if kind == "whoosh" else 1.0)
-    track = work / "soundtrack.wav"
+                music[s + i] += v * gain
+    track = ctx.work / "soundtrack.wav"
     write_wav(track, music)
+    return track
 
-    # ---- assemble: xfade chain + overlay + audio, one encode
+
+def assemble(ctx: Ctx, total: float) -> Path:
+    """The finished video from ctx.segs (cross-transitions of `xf` s, or hard
+    cuts with xfade = 0), the text layer, the emoji, the soundtrack and the
+    sounds: one encode into ctx.out."""
+    ass = ctx.work / "overlay.ass"
+    ctx.sub.write(ass)
+    track = soundtrack(ctx, total)
+    segs, num = ctx.segs, ctx.num
     inputs, filt = [], []
     for p, _, _ in segs:
         inputs += ["-i", p]
     for i in range(len(segs)):
         filt.append(f"[{i}:v]scale=out_range=tv,format=yuv420p,setsar=1,fps={FPS},"
                     f"settb=1/{FPS * 512}[n{i}]")
-    prev = "[n0]"
-    for i in range(1, len(segs)):
-        off = starts[i]
-        tr = TRANSITIONS[(i + num) % len(TRANSITIONS)]
-        filt.append(f"{prev}[n{i}]xfade=transition={tr}:duration={XF}:offset={off:.3f}[x{i}]")
-        prev = f"[x{i}]"
-    filt.append(f"{prev}ass={ass}:fontsdir={render_fonts_dir()},format=yuv420p[v]")
-    audio_in = len(segs)
+    trs = ctx.sc.get("transitions") or TRANSITIONS
+    if ctx.xf > 0:
+        prev = "[n0]"
+        for i in range(1, len(segs)):
+            tr = trs[(i + num) % len(trs)]
+            filt.append(f"{prev}[n{i}]xfade=transition={tr}:duration={ctx.xf}:offset={ctx.starts[i]:.3f}[x{i}]")
+            prev = f"[x{i}]"
+    else:
+        filt.append("".join(f"[n{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[cat]")
+        prev = "[cat]"
+    filt.append(f"{prev}ass={ass}:fontsdir={render_fonts_dir()}[sub]")
+    e_in, e_filt, last = E.graph(ctx.emoji, "[sub]", len(segs))
+    inputs += e_in
+    filt += e_filt
+    filt.append(f"{last}format=yuv420p[v]")
+    audio_in = _count_inputs(inputs)
     inputs += ["-i", track]
     amix = [f"[{audio_in}:a]volume=1.0[m]"]
     mix_labels = ["[m]"]
     k = audio_in + 1
-    for ci, ch in enumerate(chapters):
-        if ch.get("sound"):
-            src = media_path(day, ch["sound"])
-            cd = segs[ch0 + ci][1]
-            inputs += ["-i", src]
-            ms = round(starts[ch0 + ci] * 1000)
-            amix.append(f"[{k}:a]aresample={RATE},atrim=0:{cd:.2f},afade=t=in:d=0.3,"
-                        f"afade=t=out:st={max(0, cd - 0.6):.2f}:d=0.6,"
-                        f"volume={float(ch.get('sound_gain', 1.0))},adelay={ms}|{ms}[s{ci}]")
-            mix_labels.append(f"[s{ci}]")
-            k += 1
+    for n, item in enumerate(ctx.audio):
+        src, at, gain = item[0], item[1], item[2]
+        dur = item[3] if len(item) > 3 and item[3] else probe_duration(src)
+        inputs += ["-i", src]
+        ms = round(at * 1000)
+        amix.append(f"[{k}:a]aresample={RATE},atrim=0:{dur:.2f},afade=t=in:d=0.3,"
+                    f"afade=t=out:st={max(0, dur - 0.6):.2f}:d=0.6,"
+                    f"volume={gain},adelay={ms}|{ms}[s{n}]")
+        mix_labels.append(f"[s{n}]")
+        k += 1
     amix.append("".join(mix_labels) + f"amix=inputs={len(mix_labels)}:normalize=0,"
                 "alimiter=limit=0.95[a]")
-    C.OUT.mkdir(parents=True, exist_ok=True)
-    out = C.OUT / f"ocw-diary-day-{num:02d}-{day}.mp4"
+    out = ctx.out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    title = f"OCW Build Diary – day {num} ({ctx.day})" + (f", variant {ctx.variant}" if ctx.variant else "")
     ffmpeg(*inputs, "-filter_complex", ";".join(filt + amix), "-map", "[v]", "-map", "[a]",
            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
            "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
-           "-t", f"{total:.3f}", *now_meta(), "-metadata",
-           f"title=OCW Build Diary – day {num} ({day})", "-movflags", "+faststart", out)
-    log(f"{day}: {out} ({total:.1f} s)")
+           "-t", f"{total:.3f}", *now_meta(), "-metadata", f"title={title}",
+           "-movflags", "+faststart", out)
+    log(f"{ctx.day}: {out} ({total:.1f} s)")
     return out
+
+
+def _count_inputs(args: list) -> int:
+    """The number of ffmpeg inputs ("-i") in an argument list."""
+    return sum(1 for a in args if a == "-i")
 
 
 def diary() -> Path:

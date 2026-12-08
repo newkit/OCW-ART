@@ -18,7 +18,11 @@
                                 merges, spec versions, tests, media; masked)
     diary.py sheet   DAY        contact sheets of the day's media (for
                                 writing the day's script)
-    diary.py render  [DAY...]   render the day video(s) from days/DAY.toml
+    diary.py render  [DAY...]   render the day video(s) from days/DAY.toml;
+                                DAY-NAME (e.g. 2026-12-07-a): the variant
+                                days/DAY-NAME.toml into diary/variants/
+    diary.py emoji fetch        download the pinned Noto Emoji SVGs again
+                                (assets/emoji/emoji.toml; ART-PROJECT 4.2)
     diary.py diary              chain all day videos into the diary video
     diary.py publish DAY...|--all|--videos
                                 zip the day folders (masked) and publish
@@ -126,7 +130,7 @@ from .journal import journal
 from .mask import check_masked, tracked_files
 from .prompts import prompts, tokens
 from .publish import publish
-from .render import diary, render, sheet
+from .render import diary, render, sheet, split_variant
 
 
 
@@ -141,7 +145,7 @@ COMMANDS = {
            "tracked text (tokens.json, journal.json, the journal's CO2 section), no video.",
     "journal": "Write DAY/journal.md + journal.json (masked).",
     "sheet": "Contact sheets of the day's media.",
-    "render": "Render the day video(s) from days/DAY.toml.",
+    "render": "Render the day video(s) from days/DAY.toml; DAY-NAME renders the variant days/DAY-NAME.toml.",
     "diary": "Chain all day videos into the diary video.",
     "publish": "Zip the named days (masked) and publish the zips, the videos and the days' pictures and "
                "videos. Without DAY only with --all (every day with commits) or --videos (only the videos "
@@ -159,6 +163,7 @@ COMMANDS = {
     "lfs-push": "Push the archive commits (LFS objects first) and verify the LFS file list.",
     "agent-event": "Append an agent job event to OCW's test-output/build-log/DAY/agents.jsonl (masked).",
     "agent-backfill": "The day's agent jobs from git and the incident log.",
+    "emoji": "Download the pinned Noto Emoji SVGs that are missing or changed (assets/emoji/emoji.toml).",
     "check-masked": "Fail if a tracked text file or a media file name holds a private pattern.",
     "ocw-repo": "Print the OCW checkout the tool reads.",
 }
@@ -195,6 +200,8 @@ def build_parser(cmd: str) -> argparse.ArgumentParser | None:
         g.add_argument("--lfs", action="store_const", const=True, dest="lfs", default=None,
                        help="commit the finished days to Git LFS (default: in the 23:xx run)")
         g.add_argument("--no-lfs", action="store_const", const=False, dest="lfs")
+    elif cmd == "emoji":
+        ap.add_argument("action", choices=["fetch"])
     elif cmd == "check-masked":
         ap.add_argument("--fix", action="store_true", help="mask the tracked text files in place")
     elif cmd == "agent-event":
@@ -236,8 +243,10 @@ def parse(argv: list[str]) -> tuple[str, argparse.Namespace]:
     a = ap.parse_args(args)
     days = getattr(a, "days", [])
     for d in days:
+        if cmd == "render" and re.fullmatch(r"\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9_]{0,23}", d):
+            continue  # an alternative day video, days/DAY-NAME.toml (ART-PROJECT 4.2)
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
-            ap.error(f"not a day: {d} (YYYY-MM-DD)")
+            ap.error(f"not a day: {d} (YYYY-MM-DD" + (", or YYYY-MM-DD-NAME for a variant)" if cmd == "render" else ")"))
     if cmd == "publish":
         if a.videos and (days or a.all):
             ap.error("--videos publishes only the videos: no DAY, no --all")
@@ -272,6 +281,10 @@ def main(argv: list[str] | None = None):
     if cmd == "gallery":
         gallery_command(a)
         return
+    if cmd == "emoji":
+        from . import emoji
+        log(f"emoji: {len(emoji.fetch())} fetched, {len(emoji.entries())} pinned")
+        return
     if cmd == "readme":
         with art_lock("readme"):
             readme.build()
@@ -298,6 +311,13 @@ def main(argv: list[str] | None = None):
             raise SystemExit(f"check-masked: {len(found)} private pattern(s) in the tracked text files or media "
                              f"names (values not shown); `diary.py check-masked --fix` masks the text files")
         log(f"check-masked: {n} tracked text files and the media names, no private patterns")
+        return
+    if cmd == "render" and a.days and all(split_variant(d)[1] for d in a.days):
+        # Variants write only their own work folder and diary/variants/ and
+        # read the written journal: no archive lock, so they can run beside
+        # the collector and each other (ART-PROJECT 4.2).
+        for d in a.days:
+            render(*split_variant(d))
         return
     with art_lock(" ".join(argv)):
         run_command(cmd, a)
@@ -380,7 +400,10 @@ def run_command(cmd: str, a: argparse.Namespace):
           "render": render, "stamp": stamp, "prompts": prompts,
           "tokens": tokens, "co2": co2, "agent-backfill": agent_backfill, "crab": crab}[cmd]
     for d in days:
-        fn(d)
+        if cmd == "render":
+            render(*split_variant(d))
+        else:
+            fn(d)
 
 
 if __name__ == "__main__":

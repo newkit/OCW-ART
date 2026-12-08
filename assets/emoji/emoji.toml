@@ -1,0 +1,253 @@
+# Noto Emoji images (googlefonts/noto-emoji, 2D/svg), pinned by commit and
+# SHA-256 (ocwart/emoji.py; ART-PROJECT 4.3). Apache-2.0 (LICENSE here); the
+# Noto Emoji fonts themselves are SIL OFL 1.1 and not used. `diary.py emoji
+# fetch` downloads a missing or changed file again and checks its hash.
+
+commit = "99701e07d3d1fe1bdbcdb14964547f0fd592966f"
+base = "https://raw.githubusercontent.com/googlefonts/noto-emoji/{commit}/2D/svg/"
+
+[[emoji]]
+char = "😐"
+name = "neutral"
+file = "emoji_u1f610.svg"
+sha256 = "0d6f6357cd40e831116083376c4d1236fe781e59231d87ccd66cec79839aa212"
+
+[[emoji]]
+char = "😳"
+name = "flushed"
+file = "emoji_u1f633.svg"
+sha256 = "79f451edd62fddf9c0490b72c5ef738cfe9420410f745e0a7689bcaf94c5549f"
+
+[[emoji]]
+char = "😬"
+name = "grimace"
+file = "emoji_u1f62c.svg"
+sha256 = "abd20a005f87335bdbef10ac65a9b7604fb76c88f3a501fbbd0ba0df5aadb43c"
+
+[[emoji]]
+char = "🥹"
+name = "holding-tears"
+file = "emoji_u1f979.svg"
+sha256 = "60efb0d44b9026a682d14b37414eaf4f86b4ad99c23e93d93d9f4d7b7baeae45"
+
+[[emoji]]
+char = "😌"
+name = "relieved"
+file = "emoji_u1f60c.svg"
+sha256 = "635d51fd28352143f29e6d1de15d93600de4acdf799f3579eadfd97f5d3a7484"
+
+[[emoji]]
+char = "😎"
+name = "cool"
+file = "emoji_u1f60e.svg"
+sha256 = "98f1d7f1406ee3ab299a93586be1de0b0987bcbf946fabed082d96699e27e2a8"
+
+[[emoji]]
+char = "😴"
+name = "sleeping"
+file = "emoji_u1f634.svg"
+sha256 = "d3934f23e44d0c3d404ca53dce557dcf1d5f34f4ea013df79c82eb691162b27f"
+
+[[emoji]]
+char = "💭"
+name = "thought"
+file = "emoji_u1f4ad.svg"
+sha256 = "bc0f768cf6fb49ac55c4150936bc9994294f8e8f7456265bbd0d43d5b78b9f16"
+
+[[emoji]]
+char = "🔌"
+name = "plug"
+file = "emoji_u1f50c.svg"
+sha256 = "efc308e3b20d0aee8eb8a189172167ac1b177b0e3878c072c2af50e26b975f1b"
+
+[[emoji]]
+char = "🚲"
+name = "bicycle"
+file = "emoji_u1f6b2.svg"
+sha256 = "b42918679190172ef75e3a1f2efb5192b978c652de0a8eb45708858e3f95673e"
+
+[[emoji]]
+char = "❓"
+name = "question"
+file = "emoji_u2753.svg"
+sha256 = "9f7eb17e382785afb4c1a6696a2c77b06c46910e104efe120c595bb1b6e842e9"
+
+[[emoji]]
+char = "🔁"
+name = "repeat"
+file = "emoji_u1f501.svg"
+sha256 = "38aaa6a8d030b3b3fde8b761125b01323e52c730d74e6748de59cd8f33b8f44a"
+
+[[emoji]]
+char = "✅"
+name = "check"
+file = "emoji_u2705.svg"
+sha256 = "10d5be93c52a1fc0bcd195dee9485445daeb9f2398f9f58e513e3c27f95a52d0"
+
+[[emoji]]
+char = "🫂"
+name = "hug"
+file = "emoji_u1fac2.svg"
+sha256 = "c07542b4dd2eca69f93d9352e4afcd9776e096b8afd8c8e571ee2f22e4745bce"
+
+[[emoji]]
+char = "🍌"
+name = "banana"
+file = "emoji_u1f34c.svg"
+sha256 = "e717415500e23f4119d53ea72b9df6434cfd126a0078d3da7d8a670dc360fea2"
+
+[[emoji]]
+char = "🐘"
+name = "elephant"
+file = "emoji_u1f418.svg"
+sha256 = "2cc2e8cd3dea19d2b3335ae9f305eeab4406f37841f22d207262239a367ba874"
+
+[[emoji]]
+char = "🍏"
+name = "green-apple"
+file = "emoji_u1f34f.svg"
+sha256 = "6d77bcfb6d4ddcbda553350e45eb72512970530365cb01f8759684f2c6f6f9a1"
+
+[[emoji]]
+char = "🪟"
+name = "window"
+file = "emoji_u1fa9f.svg"
+sha256 = "30892f23f7cee7b40e90d9e526075c1179d7ef32e96c17c8a453a44f8c531955"
+
+[[emoji]]
+char = "🔋"
+name = "battery"
+file = "emoji_u1f50b.svg"
+sha256 = "91208eced24e0ef97ecc6e9d9a5749fe2b051ea46bd1f5e021ade2d4d8b56281"
+
+[[emoji]]
+char = "💤"
+name = "zzz"
+file = "emoji_u1f4a4.svg"
+sha256 = "46d5b0081937b7a97b2e658ff0ed32fb8a678b577b54d9af849858bb6279e0a0"
+
+[[emoji]]
+char = "👀"
+name = "eyes"
+file = "emoji_u1f440.svg"
+sha256 = "16f27c96190d66fdb56a7e5250b795a96bdd30b95b91a88e7d36c8387b166249"
+
+[[emoji]]
+char = "📞"
+name = "phone"
+file = "emoji_u1f4de.svg"
+sha256 = "833445d984c55d7299c9eb2e18b71e3fd921281d42ac7e45725cee69a5061ec7"
+
+[[emoji]]
+char = "📶"
+name = "signal"
+file = "emoji_u1f4f6.svg"
+sha256 = "c55ae1955df195a5a16075caa51cfaab76fa2f75daa83e35c94edd9e34991280"
+
+[[emoji]]
+char = "❌"
+name = "cross"
+file = "emoji_u274c.svg"
+sha256 = "0ccbebbd79d7244d142eff2838125e21c8100d51bbb29a0ad17ee7ca7fdc0c3c"
+
+[[emoji]]
+char = "🎉"
+name = "party"
+file = "emoji_u1f389.svg"
+sha256 = "4ab7ad6e03994f59b270eca28efc08e408d74a868aa025bb4d4576c195d1e522"
+
+[[emoji]]
+char = "💥"
+name = "boom"
+file = "emoji_u1f4a5.svg"
+sha256 = "485f4c7cb8810c76479f78aa577a07bcd8e2a84ddc3edb9f1abcb86c515a86eb"
+
+[[emoji]]
+char = "🧹"
+name = "broom"
+file = "emoji_u1f9f9.svg"
+sha256 = "bd2afc83ca5431ef804ee85be82126fa8b181b5f655e3d7417a4d7a8ed01f659"
+
+[[emoji]]
+char = "🫀"
+name = "heart-organ"
+file = "emoji_u1fac0.svg"
+sha256 = "9755431595c37d9902f077373b3c1791da6641ee7311ea7f5498f67f5767bc3f"
+
+[[emoji]]
+char = "🔥"
+name = "fire"
+file = "emoji_u1f525.svg"
+sha256 = "dbea451b6cba787df0bb9bc84ceec1bed96e499e8b876b80682ce323f83b1a1b"
+
+[[emoji]]
+char = "🚀"
+name = "rocket"
+file = "emoji_u1f680.svg"
+sha256 = "4c01badc8952fc694b29ff2292b55965dd9ae5e22b0f94aaa68e336ae12f6d55"
+
+[[emoji]]
+char = "😅"
+name = "sweat-smile"
+file = "emoji_u1f605.svg"
+sha256 = "1f80f40a64d55cfdba803529f09a6baea75f921e7b274d292bff0358b13036ea"
+
+[[emoji]]
+char = "🤔"
+name = "thinking"
+file = "emoji_u1f914.svg"
+sha256 = "b393f008e46a8813060545984a801d2304573860aaedb828da3ea20520d83a68"
+
+[[emoji]]
+char = "⚡"
+name = "zap"
+file = "emoji_u26a1.svg"
+sha256 = "411cd100c1cfb2106ca16b7a27c1571ccc758af74a137506198e6dfc06d4dd0e"
+
+[[emoji]]
+char = "🛣️"
+name = "motorway"
+file = "emoji_u1f6e3.svg"
+sha256 = "1a177f5558e55f8ed20ecf8a7864e1aaa22c64bcc86d78390d7e719830935277"
+
+[[emoji]]
+char = "🏆"
+name = "trophy"
+file = "emoji_u1f3c6.svg"
+sha256 = "58ee1c738abfdd3559d68b953a6675a1c9d9296cde6d5248d90872d413209faf"
+
+[[emoji]]
+char = "🎤"
+name = "microphone"
+file = "emoji_u1f3a4.svg"
+sha256 = "8e58f4ee925adc2445106c1f55defec97a36b20b0a4a3dd8a15bb1b6a01d151a"
+
+[[emoji]]
+char = "🤖"
+name = "robot"
+file = "emoji_u1f916.svg"
+sha256 = "054b7dd712d5585015afdd678f4f3b7bb41a73cc6c20b572a50344693420f532"
+
+[[emoji]]
+char = "🌙"
+name = "moon"
+file = "emoji_u1f319.svg"
+sha256 = "b70dac08f53b2761a1eb3c0b9272f61109f7203373e78e2e1fe91e15032f642c"
+
+[[emoji]]
+char = "🏁"
+name = "finish-flag"
+file = "emoji_u1f3c1.svg"
+sha256 = "127643a146f73cee9d2d8cec69e8cbc48080900067ea1539e56610c37fe22457"
+
+[[emoji]]
+char = "💡"
+name = "bulb"
+file = "emoji_u1f4a1.svg"
+sha256 = "4c3d9c210c03271ebe63b9f86ab3e9a33d36483ed5920e116d7efed6c095def7"
+
+[[emoji]]
+char = "🎵"
+name = "note"
+file = "emoji_u1f3b5.svg"
+sha256 = "62fbf0b5800653d86fc36a473abd96cae08257655e89cba8a2dae79259b1b89d"
