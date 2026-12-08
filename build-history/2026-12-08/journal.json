@@ -1,0 +1,1929 @@
+{
+ "day": "2026-12-08",
+ "number": 28,
+ "commits": [
+  {
+   "sha": "8581d199",
+   "time": "07:46:12",
+   "merge": false,
+   "subject": "Windows installer: unsigned now, SignPath later; daily update check; x64 only; uninstall with checkboxes; no firewall rules (spec 11.7, v8.80)",
+   "added": 38,
+   "removed": 23
+  },
+  {
+   "sha": "5aa773f7",
+   "time": "07:51:27",
+   "merge": false,
+   "subject": "Places grouped from carriageway runs, report-only world-builder road-places (spec 4.8.10 W2c (2b-1))",
+   "added": 1255,
+   "removed": 0
+  },
+  {
+   "sha": "0d14f401",
+   "time": "07:51:27",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-ac0218f715557b65e",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "25ceb179",
+   "time": "07:54:27",
+   "merge": false,
+   "subject": "Places listing: measured counts, Landstrasse split, Q10; spec 4.8.10 W2c (2b-1) built (v8.81)",
+   "added": 39,
+   "removed": 14
+  },
+  {
+   "sha": "9900a2a5",
+   "time": "20:25:58",
+   "merge": false,
+   "subject": "Buildings on slopes: ground floor from the entrance side with a base below, no buried windows, a world check; varied doors, garages, roller shutters and bases (spec 4.8.11, v8.82)",
+   "added": 38,
+   "removed": 2
+  },
+  {
+   "sha": "9c2f42ff",
+   "time": "20:29:30",
+   "merge": false,
+   "subject": "Painted cycle paths: pictograms, lines, elephant feet and coloured surfaces on about half of the paths, varied per path and region; built after the junction work and the buildings on slopes (spec 4.8.12, v8.83)",
+   "added": 28,
+   "removed": 1
+  },
+  {
+   "sha": "4cf7abeb",
+   "time": "21:54:48",
+   "merge": false,
+   "subject": "Twin zebra crossings become one in a place: one zebra across the merged outline, twin-zebra count as a regression check; the 14490 split waits for 2b (spec 4.8.10 W2c (2b) stage (4), v8.84)",
+   "added": 3,
+   "removed": 2
+  },
+  {
+   "sha": "0c05489f",
+   "time": "21:59:26",
+   "merge": false,
+   "subject": "Buildings on slopes: ground floor from the wall facing the nearest road, storeys counted from it with the base below, entrance shares per region (spec 4.8.11 Q1–Q3 (a), v8.85)",
+   "added": 6,
+   "removed": 11
+  },
+  {
+   "sha": "d8823db5",
+   "time": "22:13:12",
+   "merge": false,
+   "subject": "Long side-by-side stretches cut every 250 m at most (spec 4.8.10 Q10 (a))",
+   "added": 4,
+   "removed": 7
+  },
+  {
+   "sha": "7a1775e3",
+   "time": "22:28:06",
+   "merge": false,
+   "subject": "Places refined after the Tenerife knot: touching arms belong to the place, runs coming back within 25 m are one stretch, long mouths end where the carriageways stop touching + 2 m, gyratories not reported (spec 4.8.10 W2c (2b))",
+   "added": 3,
+   "removed": 1
+  }
+ ],
+ "merges": 1,
+ "lines_added": 1414,
+ "lines_removed": 61,
+ "spec_versions": [
+  "11.7",
+  "4.8",
+  "4.8",
+  "4.8",
+  "4.8",
+  "4.8",
+  "4.8",
+  "4.8",
+  "4.8"
+ ],
+ "tests": null,
+ "media": [
+  {
+   "file": "193135-w2c-places-tenerife-2359-place2359-plan.png",
+   "time": "19:31:35",
+   "kind": "image"
+  },
+  {
+   "file": "193412-w2c-places-tenerife-2359-aerial-northeast.jpg",
+   "time": "19:34:12",
+   "kind": "image"
+  },
+  {
+   "file": "193412-w2c-places-tenerife-2359-aerial-south.jpg",
+   "time": "19:34:12",
+   "kind": "image"
+  },
+  {
+   "file": "193412-w2c-places-tenerife-2359-eye-avenida.jpg",
+   "time": "19:34:12",
+   "kind": "image"
+  },
+  {
+   "file": "193413-w2c-places-tenerife-2359-eye-side.jpg",
+   "time": "19:34:13",
+   "kind": "image"
+  },
+  {
+   "file": "194347-w2c-places-tenerife-2359-aerial2-northeast.jpg",
+   "time": "19:43:47",
+   "kind": "image"
+  },
+  {
+   "file": "194347-w2c-places-tenerife-2359-aerial2-south.jpg",
+   "time": "19:43:47",
+   "kind": "image"
+  },
+  {
+   "file": "194347-w2c-places-tenerife-2359-aerial2-west.jpg",
+   "time": "19:43:47",
+   "kind": "image"
+  },
+  {
+   "file": "194347-w2c-places-tenerife-2359-circle-knot.jpg",
+   "time": "19:43:47",
+   "kind": "image"
+  },
+  {
+   "file": "194347-w2c-places-tenerife-2359-circle-knot.mp4",
+   "time": "19:43:47",
+   "kind": "video"
+  },
+  {
+   "file": "194348-w2c-places-tenerife-2359-solution-proposal.png",
+   "time": "19:43:48",
+   "kind": "image"
+  },
+  {
+   "file": "194348-w2c-places-tenerife-2359-solution-today.png",
+   "time": "19:43:48",
+   "kind": "image"
+  },
+  {
+   "file": "194349-w2c-places-tenerife-2359-solution-compare.png",
+   "time": "19:43:49",
+   "kind": "image"
+  },
+  {
+   "file": "194400-w2c-places-tenerife-2359-solution-overlay.jpg",
+   "time": "19:44:00",
+   "kind": "image"
+  },
+  {
+   "file": "201329-w2c-places-tenerife-2359-issues-user-marked.jpg",
+   "time": "20:13:29",
+   "kind": "image"
+  },
+  {
+   "file": "202552-w2c-places-tenerife-2359-issues-roof-88-top.jpg",
+   "time": "20:25:52",
+   "kind": "image"
+  },
+  {
+   "file": "202607-w2c-places-tenerife-2359-issues-roof-88-west.jpg",
+   "time": "20:26:07",
+   "kind": "image"
+  },
+  {
+   "file": "202623-w2c-places-tenerife-2359-issues-roof-88-northwest.jpg",
+   "time": "20:26:23",
+   "kind": "image"
+  },
+  {
+   "file": "202639-w2c-places-tenerife-2359-issues-roof-88-closeup.jpg",
+   "time": "20:26:39",
+   "kind": "image"
+  },
+  {
+   "file": "202642-w2c-places-tenerife-2359-issues-split14490-top.jpg",
+   "time": "20:26:42",
+   "kind": "image"
+  },
+  {
+   "file": "202657-w2c-places-tenerife-2359-issues-roof-1-top.jpg",
+   "time": "20:26:57",
+   "kind": "image"
+  },
+  {
+   "file": "202658-w2c-places-tenerife-2359-issues-split14490-top-oblique.jpg",
+   "time": "20:26:58",
+   "kind": "image"
+  },
+  {
+   "file": "202715-w2c-places-tenerife-2359-issues-split14490-eye-west.jpg",
+   "time": "20:27:15",
+   "kind": "image"
+  },
+  {
+   "file": "202733-w2c-places-tenerife-2359-issues-split14490-eye-north.jpg",
+   "time": "20:27:33",
+   "kind": "image"
+  },
+  {
+   "file": "202751-w2c-places-tenerife-2359-issues-zebra44664-top.jpg",
+   "time": "20:27:51",
+   "kind": "image"
+  },
+  {
+   "file": "202807-w2c-places-tenerife-2359-issues-zebra44664-eye.jpg",
+   "time": "20:28:07",
+   "kind": "image"
+  },
+  {
+   "file": "202823-w2c-places-tenerife-2359-issues-building51690-top.jpg",
+   "time": "20:28:23",
+   "kind": "image"
+  },
+  {
+   "file": "202838-w2c-places-tenerife-2359-issues-building51690-eye.jpg",
+   "time": "20:28:38",
+   "kind": "image"
+  },
+  {
+   "file": "202855-w2c-places-tenerife-2359-issues-split14490-top-pre-w2.jpg",
+   "time": "20:28:55",
+   "kind": "image"
+  },
+  {
+   "file": "202910-w2c-places-tenerife-2359-issues-split14490-top-oblique-pre-w2.jpg",
+   "time": "20:29:10",
+   "kind": "image"
+  },
+  {
+   "file": "202926-w2c-places-tenerife-2359-issues-split14490-eye-west-pre-w2.jpg",
+   "time": "20:29:26",
+   "kind": "image"
+  },
+  {
+   "file": "202942-w2c-places-tenerife-2359-issues-split14490-eye-north-pre-w2.jpg",
+   "time": "20:29:42",
+   "kind": "image"
+  },
+  {
+   "file": "202959-w2c-places-tenerife-2359-issues-zebra44664-top-pre-w2.jpg",
+   "time": "20:29:59",
+   "kind": "image"
+  },
+  {
+   "file": "203014-w2c-places-tenerife-2359-issues-zebra44664-eye-pre-w2.jpg",
+   "time": "20:30:14",
+   "kind": "image"
+  },
+  {
+   "file": "203030-w2c-places-tenerife-2359-issues-building51690-top-pre-w2.jpg",
+   "time": "20:30:30",
+   "kind": "image"
+  },
+  {
+   "file": "203045-w2c-places-tenerife-2359-issues-building51690-eye-pre-w2.jpg",
+   "time": "20:30:45",
+   "kind": "image"
+  },
+  {
+   "file": "211319-routes-tenerife-san-andres-chamorga-san-andres-chamorga-map.png",
+   "time": "21:13:19",
+   "kind": "image"
+  },
+  {
+   "file": "211418-routes-tenerife-san-andres-chamorga-1-start-san-andres.jpg",
+   "time": "21:14:18",
+   "kind": "image"
+  },
+  {
+   "file": "211448-routes-tenerife-san-andres-chamorga-2-climb-ridge.jpg",
+   "time": "21:14:48",
+   "kind": "image"
+  },
+  {
+   "file": "211514-routes-tenerife-san-andres-chamorga-3-chamorga.jpg",
+   "time": "21:15:14",
+   "kind": "image"
+  },
+  {
+   "file": "215639-w2c-places-tenerife-2359-issues-roof-88-top-after-a.jpg",
+   "time": "21:56:39",
+   "kind": "image"
+  },
+  {
+   "file": "215654-w2c-places-tenerife-2359-issues-roof-88-west-after-a.jpg",
+   "time": "21:56:54",
+   "kind": "image"
+  },
+  {
+   "file": "215708-w2c-places-tenerife-2359-issues-roof-88-northwest-after-a.jpg",
+   "time": "21:57:08",
+   "kind": "image"
+  },
+  {
+   "file": "215723-w2c-places-tenerife-2359-issues-roof-88-closeup-after-a.jpg",
+   "time": "21:57:23",
+   "kind": "image"
+  },
+  {
+   "file": "215737-w2c-places-tenerife-2359-issues-roof-1-top-after-a.jpg",
+   "time": "21:57:37",
+   "kind": "image"
+  },
+  {
+   "file": "215957-w2c-places-tenerife-2359-issues-roof-left-70-top-after-a.jpg",
+   "time": "21:59:57",
+   "kind": "image"
+  },
+  {
+   "file": "220011-w2c-places-tenerife-2359-issues-roof-left-70-oblique-after-a.jpg",
+   "time": "22:00:11",
+   "kind": "image"
+  },
+  {
+   "file": "220025-w2c-places-tenerife-2359-issues-roof-left-658-top-after-a.jpg",
+   "time": "22:00:25",
+   "kind": "image"
+  },
+  {
+   "file": "220040-w2c-places-tenerife-2359-issues-roof-left-658-oblique-after-a.jpg",
+   "time": "22:00:40",
+   "kind": "image"
+  },
+  {
+   "file": "220052-w2c-places-tenerife-2359-issues-roof-88-top-compare.jpg",
+   "time": "22:00:52",
+   "kind": "image"
+  },
+  {
+   "file": "220053-w2c-places-tenerife-2359-issues-roof-88-closeup-compare.jpg",
+   "time": "22:00:53",
+   "kind": "image"
+  },
+  {
+   "file": "223605-scenes-slopes-after-slope-tf-puerto-a.jpg",
+   "time": "22:36:05",
+   "kind": "image"
+  },
+  {
+   "file": "223619-scenes-slopes-after-slope-tf-puerto-b.jpg",
+   "time": "22:36:19",
+   "kind": "image"
+  },
+  {
+   "file": "223636-scenes-slopes-after-slope-bf-murg-a.jpg",
+   "time": "22:36:36",
+   "kind": "image"
+  },
+  {
+   "file": "223653-scenes-slopes-after-slope-bf-murg-b.jpg",
+   "time": "22:36:53",
+   "kind": "image"
+  },
+  {
+   "file": "223710-scenes-slopes-before-slope-tf-puerto-a.jpg",
+   "time": "22:37:10",
+   "kind": "image"
+  },
+  {
+   "file": "223725-scenes-slopes-before-slope-tf-puerto-b.jpg",
+   "time": "22:37:25",
+   "kind": "image"
+  },
+  {
+   "file": "223743-scenes-slopes-before-slope-bf-murg-a.jpg",
+   "time": "22:37:43",
+   "kind": "image"
+  },
+  {
+   "file": "223804-scenes-slopes-before-slope-bf-murg-b.jpg",
+   "time": "22:38:04",
+   "kind": "image"
+  },
+  {
+   "file": "223836-scenes-slopes-compare-slope-bf-murg-a-before-after.jpg",
+   "time": "22:38:36",
+   "kind": "image"
+  },
+  {
+   "file": "223836-scenes-slopes-compare-slope-bf-murg-b-before-after.jpg",
+   "time": "22:38:36",
+   "kind": "image"
+  },
+  {
+   "file": "223836-scenes-slopes-compare-slope-tf-puerto-a-before-after.jpg",
+   "time": "22:38:36",
+   "kind": "image"
+  },
+  {
+   "file": "223836-scenes-slopes-compare-slope-tf-puerto-b-before-after.jpg",
+   "time": "22:38:36",
+   "kind": "image"
+  }
+ ],
+ "images": 62,
+ "videos": 1,
+ "sounds": 0,
+ "builds": {
+  "runs": 37,
+  "seconds": 8002.5,
+  "cargo_s": 2093.5,
+  "compiled": 80,
+  "wait_s": 0.0,
+  "failed": [
+   {
+    "start": "2026-12-08T07:27:58+01:00",
+    "seconds": 13.4,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-ac0218f715557b65e",
+    "branch": "worktree-agent-ac0218f715557b65e",
+    "commit": "eabf2746-dirty",
+    "command": "source ~/.cargo/env; cargo fmt --all && cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings 2>&1 | tail -30 && cargo test --workspace --no-fail-fast 2>&1 | grep -E \"^te...",
+    "exit": 1,
+    "log": "072758-marge-1041335.log",
+    "sync_s": 0.8,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-08T07:28:24+01:00",
+    "seconds": 1.1,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-ac0218f715557b65e",
+    "branch": "worktree-agent-ac0218f715557b65e",
+    "commit": "eabf2746-dirty",
+    "command": "source ~/.cargo/env; cargo fmt --all && cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings 2>&1 | tail -30 && cargo test --workspace --no-fail-fast 2>&1 | grep -E \"^te...",
+    "exit": 1,
+    "log": "072824-marge-1041965.log",
+    "sync_s": 0.6,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-08T20:26:16+01:00",
+    "seconds": 1.2,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "OCW",
+    "branch": "main",
+    "commit": "9900a2a5",
+    "command": "bash test-output/w2c-places/tenerife-2359/issues/render_issues.sh; bash test-output/w2c-places/tenerife-2359/issues/render_issues.sh /var/tmp/ocw/ocw-desktop -pre-w2; ls -la ~/place2359-issues",
+    "exit": 2,
+    "log": "202616-marge-2695488.log",
+    "sync_s": 0.7,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-08T20:26:16+01:00",
+    "seconds": 182.7,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "OCW",
+    "branch": "main",
+    "commit": "9900a2a5",
+    "command": "source ~/.cargo/env; T=data/tenerife/tenerife.ocwpkg; L=data/pilot/liechtenstein.ocwpkg cargo build --release -p ocw-worldgen --example p2359_issues --example crossing_near --example osm-near -q 2>...",
+    "exit": 1,
+    "log": "202616-marge-2695527.log",
+    "sync_s": 0.7,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-08T22:36:20+01:00",
+    "seconds": 446.8,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-abea35fa154508376",
+    "branch": "worktree-agent-abea35fa154508376",
+    "commit": "7a1775e3-dirty",
+    "command": "pwd cargo test -p ocw-world --lib buildings 2>&1 | tail -15 cargo build --release -p world-builder 2>&1 | tail -3 WB=target/release/world-builder $WB roofs-check --world $HOME/src/OCW/data/tenerife...",
+    "exit": 127,
+    "log": "223620-marge-901602.log",
+    "sync_s": 1.0,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-08T22:49:36+01:00",
+    "seconds": 20.2,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-abea35fa154508376",
+    "branch": "worktree-agent-abea35fa154508376",
+    "commit": "7a1775e3-dirty",
+    "command": "cargo test -p ocw-render --lib roofs_ 2>&1 | tail -25 cargo test -p ocw-render --lib holes_at_any_distance 2>&1 | tail -25 echo DONE",
+    "exit": 255,
+    "log": "224936-marge-916178.log",
+    "sync_s": null,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   }
+  ],
+  "machines": {
+   "marge": {
+    "runs": 37,
+    "seconds": 8002.499999999999,
+    "failed": 6,
+    "cargo_s": 2093.5,
+    "compiled": 80,
+    "wait_s": 0.0
+   }
+  },
+  "online": {
+   "leela": 0.0037257824143070045,
+   "marge": 0.9865871833084948,
+   "Weela": 0.0,
+   "Win11Builder": 0.9515648286140089,
+   "macos": 0.9992548435171386
+  },
+  "samples": 1342
+ },
+ "prompts": [
+  {
+   "time": "07:18:49",
+   "iso": "2026-12-08T07:18:49+01:00",
+   "text": "was is the trainer fix planning to di?"
+  },
+  {
+   "time": "07:20:14",
+   "iso": "2026-12-08T07:20:14+01:00",
+   "text": "would bringing up leela speed up building? i notice that there now only runs one build job"
+  },
+  {
+   "time": "07:22:17",
+   "iso": "2026-12-08T07:22:17+01:00",
+   "text": "could the grouping job also use all cpu cores?"
+  },
+  {
+   "time": "07:24:20",
+   "iso": "2026-12-08T07:24:20+01:00",
+   "text": "why does ocw-world have to be build for the browser?"
+  },
+  {
+   "time": "07:25:26",
+   "iso": "2026-12-08T07:25:26+01:00",
+   "text": "yes"
+  },
+  {
+   "time": "07:44:32",
+   "iso": "2026-12-08T07:44:32+01:00",
+   "text": "check and update the open question section, in appendex and the build dashboard"
+  },
+  {
+   "time": "13:33:15",
+   "iso": "2026-12-08T13:33:15+01:00",
+   "text": "q10: can you create a sketch illustrating the options?"
+  },
+  {
+   "time": "13:37:31",
+   "iso": "2026-12-08T13:37:31+01:00",
+   "text": "where does the limit come from ypu mentioned?"
+  },
+  {
+   "time": "13:39:27",
+   "iso": "2026-12-08T13:39:27+01:00",
+   "text": "also create a sketch what the 24 arms topic mean and how its implemented now, also on regards to the 250m"
+  },
+  {
+   "time": "18:05:32",
+   "iso": "2026-12-08T18:05:32+01:00",
+   "text": "but there are roads with more than 24 arms in the maos, richt? what happens to them as of today?"
+  },
+  {
+   "time": "19:17:39",
+   "iso": "2026-12-08T19:17:39+01:00",
+   "text": "okay, create a rendering for the big knot in tenerifa 2359. make it part of the day video."
+  },
+  {
+   "time": "19:21:17",
+   "iso": "2026-12-08T19:21:17+01:00",
+   "text": "can the day videos be done with sonnet?"
+  },
+  {
+   "time": "19:22:28",
+   "iso": "2026-12-08T19:22:28+01:00",
+   "text": "what also should be rendered for the tenerifa knot is what a possible solution would look like. do that planning with opus."
+  },
+  {
+   "time": "19:25:12",
+   "iso": "2026-12-08T19:25:12+01:00",
+   "text": "use opus and planning before: can you create the day video of yesterday? do something new and fresh, a little bit crazy, break the routine."
+  },
+  {
+   "time": "19:26:55",
+   "iso": "2026-12-08T19:26:55+01:00",
+   "text": "one addition for the day video could be usi ng emojies"
+  },
+  {
+   "time": "19:48:11",
+   "iso": "2026-12-08T19:48:11+01:00",
+   "text": "create all three videos"
+  },
+  {
+   "time": "20:14:59",
+   "iso": "2026-12-08T20:14:59+01:00",
+   "text": "Regarding buildings i have a general addition, do planning: sometimes the windows are half submerged by terrain. thats not how windows are in the real world. Whats your proposal?"
+  },
+  {
+   "time": "20:21:12",
+   "iso": "2026-12-08T20:21:12+01:00",
+   "text": "Planning: Regarding the house window topic: i like your proposal a,c,d. Also make some variety, some houses with a garage and a dior, some with just a door, some with a rollshutter door. Some houses with that darker foundation basement as you suggested, but also vary the color and make it appealing."
+  },
+  {
+   "time": "20:22:22",
+   "iso": "2026-12-08T20:22:22+01:00",
+   "text": "Planning regarding road painting: some cyclepaths have paintings, like little bikes, lines etc. Dont do all of the cyclepaths with that, only some. also vary the style and look."
+  },
+  {
+   "time": "20:25:17",
+   "iso": "2026-12-08T20:25:17+01:00",
+   "text": "okay, write the house change apecification into the spec. when would be a good time to implement this?"
+  },
+  {
+   "time": "20:29:06",
+   "iso": "2026-12-08T20:29:06+01:00",
+   "text": "Cyclelane markings: 1 a, 2. a and b, 3. a, put into spec"
+  },
+  {
+   "time": "20:31:37",
+   "iso": "2026-12-08T20:31:37+01:00",
+   "text": "can you create a new route on tenerifa: San Andres to Charmorga? put this route on the deploy server."
+  },
+  {
+   "time": "21:09:30",
+   "iso": "2026-12-08T21:09:30+01:00",
+   "text": "continue all stopped jobs"
+  },
+  {
+   "time": "21:09:30",
+   "iso": "2026-12-08T21:09:30+01:00",
+   "text": "wait"
+  },
+  {
+   "time": "21:12:53",
+   "iso": "2026-12-08T21:12:53+01:00",
+   "text": "continue all stopped jobs here"
+  },
+  {
+   "time": "21:20:37",
+   "iso": "2026-12-08T21:20:37+01:00",
+   "text": "create a  CLAUDE.md with what you have for the homepage and ocw-server on deploy so i can continue that in a new project."
+  },
+  {
+   "time": "21:24:55",
+   "iso": "2026-12-08T21:24:55+01:00",
+   "text": "i also have a different remote session, how to get the context in there?"
+  },
+  {
+   "time": "21:31:47",
+   "iso": "2026-12-08T21:31:47+01:00",
+   "text": "i didnt see the pictures for the roof hole fix, can you send them again?"
+  },
+  {
+   "time": "21:38:37",
+   "iso": "2026-12-08T21:38:37+01:00",
+   "text": "create an image showing how the fix a+b would look like. whats the estimated difference to fix c?"
+  },
+  {
+   "time": "21:40:11",
+   "iso": "2026-12-08T21:40:11+01:00",
+   "text": "put the route on marge and adjust the kiosk app so that it starts with the san andres charmorga route."
+  },
+  {
+   "time": "21:46:44",
+   "iso": "2026-12-08T21:46:44+01:00",
+   "text": "postpone c) until we have reviewed the results of a"
+  },
+  {
+   "time": "21:53:13",
+   "iso": "2026-12-08T21:53:13+01:00",
+   "text": "Yes, Issue 1 , no interim fix, lets wait for 2b and then revisit. \nIsssue 2: Is there an update planned about the markings?"
+  },
+  {
+   "time": "21:54:32",
+   "iso": "2026-12-08T21:54:32+01:00",
+   "text": "yes, add this as a rule to 2b."
+  },
+  {
+   "time": "21:55:05",
+   "iso": "2026-12-08T21:55:05+01:00",
+   "text": "the house fixes are decided and planned, right?"
+  },
+  {
+   "time": "21:56:29",
+   "iso": "2026-12-08T21:56:29+01:00",
+   "text": "how is the hight of a house determined today?"
+  },
+  {
+   "time": "21:59:02",
+   "iso": "2026-12-08T21:59:02+01:00",
+   "text": "all three proposals (1a, 2a, 3a)"
+  },
+  {
+   "time": "22:04:10",
+   "iso": "2026-12-08T22:04:10+01:00",
+   "text": "is the route rolled out on marge?"
+  },
+  {
+   "time": "22:05:17",
+   "iso": "2026-12-08T22:05:17+01:00",
+   "text": "is everything decided for the next world build? 2b?"
+  },
+  {
+   "time": "22:09:44",
+   "iso": "2026-12-08T22:09:44+01:00",
+   "text": "4.8.10 Q10: whats the problem if we dont cut the roads? whats better if we cut it?"
+  },
+  {
+   "time": "22:13:01",
+   "iso": "2026-12-08T22:13:01+01:00",
+   "text": "decided 4.8.10 Q10: a"
+  },
+  {
+   "time": "22:14:52",
+   "iso": "2026-12-08T22:14:52+01:00",
+   "text": "create a sketch showing 2b options"
+  },
+  {
+   "time": "22:15:28",
+   "iso": "2026-12-08T22:15:28+01:00",
+   "text": "elaborate what the triangulation library would do and if we could reuse it?"
+  },
+  {
+   "time": "22:27:48",
+   "iso": "2026-12-08T22:27:48+01:00",
+   "text": "2b Q-a: a, 2b Q-c: b, 2b Q-d: no, don't report"
+  },
+  {
+   "time": "22:30:03",
+   "iso": "2026-12-08T22:30:03+01:00",
+   "text": "can you create a test rendering of the roof with the courtyard house and  a+b"
+  },
+  {
+   "time": "22:32:12",
+   "iso": "2026-12-08T22:32:12+01:00",
+   "text": "so can you do c with spade only if b indicates that the building failed? would that have fixed the courtyard? would you have to do a lot of development using spade or shouldnt it work out of the box?"
+  },
+  {
+   "time": "22:34:13",
+   "iso": "2026-12-08T22:34:13+01:00",
+   "text": "yes"
+  },
+  {
+   "time": "22:47:01",
+   "iso": "2026-12-08T22:47:01+01:00",
+   "text": "use also leela for building and video creation."
+  },
+  {
+   "time": "22:47:47",
+   "iso": "2026-12-08T22:47:47+01:00",
+   "text": "planning: i noticed that for video recording we need ffmpeg, which is currently not installed on windows clients. can we ship it or link it? what are the options"
+  }
+ ],
+ "tokens": {
+  "total": {
+   "input": 2960,
+   "cache_write": 9607724,
+   "cache_read": 203171424,
+   "output": 1027004,
+   "total": 213809112,
+   "messages": 1319
+  },
+  "features": {
+   "Planning & spec": {
+    "input": 122,
+    "cache_write": 207301,
+    "cache_read": 6687229,
+    "output": 33262,
+    "total": 6927914,
+    "messages": 55
+   },
+   "Build, release & infra": {
+    "input": 652,
+    "cache_write": 2350428,
+    "cache_read": 50345231,
+    "output": 312881,
+    "total": 53009192,
+    "messages": 300
+   },
+   "Other": {
+    "input": 1386,
+    "cache_write": 4286736,
+    "cache_read": 96714595,
+    "output": 467873,
+    "total": 101470590,
+    "messages": 608
+   },
+   "Worlds & terrain": {
+    "input": 462,
+    "cache_write": 1332850,
+    "cache_read": 24444156,
+    "output": 113396,
+    "total": 25890864,
+    "messages": 209
+   },
+   "UI & menus": {
+    "input": 90,
+    "cache_write": 170390,
+    "cache_read": 5082297,
+    "output": 24763,
+    "total": 5277540,
+    "messages": 38
+   },
+   "Riders & bikes": {
+    "input": 8,
+    "cache_write": 4014,
+    "cache_read": 835223,
+    "output": 1922,
+    "total": 841167,
+    "messages": 3
+   },
+   "Materials & look": {
+    "input": 22,
+    "cache_write": 10650,
+    "cache_read": 1629958,
+    "output": 3796,
+    "total": 1644426,
+    "messages": 7
+   },
+   "Multiplayer & server": {
+    "input": 44,
+    "cache_write": 32854,
+    "cache_read": 5996933,
+    "output": 10792,
+    "total": 6040623,
+    "messages": 19
+   },
+   "Art project": {
+    "input": 174,
+    "cache_write": 1212501,
+    "cache_read": 11435802,
+    "output": 58319,
+    "total": 12706796,
+    "messages": 80
+   }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 3.7587,
+     "central": 14.7949,
+     "high": 70.4134
+    },
+    "kg": {
+     "low": 0.9609,
+     "central": 5.6462,
+     "high": 31.6563
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 3.3354,
+     "central": 13.9199,
+     "high": 68.9301
+    },
+    "kg": {
+     "low": 0.8339,
+     "central": 5.3452,
+     "high": 31.0185
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 3.0469,
+       "central": 12.8266,
+       "high": 63.7685
+      },
+      "kg": {
+       "low": 0.7617,
+       "central": 4.9254,
+       "high": 28.6958
+      }
+     },
+     "user-sonnet-5-5": {
+      "factor": 0.6,
+      "kwh": {
+       "low": 0.2885,
+       "central": 1.0933,
+       "high": 5.1616
+      },
+      "kg": {
+       "low": 0.0721,
+       "central": 0.4198,
+       "high": 2.3227
+      }
+     }
+    },
+    "model_factor": 0.9502,
+    "features": {
+     "Planning & spec": {
+      "low": 0.0215,
+      "central": 0.1561,
+      "high": 0.9542
+     },
+     "Build, release & infra": {
+      "low": 0.2189,
+      "central": 1.3608,
+      "high": 7.7833
+     },
+     "Other": {
+      "low": 0.3787,
+      "central": 2.4783,
+      "high": 14.5173
+     },
+     "Worlds & terrain": {
+      "low": 0.1082,
+      "central": 0.6674,
+      "high": 3.8029
+     },
+     "UI & menus": {
+      "low": 0.017,
+      "central": 0.1206,
+      "high": 0.7314
+     },
+     "Riders & bikes": {
+      "low": 0.001,
+      "central": 0.014,
+      "high": 0.1014
+     },
+     "Materials & look": {
+      "low": 0.0021,
+      "central": 0.0279,
+      "high": 0.1996
+     },
+     "Multiplayer & server": {
+      "low": 0.0068,
+      "central": 0.0991,
+      "high": 0.7236
+     },
+     "Art project": {
+      "low": 0.0838,
+      "central": 0.421,
+      "high": 2.1329
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 0.4233,
+     "central": 0.875,
+     "high": 1.4833
+    },
+    "kg": {
+     "low": 0.127,
+     "central": 0.301,
+     "high": 0.6378
+    },
+    "per_machine": {
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "marge": {
+      "hours": 1.833,
+      "all_day": false,
+      "kwh": {
+       "low": 0.1833,
+       "central": 0.275,
+       "high": 0.4033
+      },
+      "kg": {
+       "low": 0.055,
+       "central": 0.0946,
+       "high": 0.1734
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "streaming",
+    "value": 213.16,
+    "text": "about as much as 213 hours of video streaming"
+   }
+  }
+ },
+ "incidents": {
+  "auto": [
+   {
+    "time": "00:00:27",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (no route to host)"
+   },
+   {
+    "time": "00:00:27",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Weela",
+    "text": "Weela unreachable (no route to host)"
+   },
+   {
+    "time": "00:04:27",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "00:05:27",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "00:32:28",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge unreachable (timeout)"
+   },
+   {
+    "time": "00:33:28",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge back online"
+   },
+   {
+    "time": "00:34:28",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge unreachable (timeout)"
+   },
+   {
+    "time": "00:38:28",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge back online"
+   },
+   {
+    "time": "00:39:28",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge unreachable (timeout)"
+   },
+   {
+    "time": "00:40:28",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge back online"
+   },
+   {
+    "time": "02:19:30",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge unreachable (timeout)"
+   },
+   {
+    "time": "02:22:30",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge back online"
+   },
+   {
+    "time": "04:01:33",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "04:02:33",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "04:03:33",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "04:05:33",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "04:09:48",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-adca634c9d276ad35/target (19.4 GB)"
+   },
+   {
+    "time": "04:47:34",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "04:49:42",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "04:55:42",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "04:57:42",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "05:10:43",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge unreachable (ssh error)"
+   },
+   {
+    "time": "05:11:43",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge back online"
+   },
+   {
+    "time": "05:13:52",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "05:20:48",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "05:22:53",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "07:49:21",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "07:50:21",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "07:55:21",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "07:55:50",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-ac0218f715557b65e/target (44.8 GB)"
+   },
+   {
+    "time": "07:56:30",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "08:00:31",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "08:01:35",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "08:09:35",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge unreachable (timeout)"
+   },
+   {
+    "time": "08:10:35",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge back online"
+   },
+   {
+    "time": "08:25:52",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "08:26:56",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "08:28:56",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge unreachable (ssh error)"
+   },
+   {
+    "time": "08:29:56",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge back online"
+   },
+   {
+    "time": "08:41:56",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "08:42:58",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "08:46:58",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "08:48:16",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "09:39:26",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (ssh error)"
+   },
+   {
+    "time": "09:40:26",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "09:47:26",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge unreachable (no route to host)"
+   },
+   {
+    "time": "09:48:26",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge back online"
+   },
+   {
+    "time": "09:51:26",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "09:52:26",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "10:03:51",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "10:04:54",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "10:26:30",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "10:27:30",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "10:32:30",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "10:33:40",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "10:44:49",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "10:47:49",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "10:52:05",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "10:53:05",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "11:03:31",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "11:04:31",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "11:07:31",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "11:09:54",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "11:41:54",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "11:42:54",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "11:59:15",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "12:00:20",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "12:11:38",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "12:12:50",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "12:46:52",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "12:47:52",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "13:01:01",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "13:02:01",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "13:07:01",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "13:08:22",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "13:39:26",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "13:40:52",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "13:52:04",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "13:54:04",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "14:00:15",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "14:01:15",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "14:05:33",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "14:06:33",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "16:58:01",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "17:17:07",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "17:20:07",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "17:23:07",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "18:10:10",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "18:11:10",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "20:38:26",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge unreachable (timeout)"
+   },
+   {
+    "time": "20:38:26",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "20:38:26",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos unreachable (timeout)"
+   },
+   {
+    "time": "20:43:20",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos back online"
+   },
+   {
+    "time": "20:46:40",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge back online"
+   },
+   {
+    "time": "20:46:40",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "20:53:49",
+    "kind": "oom-kill",
+    "source": "journal",
+    "machine": "deb",
+    "text": "OOM killer stopped tmux scope (a terminal session)"
+   },
+   {
+    "time": "21:04:05",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "21:05:05",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "22:01:35",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-roof-preview/target (5.7 GB)"
+   },
+   {
+    "time": "22:03:08",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge unreachable (no route to host)"
+   },
+   {
+    "time": "22:04:08",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge back online"
+   },
+   {
+    "time": "22:43:09",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge unreachable (timeout)"
+   },
+   {
+    "time": "22:44:09",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge back online"
+   },
+   {
+    "time": "22:46:09",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela back online"
+   },
+   {
+    "time": "22:46:14",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-worktree-agent-ae9bb1cc0083d5650/target (32.4 GB)"
+   },
+   {
+    "time": "22:49:36",
+    "kind": "runs-failed",
+    "source": "remote.sh",
+    "machine": "marge",
+    "text": "6 failed remote.sh runs (marge 6)"
+   },
+   {
+    "time": "22:50:09",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge unreachable (timeout)"
+   }
+  ],
+  "notes": "",
+  "noted": []
+ },
+ "features": [
+  {
+   "version": "8.80",
+   "title": "Decided: 7 Q2 – windows installer",
+   "commit": "0d14f401",
+   "sha": "0d14f401dd672eac7dc59e1b7cde92dc8037cf01",
+   "time": "2026-12-08T07:51:27+01:00",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into worktree-agent-ac0218f715557b65e",
+   "branch": null,
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-08T07:52:46+01:00",
+    "exit": 0,
+    "branch": "worktree-agent-ac0218f715557b65e",
+    "command": "source ~/.cargo/env; cargo fmt --all --check && echo FMT-OK; cargo clippy --workspace --all-targets -- -D warnings 2>&1 ",
+    "log": "075246-marge-1069441.log",
+    "how": "commit",
+    "suites": 1,
+    "passed": 8,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "8.81",
+   "title": "Places grouped and listed",
+   "commit": "25ceb179",
+   "sha": "25ceb17957ca7d574a44f825f7ee61b29c273908",
+   "time": "2026-12-08T07:54:27+01:00",
+   "merge": false,
+   "subject": "Places listing: measured counts, Landstrasse split, Q10; spec 4.8.10 W2c (2b-1) built (v8.81)"
+  },
+  {
+   "version": "8.82",
+   "title": "Buildings on slopes",
+   "commit": "9900a2a5",
+   "sha": "9900a2a59d631d63395ebdec9113fb385921ae3b",
+   "time": "2026-12-08T20:25:58+01:00",
+   "merge": false,
+   "subject": "Buildings on slopes: ground floor from the entrance side with a base below, no buried windows, a world check; varied doors, garages, roller shutters and bases (spec 4.8.11, v8.82)"
+  },
+  {
+   "version": "8.83",
+   "title": "Painted cycle paths",
+   "commit": "9c2f42ff",
+   "sha": "9c2f42ffe3d6b9064047f3968d75f4bf823d9c7f",
+   "time": "2026-12-08T20:29:30+01:00",
+   "merge": false,
+   "subject": "Painted cycle paths: pictograms, lines, elephant feet and coloured surfaces on about half of the paths, varied per path and region; built after the junction work and the buildings on slopes (spec 4.8.12, v8.83)"
+  },
+  {
+   "version": "8.84",
+   "title": "Twin zebra crossings become one in a place",
+   "commit": "4cf7abeb",
+   "sha": "4cf7abeb24169f0a3e170d03cde20ddb5610d2a3",
+   "time": "2026-12-08T21:54:48+01:00",
+   "merge": false,
+   "subject": "Twin zebra crossings become one in a place: one zebra across the merged outline, twin-zebra count as a regression check; the 14490 split waits for 2b (spec 4.8.10 W2c (2b) stage (4), v8.84)"
+  },
+  {
+   "version": "8.85",
+   "title": "Buildings on slopes",
+   "commit": "0c05489f",
+   "sha": "0c05489f065e8b970e3ddfccf7acc4a9af3fd51a",
+   "time": "2026-12-08T21:59:26+01:00",
+   "merge": false,
+   "subject": "Buildings on slopes: ground floor from the wall facing the nearest road, storeys counted from it with the base below, entrance shares per region (spec 4.8.11 Q1–Q3 (a), v8.85)"
+  },
+  {
+   "version": "8.86",
+   "title": "Long side-by-side stretches are cut every 250 m at most",
+   "commit": "d8823db5",
+   "sha": "d8823db5b3fe3ac012ad98c94b00ef5a1bba6652",
+   "time": "2026-12-08T22:13:12+01:00",
+   "merge": false,
+   "subject": "Long side-by-side stretches cut every 250 m at most (spec 4.8.10 Q10 (a))"
+  },
+  {
+   "version": "8.87",
+   "title": "Places: arms that touch along their whole length belong to the place, runs of one road co…",
+   "commit": "7a1775e3",
+   "sha": "7a1775e3947796f34f66818101e6e16470be5653",
+   "time": "2026-12-08T22:28:06+01:00",
+   "merge": false,
+   "subject": "Places refined after the Tenerife knot: touching arms belong to the place, runs coming back within 25 m are one stretch, long mouths end where the carriageways stop touching + 2 m, gyratories not reported (spec 4.8.10 W2c (2b))"
+  }
+ ],
+ "deploys": [],
+ "releases": [],
+ "agent_jobs": [
+  {
+   "agent": "ac0218f7",
+   "task": "ac0218f715557b65e",
+   "branch": "worktree-agent-ac0218f715557b65e",
+   "start": "2026-12-08T08:09:09+01:00",
+   "end": "2026-12-08T08:09:09+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "25ceb179",
+   "events": 1
+  },
+  {
+   "agent": "main",
+   "task": "a3069f9268af9bbb0",
+   "branch": "main",
+   "start": "2026-12-08T19:21:10+01:00",
+   "end": "2026-12-08T22:04:15+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": "5c65f4a 14d4cc3 3e4ef12 7e83ef5",
+   "events": 19
+  },
+  {
+   "agent": "a45fe8c4",
+   "task": "agent-a45fe8c431c37eb8a",
+   "branch": "worktree-agent-a45fe8c431c37eb8a",
+   "start": "2026-12-08T21:59:50+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "roof-pre",
+   "task": "ade002656c2dd0eb9",
+   "branch": "roof-preview",
+   "start": "2026-12-08T22:10:54+01:00",
+   "end": "2026-12-08T22:10:54+01:00",
+   "status": "abandoned",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "abea35fa",
+   "task": "worktree-agent-abea35fa154508376",
+   "branch": "worktree-agent-abea35fa154508376",
+   "start": "2026-12-08T22:34:42+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  }
+ ]
+}

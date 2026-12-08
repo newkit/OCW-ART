@@ -15,14 +15,14 @@ day becomes a short video (title, a time-lapse of the whole day, the story in
 chapters, today's features, the numbers), and the days are joined into one
 growing diary video.
 
-<p align="center"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-06/w/084047-f9ac72e1-dirty-shot-wayland-fv-globe-near-high.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
+<p align="center"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-08/w/194347-w2c-places-tenerife-2359-circle-knot.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
 
 **[The OCW Build Diary's site](https://ocw-art.newk.it:44433/)** (the diary video, a page per day with its video, pictures and journal) ·
 **▶ [Watch the whole diary](https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4)** ·
 [All files](https://ocw-files.newk.it:44433/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**27 build days** · **2120** commits · **21530** pictures · **551** videos · **33.80 billion** tokens · the diary video: 1.5 GB
+**29 build days** · **2190** commits · **21755** pictures · **552** videos · **34.49 billion** tokens · **≈ 729 kg CO2e (91–4,699) – about as much as 4,440 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
 
 ## How the game grew
 
@@ -40,11 +40,29 @@ growing diary video.
 
 ## The build days
 
+### Day 29 · 2026-12-09 — (the day's story is written at the end of the day)
+
+day zip and video: at the end of the day
+
+**1** commits · **0** merges · spec 8.88 · **0** pictures · **0** videos · **21 million** tokens · **≈ 0.64 kg CO2e (0.12–3.3)** (estimate) · music: chiptune
+
+### Day 28 · 2026-12-08 — The Tenerife knot
+
+*In which the biggest knot of roads on Tenerife is rendered and given a plan, a roof hole is found and mended, houses learn to stand on slopes, and a new route climbs from San Andrés to Chamorga.*
+
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-28-2026-12-08.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-08/t/194347-w2c-places-tenerife-2359-circle-knot.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-28-2026-12-08.mp4">day video</a> (56.1 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-08/#2"><img src="https://ocw-art.newk.it:44433/days/2026-12-08/t/193412-w2c-places-tenerife-2359-aerial-northeast.jpg.jpg" width="200" alt="w2c places tenerife 2359 aerial northeast"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-08/#15"><img src="https://ocw-art.newk.it:44433/days/2026-12-08/t/201329-w2c-places-tenerife-2359-issues-user-marked.jpg.jpg" width="200" alt="w2c places tenerife 2359 issues user marked"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-08/#62"><img src="https://ocw-art.newk.it:44433/days/2026-12-08/t/223836-scenes-slopes-compare-slope-tf-puerto-a-before-after.jpg.jpg" width="200" alt="scenes slopes compare slope tf puerto a before after"></a></td></tr></table>
+
+[Gallery](https://ocw-art.newk.it:44433/days/2026-12-08/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-28-2026-12-08.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-12-08.zip) (141.6 MB)
+
+Data: [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-08/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-08.zip) (8.2 MB)
+
+**10** commits · **1** merges · spec 8.80 → 8.87 · **62** pictures · **1** videos · **214 million** tokens · **≈ 5.6 kg CO2e (0.96–32)** (estimate) · music: lofi
+
 ### Day 27 · 2026-12-07 — (the day's story is written at the end of the day)
 
 day zip and video: at the end of the day
 
-**2** commits · **1** merges · spec 8.59 · **136** pictures · **5** videos · **107 million** tokens · music: funk
+**61** commits · **21** merges · spec 8.57 → 8.79 · **299** pictures · **5** videos · **561 million** tokens · **≈ 14 kg CO2e (2.6–82)** (estimate) · music: funk
 
 ### Day 26 · 2026-12-06 — As far as the eye can see
 
@@ -54,9 +72,9 @@ day zip and video: at the end of the day
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-12-06/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-26-2026-12-06.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-12-06.zip) (363.3 MB)
 
-Data: [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-06/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-06.zip) (45.9 MB)
+Data: [day script](days/2026-12-06.toml) · [journal](build-history/2026-12-06/journal.md) · [journal (JSON)](build-history/2026-12-06/journal.json) · [tokens](build-history/2026-12-06/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-06/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-06.zip) (45.9 MB)
 
-**69** commits · **21** merges · spec 8.42 → 8.58 · **348** pictures · **10** videos · **1.16 billion** tokens · music: synthwave
+**69** commits · **21** merges · spec 8.42 → 8.58 · **348** pictures · **10** videos · **1.16 billion** tokens · **≈ 26 kg CO2e (3.9–163)** (estimate) · music: synthwave
 
 ### Day 25 · 2026-12-05 — The world on a globe
 
@@ -68,7 +86,7 @@ Data: [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-06
 
 Data: [day script](days/2026-12-05.toml) · [journal](build-history/2026-12-05/journal.md) · [journal (JSON)](build-history/2026-12-05/journal.json) · [tokens](build-history/2026-12-05/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-05/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-05.zip) (44 MB)
 
-**72** commits · **21** merges · spec 8.15 → 8.41 · **358** pictures · **7** videos · **1.31 billion** tokens · music: trance
+**72** commits · **21** merges · spec 8.15 → 8.41 · **358** pictures · **7** videos · **1.31 billion** tokens · **≈ 29 kg CO2e (4.1–183)** (estimate) · music: trance
 
 ### Day 24 · 2026-12-04 — Pockets out, again
 
@@ -80,7 +98,7 @@ Data: [day script](days/2026-12-05.toml) · [journal](build-history/2026-12-05/j
 
 Data: [day script](days/2026-12-04.toml) · [journal](build-history/2026-12-04/journal.md) · [journal (JSON)](build-history/2026-12-04/journal.json) · [tokens](build-history/2026-12-04/tokens.json) · [incidents](build-history/2026-12-04/incidents.md) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-04/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-04.zip) (180.2 kB)
 
-**0** commits · **0** merges · **4** pictures · **1** videos · music: ambient
+**0** commits · **0** merges · **4** pictures · **1** videos · **≈ 0.21 kg CO2e (0.072–0.46)** (estimate) · music: ambient
 
 ### Day 23 · 2026-12-03 — Counting frames
 
@@ -92,7 +110,7 @@ Data: [day script](days/2026-12-04.toml) · [journal](build-history/2026-12-04/j
 
 Data: [day script](days/2026-12-03.toml) · [journal](build-history/2026-12-03/journal.md) · [journal (JSON)](build-history/2026-12-03/journal.json) · [tokens](build-history/2026-12-03/tokens.json) · [incidents](build-history/2026-12-03/incidents.md) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-03/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-03.zip) (3.2 MB)
 
-**0** commits · **0** merges · **30** pictures · **1** videos · **147 million** tokens · music: darkchip
+**0** commits · **0** merges · **30** pictures · **1** videos · **147 million** tokens · **≈ 3.2 kg CO2e (0.41–20)** (estimate) · music: darkchip
 
 ### Day 22 · 2026-12-02 — Hanging posters
 
@@ -104,7 +122,7 @@ Data: [day script](days/2026-12-03.toml) · [journal](build-history/2026-12-03/j
 
 Data: [day script](days/2026-12-02.toml) · [journal](build-history/2026-12-02/journal.md) · [journal (JSON)](build-history/2026-12-02/journal.json) · [tokens](build-history/2026-12-02/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-02/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-02.zip) (154.8 MB)
 
-**58** commits · **10** merges · spec 8.05 → 8.14 · **1095** pictures · **19** videos · **1.19 billion** tokens · music: garage
+**58** commits · **10** merges · spec 8.05 → 8.14 · **1095** pictures · **19** videos · **1.19 billion** tokens · **≈ 27 kg CO2e (3.8–166)** (estimate) · music: garage
 
 ### Day 21 · 2026-12-01 — Dressing up
 
@@ -116,7 +134,7 @@ Data: [day script](days/2026-12-02.toml) · [journal](build-history/2026-12-02/j
 
 Data: [day script](days/2026-12-01.toml) · [journal](build-history/2026-12-01/journal.md) · [journal (JSON)](build-history/2026-12-01/journal.json) · [tokens](build-history/2026-12-01/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-01/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-01.zip) (222.5 MB)
 
-**91** commits · **34** merges · spec 7.78 → 8.04 · **1656** pictures · **29** videos · **1.42 billion** tokens · music: liquid-dnb
+**91** commits · **34** merges · spec 7.78 → 8.04 · **1656** pictures · **29** videos · **1.42 billion** tokens · **≈ 29 kg CO2e (3.5–190)** (estimate) · music: liquid-dnb
 
 ### Day 20 · 2026-11-30 — Moving in, opening the door
 
@@ -128,7 +146,7 @@ Data: [day script](days/2026-12-01.toml) · [journal](build-history/2026-12-01/j
 
 Data: [day script](days/2026-11-30.toml) · [journal](build-history/2026-11-30/journal.md) · [journal (JSON)](build-history/2026-11-30/journal.json) · [tokens](build-history/2026-11-30/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-30/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-30.zip) (167.2 MB)
 
-**120** commits · **48** merges · spec 7.43 → 7.77 · **1221** pictures · **28** videos · **1.48 billion** tokens · music: chiptune
+**120** commits · **48** merges · spec 7.43 → 7.77 · **1221** pictures · **28** videos · **1.48 billion** tokens · **≈ 33 kg CO2e (4.7–207)** (estimate) · music: chiptune
 
 ### Day 19 · 2026-11-29 — A home for the server
 
@@ -140,7 +158,7 @@ Data: [day script](days/2026-11-30.toml) · [journal](build-history/2026-11-30/j
 
 Data: [day script](days/2026-11-29.toml) · [journal](build-history/2026-11-29/journal.md) · [journal (JSON)](build-history/2026-11-29/journal.json) · [tokens](build-history/2026-11-29/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-29/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-29.zip) (136.3 MB)
 
-**62** commits · **16** merges · spec 7.28 → 7.42 · **1529** pictures · **12** videos · **1.50 billion** tokens · music: house
+**62** commits · **16** merges · spec 7.28 → 7.42 · **1529** pictures · **12** videos · **1.50 billion** tokens · **≈ 33 kg CO2e (4.3–208)** (estimate) · music: house
 
 ### Day 18 · 2026-11-28 — Into the mountain
 
@@ -152,7 +170,7 @@ Data: [day script](days/2026-11-29.toml) · [journal](build-history/2026-11-29/j
 
 Data: [day script](days/2026-11-28.toml) · [journal](build-history/2026-11-28/journal.md) · [journal (JSON)](build-history/2026-11-28/journal.json) · [tokens](build-history/2026-11-28/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-28/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-28.zip) (261.6 MB)
 
-**130** commits · **34** merges · spec 7.00 → 7.27 · **2770** pictures · **64** videos · **2.76 billion** tokens · music: lofi
+**130** commits · **34** merges · spec 7.00 → 7.27 · **2770** pictures · **64** videos · **2.76 billion** tokens · **≈ 61 kg CO2e (8.0–384)** (estimate) · music: lofi
 
 ### Day 17 · 2026-11-27 — Traffic, and a UFO took the cow
 
@@ -164,7 +182,7 @@ Data: [day script](days/2026-11-28.toml) · [journal](build-history/2026-11-28/j
 
 Data: [day script](days/2026-11-27.toml) · [journal](build-history/2026-11-27/journal.md) · [journal (JSON)](build-history/2026-11-27/journal.json) · [tokens](build-history/2026-11-27/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-27/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-27.zip) (158.7 MB)
 
-**82** commits · **36** merges · spec 6.67 → 6.99 · **675** pictures · **43** videos · **1.81 billion** tokens · music: funk
+**82** commits · **36** merges · spec 6.67 → 6.99 · **675** pictures · **43** videos · **1.81 billion** tokens · **≈ 37 kg CO2e (4.3–243)** (estimate) · music: funk
 
 ### Day 16 · 2026-11-26 — A server of our own
 
@@ -176,7 +194,7 @@ Data: [day script](days/2026-11-27.toml) · [journal](build-history/2026-11-27/j
 
 Data: [day script](days/2026-11-26.toml) · [journal](build-history/2026-11-26/journal.md) · [journal (JSON)](build-history/2026-11-26/journal.json) · [tokens](build-history/2026-11-26/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-26/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-26.zip) (36.9 MB)
 
-**113** commits · **36** merges · spec 6.03 → 6.66 · **240** pictures · **6** videos · **1.71 billion** tokens · music: synthwave
+**113** commits · **36** merges · spec 6.03 → 6.66 · **240** pictures · **6** videos · **1.71 billion** tokens · **≈ 33 kg CO2e (3.6–225)** (estimate) · music: synthwave
 
 ### Day 15 · 2026-11-25 — Chin up, 0.2.6
 
@@ -188,7 +206,7 @@ Data: [day script](days/2026-11-26.toml) · [journal](build-history/2026-11-26/j
 
 Data: [day script](days/2026-11-25.toml) · [journal](build-history/2026-11-25/journal.md) · [journal (JSON)](build-history/2026-11-25/journal.json) · [tokens](build-history/2026-11-25/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-25/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-25.zip) (40.5 MB)
 
-**48** commits · **10** merges · spec 5.81 → 6.02 · **367** pictures · **6** videos · **863 million** tokens · music: house
+**48** commits · **10** merges · spec 5.81 → 6.02 · **367** pictures · **6** videos · **863 million** tokens · **≈ 18 kg CO2e (2.2–116)** (estimate) · music: house
 
 ### Day 14 · 2026-11-24 — Into the headset
 
@@ -200,7 +218,7 @@ Data: [day script](days/2026-11-25.toml) · [journal](build-history/2026-11-25/j
 
 Data: [day script](days/2026-11-24.toml) · [journal](build-history/2026-11-24/journal.md) · [journal (JSON)](build-history/2026-11-24/journal.json) · [tokens](build-history/2026-11-24/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-24/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-24.zip) (419 MB)
 
-**51** commits · **13** merges · spec 5.65 → 5.80 · **3429** pictures · **73** videos · **960 million** tokens · music: acid
+**51** commits · **13** merges · spec 5.65 → 5.80 · **3429** pictures · **73** videos · **960 million** tokens · **≈ 24 kg CO2e (3.7–140)** (estimate) · music: acid
 
 ### Day 13 · 2026-11-23 — Off the road
 
@@ -212,7 +230,7 @@ Data: [day script](days/2026-11-24.toml) · [journal](build-history/2026-11-24/j
 
 Data: [day script](days/2026-11-23.toml) · [journal](build-history/2026-11-23/journal.md) · [journal (JSON)](build-history/2026-11-23/journal.json) · [tokens](build-history/2026-11-23/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-23/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-23.zip) (132.2 MB)
 
-**64** commits · **17** merges · spec 5.41 → 5.64 · **827** pictures · **11** videos · **1.36 billion** tokens · music: garage
+**64** commits · **17** merges · spec 5.41 → 5.64 · **827** pictures · **11** videos · **1.36 billion** tokens · **≈ 28 kg CO2e (3.3–183)** (estimate) · music: garage
 
 ### Day 12 · 2026-11-22 — Smooth, with bumps
 
@@ -224,7 +242,7 @@ Data: [day script](days/2026-11-23.toml) · [journal](build-history/2026-11-23/j
 
 Data: [day script](days/2026-11-22.toml) · [journal](build-history/2026-11-22/journal.md) · [journal (JSON)](build-history/2026-11-22/journal.json) · [tokens](build-history/2026-11-22/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-22/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-22.zip) (55 MB)
 
-**46** commits · **12** merges · spec 5.24 → 5.40 · **377** pictures · **10** videos · **761 million** tokens · music: dub
+**46** commits · **12** merges · spec 5.24 → 5.40 · **377** pictures · **10** videos · **761 million** tokens · **≈ 15 kg CO2e (1.5–100)** (estimate) · music: dub
 
 ### Day 11 · 2026-11-21 — The tokens come back
 
@@ -236,7 +254,7 @@ Data: [day script](days/2026-11-22.toml) · [journal](build-history/2026-11-22/j
 
 Data: [day script](days/2026-11-21.toml) · [journal](build-history/2026-11-21/journal.md) · [journal (JSON)](build-history/2026-11-21/journal.json) · [tokens](build-history/2026-11-21/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-21/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-21.zip) (22.8 MB)
 
-**15** commits · **5** merges · spec 5.18 → 5.23 · **180** pictures · **3** videos · **321 million** tokens · music: trance
+**15** commits · **5** merges · spec 5.18 → 5.23 · **180** pictures · **3** videos · **321 million** tokens · **≈ 6.8 kg CO2e (0.87–44)** (estimate) · music: trance
 
 ### Day 10 · 2026-11-20 — No tokens left
 
@@ -248,7 +266,7 @@ Data: [day script](days/2026-11-21.toml) · [journal](build-history/2026-11-21/j
 
 Data: [day script](days/2026-11-20.toml) · [journal](build-history/2026-11-20/journal.md) · [journal (JSON)](build-history/2026-11-20/journal.json) · [tokens](build-history/2026-11-20/tokens.json) · [incidents](build-history/2026-11-20/incidents.md) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-20/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-20.zip) (181.6 kB)
 
-**0** commits · **0** merges · **4** pictures · **1** videos · music: ambient
+**0** commits · **0** merges · **4** pictures · **1** videos · **≈ 0.21 kg CO2e (0.072–0.46)** (estimate) · music: ambient
 
 ### Day 9 · 2026-11-19 — Lights on, legs on
 
@@ -260,7 +278,7 @@ Data: [day script](days/2026-11-20.toml) · [journal](build-history/2026-11-20/j
 
 Data: [day script](days/2026-11-19.toml) · [journal](build-history/2026-11-19/journal.md) · [journal (JSON)](build-history/2026-11-19/journal.json) · [tokens](build-history/2026-11-19/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-19/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-19.zip) (168.1 MB)
 
-**95** commits · **33** merges · spec 4.88 → 5.17 · **1378** pictures · **15** videos · **1.59 billion** tokens · music: electro
+**95** commits · **33** merges · spec 4.88 → 5.17 · **1378** pictures · **15** videos · **1.59 billion** tokens · **≈ 34 kg CO2e (4.4–219)** (estimate) · music: electro
 
 ### Day 8 · 2026-11-18 — A map in the corner, cracks in the road
 
@@ -272,7 +290,7 @@ Data: [day script](days/2026-11-19.toml) · [journal](build-history/2026-11-19/j
 
 Data: [day script](days/2026-11-18.toml) · [journal](build-history/2026-11-18/journal.md) · [journal (JSON)](build-history/2026-11-18/journal.json) · [tokens](build-history/2026-11-18/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-18/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-18.zip) (114.6 MB)
 
-**75** commits · **28** merges · spec 4.67 → 4.87 · **942** pictures · **9** videos · **883 million** tokens · music: liquid-dnb
+**75** commits · **28** merges · spec 4.67 → 4.87 · **942** pictures · **9** videos · **883 million** tokens · **≈ 20 kg CO2e (2.7–123)** (estimate) · music: liquid-dnb
 
 ### Day 7 · 2026-11-17 — Faces, hands and a headset on a weak charger
 
@@ -284,7 +302,7 @@ Data: [day script](days/2026-11-18.toml) · [journal](build-history/2026-11-18/j
 
 Data: [day script](days/2026-11-17.toml) · [journal](build-history/2026-11-17/journal.md) · [journal (JSON)](build-history/2026-11-17/journal.json) · [tokens](build-history/2026-11-17/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-17/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-17.zip) (87.5 MB)
 
-**78** commits · **23** merges · spec 4.39 → 4.68 · **1039** pictures · **8** videos · **2.07 billion** tokens · music: melodic-deep-house
+**78** commits · **23** merges · spec 4.39 → 4.68 · **1039** pictures · **8** videos · **2.07 billion** tokens · **≈ 41 kg CO2e (4.6–275)** (estimate) · music: melodic-deep-house
 
 ### Day 6 · 2026-11-16 — Moving day, a photographer and a headset at midnight
 
@@ -296,7 +314,7 @@ Data: [day script](days/2026-11-17.toml) · [journal](build-history/2026-11-17/j
 
 Data: [day script](days/2026-11-16.toml) · [journal](build-history/2026-11-16/journal.md) · [journal (JSON)](build-history/2026-11-16/journal.json) · [tokens](build-history/2026-11-16/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-16/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-16.zip) (93.4 MB)
 
-**129** commits · **30** merges · spec 3.75 → 4.38 · **667** pictures · **1** videos · **1.74 billion** tokens · music: darkchip
+**129** commits · **30** merges · spec 3.75 → 4.38 · **667** pictures · **1** videos · **1.74 billion** tokens · **≈ 37 kg CO2e (4.6–239)** (estimate) · music: darkchip
 
 ### Day 5 · 2026-11-15 — Bananas, a second pair of eyes and a house move
 
@@ -308,7 +326,7 @@ Data: [day script](days/2026-11-16.toml) · [journal](build-history/2026-11-16/j
 
 Data: [day script](days/2026-11-15.toml) · [journal](build-history/2026-11-15/journal.md) · [journal (JSON)](build-history/2026-11-15/journal.json) · [tokens](build-history/2026-11-15/tokens.json) · [incidents](build-history/2026-11-15/incidents.md) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-15/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-15.zip) (86.4 MB)
 
-**149** commits · **39** merges · spec 3.36 → 3.74 · **731** pictures · **9** videos · **1.66 billion** tokens · music: chiptune
+**149** commits · **39** merges · spec 3.36 → 3.74 · **731** pictures · **9** videos · **1.66 billion** tokens · **≈ 35 kg CO2e (4.2–226)** (estimate) · music: chiptune
 
 ### Day 4 · 2026-11-14 — The weather, the seasons and the 404
 
@@ -320,7 +338,7 @@ Data: [day script](days/2026-11-15.toml) · [journal](build-history/2026-11-15/j
 
 Data: [day script](days/2026-11-14.toml) · [journal](build-history/2026-11-14/journal.md) · [journal (JSON)](build-history/2026-11-14/journal.json) · [tokens](build-history/2026-11-14/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-14/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-14.zip) (71.9 MB)
 
-**160** commits · **49** merges · spec 2.66 → 3.35 · **535** pictures · **39** videos · **3.18 billion** tokens · music: chiptune
+**160** commits · **49** merges · spec 2.66 → 3.35 · **535** pictures · **39** videos · **3.18 billion** tokens · **≈ 60 kg CO2e (5.9–415)** (estimate) · music: chiptune
 
 ### Day 3 · 2026-11-13 — The day of the missing volcano
 
@@ -332,7 +350,7 @@ Data: [day script](days/2026-11-14.toml) · [journal](build-history/2026-11-14/j
 
 Data: [day script](days/2026-11-13.toml) · [journal](build-history/2026-11-13/journal.md) · [journal (JSON)](build-history/2026-11-13/journal.json) · [tokens](build-history/2026-11-13/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-13/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-13.zip) (50.9 MB)
 
-**143** commits · **43** merges · spec 2.30 → 2.64 · **449** pictures · **29** videos · **1.97 billion** tokens · music: lofi
+**143** commits · **43** merges · spec 2.30 → 2.64 · **449** pictures · **29** videos · **1.97 billion** tokens · **≈ 39 kg CO2e (4.4–263)** (estimate) · music: lofi
 
 ### Day 2 · 2026-11-12 — The night shift, the glow-up and a peloton across three operating systems
 
@@ -344,7 +362,7 @@ Data: [day script](days/2026-11-13.toml) · [journal](build-history/2026-11-13/j
 
 Data: [day script](days/2026-11-12.toml) · [journal](build-history/2026-11-12/journal.md) · [journal (JSON)](build-history/2026-11-12/journal.json) · [tokens](build-history/2026-11-12/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-12/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-12.zip) (46.4 MB)
 
-**113** commits · **27** merges · spec 2.8 → 2.29 · **383** pictures · **63** videos · **873 million** tokens · music: funk
+**113** commits · **27** merges · spec 2.8 → 2.29 · **383** pictures · **63** videos · **873 million** tokens · **≈ 18 kg CO2e (1.9–117)** (estimate) · music: funk
 
 ### Day 1 · 2026-11-11 — From five capsules to the Principality of Liechtenstein
 
@@ -356,7 +374,7 @@ Data: [day script](days/2026-11-12.toml) · [journal](build-history/2026-11-12/j
 
 Data: [day script](days/2026-11-11.toml) · [journal](build-history/2026-11-11/journal.md) · [journal (JSON)](build-history/2026-11-11/journal.json) · [tokens](build-history/2026-11-11/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-11-11/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-11-11.zip) (17.3 MB)
 
-**155** commits · **35** merges · spec 1.3 → 2.6 · **160** pictures · **49** videos · **971 million** tokens · music: synthwave
+**155** commits · **35** merges · spec 1.3 → 2.6 · **160** pictures · **49** videos · **971 million** tokens · **≈ 20 kg CO2e (2.2–131)** (estimate) · music: synthwave
 
 ## How it is made
 

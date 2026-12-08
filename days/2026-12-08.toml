@@ -1,0 +1,118 @@
+# OCW Build Diary – day 28 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-08/. Spec rows 8.80 – 8.85.
+# Privacy check: every picture is the app's own render or a plan drawing (no
+# desktop captures, no addresses, user names or home paths; the text files are
+# masked in the zip); the red marks on 201329 are drawn on an app render.
+# Nothing withheld.
+
+title = "The Tenerife knot"
+tagline = "In which the biggest knot of roads on Tenerife is rendered and given a plan, a roof hole is found and mended, houses learn to stand on slopes, and a new route climbs from San Andrés to Chamorga."
+hero = "194347-w2c-places-tenerife-2359-circle-knot.jpg"
+bpm = 84
+key = "D"
+style = "lofi"                      # day 22 garage, 23 darkchip, 24 ambient, 25 trance, 26 synthwave, 27 dub / funk / acid: lofi – a quiet evening over a knot of roads (once before)
+mode = "minor"
+outro = "A knot drawn and planned, a roof mended, houses on slopes, painted cycle paths decided, a new route. 214 million tokens."
+teaser = "NEXT TIME: one place, one outline, built?"
+timelapse_skip = ["*roof-88-*", "*pre-w2*", "*slopes-before*", "*slopes-after*"]
+
+[[chapter]]
+time = "07:46"
+title = "Places from carriageway runs"
+caption = "W2c (2b-1): the world builder groups carriageway runs into places and reports them – and the Windows installer gets its plan."
+shots = [
+  { card = true, seconds = 4.4, text = "Places grouped from carriageway runs: a report-only listing with measured counts, the Landstrasse split, Q10.", emoji = [["🛣️", 960, 880, 150]] },
+  { card = true, seconds = 4.0, text = "Windows installer: unsigned now, signed later; a daily update check; x64 only; uninstall with checkboxes; no firewall rules.", emoji = [["🚀", 960, 880, 150]] },
+]
+
+[[chapter]]
+time = "19:17"
+title = "The knot, place 2359"
+caption = "A rendering of the big knot on Tenerife: from the air and at eye height, then the circle of it in one slow turn."
+prompt = "okay, create a rendering for the big knot in tenerifa 2359. make it part of the day video."
+shots = [
+  { file = "193412-w2c-places-tenerife-2359-aerial-northeast.jpg", seconds = 3.6, emoji = [["👀", 1700, 200, 150]] },
+  { file = "193412-w2c-places-tenerife-2359-aerial-south.jpg", seconds = 3.4 },
+  { file = "193412-w2c-places-tenerife-2359-eye-avenida.jpg", seconds = 3.4, note = "at eye height" },
+  { file = "193413-w2c-places-tenerife-2359-eye-side.jpg", seconds = 3.2 },
+  { file = "194347-w2c-places-tenerife-2359-aerial2-west.jpg", seconds = 3.4 },
+  { file = "194347-w2c-places-tenerife-2359-circle-knot.mp4", seconds = 8.0, start = 0.5, note = "around the knot", emoji = [["🔁", 1700, 200, 150]] },
+]
+
+[[chapter]]
+time = "19:31"
+title = "What a solution could look like"
+caption = "Planned with Opus: one place with one outline instead of many touching arms – today's plan beside the proposal, and the proposal on the real knot."
+prompt = "what also should be rendered for the tenerifa knot is what a possible solution would look like. do that planning with opus."
+shots = [
+  { file = "193135-w2c-places-tenerife-2359-place2359-plan.png", seconds = 3.6, note = "the place today" },
+  { file = "194348-w2c-places-tenerife-2359-solution-today.png", seconds = 3.4, note = "today" },
+  { file = "194348-w2c-places-tenerife-2359-solution-proposal.png", seconds = 3.4, note = "proposal" },
+  { file = "194349-w2c-places-tenerife-2359-solution-compare.png", seconds = 4.4, note = "today | proposal", emoji = [["💡", 1700, 200, 150]] },
+  { file = "194400-w2c-places-tenerife-2359-solution-overlay.jpg", seconds = 3.8, note = "the outline over the knot" },
+]
+
+[[chapter]]
+time = "20:14"
+title = "Three decisions at dusk"
+caption = "Windows half buried by terrain and painted cycle paths: planned in minutes and written into the spec."
+prompt = "Planning regarding road painting: some cyclepaths have paintings, like little bikes, lines etc. Dont do all of the cyclepaths with that, only some. also vary the style and look."
+shots = [
+  { card = true, seconds = 4.8, text = "4.8.11 Houses on slopes: the ground floor from the entrance side, a darker base below, garages, doors and roller shutters in turn.", emoji = [["💡", 960, 880, 150]] },
+  { card = true, seconds = 4.8, text = "4.8.12 Painted cycle paths: little bikes, lines, elephant feet and coloured surfaces – on about half of the paths, in a style per path and region.", emoji = [["🚲", 960, 880, 150]] },
+]
+
+[[chapter]]
+time = "20:13"
+title = "Four things the knot showed"
+caption = "Glitches marked in the knot: a roof, a split road, a twin zebra, a building – each rendered before the fix."
+shots = [
+  { file = "201329-w2c-places-tenerife-2359-issues-user-marked.jpg", seconds = 4.0, note = "marked by hand" },
+  { file = "202642-w2c-places-tenerife-2359-issues-split14490-top.jpg", seconds = 3.2, note = "a split road" },
+  { file = "202751-w2c-places-tenerife-2359-issues-zebra44664-top.jpg", seconds = 3.2, note = "twin zebras", emoji = [["👀", 1700, 200, 150]] },
+  { file = "202823-w2c-places-tenerife-2359-issues-building51690-top.jpg", seconds = 3.2, note = "a building" },
+  { file = "202552-w2c-places-tenerife-2359-issues-roof-88-top.jpg", seconds = 3.4, note = "roof 88" },
+]
+
+[[chapter]]
+time = "20:31"
+title = "San Andrés to Chamorga"
+caption = "A new route on Tenerife, from the beach village over the ridge to the end of the road at Chamorga."
+prompt = "can you create a new route on tenerifa: San Andres to Charmorga? put this route on the deploy server."
+shots = [
+  { file = "211319-routes-tenerife-san-andres-chamorga-san-andres-chamorga-map.png", seconds = 4.0, note = "the route on the map" },
+  { file = "211418-routes-tenerife-san-andres-chamorga-1-start-san-andres.jpg", seconds = 3.6, note = "San Andrés" },
+  { file = "211448-routes-tenerife-san-andres-chamorga-2-climb-ridge.jpg", seconds = 3.6, note = "up the ridge", emoji = [["🚲", 1700, 200, 150]] },
+  { file = "211514-routes-tenerife-san-andres-chamorga-3-chamorga.jpg", seconds = 3.6, note = "Chamorga" },
+]
+
+[[chapter]]
+time = "21:56"
+title = "The hole in the roof"
+caption = "A roof with a hole, found in the knot: before the fix, and after – the spade fallback closes it."
+shots = [
+  { split = ["202552-w2c-places-tenerife-2359-issues-roof-88-top.jpg", "215639-w2c-places-tenerife-2359-issues-roof-88-top-after-a.jpg"], seconds = 4.8, note = "before | after" },
+  { split = ["202639-w2c-places-tenerife-2359-issues-roof-88-closeup.jpg", "215723-w2c-places-tenerife-2359-issues-roof-88-closeup-after-a.jpg"], seconds = 4.8, note = "close-up, before | after" },
+  { file = "220052-w2c-places-tenerife-2359-issues-roof-88-top-compare.jpg", seconds = 4.0, note = "the comparison" },
+  { file = "220011-w2c-places-tenerife-2359-issues-roof-left-70-oblique-after-a.jpg", seconds = 3.4, note = "another roof, mended", emoji = [["✅", 1700, 200, 150]] },
+  { file = "220040-w2c-places-tenerife-2359-issues-roof-left-658-oblique-after-a.jpg", seconds = 3.4 },
+]
+
+[[chapter]]
+time = "22:36"
+title = "Houses on slopes"
+caption = "Ground floor from the wall facing the road, a base below, no buried windows – Puerto de la Cruz and Murg, before and after."
+shots = [
+  { file = "223836-scenes-slopes-compare-slope-tf-puerto-a-before-after.jpg", seconds = 4.4, note = "Tenerife, before | after" },
+  { file = "223836-scenes-slopes-compare-slope-tf-puerto-b-before-after.jpg", seconds = 4.0 },
+  { file = "223836-scenes-slopes-compare-slope-bf-murg-a-before-after.jpg", seconds = 4.4, note = "Black Forest, before | after" },
+  { file = "223836-scenes-slopes-compare-slope-bf-murg-b-before-after.jpg", seconds = 4.0, emoji = [["🎉", 1700, 200, 150]] },
+]
+
+[[chapter]]
+time = "22:49"
+title = "Places refined"
+caption = "After the knot: touching arms belong to the place, runs coming back within 25 m are one stretch, twin zebras become one."
+shots = [
+  { card = true, seconds = 4.6, text = "Twin zebra crossings become one in a place; long side-by-side stretches are cut every 250 m at most; gyratories are not reported.", emoji = [["🧹", 960, 880, 150]] },
+]
