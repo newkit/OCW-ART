@@ -398,7 +398,7 @@ class Draw:
     def text(self, a, b, x, y, text, font="Lato Semibold", size=44, color="FFFFFF", an=5, extra="",
              bord=0, bord_c=INKC, layer=5, raw=False):
         body = text if raw else self.t(text)
-        self.sub.add(a, b, "Date", f"{{\\an{an}\\pos({x:.0f},{y:.0f})\\fn{font}\\fs{size}\\c{c(color)}"
+        self.sub.add(a, b, "Date", f"{{\\an{an}{'' if '\\move' in extra else f'\\pos({x:.0f},{y:.0f})'}\\fn{font}\\fs{size}\\c{c(color)}"
                                    f"\\bord{bord}\\3c{c(bord_c)}\\shad0{extra}}}{body}", layer=layer)
 
     def kicker(self, a, b, text, y=70):
@@ -911,12 +911,13 @@ def draw_credits(ctx, d: Draw, st: Stings, rnd, t0, secs, shots):
             continue
         y0 = 1120 + k * step
         y1 = y0 - span
-        mv = f"\\move(960,{y0},960,{y1},0,{ms(roll_s)})"
+        mv = f"\\move(960,{y0},960,{y1},0,{ms(roll_s)})\\fad(0,300)"
+        t_end = t0 + roll_s * min(1.0, (y0 - 150) / span)  # gone before it reaches the kicker's line
         if kind == "stat":
-            d.text(t0, t0 + roll_s, 960, 0, text, font="Fira Mono", size=32, color=YELLOW,
+            d.text(t0, t_end, 960, 0, text, font="Fira Mono", size=32, color=YELLOW,
                    extra=f"{mv}\\an5", layer=5)
         else:
-            d.text(t0, t0 + roll_s, 960, 0, text, font="Lato Semibold", size=42,
+            d.text(t0, t_end, 960, 0, text, font="Lato Semibold", size=42,
                    extra=f"{mv}\\an5", layer=5)
     # The roll passes the top: a fade band under the kicker.
     a = t0 + roll_s
