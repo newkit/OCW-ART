@@ -1,6 +1,6 @@
 # OCW Build Diary – Art Project Specification
 
-Version 3.18 – 7 December 2026
+Version 3.19 – 7 December 2026
 
 | Version | Change |
 |---|---|
@@ -43,6 +43,7 @@ Version 3.18 – 7 December 2026
 | 3.16 | **Material from private sources is never collected or shown** (2026-12-06, reworded 2026-12-07): nothing of a private source is read into the journal, the archive, the videos or the site – no titles, file names, code, logs, media and no counts; a private checkout's `test-output/` is never an archive source (`archive.sources`). Which sources are private is set only in the git-ignored `ocw-art.toml` (`private_repo`, `mask_private_repos`; `ocwart/private.py`). The deploy kit `make publish` / `diary.py sync` call is configured there too (`files.ocw_kit`) |
 | 3.17 | **The CO2 footprint of the build, built** (§2.4.1; Q2 decided by the user, 2026-12-07: "token usage and local compile and build time should be taken into consideration"): two parts, separately and as a total, each low / central / high – the model work (tokens of each kind × Wh per million tokens × model factor × PUE × the data centres' grid) and the build machines' busy hours from the run log × their power plus the coordinator all day × the German grid; factors with their sources in `co2.toml` (version `2026-12-07.1`), `diary.py co2 DAY…` recomputes; in `tokens.json`, `journal.json`, the journal's *CO2 footprint (estimate)*, the README's day and total lines and the end card (KG CO2e after MILLION TOKENS, a line with the range and the day's comparison). Day 2026-12-06: ≈ 26 kg CO2e (3.9–163), model 25, machines 1.8. **Q3 decided** (the user, 2026-12-07: "do a different comparison for every day. also include funny ones."): 15 cited comparisons in `co2.toml`, sensible and funny, one per day in rotation (no repeat until the list is used up, stable per day), "– about as much as …" in the journal and on the end card. Days before recomputed in the tracked text only. Q1 (which figures) elaborated, still open |
 | 3.18 | **From day 27 on a private source is not mentioned at all** (user 2026-12-07: "keep the day video as it is" and "do not mention it at all"): from 2026-12-07 (`private.REPO_FROM`) a journal line, quoted prompt, OCW commit, token task, day-script line, subtitle, card, caption, README or gallery line or a line of the day zip's text that mentions a private source is **left out entirely**, not reworded (`mask.mask` / `write_tracked` drop the line; in a JSON file the list item, key or string; the journal leaves out the commit and the prompt). A mention is a configured name as owner/name (also in a URL or with `.git`), `name.git`, its checkout paths (`~/src/…`, `/home/…/src/…`, `/Users/…/src/…`, `../…`, `X:\src\…`, the configured checkout) or the name next to "repo" / "repository"; the same word alone – e.g. a public program's crate, binary or service name in OCW's commits and commands – stays. `make check` (`check-masked`, also run by the hourly collector) reports "a private source" for such a line in the tracked files of days from 2026-12-07 on, in the top-level tracked files, the README and the day scripts from 2026-12-07 on (`FIX=1` leaves them out). Day 26 (2026-12-06) and earlier keep their published text and are not rendered, published or rewritten again |
+| 3.19 | **CO2 figures: the proposal (a), as built** (§2.4.1 Q1, decided by the user 2026-12-07: "CO2 Q1: a"): the factors of `co2.toml` version `2026-12-07.1` stay – Couch's 100 k-context Wh per million tokens with PUE 1.15 and the US grid as central, the 10 k-context case and cache reads at 1 % of input as low, twice the central and cache reads at 25 % as high; journals, README and end cards show the central value with the range. No change to the code or the figures |
 
 ## 1. The brief
 
@@ -204,7 +205,7 @@ How much model work went into the build is part of the record too.
 - Most of the total is cache reads (the conversation re-read from the cache
   on every step); output tokens are about 0.2 % of it.
 
-#### 2.4.1 The CO2 footprint of the build (built 2026-12-07; Q1 open)
+#### 2.4.1 The CO2 footprint of the build (built 2026-12-07; Q1 – Q3 decided)
 
 The user (2026-11-18): "estimate also the CO2 footprint for the token usage and
 log that and show it in the video"; (2026-12-07, Q2): "token usage and
@@ -288,8 +289,8 @@ cache writes 5.4 kg, output 2.3 kg; machines **≈ 1.8 kg (1.0–3.5)**, 5.3 kWh
 comparison), or 161 km by car. All 27 days so far (2026-11-11 – 12-07):
 ≈ 708 kg CO2e (87–4,580), about as much as 4,320 km by car.
 
-- **Open questions:**
-  - **Q1 (open) – Which figures:** Anthropic publishes no energy per token,
+- **Questions (all decided):**
+  - **Q1 (decided by the user, 2026-12-07: "CO2 Q1: a") – Which figures: (a)**, the figures as built in `co2.toml` version `2026-12-07.1` – Couch's 100 k-context factors with PUE 1.15 and the US grid as central, the 10 k-context case and cache reads at 1 % as low, twice the central and cache reads at 25 % as high – shown as the central value with the range. The question as it was asked: Anthropic publishes no energy per token,
     so every number rests on outside estimates. The researched candidates:
     Epoch AI (2025-02: ≈ 0.3 Wh per GPT-4o answer of 500 tokens, ≈ 2.4 Wh with
     10 k input, ≈ 40 Wh with 100 k input; per GPU 1500 W with overhead);
