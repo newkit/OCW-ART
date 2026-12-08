@@ -1,0 +1,112 @@
+# OCW Build Diary – day 27, variant A: "Dear Diary, I am a junction"
+# (ART-PROJECT 4.2). Punta de La Carretera – the junction photographed again
+# and again from the same camera that day – tells its own day in the first
+# person. Concept module: ocwart/concepts/junction_diary.py (it makes the
+# whole video: no title card, no time-lapse, no features roll).
+# Media only from build-history/2026-12-07/; every number from the spec rows
+# of the day (8.70, 8.75 – 8.78) and the journal. Privacy: screenshots of the
+# apps' own windows only, prompts from the masked journal.
+
+concept = "junction_diary"
+title = "Dear Diary, I am a junction"
+tagline = "Punta de La Carretera tells its own day."
+hero = "080215-2026-12-07-w2c0-road-rules-w2c-before-wayland-w2c-punta-top.jpg"
+bpm = 74
+key = "G"
+style = "dub"                      # echo, delay, space; a drum-less stretch under the kiosk
+mode = "dorian"
+xfade = 0.5
+transitions = ["fade"]
+outro = "Dear diary: counted, looked at, made level."
+teaser = "TOMORROW: ONE OUTLINE PER PLACE"
+
+[punta]
+top_0802 = "080215-2026-12-07-w2c0-road-rules-w2c-before-wayland-w2c-punta-top.jpg"
+top_1535 = "153508-road-rules-w2c-after-wayland-w2c-punta-top.jpg"
+top_1932 = "193234-road-rules-w2c-after-w2c2-wayland-w2c-punta-top.jpg"
+rider_0802 = "080200-2026-12-07-w2c0-road-rules-w2c-before-wayland-w2c-punta-rider.jpg"
+face = [240, 560]                  # on the white roof: the part that never changes
+
+[cold]
+seconds = 8.0
+label = "PUNTA DE LA CARRETERA · TENERIFE · 08:02"
+caption = "My name is Punta. I have steps."
+
+[dream]
+seconds = 26.0
+title = "While I slept"
+time = "00:00 – 08:00"
+shots = [
+  { file = "000426-q12-q12-flyup-x11.mp4", start = 4.0, speed = 2.0, seconds = 4.6, time = "00:04", caption = "The far view grew: it follows the render distance up to 400 km." },
+  { split = ["015312-junctions-w2b-before-wayland-w2-adlerkreisel-top.jpg", "015505-junctions-w2b-after-wayland-w2-adlerkreisel-top.jpg"], seconds = 4.6, time = "01:55", caption = "Junctions without a surface got one. The Adlerkreisel became one surface." },
+  { file = "053652-c8e620f1-dirty-shot-feldberg-south-very-clear-x11.jpg", seconds = 4.6, time = "05:36", caption = "A clear day sees 150 km, a very clear one 300." },
+  { file = "055807-2026-12-07-w2b-q8-q8pics-q8-track-under-primary-after.jpg", seconds = 4.6, time = "05:58", caption = "Headroom under a bridge by the lower way: 4.5 m, 3.0 m, 2.5 m." },
+  { file = "070809-workshop-web-workshop-web-webgpu-dressing-room.jpg", seconds = 4.6, time = "07:08", caption = "The workshop became a browser app of its own." },
+]
+
+[count]
+seconds = 14.0
+title = "They counted us"
+time = "08:06"
+kicker = "ROADS LYING ON ROADS"
+stamps = [["LIECHTENSTEIN", "374"], ["BLACK FOREST NORTH", "320"], ["TENERIFE", "19,229"], ["ANDORRA", "1,041"]]
+caption = "The road rules, counted: places where one road lies on another. I am one of Tenerife's 19,229."
+
+[look]
+seconds = 10.5
+title = "They looked at me"
+time = "06:32"
+prompts = [
+  ["06:32", "About the junctions, lets do some carefull planning here since i noticed a few things that should be fixed once and for all."],
+  ["06:51", "i confirm r1-r10. this also answeres q9. write it to the spec."],
+]
+caption = "R1 came from a picture of me: a joining road meets the other road level across its whole width, kerb to kerb."
+
+[go]
+seconds = 15.5
+title = "w2c: go"
+time = "14:09 – 15:35"
+prompt = ["14:09", "w2c: go"]
+before = "08:02"
+after = "15:35"
+caption = "My end was 0.29 m off and lay 27 m² on the lower road. Now: no finding left. (Liechtenstein: mouth steps 52 → 30.)"
+
+[kerbs]
+seconds = 19.0
+title = "Kerbs and slivers"
+time = "16:55 / 19:32"
+before = "15:35"
+after = "19:32"
+caption = "16:55 – a kerb follows the outline round every mouth. 19:58 – touching roads drawn as one surface."
+friends_caption = "The neighbours, after 19:32: the Ada border, the Landstrasse split, the Adlerkreisel."
+tiles = [
+  { file = "193234-road-rules-w2c-after-w2c2-wayland-w2c-punta-top.jpg", name = "PUNTA", face = "😎" },
+  { file = "193255-road-rules-w2c-after-w2c2-wayland-w2c-ada-border-top.jpg", name = "ADA BORDER", face = "😅" },
+  { file = "193316-road-rules-w2c-after-w2c2-wayland-w2c-landstrasse-split-top.jpg", name = "LANDSTRASSE SPLIT", face = "🤔" },
+  { file = "193337-road-rules-w2c-after-w2c2-wayland-w2c-adlerkreisel-top.jpg", name = "ADLERKREISEL", face = "😌" },
+]
+
+[kiosk]
+seconds = 16.0
+after_seconds = 6.5
+title = "Far away, a trainer stops listening"
+time = "20:42"
+chat = [
+  ["20:42", "the kiosk on marge always looses the connection to the trainer, can you investigate", "🔌"],
+  ["20:44", "i ride on the trainer bit nothing happens", "🚲"],
+  ["20:46", "pedaling now", "🚲"],
+  ["20:54", "what do u see?", "❓"],
+  ["21:03", "now?", "❓"],
+]
+after = ["22:51", "after restarting the BT stack it worked. let's keep en eye on that."]
+caption = "20:47 – an agent starts on a watchdog for a silent trainer link."
+
+[outline]
+seconds = 14.0
+title = "One outline per place"
+time = "23:17"
+prompt = ["23:17", "Before i agree, build 3. one outline per place. This is key i think."]
+caption = "One outline per place: roads merged and blended, never cut."
+
+[end]
+seconds = 13.0
