@@ -18,7 +18,8 @@
                                 merges, spec versions, tests, media; masked)
     diary.py sheet   DAY        contact sheets of the day's media (for
                                 writing the day's script)
-    diary.py render  [DAY...]   render the day video(s) from days/DAY.toml;
+    diary.py render  [DAY...] [--on MACHINE [--out FILE] [--dry-run]]
+                                render the day video(s) from days/DAY.toml;
                                 DAY-NAME (e.g. 2026-12-07-a): the variant
                                 days/DAY-NAME.toml into diary/variants/
     diary.py emoji fetch        download the pinned Noto Emoji SVGs again
@@ -116,6 +117,7 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 
 from . import core as C
 from . import features as F
@@ -182,6 +184,11 @@ def build_parser(cmd: str) -> argparse.ArgumentParser | None:
     ap = argparse.ArgumentParser(prog=f"diary.py {cmd}", description=COMMANDS[cmd], allow_abbrev=False)
     if cmd in DAY_COMMANDS:
         ap.add_argument("days", nargs="*", metavar="DAY", help="YYYY-MM-DD")
+    if cmd == "render":
+        ap.add_argument("--on", metavar="MACHINE", help="render on a build machine of OCW's machines.toml "
+                        "(e.g. leela) and fetch the mp4 and the log back (ocwart/remote.py)")
+        ap.add_argument("--out", metavar="FILE", help="with --on: where the mp4 goes (default: where a local render puts it)")
+        ap.add_argument("--dry-run", action="store_true", help="with --on: list what would be synced, do nothing")
     if cmd == "publish":
         ap.add_argument("--all", action="store_true", help="every day with commits (needed when no DAY is named)")
         ap.add_argument("--videos", action="store_true", help="only the videos and SHA256SUMS, no day zips")
@@ -247,6 +254,11 @@ def parse(argv: list[str]) -> tuple[str, argparse.Namespace]:
             continue  # an alternative day video, days/DAY-NAME.toml (ART-PROJECT 4.2)
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
             ap.error(f"not a day: {d} (YYYY-MM-DD" + (", or YYYY-MM-DD-NAME for a variant)" if cmd == "render" else ")"))
+    if cmd == "render":
+        if (a.out or a.dry_run) and not a.on:
+            ap.error("--out and --dry-run need --on MACHINE")
+        if a.out and len(days) != 1:
+            ap.error("--out: exactly one DAY")
     if cmd == "publish":
         if a.videos and (days or a.all):
             ap.error("--videos publishes only the videos: no DAY, no --all")
@@ -264,7 +276,8 @@ def main(argv: list[str] | None = None):
         print(C.ROOT)
         return
     try:
-        check_ocw()
+        if not (cmd == "render" and os.environ.get("OCW_ART_RENDER_ONLY")):  # a render machine has no OCW checkout
+            check_ocw()
     except SystemExit as e:
         if cmd == "collect":  # the dashboard shows why the collector stopped
             now = iso_now()
@@ -311,6 +324,12 @@ def main(argv: list[str] | None = None):
             raise SystemExit(f"check-masked: {len(found)} private pattern(s) in the tracked text files or media "
                              f"names (values not shown); `diary.py check-masked --fix` masks the text files")
         log(f"check-masked: {n} tracked text files and the media names, no private patterns")
+        return
+    if cmd == "render" and a.on:  # on a build machine: no archive lock (it only reads the archive)
+        from .remote import render_on
+        for d in a.days:
+            render_on(a.on, *split_variant(d), out=Path(a.out).expanduser().resolve() if a.out else None,
+                      dry_run=a.dry_run)
         return
     if cmd == "render" and a.days and all(split_variant(d)[1] for d in a.days):
         # Variants write only their own work folder and diary/variants/ and

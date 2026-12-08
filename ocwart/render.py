@@ -317,8 +317,8 @@ def journal_for(day: str, variant: str | None) -> dict:
     """The day's journal: written anew for the regular video; a variant
     reads the written (masked) journal.json, so parallel variant renders
     never write the tracked files (4.2)."""
-    if not variant:
-        return journal(day)
+    if not variant and not os.environ.get("OCW_ART_RENDER_ONLY"):
+        return journal(day)  # (a render machine without the OCW checkout reads the written one)
     p = C.HIST / day / "journal.json"
     if not p.is_file():
         return journal(day)
