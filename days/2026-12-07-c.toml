@@ -1,0 +1,37 @@
+# OCW Build Diary – day 27, variant C: "Diff Rave" (docs/ART-PROJECT.md 4.2).
+# No story: the day's log is the score (ocwart/concepts/diffrave.py). Every
+# remote run of the build log is a note on its machine's lane, every failed
+# run a glitch hit, every janitor deletion a bass drop; the commits are stabs,
+# the prompts the lead. The flip-book drop cuts the identical-frame junction
+# pictures of three builds (08:02, 15:35, 19:32) on the beat. 20:42 – 22:51
+# the trainer: only a heartbeat and the chat lines. 23:17: one outline per place.
+# Privacy: only the day's archived pictures and the masked journal; the runs
+# that mention a private source are left out (ART-PROJECT 3.16, 3.18, 3.20).
+
+concept = "diffrave"
+title = "Diff Rave"
+tagline = "The log is the score."
+hero = "193234-road-rules-w2c-after-w2c2-wayland-w2c-punta-top.jpg"
+bpm = 128
+key = "A"
+style = "acid"
+mode = "minor"
+outro = "204 runs, 61 commits, 20 failed, one outline per place."
+teaser = "NEXT TIME: one outline per place, built?"
+timelapse_skip = ["*first-loading*", "*-loading.jpg", "*web-downloads-*"]
+
+[diffrave]
+drop_at = "19:32:21"     # the third set of junction pictures (after W2c part 2)
+heart_at = "20:42:12"    # the kiosk on marge loses the trainer
+return_at = "22:51:23"   # "after restarting the BT stack it worked"
+finale_at = "23:17:07"   # "one outline per place"
+# The flip-book: four junctions, top and rider view, the same frame in three builds.
+junctions = [["Punta", "punta"], ["Ada border", "ada-border"], ["Landstrasse split", "landstrasse-split"],
+             ["Adlerkreisel", "adlerkreisel"]]
+builds = ["*-w2c0-road-rules-w2c-before-wayland-w2c-{j}-{v}.jpg",
+          "*-road-rules-w2c-after-wayland-w2c-{j}-{v}.jpg",
+          "*-road-rules-w2c-after-w2c2-wayland-w2c-{j}-{v}.jpg"]
+build_times = ["08:02", "15:35", "19:32"]
+# The trainer: the prompts' times (their text comes from the masked journal), an emoji each.
+chat = [["20:42:12", "", "🔌"], ["20:44:57", "", "🚲"], ["20:46:20", "", ""], ["20:54:51", "", "👀"],
+        ["21:03:57", "", "❓"], ["22:51:23", "", ""]]
