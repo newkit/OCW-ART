@@ -103,11 +103,13 @@ def wrap(text: str, width: int) -> list[str]:
 
 
 def option_states(n: int, seconds: float, lock: float | None, right: float | None, answer: int | None,
-                  struck: int | None = None, strike_at: float | None = None) -> list[list[tuple]]:
+                  struck: int | None = None, strike_at: float | None = None,
+                  blink: float = 0.15) -> list[list[tuple]]:
     """Per option the time intervals (from, to, state) within a board of
     `seconds`: "idle", "struck" (the 50:50 joker took it), "locked" (the
     quizmaster's answer, orange) and "right" (green; it flashes green /
-    orange for 0.9 s first). Intervals of one option are contiguous."""
+    orange for 0.9 s first, `blink` s per colour). Intervals of one option
+    are contiguous."""
     out = []
     for i in range(n):
         iv, t = [], 0.0
@@ -121,7 +123,7 @@ def option_states(n: int, seconds: float, lock: float | None, right: float | Non
             if right is not None:
                 k, tt = 0, right
                 while tt < min(seconds, right + 0.9) - 1e-9:
-                    nxt = min(seconds, tt + 0.15)
+                    nxt = min(seconds, tt + blink)
                     iv.append((tt, nxt, "right" if k % 2 == 0 else "locked"))
                     tt, k = nxt, k + 1
                 if tt < seconds:
@@ -615,18 +617,24 @@ def draw_studio(ctx, d: Draw, st: Stings, rnd, t0, secs, shots):
         d.sub.typed(t0 + 11.6, end - 0.2, "Caption", d.t(rnd["rule"]), pre="{\\pos(960,1040)\\fad(0,200)}")
 
 
-def draw_board(ctx, d: Draw, st: Stings, rnd, t0, secs, letters=True, jackpot=False):
+def draw_board(ctx, d: Draw, st: Stings, rnd, t0, secs, letters=True, jackpot=False, times=None,
+               podium=True, blink=0.15):
     """A question board of `secs` from t0: kicker, time chip, the small
     contestant row, the question, the options, the proposal, the joker, the
-    quizmaster's bubbles, the drum roll, the lock-in and the reveal."""
+    quizmaster's bubbles, the drum roll, the lock-in and the reveal.
+    `times` (optional, s within the board): "options" (list), "proposal",
+    "strike", "lock", "right", "asked_end" – e.g. on a beat grid (the mix of variant D);
+    `podium` False leaves out the machines' row; `blink`: s per colour of
+    the right answer's flashing."""
     end = t0 + secs
     d.beams(t0, end, (GOLD, PINK, GOLD, PINK) if jackpot else (PINK, CYAN, PINK, CYAN))
     d.kicker(t0 + 0.2, end - 0.15, rnd.get("label", ""))
-    for i, ct in enumerate(ctx.sc["studio"]["contestants"][:5]):
+    for i, ct in enumerate(ctx.sc["studio"]["contestants"][:5] if podium else []):
         d.text(t0 + 0.2, end - 0.15, PODIUM_X[i], PODIUM_Y + 66, ct["name"], font="Fira Mono", size=18,
                color="C8C2E0", extra="\\fad(200,200)", an=8)
-    d.text(t0 + 0.2, end - 0.15, 1460, PODIUM_Y - 86, "THE CONTESTANTS", font="Fira Mono", size=20,
-           color="8F88B0", extra="\\fad(200,200)")
+    if podium:
+        d.text(t0 + 0.2, end - 0.15, 1460, PODIUM_Y - 86, "THE CONTESTANTS", font="Fira Mono", size=20,
+               color="8F88B0", extra="\\fad(200,200)")
     # The question.
     qy, qh = (480, 150) if jackpot else (470, 116)
     line = GOLD if jackpot else PINK
@@ -641,7 +649,7 @@ def draw_board(ctx, d: Draw, st: Stings, rnd, t0, secs, letters=True, jackpot=Fa
     opts = rnd.get("options", [])
     asked = rnd.get("asked")
     if asked:
-        d.bubble(t0 + 0.7, t0 + 4.9, f"YOU · {asked[0]}", asked[1])
+        d.bubble(t0 + 0.7, t0 + (times or {}).get("asked_end", 4.9), f"YOU · {asked[0]}", asked[1])
         ctx.sfx.append((t0 + 0.7, "pop"))
     # Option appearance, joker, lock-in, reveal: times within the board.
     o_at = [1.4 + 0.45 * i for i in range(len(opts))]
@@ -652,6 +660,11 @@ def draw_board(ctx, d: Draw, st: Stings, rnd, t0, secs, letters=True, jackpot=Fa
     right = lock + 1.4
     if jackpot:
         lock, right = secs - 3.2, secs - 2.4
+    if times:
+        o_at = list(times.get("options", o_at))
+        prop_at = times.get("proposal", prop_at)
+        strike_at = times.get("strike", strike_at) if joker is not None else None
+        lock, right = times.get("lock", lock), times.get("right", right)
     roll_at = lock - 1.6
     ctx.sfx.append((t0 + roll_at, st.roll, 0.9))
     ctx.duck.append((t0 + roll_at, t0 + right + 1.2, 0.55))
@@ -663,12 +676,12 @@ def draw_board(ctx, d: Draw, st: Stings, rnd, t0, secs, letters=True, jackpot=Fa
     ctx.sfx.append((t0 + lock, st.lockin, 1.0))
     ctx.sfx.append((t0 + right, st.tada, 1.0))
     if jackpot:
-        _states_box(d, t0, secs, hexagon(120, qy, 1680, qh), lock, right)
+        _states_box(d, t0, secs, hexagon(120, qy, 1680, qh), lock, right, blink)
         d.text(t0 + right + 0.1, end - 0.15, 960, 700, "JACKPOT!", font=d.head, size=120, color=YELLOW,
                extra=f"\\bord8\\blur10\\3c{c(GOLD)}\\fad(100,150)\\fscx40\\fscy40\\t(0,250,\\fscx100\\fscy100)")
         return
     ans = rnd.get("answer")
-    states = option_states(len(opts), secs, lock, right, ans, joker, strike_at)
+    states = option_states(len(opts), secs, lock, right, ans, joker, strike_at, blink)
     oy0, oh, gap = 630, 86, 106
     fills = {"idle": (BOARD, CYAN, "FFFFFF", GOLD, 0), "struck": (BOARD, "5A5470", "6E6888", "6E6888", 90),
              "locked": (ORANGE, "FFFFFF", INKC, INKC, 0), "right": (GREEN, "FFFFFF", "FFFFFF", INKC, 0)}
@@ -711,12 +724,12 @@ def draw_board(ctx, d: Draw, st: Stings, rnd, t0, secs, letters=True, jackpot=Fa
                                    fade_in=0.05, fade_out=0.15, pop=0.2))
 
 
-def _states_box(d: Draw, t0, secs, path, lock, right):
+def _states_box(d: Draw, t0, secs, path, lock, right, blink=0.15):
     """The jackpot's question box turning orange, then green."""
     d.neon(t0 + lock, t0 + right, path, ORANGE, "FFFFFF", 0, glow=False)
     k, tt = 0, right
     while tt < secs - 0.15:
-        nxt = min(secs - 0.15, tt + (0.15 if tt < right + 0.9 else secs))
+        nxt = min(secs - 0.15, tt + (blink if tt < right + 0.9 else secs))
         d.neon(t0 + tt, t0 + nxt, path, GREEN if k % 2 == 0 else ORANGE, "FFFFFF", 0, glow=False)
         tt, k = nxt, k + 1
 

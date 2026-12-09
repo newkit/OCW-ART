@@ -1,0 +1,158 @@
+# OCW Build Diary – day 27, variant D: "Punta's Big Night" (docs/ART-PROJECT.md 4.2).
+# The mix of A, B and C: the Diff Rave's acid track (128 bpm) and sequencer are
+# the backbone; Punta de La Carretera sleeps and dreams through the night (A),
+# wakes up at 08:02 and plays "Who Wants to Be a Junction?" as the contestant
+# (B) – the quizmaster's real replies lock the answers in on the drops; the
+# trainer's dropped calls, the jackpot, the cheque, one outline per place, 🫂.
+# Concept module: ocwart/concepts/ravemix.py (it reuses diffrave, junction_diary
+# and quiz). Every fact, number and quote as in the scripts of A, B and C.
+# Privacy: only the day's archived pictures and the masked journal; runs that
+# mention a private source are left out (ART-PROJECT 3.16, 3.18, 3.20).
+
+concept = "ravemix"
+title = "Punta's Big Night"
+tagline = "Rave, dream, quiz: the day of a junction."
+hero = "193234-road-rules-w2c-after-w2c2-wayland-w2c-punta-top.jpg"
+bpm = 128
+key = "A"
+style = "acid"
+mode = "minor"
+xfade = 0
+outro = "204 runs, 61 commits, 20 failed, one outline per place."
+teaser = "NEXT TIME: one outline per place, built?"
+timelapse_skip = ["*first-loading*", "*-loading.jpg", "*web-downloads-*"]
+
+# --- The sequencer (variant C): its anchors and pictures --------------------
+[diffrave]
+drop_at = "19:32:21"
+heart_at = "20:42:12"
+return_at = "22:51:23"
+finale_at = "23:17:07"
+junctions = [["Punta", "punta"], ["Ada border", "ada-border"], ["Landstrasse split", "landstrasse-split"],
+             ["Adlerkreisel", "adlerkreisel"]]
+builds = ["*-w2c0-road-rules-w2c-before-wayland-w2c-{j}-{v}.jpg",
+          "*-road-rules-w2c-after-wayland-w2c-{j}-{v}.jpg",
+          "*-road-rules-w2c-after-w2c2-wayland-w2c-{j}-{v}.jpg"]
+build_times = ["08:02", "15:35", "19:32"]
+chat = [["20:42:12", "", "🔌"], ["20:44:57", "", "🚲"], ["20:46:20", "", ""], ["20:54:51", "", "👀"],
+        ["21:03:57", "", "❓"], ["22:51:23", "", ""]]
+
+# --- The mix: bars per section (128 bpm: a bar is 1.875 s) and the day time
+# each rave section plays (the sequencer's window of the day).
+[mix]
+flip = [["Punta", "punta", "top"], ["Punta", "punta", "rider"]]
+
+[mix.seq]
+seq1 = ["00:02:30", "01:00:00"]
+seq2 = ["02:00:00", "07:05:00"]
+seq3 = ["08:02:00", "15:35:00"]
+seq4 = ["15:35:00", "20:42:12"]
+
+# --- Punta (variant A) --------------------------------------------------------
+[punta]
+top_0802 = "080215-2026-12-07-w2c0-road-rules-w2c-before-wayland-w2c-punta-top.jpg"
+top_1932 = "193234-road-rules-w2c-after-w2c2-wayland-w2c-punta-top.jpg"
+rider_1535 = "153454-road-rules-w2c-after-wayland-w2c-punta-rider.jpg"
+face = [240, 560]                  # on the white roof: the part that never changes
+label = "PUNTA DE LA CARRETERA · TENERIFE · 08:02"
+wake = "My name is Punta. I have steps."
+
+[[dream]]
+section = "dream1"
+title = "While I slept"
+time = "00:00 – 08:00"
+shots = [
+  { file = "000426-q12-q12-flyup-x11.mp4", start = 4.0, speed = 2.0, time = "00:04", caption = "The far view: up to 400 km" },
+  { split = ["015312-junctions-w2b-before-wayland-w2-adlerkreisel-top.jpg", "015505-junctions-w2b-after-wayland-w2-adlerkreisel-top.jpg"], time = "01:55", caption = "The Adlerkreisel: one surface" },
+]
+
+[[dream]]
+section = "dream2"
+shots = [
+  { file = "070809-workshop-web-workshop-web-webgpu-dressing-room.jpg", time = "07:08", caption = "The workshop: a browser app of its own" },
+]
+
+# --- The quiz (variant B): Punta is the contestant, the quizmaster answers --
+[studio]
+show = "WHO WANTS TO BE A JUNCTION?"
+contestant = "TONIGHT'S CONTESTANT: PUNTA"
+rule = "Punta plays. Only the quizmaster answers."
+contestants = [
+  { machine = "marge", emoji = "🐘", name = "MARGE" },
+  { machine = "macos", emoji = "🍏", name = "THE MAC" },
+  { machine = "Win11Builder", emoji = "🪟", name = "WIN11BUILDER" },
+  { machine = "Weela", emoji = "🔋", name = "WEELA" },
+  { machine = "leela", emoji = "💤", name = "LEELA" },
+]
+
+[q1]
+label = "QUESTION 1 · SPEC 4.8.10 Q8"
+q = "How low may a bridge be?"
+options = [
+  "4.5 m for every crossing",
+  "by the lower way's class",
+  "(b), but the OSM maxheight of the lower way where it is tagged",
+]
+proposal = 2
+joker = 0
+reply = ["05:01", "4.8.10 Q8: yes, as proposed"]
+answer = 2
+
+[[q1.reveal]]
+fifty = ["055807-2026-12-07-w2b-q8-q8pics-q8-track-under-primary-before.jpg",
+         "055807-2026-12-07-w2b-q8-q8pics-q8-track-under-primary-after.jpg"]
+title = "50:50 · TRACK UNDER THE PRIMARY"
+caption = "Headroom by the lower way: 3.0 m under a track, 2.5 m under a cycleway"
+
+[q2]
+label = "QUESTION 2 · SPEC 4.7.4 Q13"
+q = "How far does a clear day see?"
+asked = ["05:05", "4.7.4 Q13: what arte the options?"]
+options = [
+  "keep 40 km",
+  "raise the bound to 400 km and give the weather a longer clear air",
+  "no clear-air fog at all",
+]
+proposal = 1
+reply = ["05:11", "4.7.4 Q13:b"]
+answer = 1
+
+[[q2.reveal]]
+file = "063341-q13-web-web-world-very-clear.jpg"
+title = "IN THE BROWSER: VERY CLEAR"
+caption = "Clear air 150 km, very clear 300 km, the bound 400 km"
+
+[picture]
+label = "PICTURE ROUND"
+q = "Spot the difference!"
+answer = "Level across the whole width"
+answer_note = "R1 · a joining road meets the other road kerb to kerb"
+
+[speed]
+label = "SPEED ROUND"
+items = [
+  { time = "05:50", who = "YOU", said = "always compress the app.", fact = "15 MB → 52 MB in the browser? Served compressed.", file = "072325-workshop-web-workshop-web-webgpu-workshop.jpg" },
+  { time = "06:51", who = "YOU", said = "i confirm r1-r10.", fact = "Road rules R1 – R10: roads never lie on each other", file = "080320-2026-12-07-w2c0-road-rules-w2c-before-wayland-w2c-adlerkreisel-top.jpg" },
+  { time = "09:21", who = "YOU", said = "yes, close everything smaller than 1m", fact = "R11: no slivers between roads", file = "193316-road-rules-w2c-after-w2c2-wayland-w2c-landstrasse-split-top.jpg" },
+  { time = "16:55", who = "COMMIT", said = "Kerbs run through", fact = "R7: a kerb follows the merged outline round every mouth", file = "193337-road-rules-w2c-after-w2c2-wayland-w2c-adlerkreisel-top.jpg" },
+]
+
+[phone]
+label = "PHONE A FRIEND"
+friend = "MARGE'S KIOSK"
+# beats per line: the calls drop faster and faster
+beats = [4, 4, 3, 3, 2]
+lines = [
+  ["20:42", "the kiosk on marge always looses the connection to the trainer"],
+  ["20:44", "i ride on the trainer bit nothing happens"],
+  ["20:46", "pedaling now"],
+  ["20:54", "what do u see?"],
+  ["21:03", "now?"],
+]
+fixed = ["22:51", "after restarting the BT stack it worked."]
+
+[jackpot]
+label = "THE JACKPOT QUESTION · 23:17"
+q = "One outline per place?"
+prompt = ["23:17", "Before i agree, build 3. one outline per place. This is key i think."]
+reply = ["23:29", "i agree"]
