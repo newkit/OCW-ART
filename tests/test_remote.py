@@ -66,8 +66,14 @@ class RemotePlanTest(unittest.TestCase):
         self.assertEqual(r.returncode, 2, r.stderr)
 
     def test_output_path_and_wrapper(self):
-        os.environ.update(OCW_ART_HISTORY=str(self.h), OCW_REPO=str(self.tmp))
-        from ocwart import remote
+        # core reads the environment once at import, so an earlier test in the
+        # same run has fixed HIST / WORK already: patch the module, not os.environ
+        from unittest import mock
+        from ocwart import core, remote
+        for patch in (mock.patch.object(core, "HIST", self.h), mock.patch.object(core, "WORK", self.h / ".work"),
+                      mock.patch.object(core, "OUT", self.h / "diary")):
+            patch.start()
+            self.addCleanup(patch.stop)
         p = remote.output_path(DAY, "c")
         self.assertEqual(p, self.h / "diary" / "variants" / f"ocw-diary-day-27-{DAY}-c.mp4")
         self.assertEqual(remote.output_path(DAY, None), self.h / "diary" / f"ocw-diary-day-27-{DAY}.mp4")

@@ -417,6 +417,17 @@ class OcwRepoTest(Fixture):
             with self.assertRaises(SystemExit):
                 core.ocw_repo()
 
+    def test_worktree_finds_the_sibling_of_the_main_checkout(self):
+        main = self.tmp / "src" / "OCW-ART"
+        wt = self.tmp / "scratch" / "art-fix"
+        main.mkdir(parents=True)
+        (self.tmp / "src" / "OCW").mkdir()
+        wt.mkdir(parents=True)
+        with mock.patch.object(core, "ART", wt), mock.patch.object(core, "CONFIG", wt / "ocw-art.toml"), \
+                mock.patch.object(core, "main_art_checkout", return_value=main), mock.patch.dict(os.environ):
+            os.environ.pop("OCW_REPO", None)
+            self.assertEqual(core.ocw_repo(), (self.tmp / "src" / "OCW").resolve())
+
     def test_check_ocw_needs_a_checkout(self):
         with mock.patch.object(core, "ROOT", self.tmp / "nothing"):
             with self.assertRaises(SystemExit) as e:

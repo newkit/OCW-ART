@@ -36,7 +36,25 @@ def ocw_repo() -> Path:
             raise SystemExit(f"{CONFIG.name}: {e}") from None
         if v:
             return (ART / Path(v).expanduser()).resolve()
-    return (ART.parent / "OCW").resolve()
+    sibling = (ART.parent / "OCW").resolve()
+    if not sibling.exists():
+        # A linked worktree of this repository (agents work in one) may live
+        # anywhere: look next to the main checkout, whose ../OCW is the usual one.
+        main = main_art_checkout()
+        if main is not None and (main.parent / "OCW").exists():
+            return (main.parent / "OCW").resolve()
+    return sibling
+
+
+def main_art_checkout() -> Path | None:
+    """The main checkout of this repository when ART is a linked worktree."""
+    import subprocess
+    r = subprocess.run(["git", "-C", str(ART), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                       capture_output=True, text=True)
+    common = Path(r.stdout.strip()) if r.returncode == 0 and r.stdout.strip() else None
+    if common is None or common.name != ".git":
+        return None
+    return common.parent.resolve()
 
 
 ROOT = ocw_repo()
