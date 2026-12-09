@@ -221,6 +221,9 @@ def day_section(day: str, site: Site, sizes: dict[str, int]) -> str:
     if sc.get("tagline"):
         lines += [f"*{sc['tagline']}*", ""]
     video = next((n for n in sorted(sizes) if re.fullmatch(rf"ocw-diary-day-\d+-{day}\.mp4", n)), None)
+    variants = sorted(n for n in sizes if re.fullmatch(rf"ocw-diary-day-\d+-{day}-[a-z0-9_]+\.mp4", n))
+    if video is None and variants:  # a day with variants only: A is the main video
+        video = variants.pop(0)
     zip_name = f"ocw-build-history-{day}.zip"
     pics = best_pictures(day, sc, site)
     cells = []
@@ -237,6 +240,8 @@ def day_section(day: str, site: Site, sizes: dict[str, int]) -> str:
     links = [f"[Gallery]({G.site_url()}days/{day}/)"] if (site.root / "days" / day / "index.html").is_file() else []
     if video:
         links.append(f"[▶ Day video]({G.file_url(video)})")
+    for n in variants:
+        links.append(f"[▶ Variant {G.variant_label(n)}]({G.file_url(n)}) ({human(sizes[n])})")
     if zip_name in sizes:
         links.append(f"[⇩ Day zip]({G.file_url(zip_name)}) ({human(sizes[zip_name])})")
         vzip = f"ocw-build-history-{day}-videos.zip"  # a day over 2 GB keeps its videos apart

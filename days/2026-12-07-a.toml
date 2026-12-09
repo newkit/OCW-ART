@@ -7,6 +7,7 @@
 # of the day (8.70, 8.75 – 8.78) and the journal. Privacy: screenshots of the
 # apps' own windows only, prompts from the masked journal.
 
+publish = true                     # published with the day (ART-PROJECT 4.2); without it a variant stays local
 concept = "junction_diary"
 title = "Dear Diary, I am a junction"
 tagline = "Punta de La Carretera tells its own day."

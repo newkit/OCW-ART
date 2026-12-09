@@ -4,6 +4,7 @@
 # (their prompt, word for word). The machines never decide anything.
 # Rendered by ocwart/concepts/quiz.py: ./diary.py render 2026-12-07-b
 
+publish = true                     # published with the day (ART-PROJECT 4.2); without it a variant stays local
 concept = "quiz"
 title = "Who Wants to Be a Junction?"
 tagline = "In which five machines play and only the quizmaster answers"

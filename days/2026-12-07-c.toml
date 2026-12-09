@@ -8,6 +8,7 @@
 # Privacy: only the day's archived pictures and the masked journal; the runs
 # that mention a private source are left out (ART-PROJECT 3.16, 3.18, 3.20).
 
+publish = true                     # published with the day (ART-PROJECT 4.2); without it a variant stays local
 concept = "diffrave"
 title = "Diff Rave"
 tagline = "The log is the score."

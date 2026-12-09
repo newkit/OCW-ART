@@ -782,7 +782,7 @@ day's real material; the privacy rules (§2.3, 3.16, 3.18) apply unchanged.
   `build-history/diary/variants/ocw-diary-day-27-2026-12-07-a.mp4`, with
   its work files in `build-history/.work/2026-12-07/render-a/`. A variant
   never overwrites the regular day video, is not chained into the diary,
-  not published and not in the README or the gallery; it is not a day of its
+  not published unless its script says `publish = true` (then `diary.py publish DAY` sends it with the day: `videos/`, SHA256SUMS, MANIFEST.tsv; the day video, else variant A, is the day page's and the README's main video, the others are listed as "Variant B" …; day 27: A, B, C), not in the gallery otherwise; it is not a day of its
   own (`days_with_scripts`). It reads the written (masked) `journal.json`
   instead of writing the journal, and takes no archive lock, so variants
   can render beside the collector and each other. The mask check covers

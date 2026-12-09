@@ -22,7 +22,7 @@ growing diary video.
 [All files](https://ocw-files.newk.it:44433/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**29 build days** · **2190** commits · **21755** pictures · **552** videos · **34.49 billion** tokens · **≈ 729 kg CO2e (91–4,699) – about as much as 4,440 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
+**29 build days** · **2200** commits · **21784** pictures · **552** videos · **34.62 billion** tokens · **≈ 733 kg CO2e (92–4,720) – about as much as 4,470 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
 
 ## How the game grew
 
@@ -44,7 +44,7 @@ growing diary video.
 
 day zip and video: at the end of the day
 
-**1** commits · **0** merges · spec 8.88 · **0** pictures · **0** videos · **21 million** tokens · **≈ 0.64 kg CO2e (0.12–3.3)** (estimate) · music: chiptune
+**11** commits · **2** merges · spec 8.88 → 8.93 · **29** pictures · **0** videos · **153 million** tokens · **≈ 4.5 kg CO2e (0.90–24)** (estimate) · music: chiptune
 
 ### Day 28 · 2026-12-08 — The Tenerife knot
 
@@ -54,13 +54,17 @@ day zip and video: at the end of the day
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-12-08/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-28-2026-12-08.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-12-08.zip) (141.6 MB)
 
-Data: [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-08/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-08.zip) (8.2 MB)
+Data: [day script](days/2026-12-08.toml) · [journal](build-history/2026-12-08/journal.md) · [journal (JSON)](build-history/2026-12-08/journal.json) · [tokens](build-history/2026-12-08/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-08/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-08.zip) (8.2 MB)
 
 **10** commits · **1** merges · spec 8.80 → 8.87 · **62** pictures · **1** videos · **214 million** tokens · **≈ 5.6 kg CO2e (0.96–32)** (estimate) · music: lofi
 
 ### Day 27 · 2026-12-07 — (the day's story is written at the end of the day)
 
-day zip and video: at the end of the day
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-27-2026-12-07-a.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-07/t/000043-web-web-calendar-select.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-27-2026-12-07-a.mp4">day video</a> (26.3 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-07/#104"><img src="https://ocw-art.newk.it:44433/days/2026-12-07/t/001429-web-web-webgl2-weather.jpg.jpg" width="200" alt="web web webgl2 weather"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-07/#205"><img src="https://ocw-art.newk.it:44433/days/2026-12-07/t/055807-2026-12-07-w2b-q8-q8pics-q8-track-under-primary-after.jpg.jpg" width="200" alt="2026 12 07 w2b q8 q8pics q8 track under primary after"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-07/#304"><img src="https://ocw-art.newk.it:44433/days/2026-12-07/t/193551-road-rules-w2c-after-w2c2-x11-w2c-adlerkreisel-top.jpg.jpg" width="200" alt="road rules w2c after w2c2 x11 w2c adlerkreisel top"></a></td></tr></table>
+
+[Gallery](https://ocw-art.newk.it:44433/days/2026-12-07/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-27-2026-12-07-a.mp4) · [▶ Variant B](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-27-2026-12-07-b.mp4) (34 MB) · [▶ Variant C](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-27-2026-12-07-c.mp4) (88.4 MB) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-12-07.zip) (287.2 MB)
+
+Data: [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-07/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-07.zip) (38.1 MB)
 
 **61** commits · **21** merges · spec 8.57 → 8.79 · **299** pictures · **5** videos · **561 million** tokens · **≈ 14 kg CO2e (2.6–82)** (estimate) · music: funk
 

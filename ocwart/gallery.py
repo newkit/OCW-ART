@@ -334,13 +334,19 @@ def day_links(day: str, assets: set[str] | None) -> dict:
     vzip_name = f"ocw-build-history-{day}-videos.zip"  # a day over 2 GB keeps its videos apart
     if assets is None:
         names = {p.name for p in C.HIST.glob(zip_name)} | {p.name for p in C.HIST.glob(vzip_name)} | \
-            {p.name for p in C.OUT.glob(f"ocw-diary-day-*-{day}.mp4")}
+            {p.name for p in C.OUT.glob(f"ocw-diary-day-*-{day}.mp4")} | \
+            {p.name for p in F.variant_videos() if f"-{day}-" in p.name}
     else:
         names = assets
     video = next((n for n in sorted(names) if re.fullmatch(rf"ocw-diary-day-\d+-{day}\.mp4", n)), None)
+    # Published variants (ART-PROJECT 4.2): the day video, else variant A (the first), is the main one.
+    variants = sorted(n for n in names if re.fullmatch(rf"ocw-diary-day-\d+-{day}-[a-z0-9_]+\.mp4", n))
+    if video is None and variants:
+        video = variants[0]
+    variants = [n for n in variants if n != video]
     gz = f"gallery-{day}.zip"
     has_gz = gz in names if assets is not None else (gallery_dir() / "release" / gz).is_file()
-    return {"zip": zip_name if zip_name in names else None, "video": video, "gallery": gz if has_gz else None,
+    return {"zip": zip_name if zip_name in names else None, "video": video, "variants": variants, "gallery": gz if has_gz else None,
             "vzip": vzip_name if zip_name in names and vzip_name in names else None,
             "diary": "ocw-build-diary.mp4" if assets is None or "ocw-build-diary.mp4" in assets else None}
 
@@ -400,6 +406,11 @@ def hero_of(items: list[dict], hero: str | None, have) -> dict | None:
             return i
     imgs = [i for i in pics if i["kind"] == "image"] or pics
     return imgs[len(imgs) // 2] if imgs else None
+
+
+def variant_label(name: str) -> str:
+    """"B" for ocw-diary-day-27-2026-12-07-b.mp4."""
+    return name.rsplit("-", 1)[1].removesuffix(".mp4").upper()
 
 
 def release_link(name: str | None, label: str, missing: str) -> str:
@@ -481,6 +492,8 @@ def day_page(day: str, info: dict, items: list[dict], tier: str, links: dict, pr
             extra += " " + release_link(links["gallery"], "⇩ Gallery zip", "")
         if published:
             extra += f' <a class="btn" href="{esc(F.folder_url("media", day))}">All files of the day</a>'
+        for n in links.get("variants") or []:
+            extra += " " + release_link(n, "▶ Variant " + variant_label(n), "")
         if links["video"]:
             hero = hero_of(items, info.get("hero"), have)
             poster = (f' poster="{"w" if web and hero and have(hero, web) else "t"}/{q(hero["file"])}.jpg"'

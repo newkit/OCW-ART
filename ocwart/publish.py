@@ -73,11 +73,11 @@ def publish(days: list[str]):
             files.append(zv)
         shutil.rmtree(stage / d)
         files.append(z)
-    files += sorted(C.OUT.glob("*.mp4"))
+    files += sorted(C.OUT.glob("*.mp4")) + F.variant_videos()
     # Checksums of every zip and video known locally (all days, not only these).
     sums = C.HIST / "SHA256SUMS"
     write_tracked(sums, "".join(f"{sha(f)}  {f.name}\n" for f in
-                                [*sorted(C.HIST.glob("ocw-build-history-*.zip")), *sorted(C.OUT.glob("*.mp4"))]))
+                                [*sorted(C.HIST.glob("ocw-build-history-*.zip")), *sorted(C.OUT.glob("*.mp4")), *F.variant_videos()]))
     files.append(sums)
     if F.on_server():
         # The day's zip, the videos and SHA256SUMS go to the files server; the

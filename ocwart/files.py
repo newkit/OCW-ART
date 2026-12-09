@@ -94,6 +94,20 @@ def q(name: str) -> str:
     return urllib.parse.quote(name)
 
 
+def variant_videos() -> list[Path]:
+    """The published variants of day videos (ART-PROJECT 4.2): the renders in
+    diary/variants/ whose script days/DAY-NAME.toml says `publish = true`
+    (all others stay local). They are published like day videos."""
+    import tomllib
+    out = []
+    for p in sorted((C.OUT / "variants").glob("ocw-diary-day-*.mp4")):
+        m = re.fullmatch(r"ocw-diary-day-\d+-(\d{4}-\d{2}-\d{2})-([a-z0-9_]+)\.mp4", p.name)
+        sc = C.DAYS / f"{m.group(1)}-{m.group(2)}.toml" if m else None
+        if sc and sc.is_file() and tomllib.loads(sc.read_text()).get("publish") is True:
+            out.append(p)
+    return out
+
+
 def url(name: str, area: str | None = None) -> str:
     """The public URL of a published file (the release's for target github)."""
     if not on_server():
@@ -235,7 +249,7 @@ def stage(gallery_zips: Path | None = None, hashes: Hashes | None = None, secret
         areas[area][name] = {"path": str(path), "size": path.stat().st_size, "sha256": h, "source": src}
 
     for name, h in sorted(sums.items()):  # the day zips and videos SHA256SUMS lists
-        p = next((x for x in (C.HIST / name, C.OUT / name) if x.is_file()), None)
+        p = next((x for x in (C.HIST / name, C.OUT / name, C.OUT / "variants" / name) if x.is_file()), None)
         if p is None:
             log(f"stage: {name} of SHA256SUMS is not here; left as it is on the server")
             continue
