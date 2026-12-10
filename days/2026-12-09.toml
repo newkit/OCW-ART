@@ -1,0 +1,120 @@
+# OCW Build Diary – day 29 (docs/ART-PROJECT.md 4 describes every field).
+# Emoji overlays removed: with them the final join was killed (out of memory) on marge three times.
+# Shots are files in build-history/2026-12-09/.
+# Privacy check: every picture is the app's own render, a plan drawing or a test page of the
+# browser app with made-up data (no desktop captures, no addresses, user names or home paths;
+# the text files are masked in the zip). Nothing withheld.
+
+title = "One folder, no buried doors"
+tagline = "In which every ride finds a home in one folder, doors climb out of the ground, three junction rules are rendered and all turn down, houses standing in roads are counted, a black headset screen is found and mended, and cars on slopes are next."
+hero = "214540-w2c-places-rule-variants-t2359-top-compare.jpg"
+bpm = 112
+key = "C"
+style = "house"                     # day 22 garage, 23 darkchip, 24 ambient, 25 trance, 26 synthwave, 27 dub / funk / acid, 28 lofi: four-on-the-floor house for a day of many small fixes
+mode = "major"
+outro = "One folder, doors above ground, three rules turned down, a black screen mended, cars next."
+teaser = "NEXT TIME: cars that stand on slopes."
+timelapse_skip = ["*sweep-0*", "*rule-variants*", "*cliff-fix*", "*diag-2528*"]
+
+[[chapter]]
+time = "01:00"
+title = "Houses on slopes, built"
+caption = "The ground floor from the wall that faces the road, a base below – Puerto de la Cruz and Murg, before and after."
+shots = [
+  { split = ["010033-scenes-slope-4811-before-slope-tf-puerto-a.jpg", "010135-scenes-slope-4811-after-slope-tf-puerto-a.jpg"], seconds = 4.4, note = "Tenerife, before | after" },
+]
+
+[[chapter]]
+time = "01:56"
+title = "Places get their outline"
+caption = "One merged surface per place with mouth rows and kerbs: the Tenerife knot, from above and at an angle."
+shots = [
+  { file = "013053-w2c-places-2b2-shots-knot-top.jpg", seconds = 3.6 },
+  { file = "013159-w2c-places-2b2-plots-knot-outline-plan.png", seconds = 3.6, note = "the outline plan" },
+  { split = ["081652-w2c-places-2b4-before-knot-top.jpg", "081652-w2c-places-2b4-after-knot-top.jpg"], seconds = 4.4, note = "ridden heights: before | after" },
+]
+
+[[chapter]]
+time = "03:45"
+title = "Roofs have no holes"
+caption = "Ear clipping gets a loop bound and a fallback, and the world builder gets a roofs check; the roofs of the knot, mended."
+shots = [
+  { file = "123013-w2c-places-tenerife-2359-issues-roof-88-top-compare-today-vs-fix.jpg", seconds = 4.4, note = "today | fix" },
+  { file = "123012-w2c-places-tenerife-2359-issues-roof-left-70-oblique-compare-after-a-vs-fix.jpg", seconds = 4.0 },
+]
+
+[[chapter]]
+time = "11:44"
+title = "The junction cliff fix"
+caption = "A fix for steps at junctions, rendered on five places before and after – the first look."
+shots = [
+  { file = "114422-w2c-places-cliff-fix-before-t7599-eye.jpg", seconds = 3.4, note = "before" },
+  { file = "114955-w2c-places-cliff-fix-after-t7599-eye.jpg", seconds = 3.4, note = "after" },
+]
+
+[[chapter]]
+time = "14:33"
+title = "Doors out of the ground"
+caption = "The door's threshold and the world check read the ground in front of it the same way; a buried door now fails the build."
+shots = [
+  { split = ["143257-houses-doors-door-andorra-before.jpg", "143314-houses-doors-door-andorra-after.jpg"], seconds = 4.4, note = "Andorra, before | after" },
+  { split = ["143335-houses-doors-door-bf-north-before.jpg", "143354-houses-doors-door-bf-north-after.jpg"], seconds = 4.4, note = "Black Forest, before | after" },
+]
+
+[[chapter]]
+time = "19:26"
+title = "~/OCW, one folder"
+caption = "Activities, routes, workouts, profiles, config in one folder; every ride's FIT is written from the start and flushed every minute, short rides are not kept, an unfinished ride is recovered."
+shots = [
+  { file = "212541-961263c9-dirty-shot-folders.jpg", seconds = 4.2, note = "Folders page" },
+  { file = "201011-ocw-home-recovered-wayland.jpg", seconds = 4.2, note = "an unfinished ride recovered" },
+  { card = true, seconds = 4.4, text = "Activities/<date>_<time>_<route>/ holds the FIT and media/ – the same names on every platform." },
+]
+
+[[chapter]]
+time = "20:05"
+title = "Houses standing in roads, measured"
+caption = "How many buildings overlap a road in each world? On Tenerife 15 817 of 116 479 – counted by depth and by kind of surface; the worst ones rendered."
+shots = [
+  { card = true, seconds = 5.0, text = "Tenerife: 15 817 of 116 479 buildings on a road; 2 712 less than 0.25 m deep, 396 deeper than 3 m. Liechtenstein, Andorra and the Black Forest measured too." },
+  { file = "204313-buildings-on-roads-b26880-21571.jpg", seconds = 3.4 },
+]
+
+[[chapter]]
+time = "20:35"
+title = "The least busy build machine"
+caption = "A script counts running and queued jobs of the Linux build machines and names the one with fewer; the rule is written down."
+shots = [
+  { card = true, seconds = 4.0, text = "scripts/pick-machine.sh: running + queued jobs from the dashboard; ties and an unreachable dashboard go to the main machine." },
+]
+
+[[chapter]]
+time = "21:00"
+title = "Three rules for the junction, all turned down"
+caption = "The cliff-fix rule as strict 0.3 m, capped 0.5 m and capped 1 m, rendered on the knot and on Liechtenstein: all judged worse than before – the fix is parked, junction heights get matched to the roads instead."
+shots = [
+  { file = "205934-w2c-places-diag-2528-l2528-before-plan.png", seconds = 3.4, note = "a place before" },
+  { file = "205940-w2c-places-diag-2528-l2528-after-plan.png", seconds = 3.4, note = "after" },
+  { file = "214540-w2c-places-rule-variants-t2359-top-compare.jpg", seconds = 5.0, note = "0.3 | 0.5 | 1.0 m" },
+  { file = "214540-w2c-places-rule-variants-t2359-eye-compare.jpg", seconds = 5.0 },
+  { file = "214540-w2c-places-rule-variants-lB-eye-compare.jpg", seconds = 4.4 },
+]
+
+[[chapter]]
+time = "20:58"
+title = "Black in the headset"
+caption = "The WebXR picture stayed black while the sound played: in an emulated headset the page now draws into the headset's framebuffer, and a session that cannot show a picture ends with the reason."
+shots = [
+  { file = "205825-webxr-black-web-xr-flat.jpg", seconds = 3.6, note = "the page, with Enter VR" },
+  { file = "205825-webxr-black-web-xr-xr-sweep.mp4", seconds = 6.0, note = "a sweep inside the emulated headset" },
+  { file = "205825-webxr-black-web-xr-after.jpg", seconds = 3.4, note = "after the fix" },
+  { file = "231244-webxr-quest-web-xr-lit-errors.jpg", seconds = 4.4, note = "both eyes, the Quest tried" },
+]
+
+[[chapter]]
+time = "23:22"
+title = "Cars on slopes"
+caption = "Cars float on slopes: a first render from the side, the fix is under way."
+shots = [
+  { file = "232328-e21e26c4-dirty-video-wayland-car-slope-side.mp4", seconds = 6.0, note = "a rider on a slope, seen from the side" },
+]

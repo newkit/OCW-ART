@@ -15,14 +15,14 @@ day becomes a short video (title, a time-lapse of the whole day, the story in
 chapters, today's features, the numbers), and the days are joined into one
 growing diary video.
 
-<p align="center"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-08/w/194347-w2c-places-tenerife-2359-circle-knot.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
+<p align="center"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-09/w/214540-w2c-places-rule-variants-t2359-top-compare.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
 
 **[The OCW Build Diary's site](https://ocw-art.newk.it:44433/)** (the diary video, a page per day with its video, pictures and journal) ·
 **▶ [Watch the whole diary](https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4)** ·
 [All files](https://ocw-files.newk.it:44433/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**29 build days** · **2200** commits · **21784** pictures · **552** videos · **34.62 billion** tokens · **≈ 733 kg CO2e (92–4,720) – about as much as 4,470 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
+**30 build days** · **2248** commits · **22886** pictures · **566** videos · **35.14 billion** tokens · **≈ 747 kg CO2e (94–4,798) – about as much as 4,560 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
 
 ## How the game grew
 
@@ -40,11 +40,23 @@ growing diary video.
 
 ## The build days
 
-### Day 29 · 2026-12-09 — (the day's story is written at the end of the day)
+### Day 30 · 2026-12-10 — (the day's story is written at the end of the day)
 
 day zip and video: at the end of the day
 
-**11** commits · **2** merges · spec 8.88 → 8.93 · **29** pictures · **0** videos · **153 million** tokens · **≈ 4.5 kg CO2e (0.90–24)** (estimate) · music: chiptune
+**12** commits · **3** merges · spec 9.07 → 9.09 · **633** pictures · **9** videos · **168 million** tokens · **≈ 4.8 kg CO2e (0.97–25)** (estimate) · music: house
+
+### Day 29 · 2026-12-09 — One folder, no buried doors
+
+*In which every ride finds a home in one folder, doors climb out of the ground, three junction rules are rendered and all turn down, houses standing in roads are counted, a black headset screen is found and mended, and cars on slopes are next.*
+
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-29-2026-12-09.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-09/t/214540-w2c-places-rule-variants-t2359-top-compare.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-29-2026-12-09.mp4">day video</a> (46.2 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-09/#5"><img src="https://ocw-art.newk.it:44433/days/2026-12-09/t/010135-scenes-slope-4811-after-slope-tf-puerto-a.jpg.jpg" width="200" alt="scenes slope 4811 after slope tf puerto a"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-09/#102"><img src="https://ocw-art.newk.it:44433/days/2026-12-09/t/143314-houses-doors-door-andorra-after.jpg.jpg" width="200" alt="houses doors door andorra after"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-09/#132"><img src="https://ocw-art.newk.it:44433/days/2026-12-09/t/205825-webxr-black-web-xr-flat.jpg.jpg" width="200" alt="webxr black web xr flat"></a></td></tr></table>
+
+[Gallery](https://ocw-art.newk.it:44433/days/2026-12-09/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-29-2026-12-09.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-12-09.zip) (254.5 MB)
+
+Data: [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-09/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-09.zip) (37.4 MB)
+
+**47** commits · **13** merges · spec 8.88 → 9.06 · **498** pictures · **5** videos · **506 million** tokens · **≈ 14 kg CO2e (2.7–77)** (estimate) · music: house
 
 ### Day 28 · 2026-12-08 — The Tenerife knot
 
