@@ -17,4 +17,9 @@ Environment=OCW_ART_LOCK_WAIT=20
 SuccessExitStatus=1 75
 TimeoutStartSec=10min
 Nice=10
+# Memory cap (ART-PROJECT 4.3): an overrun kills this job, never the Claude session.
+MemoryMax=6G
+MemorySwapMax=1G
+OOMScoreAdjust=500
+Environment=OCW_ART_CAPPED=1
 IOSchedulingClass=idle

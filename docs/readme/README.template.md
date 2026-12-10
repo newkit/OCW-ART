@@ -139,7 +139,7 @@ cd OCW-ART && make deps && make help
 
 make gather DAY=2026-11-13    # collect the day's media and logs, write the journal
 make sheets DAY=2026-11-13    # contact sheets for writing days/DAY.toml
-make render DAY=2026-11-13    # the day video
+make render DAY=2026-11-13    # the day video (on deb: rendered on the least busy build machine; --local forces deb, capped to 6 GB)
 make diary                    # the diary video
 make publish DAY=2026-11-13   # day zip, videos, pictures → files server, the site, this README (ALL=1: every day)
 make gallery                  # the site locally (make gallery-preview)

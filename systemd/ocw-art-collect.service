@@ -22,4 +22,9 @@ TimeoutStartSec=150min
 # 75: another run held the lock (status "locked" in art.json), not a failure.
 SuccessExitStatus=75
 Nice=10
+# Memory cap (ART-PROJECT 4.3): an overrun kills this job, never the Claude session.
+MemoryMax=6G
+MemorySwapMax=1G
+OOMScoreAdjust=500
+Environment=OCW_ART_CAPPED=1
 IOSchedulingClass=idle

@@ -122,6 +122,7 @@ from pathlib import Path
 from . import core as C
 from . import features as F
 from . import files, gallery, lfs, readme
+from . import guard as G
 from .agents import agent_backfill, agent_event
 from .archive import fetch, gather, stamp
 from .collect import collect, iso_now, write_status
@@ -188,7 +189,9 @@ def build_parser(cmd: str) -> argparse.ArgumentParser | None:
         ap.add_argument("--on", metavar="MACHINE", help="render on a build machine of OCW's machines.toml "
                         "(e.g. leela) and fetch the mp4 and the log back (ocwart/remote.py)")
         ap.add_argument("--out", metavar="FILE", help="with --on: where the mp4 goes (default: where a local render puts it)")
-        ap.add_argument("--dry-run", action="store_true", help="with --on: list what would be synced, do nothing")
+        ap.add_argument("--dry-run", action="store_true", help="remote render: list what would be synced, do nothing")
+        ap.add_argument("--local", action="store_true", help="render on this machine even on the coordinator "
+                        "(deb), under the 6 GB memory cap; without --on or --local deb picks a build machine")
     if cmd == "publish":
         ap.add_argument("--all", action="store_true", help="every day with commits (needed when no DAY is named)")
         ap.add_argument("--videos", action="store_true", help="only the videos and SHA256SUMS, no day zips")
@@ -255,7 +258,11 @@ def parse(argv: list[str]) -> tuple[str, argparse.Namespace]:
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
             ap.error(f"not a day: {d} (YYYY-MM-DD" + (", or YYYY-MM-DD-NAME for a variant)" if cmd == "render" else ")"))
     if cmd == "render":
-        if (a.out or a.dry_run) and not a.on:
+        if a.local and a.on:
+            ap.error("--local and --on exclude each other")
+        if (a.out or a.dry_run) and a.local:
+            ap.error("--out and --dry-run are for a remote render, not --local")
+        if (a.out or a.dry_run) and not a.on and not G.is_coordinator():
             ap.error("--out and --dry-run need --on MACHINE")
         if a.out and len(days) != 1:
             ap.error("--out: exactly one DAY")
@@ -272,6 +279,9 @@ def parse(argv: list[str]) -> tuple[str, argparse.Namespace]:
 def main(argv: list[str] | None = None):
     argv = sys.argv[1:] if argv is None else argv
     cmd, a = parse(argv)
+    if G.needs_cap(cmd, local_flag=getattr(a, "local", False),
+                   remote_render=cmd == "render" and not getattr(a, "local", False)):
+        G.reexec_capped(argv, sys.executable, str(C.ART / "diary.py"))  # a heavy job: own memory-capped scope
     if cmd == "ocw-repo":  # for collect.sh and the Makefile
         print(C.ROOT)
         return
@@ -325,10 +335,14 @@ def main(argv: list[str] | None = None):
                              f"names (values not shown); `diary.py check-masked --fix` masks the text files")
         log(f"check-masked: {n} tracked text files and the media names, no private patterns")
         return
-    if cmd == "render" and a.on:  # on a build machine: no archive lock (it only reads the archive)
+    on = a.on if cmd == "render" else None
+    if cmd == "render" and not on and G.must_render_remote(a.local, None):
+        on = G.choose_render_machine()  # never on the coordinator (ART-PROJECT 4.3)
+        log(f"render: the coordinator does not render; using the least busy build machine, {on}")
+    if cmd == "render" and on:  # on a build machine: no archive lock (it only reads the archive)
         from .remote import render_on
-        for d in a.days:
-            render_on(a.on, *split_variant(d), out=Path(a.out).expanduser().resolve() if a.out else None,
+        for d in a.days or days_with_scripts():
+            render_on(on, *split_variant(d), out=Path(a.out).expanduser().resolve() if a.out else None,
                       dry_run=a.dry_run)
         return
     if cmd == "render" and a.days and all(split_variant(d)[1] for d in a.days):
