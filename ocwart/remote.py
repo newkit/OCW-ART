@@ -34,6 +34,10 @@ BRAND_DIR = "brand-fonts"          # in the remote checkout
 # What of a day's logs/ a render reads (concepts/diffrave.py).
 LOG_KEEP = ("logs/build-log/runs.jsonl",)
 CODE_DIRS = ("ocwart", "assets")
+# The render's own memory-capped scope on the build machine (where it has a
+# user systemd): it shares the machine with builds and must not push it out of
+# memory.
+REMOTE_CAP = "systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=0"
 
 
 def remote_sh() -> Path:
@@ -132,7 +136,8 @@ def render_on(machine: str, day: str, variant: str | None = None, out: Path | No
     t1 = time.time()
     rel_log = f"build-history/.work/render-{name}.log"
     cmd = (f"cd {REMOTE_DIR} && mkdir -p build-history/.work && "
-           f"{env} nice -n 10 python3 diary.py render {name} > {rel_log} 2>&1; rc=$?; tail -n 5 {rel_log}; exit $rc")
+           f"cap=; if systemd-run --user --scope -q true 2>/dev/null; then cap='{REMOTE_CAP}'; fi; "
+           f"{env} $cap nice -n 10 python3 diary.py render {name} > {rel_log} 2>&1; rc=$?; tail -n 5 {rel_log}; exit $rc")
     log(f"render --on {machine} {name}: rendering (log: {rel_log} there)")
     r = subprocess.run([*sh, cmd])
     t2 = time.time()

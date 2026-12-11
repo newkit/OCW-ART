@@ -179,6 +179,9 @@ of the story.
   agents' messages, tool output or notifications; slash commands as `/name args`.
 - **Kept as:** `DAY/prompts.jsonl` (time, ISO 8601, text) and `DAY/prompts.md`;
   the journal lists them. `diary.py prompts DAY` (run by `journal`).
+- **Pasted logs are left out** (2026-12-11): a page log of the browser app
+  pasted into a prompt (device, browser and address details) is cut and
+  replaced by "[pasted page log left out]"; the user's own words before it stay.
 - **Masked** before they are written: every build machine's host and user name,
   e-mail addresses, private IP addresses and the home directory. The day zips are public.
 - **In the video:** during the time-lapse each prompt pops up as a chat bubble
@@ -861,6 +864,24 @@ local render beside them ended the whole session in the OOM killer on
   `OCW_ART_CAPPED=1`; `OCW_ART_NO_CAP=1` switches it off), so an overrun kills
   that job, never the session. `systemd/ocw-art-collect.service` and
   `ocw-art-gather.service` carry the same limits (`make install-timer`).
+
+**Memory of the final join (found 2026-12-11).** Day 29's join was killed out
+of memory on a loaded build machine. Two things made it large, both measured
+with a synthetic graph under a memory cap:
+
+- Every emoji picture was a `-loop 1 -i` input. ffmpeg 7 read those far ahead
+  of the video and queued their frames: with 20 segments at 640x360, 8
+  overlays took the peak from 1.0 to 2.2 GB. The pictures are now `movie`
+  sources inside the filter graph, read only when an overlay asks for a frame
+  (the same case: 1.0 GB).
+- Every segment is open at once, each with a frame-threaded decoder. The join
+  now gives each segment input `-threads 1`: 14 segments and 8 overlays at
+  1920x1080 peak at 2.3 GB instead of 3.5 GB.
+
+Memory still grows with the number of segments (one per chapter, plus title,
+time-lapse, features roll and end card). A remote render runs in its own scope
+with `MemoryMax=6G` where the machine has a user systemd, so it cannot push
+the builds beside it out of memory.
 
 ## 5. Workflow
 

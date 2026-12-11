@@ -35,6 +35,16 @@ def transcript_files(root: Path) -> list[Path]:
         dirs.add(parent)
     return sorted(f for d in dirs for f in d.glob("*.jsonl"))
 REMINDER_RE = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
+# A page log of the browser app that the user pasted into a prompt (device,
+# browser and address details): their own words stay, the log does not.
+PASTED_LOG_RE = re.compile(r"page log: Open Cycling World\b.*", re.S)
+PASTED_LOG_NOTE = "[pasted page log left out]"
+
+
+def drop_pasted_log(text: str) -> str:
+    return PASTED_LOG_RE.sub(PASTED_LOG_NOTE, text)
+
+
 def prompt_text(raw: str) -> str | None:
     """The user's words from a transcript message, or None for anything that
     is not a human prompt (tool output, notifications, agent messages)."""
@@ -48,7 +58,7 @@ def prompt_text(raw: str) -> str | None:
            "<local-command", "[Request interrupted", "Caveat:", "<command-message", "This session is being continued")
     if any(t.startswith(b) or b in t[:200] for b in bad):
         return None
-    return t
+    return drop_pasted_log(t)
 
 
 def prompts_of(day: str) -> list[dict]:

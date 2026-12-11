@@ -783,7 +783,9 @@ def assemble(ctx: Ctx, total: float) -> Path:
     segs, num = ctx.segs, ctx.num
     inputs, filt = [], []
     for p, _, _ in segs:
-        inputs += ["-i", p]
+        # One decoder thread each: ffmpeg opens every segment at once, and a
+        # frame-threaded decoder per segment holds a dozen 1080p frames.
+        inputs += ["-threads", "1", "-i", p]
     for i in range(len(segs)):
         filt.append(f"[{i}:v]scale=out_range=tv,format=yuv420p,setsar=1,fps={FPS},"
                     f"settb=1/{FPS * 512}[n{i}]")

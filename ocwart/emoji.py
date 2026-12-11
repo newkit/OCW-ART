@@ -152,9 +152,13 @@ class Overlay:
 
 def graph(overlays: list[Overlay], base: str, first_input: int) -> tuple[list, list[str], str]:
     """Adds `overlays` on top of the filter-graph stream `base` (a label such
-    as "[v0]"): returns (the ffmpeg input arguments to append – one looped
-    picture per emoji and size –, the filters, the output label). The inputs
-    must come right after the ones already given (index `first_input`)."""
+    as "[v0]"): returns (the ffmpeg input arguments to append, the filters,
+    the output label). Each picture is a `movie` source inside the graph, one
+    per emoji and size, so there are no input arguments (`first_input` is
+    unused): as `-loop 1 -i` inputs, ffmpeg 7 read the pictures far ahead of
+    the video and queued their frames – gigabytes in a whole day video, and
+    the final join was killed out of memory (day 29). A movie source is only
+    read when the overlay asks for its next frame."""
     if not overlays:
         return [], [], base
     keys: list[tuple[str, int]] = []
@@ -162,28 +166,28 @@ def graph(overlays: list[Overlay], base: str, first_input: int) -> tuple[list, l
         k = (lookup(o.emoji)["file"], o.size)
         if k not in keys:
             keys.append(k)
-    inputs, filt, users = [], [], {k: [] for k in keys}
+    filt, users = [], {k: [] for k in keys}
     for i, o in enumerate(overlays):
         users[(lookup(o.emoji)["file"], o.size)].append(i)
     src = {}
     for n, k in enumerate(keys):
         e = next(x for x in entries() if x["file"] == k[0])
-        inputs += ["-loop", "1", "-framerate", str(FPS), "-i", png(e["char"], k[1])]
         idx = users[k]
-        if len(idx) == 1:
-            src[idx[0]] = f"[{first_input + n}:v]"
-        else:
-            labels = [f"[e{n}s{j}]" for j in range(len(idx))]
-            filt.append(f"[{first_input + n}:v]split={len(idx)}" + "".join(labels))
-            for j, i in enumerate(idx):
-                src[i] = labels[j]
+        labels = [f"[e{n}s{j}]" for j in range(len(idx))]
+        pic = (f"movie=filename='{png(e['char'], k[1])}',loop=loop=-1:size=1,"
+               f"setpts=N/({FPS}*TB)")
+        if len(idx) > 1:
+            pic += f",split={len(idx)}"
+        filt.append(pic + "".join(labels))
+        for label, i in zip(labels, idx):
+            src[i] = label
     prev = base
     for i, o in enumerate(overlays):
         filt.append(f"{src[i]}{o.chain()}[eo{i}]")
         out = f"[ev{i}]"
         filt.append(f"{prev}[eo{i}]{o.place()}{out}")
         prev = out
-    return inputs, filt, prev
+    return [], filt, prev
 
 
 def apply(src: Path, overlays: list[Overlay], out: Path, enc: list | None = None):

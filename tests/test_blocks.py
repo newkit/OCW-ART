@@ -77,13 +77,18 @@ class EmojiTest(Tmp):
         self.assertIn("eval=frame", o.chain())
         self.assertIn("between(t,1.000,3.000)", o.place())
 
-    def test_graph_one_input_per_picture_split_for_repeats(self):
+    def test_graph_one_movie_source_per_picture_split_for_repeats(self):
         ovs = [E.Overlay("😐", 100, 100, 64, 0, 1), E.Overlay("😐", 300, 100, 64, 1, 2),
                E.Overlay("🎉", 500, 100, 64, 0, 2)]
         with mock.patch.object(E, "png", lambda ch, size=256: Path(f"/x/{ch}-{size}.png")):
             inputs, filt, last = E.graph(ovs, "[base]", 5)
-        self.assertEqual(inputs.count("-i"), 2)
-        self.assertIn("[5:v]split=2[e0s0][e0s1]", filt)
+        # No `-loop 1 -i` inputs: ffmpeg queued their frames far ahead of the
+        # video and the day's final join ran out of memory.
+        self.assertEqual(inputs, [])
+        sources = [f for f in filt if f.startswith("movie=")]
+        self.assertEqual(len(sources), 2)
+        self.assertTrue(sources[0].endswith(",split=2[e0s0][e0s1]"), sources[0])
+        self.assertTrue(sources[1].endswith("[e1s0]"), sources[1])
         self.assertEqual(last, "[ev2]")
         self.assertTrue(filt[-1].startswith("[ev1][eo2]overlay="))
         self.assertEqual(E.graph([], "[base]", 5), ([], [], "[base]"))
@@ -104,6 +109,15 @@ class EmojiTest(Tmp):
         self.assertGreater(r, 180)  # the yellow face
         self.assertGreater(g, 140)
         self.assertLess(b, 120)
+
+
+class PastedLogTest(unittest.TestCase):
+    def test_a_pasted_page_log_is_cut_from_a_prompt(self):
+        from ocwart.prompts import prompt_text
+        raw = ("No picture. Here is the log.page log: Open Cycling World – started 2026-12-10T21:42:38Z\n"
+               "user agent: Mozilla/5.0 (a headset)\n+ 0.1 P frame 1")
+        self.assertEqual(prompt_text(raw), "No picture. Here is the log.[pasted page log left out]")
+        self.assertEqual(prompt_text("open the page log"), "open the page log")
 
 
 class FlickerChatTest(Tmp):
