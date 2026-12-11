@@ -15,14 +15,14 @@ day becomes a short video (title, a time-lapse of the whole day, the story in
 chapters, today's features, the numbers), and the days are joined into one
 growing diary video.
 
-<p align="center"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-09/w/214540-w2c-places-rule-variants-t2359-top-compare.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
+<p align="center"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-10/w/094852-898ce577-shot-wayland-car-slope-flat.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
 
 **[The OCW Build Diary's site](https://ocw-art.newk.it:44433/)** (the diary video, a page per day with its video, pictures and journal) ·
 **▶ [Watch the whole diary](https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4)** ·
 [All files](https://ocw-files.newk.it:44433/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**30 build days** · **2248** commits · **22886** pictures · **566** videos · **35.14 billion** tokens · **≈ 747 kg CO2e (94–4,798) – about as much as 4,560 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
+**31 build days** · **2251** commits · **23060** pictures · **567** videos · **35.25 billion** tokens · **≈ 750 kg CO2e (95–4,813) – about as much as 4,570 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
 
 ## How the game grew
 
@@ -40,11 +40,23 @@ growing diary video.
 
 ## The build days
 
-### Day 30 · 2026-12-10 — (the day's story is written at the end of the day)
+### Day 31 · 2026-12-11 — (the day's story is written at the end of the day)
 
 day zip and video: at the end of the day
 
-**12** commits · **3** merges · spec 9.07 → 9.09 · **633** pictures · **9** videos · **168 million** tokens · **≈ 4.8 kg CO2e (0.97–25)** (estimate) · music: house
+**1** commits · **0** merges · **22** pictures · **0** videos · **22 million** tokens · **≈ 0.46 kg CO2e (0.091–2.3)** (estimate) · music: synthwave
+
+### Day 30 · 2026-12-10 — Four wheels on the ground
+
+*In which cars learn to stand on hills, a lamp learns which road it is on, ninety-seven in a hundred touching roads turn out to be joined, the build desk gets a memory guard, a headset stays dark and Karlsruhe starts to arrive.*
+
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-30-2026-12-10.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-10/t/094852-898ce577-shot-wayland-car-slope-flat.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-30-2026-12-10.mp4">day video</a> (48.7 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-10/#75"><img src="https://ocw-art.newk.it:44433/days/2026-12-10/t/001641-car-slope-before-right.jpg.jpg" width="200" alt="car slope before right"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-10/#14"><img src="https://ocw-art.newk.it:44433/days/2026-12-10/t/001032-webxr-quest-web-xr-xr-computer.jpg.jpg" width="200" alt="webxr quest web xr xr computer"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-10/#795"><img src="https://ocw-art.newk.it:44433/days/2026-12-10/t/235920-vr-log-window-web-xr-xr-log.jpg.jpg" width="200" alt="vr log window web xr xr log"></a></td></tr></table>
+
+[Gallery](https://ocw-art.newk.it:44433/days/2026-12-10/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-30-2026-12-10.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-12-10.zip) (228.3 MB)
+
+Data: [journal](build-history/2026-12-10/journal.md) · [journal (JSON)](build-history/2026-12-10/journal.json) · [tokens](build-history/2026-12-10/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-10/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-10.zip) (53.2 MB)
+
+**14** commits · **4** merges · spec 9.07 → 9.10 · **785** pictures · **10** videos · **253 million** tokens · **≈ 7.4 kg CO2e (1.6–37)** (estimate) · music: liquid-dnb
 
 ### Day 29 · 2026-12-09 — One folder, no buried doors
 
@@ -54,7 +66,7 @@ day zip and video: at the end of the day
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-12-09/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-29-2026-12-09.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-12-09.zip) (254.5 MB)
 
-Data: [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-09/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-09.zip) (37.4 MB)
+Data: [day script](days/2026-12-09.toml) · [journal](build-history/2026-12-09/journal.md) · [journal (JSON)](build-history/2026-12-09/journal.json) · [tokens](build-history/2026-12-09/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-09/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-09.zip) (37.4 MB)
 
 **47** commits · **13** merges · spec 8.88 → 9.06 · **498** pictures · **5** videos · **506 million** tokens · **≈ 14 kg CO2e (2.7–77)** (estimate) · music: house
 

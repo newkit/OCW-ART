@@ -1,0 +1,135 @@
+# OCW Build Diary – day 30 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-10/.
+# Privacy check: every picture is the app's own render, a plan drawing or a test page of the
+# browser app in an emulated headset with made-up data (the pairing code on those pages is the
+# test's invented one; no desktop captures, no user names or home paths). The user's pasted
+# headset logs are cut from the prompts. No media withheld.
+
+title = "Four wheels on the ground"
+tagline = "In which cars learn to stand on hills, a lamp learns which road it is on, ninety-seven in a hundred touching roads turn out to be joined, the build desk gets a memory guard, a headset stays dark and Karlsruhe starts to arrive."
+hero = "094852-898ce577-shot-wayland-car-slope-flat.jpg"
+bpm = 172
+key = "D"
+style = "liquid-dnb"                # day 23 darkchip, 24 ambient, 25 trance, 26 synthwave, 27 dub / funk / acid, 28 lofi, 29 house: liquid drum & bass, rolling downhill with the cars (not heard since day 21)
+mode = "dorian"
+outro = "Wheels down, one lamp fewer in the road, and a map that now reaches for Karlsruhe."
+teaser = "NEXT TIME: the Karlsruhe map gets built."
+timelapse_skip = ["*xr-sweep-*", "09*webxr-quest*", "10*webxr-quest*", "11*webxr-quest*", "*compare*", "*-before-web-xr-headset*", "*-after-web-xr-headset*"]
+
+[[chapter]]
+time = "00:07"
+title = "Cars come down to earth"
+caption = "On a 20 % road above Vaduz the vehicles floated. Now each one pitches and rolls with the road, on all its wheels."
+shots = [
+  { file = "000735-3f876e3a-video-wayland-car-slope-vaduz.mp4", seconds = 5.2, note = "the 20 % road, from the side" },
+  { file = "001641-car-slope-before-right.jpg", seconds = 3.4, note = "before" },
+  { file = "094822-898ce577-shot-wayland-car-slope-right.jpg", seconds = 3.8, note = "after", emoji = [["🏁", 220, 220, 150]] },
+  { file = "094852-898ce577-shot-wayland-car-slope-flat.jpg", seconds = 3.6, note = "and on the flat" },
+]
+
+[[chapter]]
+time = "00:22"
+title = "Every ride gets its page"
+caption = "The one-folder work is joined up: ride, stop, and the ride is in the history with its power curve and photo."
+shots = [
+  { file = "002233-ocw-home-joined-ride-end.jpg", seconds = 3.4 },
+  { file = "002233-ocw-home-joined-history-ride.jpg", seconds = 4.2, note = "made-up rider, virtual trainer" },
+]
+
+[[chapter]]
+time = "00:25"
+title = "The desk runs out of memory"
+caption = "The coordinating computer ran out of memory and took the whole session with it. By 08:46 heavy jobs had a lid."
+shots = [
+  { card = true, seconds = 8.0, text = "00:25 – out of memory. Now: heavy local jobs run in their own capped unit, renders go to a build machine, the dashboard warns at 85 %.", emoji = [["💥", 960, 230, 170]] },
+]
+
+[[chapter]]
+time = "08:50"
+title = "Houses in the road: a rule"
+caption = "Narrow the road beside the house, never below 1 m; else cut the house back. Measured, then parked until junctions are fixed."
+shots = [
+  { file = "114321-buildings-1m-sketch-tenerife-narrowed-3m.png", seconds = 3.6, note = "road narrowed" },
+  { file = "114321-buildings-1m-sketch-tenerife-cut-back.png", seconds = 3.6, note = "house cut back" },
+  { file = "114321-buildings-1m-sketch-tenerife-fuel-canopy.png", seconds = 3.6, note = "a real canopy: a fuel station" },
+]
+
+[[chapter]]
+time = "10:12"
+title = "Steps at junctions, levelled"
+caption = "A trial height pass on Tenerife: pairs of touching roads with a step over 30 cm fall from 6,075 to 683. Not merged yet."
+shots = [
+  { split = ["102133-junction-heights-tE-eye-main.jpg", "102156-junction-heights-tE-eye-jh.jpg"], seconds = 4.8, note = "saw teeth, before | after" },
+  { split = ["101825-junction-heights-tC-eye-main.jpg", "101849-junction-heights-tC-eye-jh.jpg"], seconds = 4.4, note = "before | after" },
+  { file = "102529-junction-heights-lB-top-jh.jpg", seconds = 3.4, note = "a roundabout in Liechtenstein" },
+]
+
+[[chapter]]
+time = "11:37"
+title = "Drawing for two eyes"
+caption = "In an emulated headset the app now draws in every headset frame, and standalone headsets get a lighter quality level."
+shots = [
+  { file = "092342-webxr-quest-web-xr-xr-sweep.mp4", seconds = 6.0, note = "a look around, both eyes" },
+  { file = "001032-webxr-quest-web-xr-xr-computer.jpg", seconds = 3.6, note = "the bike computer, in stereo" },
+  { file = "001032-webxr-quest-web-xr-xr-menu-left.jpg", seconds = 3.2, note = "the menu, floating" },
+]
+
+[[chapter]]
+time = "14:17"
+title = "Why is that lamp in the road?"
+caption = "Its foot stood in a road 3.3 m below, which did not count. Now only OpenStreetMap's bridge, tunnel or layer separates levels."
+prompt = "how can a road 3m below have a street lamp un the surface?"
+shots = [
+  { file = "141738-junction-sketches-lamp-2528.png", seconds = 5.0, note = "the case, drawn" },
+  { split = ["150815-lamp-levels-l2528-eye-before.jpg", "150835-lamp-levels-l2528-eye-after.jpg"], seconds = 4.6, note = "lamp | no lamp" },
+  { split = ["151108-lamp-levels-t13644-eye-before.jpg", "151131-lamp-levels-t13644-eye-after.jpg"], seconds = 4.4, note = "Tenerife, before | after", emoji = [["💡", 220, 220, 150]] },
+]
+
+[[chapter]]
+time = "15:35"
+title = "Joined, or only touching?"
+caption = "On Tenerife 121,612 of 125,390 touching road pairs are connected in OpenStreetMap. The rest got sorted and photographed."
+shots = [
+  { file = "153613-touch-vs-junction-lA1-sketch.png", seconds = 3.2, note = "connected" },
+  { file = "154201-touch-vs-junction-lD1-top.jpg", seconds = 3.4, note = "only touching: kept apart" },
+  { file = "154220-touch-vs-junction-lD1-eye.jpg", seconds = 3.6, note = "a step that is real" },
+  { file = "154743-touch-vs-junction-tA1-eye.jpg", seconds = 3.2, note = "joined at a shared point" },
+]
+
+[[chapter]]
+time = "19:17"
+title = "A wedge in the road"
+caption = "One junction mouth took the height of the next piece of road. Found at a corner in Tenerife and fixed on its branch."
+shots = [
+  { file = "192943-road-hole-td1-tD1-top.jpg", seconds = 3.6, note = "from above" },
+  { file = "193006-road-hole-td1-tD1-eye.jpg", seconds = 3.6, note = "from the saddle" },
+]
+
+[[chapter]]
+time = "19:23"
+title = "Next stop: Karlsruhe"
+caption = "The bigger Black Forest begins with its data: map extract, heights and 3D buildings, with the gaps along the Rhine filled."
+prompt = "can you also start preparing the new, bigger  black forest (bf) map going up to karlsuhe"
+shots = [
+  { card = true, seconds = 8.5, text = "Heights from the state's 1 m model; where its tiles along the Rhine are empty, satellite radar heights fill in. At 23:46: “build the map on marge”.", emoji = [["🛣️", 960, 230, 170]] },
+]
+
+[[chapter]]
+time = "23:15"
+title = "Still dark in the Quest 3"
+caption = "On the real headset the picture stayed black. More tests in emulation, before and after – the headset has the last word."
+shots = [
+  { file = "231111-xr-black-quest3-before-web-xr-headset-opaque.png", seconds = 3.0, note = "emulated, at night" },
+  { file = "231530-xr-black-quest3-after-web-xr-blit-stopped.jpg", seconds = 4.2, note = "now it says why it stopped" },
+  { file = "231530-xr-black-quest3-after-web-xr-xr-sweep.mp4", seconds = 4.6, note = "the emulator sees fine", emoji = [["👀", 220, 220, 150]] },
+]
+
+[[chapter]]
+time = "23:59"
+title = "A log inside the headset"
+caption = "No more leaving VR to read what went wrong: the log opens as a window in the view, and the stick scrolls it."
+prompt = "Add the log window to the vr window"
+shots = [
+  { file = "235920-vr-log-window-web-xr-xr-log.jpg", seconds = 4.0 },
+  { file = "235920-vr-log-window-web-xr-xr-log-scrolled-left.jpg", seconds = 3.6, note = "scrolled back" },
+]

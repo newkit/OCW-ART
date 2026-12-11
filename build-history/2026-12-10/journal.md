@@ -1,6 +1,6 @@
 # OCW build diary – day 30, 2026-12-10
 
-12 commits (3 merges), +569 / −105 lines, 633 images, 9 videos, 0 sounds.
+14 commits (4 merges), +1632 / −140 lines, 785 images, 10 videos, 0 sounds.
 
 ## Commits
 
@@ -17,115 +17,129 @@
 | 14:09 | `7b66ffd5` (merge) | Merge remote-tracking branch 'origin/car-slope' into merge/car-slope |
 | 14:09 | `8f1294d3` | Fixed: vehicles on slopes stand on all wheels, pitching and rolling with the road (spec v9.09) |
 | 14:13 | `a5129ede` | Buildings standing in the road are revisited after the junction fixes: the first count ran on the old, too large junction patches (spec 4.8.13) |
+| 14:43 | `ffd5cd2e` | Street lamps: another level is decided only from OSM (bridge, tunnel, layer); a road nothing separates blocks a lamp's foot at any height, and drawn place surfaces block like roads (spec 4.6, v9.09) |
 | 14:49 | `656e4675` (merge) | Merge remote-tracking branch 'origin/main' into merge/car-slope |
+| 19:13 | `d5e5d336` (merge) | Merge origin/lamp-levels: street lamp level check (spec 4.6, v9.10) |
 
 ## Builds and build servers
 
-44 build/test runs on the build machines, 14.7 h in total, 3 failed; 911 server samples; cargo compiled 2451 crates in 1.8 h, 3.9 h waiting for build slots.
+80 build/test runs on the build machines, 32.5 h in total, 6 failed; 1438 server samples; cargo compiled 9285 crates in 7.0 h, 5.1 h waiting for build slots.
 
 | Machine | Runs | Hours | Cargo h | Crates | Waited h | Failed | Online |
 |---|---|---|---|---|---|---|---|
-| Weela | 0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 1% |
-| Win11Builder | 1 | 0.2 | 0.0 | 0 | 0.0 | 0 | 100% |
-| leela | 6 | 1.2 | 0.1 | 62 | 0.0 | 2 | 52% |
+| Weela | 3 | 1.7 | 1.1 | 593 | 0.0 | 1 | 7% |
+| Win11Builder | 3 | 1.4 | 0.9 | 630 | 0.0 | 1 | 99% |
+| leela | 6 | 1.2 | 0.1 | 62 | 0.0 | 2 | 33% |
 | macos | 0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 100% |
-| marge | 37 | 13.3 | 1.7 | 2389 | 3.9 | 1 | 100% |
+| marge | 68 | 28.2 | 4.8 | 8000 | 5.1 | 2 | 100% |
 
 Failed runs:
 
 - 09:21 leela: `source ~/.cargo/env; make check > ocw-check.log 2>&1; echo exit=$?; grep -E "tes` (exit 255, log `build-log/092124-leela-662886.log`)
 - 08:46 marge: `make check` (exit 2, log `build-log/084652-marge-575346.log`)
 - 09:27 leela: `make check > /tmp/ocw-quest-check.log 2>&1; echo "make check exit $?"; grep -E "` (exit 255, log `build-log/092748-leela-669549.log`)
+- 15:13 marge: `make check > /tmp/lamp-levels-check.log 2>&1; rc=$?; tail -40 /tmp/lamp-levels-c` (exit 2, log `build-log/151348-marge-1388530.log`)
+- 22:50 Win11Builder: `cargo test --workspace; exit $LASTEXITCODE` (exit 101, log `build-log/225054-Win11Builder-2219128.log`)
+- 23:52 Weela: `Set-ExecutionPolicy -Scope Process Bypass -Force; $d="D:\ocw-vr-try"; New-Item -` (exit 255, log `build-log/235212-Weela-2373399.log`)
 
 Longest runs:
 
+- 136 min on marge: `bash k0run.sh > ~/k0run3.log 2>&1; grep -E "^===|no points|DGM1|LoD2|NO |DTM|lic`
+- 136 min on marge: `bash k0run.sh > ~/k0run.log 2>&1; tail -3 ~/k0run.log`
 - 83 min on marge: `make check > /tmp/ocw-quest-check.log 2>&1; echo "make check exit $?"; grep -E "`
-- 66 min on marge: `make check 2>&1 | tail -60`
-- 60 min on marge: `make check > $HOME/buildings-1m-check.log 2>&1; echo CHECK_EXIT=$?; tail -8 $HOM`
-- 60 min on marge: `make check`
-- 52 min on marge: `cargo test -p ocw-worldgen buildings_on_roads 2>&1 | tail -40; cargo build -q --`
+- 76 min on marge: `WEB_GPU=webxr scripts/build-web.sh && { scripts/test-web-xr.py --out test-output`
+- 69 min on Weela: `cargo build --release -p ocw-desktop; exit $LASTEXITCODE`
 
 ## Token usage
 
-167.8 M tokens in 919 model messages (output 575 k, cache reads 155.1 M, cache writes 12.1 M, uncached input 2 k). Full breakdown: [tokens.json](tokens.json).
+252.8 M tokens in 1,408 model messages (output 1.0 M, cache reads 233.8 M, cache writes 18.0 M, uncached input 3 k). Full breakdown: [tokens.json](tokens.json).
 
 | Feature | Tokens | Output | Messages |
 |---|---|---|---|
-| Other | 104.8 M | 348 k | 617 |
-| Worlds & terrain | 33.4 M | 102 k | 161 |
-| Build, release & infra | 16.3 M | 96 k | 93 |
+| Other | 145.7 M | 526 k | 883 |
+| Worlds & terrain | 41.3 M | 125 k | 195 |
+| Planning & spec | 30.3 M | 233 k | 146 |
+| Build, release & infra | 22.5 M | 131 k | 134 |
 | Sky, time & weather | 9.5 M | 17 k | 33 |
-| Planning & spec | 1.9 M | 6 k | 9 |
 | Art project | 1.3 M | 5 k | 4 |
-| Multiplayer & server | 641 k | 1 k | 2 |
+| Multiplayer & server | 1.2 M | 2 k | 6 |
+| Materials & look | 1.1 M | 3 k | 7 |
 
 | Task | Feature | Tokens | Output |
 |---|---|---|---|
+| agent: Lamp check: OSM levels + places | Worlds & terrain | 29.3 M | 96 k |
 | agent: Fix black screen in WebXR headset | Other | 25.6 M | 46 k |
-| agent: Lamp check: OSM levels + places | Worlds & terrain | 24.8 M | 90 k |
+| agent: Count connected vs touching pairs | Other | 17.1 M | 86 k |
+| agent: Diagnose road hole at tD1 | Other | 15.6 M | 61 k |
 | agent: Fix cars floating on slopes | Other | 15.1 M | 38 k |
 | agent: Join ~/OCW stages and merge | Other | 14.6 M | 20 k |
-| agent: Junction heights: final-height pass | Other | 11.0 M | 58 k |
+| agent: Junction heights: final-height pass | Other | 12.5 M | 60 k |
+| agent: Log window inside the VR view | Planning & spec | 10.5 M | 60 k |
+| agent: Profiling for the VR app | Planning & spec | 10.1 M | 84 k |
 | coordination: deb had an OOM tonight, investigate what triggered it and propose solution. chec… | Sky, time & weather | 9.5 M | 17 k |
 | agent: Buildings in road: 1 m rule + canopy count | Build, release & infra | 9.5 M | 72 k |
 | agent: Junction height matching: count + renders | Other | 8.0 M | 12 k |
-| agent: Count connected vs touching pairs | Other | 7.3 M | 62 k |
-| agent: Day video 2026-12-09 | Other | 5.9 M | 15 k |
-| agent: Karlsruhe K0: fetch data for the box | Other | 4.4 M | 29 k |
+| agent: Karlsruhe K0: fetch data for the box | Other | 7.8 M | 40 k |
+| agent: Day video 2026-12-09 | Other | 6.8 M | 17 k |
+| coordination: can you also start preparing the new, bigger black forest (bf) map going up to k… | Worlds & terrain | 6.5 M | 22 k |
+| agent: Fix black picture in Quest 3 VR | Planning & spec | 5.3 M | 74 k |
+| agent: Atmospheric fog on all platforms | Other | 4.2 M | 52 k |
 | coordination: i booted leela now, so you can use it for building. lets do the VR test on Weela… | Build, release & infra | 4.1 M | 18 k |
-| coordination: can you also start preparing the new, bigger black forest (bf) map going up to k… | Worlds & terrain | 3.0 M | 5 k |
 | agent: OCW: capped wrapper + 85% memory alert | Other | 2.7 M | 18 k |
+| coordination: build the map on marge | Build, release & infra | 2.7 M | 6 k |
 | coordination: Buildings standing in roads: My proposal is to narrow the road only next to the … | Build, release & infra | 2.7 M | 6 k |
 | agent: OCW-ART: render off deb, capped jobs | Other | 2.6 M | 18 k |
+| agent: Build Karlsruhe map on marge | Build, release & infra | 2.3 M | 21 k |
 | coordination: Where does the height data come from? I mean, is it reliable in OSM, or is it ju… | Worlds & terrain | 2.1 M | 3 k |
 | coordination: just to be sure, the w2c and w4 fixes change the world builder, right? after tha… | Worlds & terrain | 2.1 M | 1 k |
 | coordination: can you create sketches for the lampf fix and the 2m issue? | Other | 1.8 M | 11 k |
+| agent: Merge lamp-levels into main | Other | 1.3 M | 7 k |
 | coordination: implement Proposed fixes: 1. Never render on deb (recommended). diary.py render … | Art project | 1.3 M | 5 k |
 | agent: Merge car-slope into main | Other | 1.2 M | 5 k |
 | agent: Merge car-slope fix to main | Other | 1.1 M | 4 k |
 | coordination: Postpone | Other | 1.0 M | 2 k |
+| coordination: Well, let's record it for now as a future feature under a specific own number. A… | Planning & spec | 1.0 M | 3 k |
 | coordination: whats the status on the world enhancements w2b and next steps? | Worlds & terrain | 972 k | 1 k |
+| coordination: merge the lamp check | Other | 970 k | 5 k |
+| coordination: Continue all stopped jobs | Other | 925 k | 1 k |
+| coordination: can you start the VR desktop app on Wheeler? | Materials & look | 901 k | 2 k |
 | coordination: the cars look good now. the height fix, too. about the question for the lamp: ho… | Planning & spec | 812 k | 3 k |
+| coordination: Are you using the Bevy feature atmospheric fog? | Other | 771 k | 1 k |
+| coordination: could you build the karlsruhe map on weela? | Build, release & infra | 730 k | 3 k |
 | coordination: would the xr vr streaming work for the oculus quest 3 ? we did a test with the q… | Planning & spec | 695 k | 1 k |
-| coordination: yes | Other | 656 k | 2 k |
-| coordination: yeah, i turned off leela and booted quickly as weela (its the same physical mach… | Multiplayer & server | 641 k | 1 k |
-| coordination: about the 2m limit: is the pulling and uplevelling of roads minimized? | Other | 575 k | 1 k |
-| coordination: okay for your proposed lamp fix | Other | 566 k | 2 k |
-| coordination: what i hear is that the house in rhe road problem was investigated with old junc… | Other | 500 k | 3 k |
-| coordination: I understand better the problem, and it's important to understand if every junct… | Worlds & terrain | 430 k | 2 k |
-| coordination: So did you say it's gonna be touched in W4B anyway, and we shouldn't interfere w… | Planning & spec | 395 k | 1 k |
-| coordination: I mean, can we be for sure that if roads are just touching or if there is a junc… | Other | 202 k | 2 k |
 
 ## CO2 footprint (estimate)
 
-**≈ 4.8 kg CO2e (0.97–25)** – about as much as 46,700 web searches. 13 kWh (3.8–56). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+**≈ 7.4 kg CO2e (1.6–37)** – about as much as 71,600 web searches. 20 kWh (6.2–82). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
 
 | Part | kWh | kg CO2e | Range (kg) |
 |---|---|---|---|
-| Model work (tokens) | 11 | 4.4 | 0.77–24 |
-| Build machines and coordinator | 1.2 | 0.40 | 0.20–0.80 |
-| **Total** | 13 | 4.8 | 0.97–25 |
+| Model work (tokens) | 17 | 6.4 | 1.1–35 |
+| Build machines and coordinator | 2.8 | 0.95 | 0.50–1.8 |
+| **Total** | 20 | 7.4 | 1.6–37 |
 
 | Machine | Hours | kWh | kg CO2e |
 |---|---|---|---|
-| Win11Builder | 0.2 busy | 0.032 | 0.011 |
-| deb | 15.2 (all day) | 0.38 | 0.13 |
+| Weela | 1.7 busy | 0.13 | 0.046 |
+| Win11Builder | 1.4 busy | 0.19 | 0.065 |
+| deb | 24.0 (all day) | 0.60 | 0.21 |
 | leela | 0.7 busy | 0.051 | 0.018 |
-| marge | 4.7 busy | 0.71 | 0.24 |
+| marge | 11.9 busy | 1.8 | 0.61 |
 
 | Feature | kg CO2e (model work) |
 |---|---|
-| Other | 3.1 (0.59–16) |
-| Worlds & terrain | 0.64 (0.077–4.1) |
-| Build, release & infra | 0.45 (0.083–2.4) |
-| Sky, time & weather | 0.18 (0.022–1.2) |
-| Planning & spec | 0.053 (0.010–0.28) |
-| Art project | 0.021 (0.002–0.15) |
-| Multiplayer & server | 0.009 (0.001–0.069) |
+| Other | 4.0 (0.78–21) |
+| Planning & spec | 0.81 (0.15–4.3) |
+| Worlds & terrain | 0.79 (0.10–4.9) |
+| Build, release & infra | 0.57 (0.10–3.1) |
+| Sky, time & weather | 0.17 (0.021–1.1) |
+| Art project | 0.020 (0.002–0.14) |
+| Multiplayer & server | 0.017 (0.001–0.12) |
+| Materials & look | 0.017 (0.001–0.12) |
 
 ## Prompts
 
-19 prompts (full text: [prompts.md](prompts.md)).
+37 prompts (full text: [prompts.md](prompts.md)).
 
 | Time | Prompt |
 |---|---|
@@ -148,41 +162,66 @@ Longest runs:
 | 14:38 | I understand better the problem, and it's important to understand if every junction we build, does it really have a junction in OSM, or do w |
 | 14:42 | yes |
 | 14:44 | can you also start preparing the new, bigger  black forest (bf) map going up to karlsuhe, as discussed before. do only steps we have done an |
+| 19:00 | which is the forest data server? |
+| 19:12 | merge the lamp check |
+| 22:29 | could you build the karlsruhe map on weela? |
+| 22:32 | the weak charger on weela/leela is fixed, note that down |
+| 22:35 | [pasted page log left out] |
+| 22:39 | Add the log window to the vr window |
+| 22:41 | I actually have the problem that once the xr vr app is running, i have no log bc i have to close the app to get back. Can u somehow get the  |
+| 22:42 | can you start the VR desktop app on Wheeler? |
+| 22:47 | So I think you're doing something substantially wrong because it switches when I click enter VR in the XR VR app. It switches to a full scre |
+| 22:48 | And what you said earlier about copying all the files to Wheeler, sure, that will take some time, but wouldn't be the same the case if we bu |
+| 22:50 | One question about the forest data. So, were you able to get the forest data from that very same server that is now not available anymore fo |
+| 22:50 | And where is the map data available on Marge? |
+| 22:50 | Continue all stopped jobs |
+| 22:52 | can you also implement some profiling into the VR app? So I think we need to know where the most slowdowns come from, or what's the most res |
+| 22:56 | Are you using the Bevy feature atmospheric fog? |
+| 23:10 | planning feature, add the atmospheric fog that Bevy shows in the example to OCW. |
+| 23:35 | Well, let's record it for now as a future feature under a specific own number. And I would implement it on all platforms, then create this b |
+| 23:46 | build the map on marge |
 
 ## Features
 
-3 spec versions added, 1 landed by a merge; 0 deploys, 0 releases.
+4 spec versions added, 2 landed by a merge; 0 deploys, 0 releases.
 
 | Spec | Feature | Landed | Check (marge) |
 |---|---|---|---|
 | 9.07 | Every ride's FIT file on disk from the start | 00:10 `da7a0a10` (merge) | – |
 | 9.08 | Buildings standing in the road | 08:50 `8f6eaef5` | – |
 | 9.09 | Fixed: vehicles on slopes stand on all wheels | 14:09 `8f1294d3` | – |
+| 9.10 | Street lamps | 19:13 `d5e5d336` (merge) | ok at 19:13, 103 suites, 5453 passed, 0 failed (commit) |
 
 ## Agent jobs
 
-14 jobs (coordinator log agents.jsonl).
+20 jobs (coordinator log agents.jsonl).
 
 | Task | Branch | Start | End | Status | Interrupted | Merged |
 |---|---|---|---|---|---|---|
-| day-2026-12-09 | day-2026 | 00:00 |  | started |  |  |
+| day-2026-12-09 | day-2026 | 00:00 | 15:18 | reported |  |  |
 | a56d1699d3c1e5bdf | merge/ro | 07:56 | 07:56 | merged |  |  |
-| webxr-quest | webxr-qu | 07:56 | 11:37 | reported |  |  |
+| webxr-quest | webxr-qu | 07:56 | 23:46 | reported |  |  |
 | a2c68c3f05764423b | ocw-home | 08:08 | 08:08 | merged |  | `4ca6b5ee` |
 | a78db48dcfa46667a | merge/oc | 08:09 | 08:09 | merged |  | `4ca6b5ee` |
 | car-slope-agent | car-slop | 08:23 | 14:52 | merged |  |  |
 | merge-car-slope | merge/ca | 08:24 | 14:52 | merged |  |  |
 | oom-guard | oom-guar | 08:44 | 10:33 | merged |  |  |
-| art-oom | art-oom | 08:52 | 08:53 | reported |  |  |
+| art-oom | art-oom | 08:52 | 23:46 | reported |  |  |
 | buildings-1m | building | 08:56 | 11:43 | reported |  |  |
 | agent-abcb427c0435da186 | junction | 11:35 | 11:36 | started |  |  |
-| lamp-levels | aaead2a0 | 14:26 |  | started |  |  |
-| touch-vs-junction | a98dc466 | 14:42 |  | started |  |  |
-| bf-karlsruhe-k0 | bf-karls | 14:44 |  | started |  |  |
+| lamp-levels | aaead2a0 | 14:26 | 16:11 | reported |  |  |
+| touch-vs-junction | a98dc466 | 14:42 | 16:43 | reported |  |  |
+| bf-karlsruhe-k0 | bf-karls | 14:44 | 19:23 | started |  |  |
+| road-hole-td1 | road-hol | 18:52 | 20:29 | reported |  |  |
+| merge-lamp-levels | merge/la | 19:12 |  | started |  |  |
+| xr-black-quest3 | xr-black | 22:47 |  | started |  |  |
+| vr-profiling | vr-profi | 22:52 |  | started |  |  |
+| atmospheric-fog | atmosphe | 23:36 |  | started |  |  |
+| agent-a45fe8c431c37eb8a | a45fe8c4 | 23:46 | 23:46 | reported |  |  |
 
 ## Incidents
 
-35 collected (disk-full 1, janitor-delete 19, machine-offline 6, machine-online 4, oom-kill 2, runs-failed 1, unit-failed 2), 0 with root-cause notes ([incidents.md](incidents.md)).
+64 collected (disk-full 2, janitor-delete 27, machine-offline 15, machine-online 14, oom-kill 2, runs-failed 1, unit-failed 3), 0 with root-cause notes ([incidents.md](incidents.md)).
 
 | Time | Kind | Machine | What |
 |---|---|---|---|
@@ -212,7 +251,6 @@ Longest runs:
 | 09:14 | janitor-delete | macos | janitor delete OCW-merge-2b4-merge-2b4/target (1.3 GB) |
 | 09:26 | janitor-delete | marge | janitor delete OCW-merge-2b4-merge-2b4/target (30.2 GB) |
 | 09:26 | janitor-delete | marge | janitor delete OCW/target (31.9 GB) |
-| 09:27 | runs-failed | leela, marge | 3 failed remote.sh runs (leela 2, marge 1) |
 | 09:30 | machine-offline | leela | leela unreachable (no route to host) |
 | 09:42 | machine-offline | marge | marge unreachable (timeout) |
 | 09:43 | machine-online | marge | marge back online |
@@ -221,6 +259,32 @@ Longest runs:
 | 14:50 | janitor-delete | marge | janitor delete OCW-car-slope/target (76.4 GB) |
 | 14:50 | janitor-delete | marge | janitor delete OCW-merge-car-slope/target (60.6 GB) |
 | 14:51 | janitor-delete | Win11Builder | janitor delete OCW-merge-car-slope/target (25.1 GB) |
+| 15:27 | janitor-delete | marge | janitor delete OCW/target (0.8 GB) |
+| 15:53 | machine-offline | Win11Builder | Win11Builder unreachable (timeout) |
+| 15:54 | machine-online | Win11Builder | Win11Builder back online |
+| 15:56 | machine-offline | Win11Builder | Win11Builder unreachable (timeout) |
+| 15:57 | machine-online | Win11Builder | Win11Builder back online |
+| 15:58 | machine-offline | Win11Builder | Win11Builder unreachable (ssh error) |
+| 16:00 | machine-online | Win11Builder | Win11Builder back online |
+| 16:11 | janitor-delete | marge | janitor delete OCW-lamp-levels-before/target (3.8 GB) |
+| 20:15 | machine-offline | Win11Builder | Win11Builder unreachable (timeout) |
+| 20:17 | machine-online | Win11Builder | Win11Builder back online |
+| 20:22 | disk-full | marge | disk home on marge at 90 % |
+| 20:29 | janitor-delete | marge | janitor delete OCW-worktree-agent-a1546ef06a3d6a5dc/target (2.4 GB) |
+| 20:29 | janitor-delete | marge | janitor delete OCW-worktree-agent-a04d3e14f588efb51/target (40.4 GB) |
+| 20:29 | janitor-delete | marge | janitor delete OCW-cliff-count/target (2.6 GB) |
+| 20:46 | machine-offline | Win11Builder | Win11Builder unreachable (timeout) |
+| 20:47 | machine-online | Win11Builder | Win11Builder back online |
+| 21:15 | machine-offline | Win11Builder | Win11Builder unreachable (timeout) |
+| 21:17 | machine-online | Win11Builder | Win11Builder back online |
+| 21:20 | machine-offline | Win11Builder | Win11Builder unreachable (timeout) |
+| 21:21 | machine-online | Win11Builder | Win11Builder back online |
+| 21:22 | machine-offline | Win11Builder | Win11Builder unreachable (timeout) |
+| 21:25 | machine-online | Win11Builder | Win11Builder back online |
+| 21:28 | janitor-delete | marge | janitor delete OCW-buildings-on-roads/target (12.1 GB) |
+| 22:02 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 22:29 | machine-online | leela | leela back online |
+| 22:29 | janitor-delete | marge | janitor delete OCW-diag-2528/target (5.6 GB) |
 
 ## Media
 
@@ -868,3 +932,156 @@ Longest runs:
 | 11:43:21 | [114321-buildings-1m-sketch-tenerife-narrowed-3m.png](114321-buildings-1m-sketch-tenerife-narrowed-3m.png) |
 | 14:17:38 | [141738-junction-sketches-lamp-2528.png](141738-junction-sketches-lamp-2528.png) |
 | 14:17:38 | [141738-junction-sketches-two-metre-limit.png](141738-junction-sketches-two-metre-limit.png) |
+| 15:07:36 | [150736-lamp-levels-l2528-top-before.jpg](150736-lamp-levels-l2528-top-before.jpg) |
+| 15:07:56 | [150756-lamp-levels-l2528-top-after.jpg](150756-lamp-levels-l2528-top-after.jpg) |
+| 15:08:15 | [150815-lamp-levels-l2528-eye-before.jpg](150815-lamp-levels-l2528-eye-before.jpg) |
+| 15:08:35 | [150835-lamp-levels-l2528-eye-after.jpg](150835-lamp-levels-l2528-eye-after.jpg) |
+| 15:08:56 | [150856-lamp-levels-t9346-top-before.jpg](150856-lamp-levels-t9346-top-before.jpg) |
+| 15:09:18 | [150918-lamp-levels-t9346-top-after.jpg](150918-lamp-levels-t9346-top-after.jpg) |
+| 15:09:40 | [150940-lamp-levels-t9346-eye-before.jpg](150940-lamp-levels-t9346-eye-before.jpg) |
+| 15:10:02 | [151002-lamp-levels-t9346-eye-after.jpg](151002-lamp-levels-t9346-eye-after.jpg) |
+| 15:10:23 | [151023-lamp-levels-t13644-top-before.jpg](151023-lamp-levels-t13644-top-before.jpg) |
+| 15:10:46 | [151046-lamp-levels-t13644-top-after.jpg](151046-lamp-levels-t13644-top-after.jpg) |
+| 15:11:08 | [151108-lamp-levels-t13644-eye-before.jpg](151108-lamp-levels-t13644-eye-before.jpg) |
+| 15:11:31 | [151131-lamp-levels-t13644-eye-after.jpg](151131-lamp-levels-t13644-eye-after.jpg) |
+| 15:11:54 | [151154-lamp-levels-t19007-top-before.jpg](151154-lamp-levels-t19007-top-before.jpg) |
+| 15:12:17 | [151217-lamp-levels-t19007-top-after.jpg](151217-lamp-levels-t19007-top-after.jpg) |
+| 15:12:40 | [151240-lamp-levels-t19007-eye-before.jpg](151240-lamp-levels-t19007-eye-before.jpg) |
+| 15:13:03 | [151303-lamp-levels-t19007-eye-after.jpg](151303-lamp-levels-t19007-eye-after.jpg) |
+| 15:13:04 | [151304-lamp-levels-l2528-eye-compare.jpg](151304-lamp-levels-l2528-eye-compare.jpg) |
+| 15:13:04 | [151304-lamp-levels-l2528-top-compare.jpg](151304-lamp-levels-l2528-top-compare.jpg) |
+| 15:13:04 | [151304-lamp-levels-t13644-eye-compare.jpg](151304-lamp-levels-t13644-eye-compare.jpg) |
+| 15:13:05 | [151305-lamp-levels-t13644-top-compare.jpg](151305-lamp-levels-t13644-top-compare.jpg) |
+| 15:13:05 | [151305-lamp-levels-t19007-eye-compare.jpg](151305-lamp-levels-t19007-eye-compare.jpg) |
+| 15:13:05 | [151305-lamp-levels-t19007-top-compare.jpg](151305-lamp-levels-t19007-top-compare.jpg) |
+| 15:13:05 | [151305-lamp-levels-t9346-eye-compare.jpg](151305-lamp-levels-t9346-eye-compare.jpg) |
+| 15:13:06 | [151306-lamp-levels-t9346-top-compare.jpg](151306-lamp-levels-t9346-top-compare.jpg) |
+| 15:35:29 | [153529-touch-vs-junction-tA1-sketch.png](153529-touch-vs-junction-tA1-sketch.png) |
+| 15:35:50 | [153550-touch-vs-junction-tA1-top.jpg](153550-touch-vs-junction-tA1-top.jpg) |
+| 15:36:12 | [153612-touch-vs-junction-tA1-eye.jpg](153612-touch-vs-junction-tA1-eye.jpg) |
+| 15:36:13 | [153613-touch-vs-junction-lA1-sketch.png](153613-touch-vs-junction-lA1-sketch.png) |
+| 15:36:32 | [153632-touch-vs-junction-lA1-top.jpg](153632-touch-vs-junction-lA1-top.jpg) |
+| 15:36:51 | [153651-touch-vs-junction-lA1-eye.jpg](153651-touch-vs-junction-lA1-eye.jpg) |
+| 15:36:51 | [153651-touch-vs-junction-tA2-sketch.png](153651-touch-vs-junction-tA2-sketch.png) |
+| 15:37:13 | [153713-touch-vs-junction-tA2-top.jpg](153713-touch-vs-junction-tA2-top.jpg) |
+| 15:37:34 | [153734-touch-vs-junction-tA2-eye.jpg](153734-touch-vs-junction-tA2-eye.jpg) |
+| 15:37:35 | [153735-touch-vs-junction-lB1-sketch.png](153735-touch-vs-junction-lB1-sketch.png) |
+| 15:37:54 | [153754-touch-vs-junction-lB1-top.jpg](153754-touch-vs-junction-lB1-top.jpg) |
+| 15:38:13 | [153813-touch-vs-junction-lB1-eye.jpg](153813-touch-vs-junction-lB1-eye.jpg) |
+| 15:38:13 | [153813-touch-vs-junction-tB1-sketch.png](153813-touch-vs-junction-tB1-sketch.png) |
+| 15:38:35 | [153835-touch-vs-junction-tB1-top.jpg](153835-touch-vs-junction-tB1-top.jpg) |
+| 15:38:57 | [153857-touch-vs-junction-lB2-sketch.png](153857-touch-vs-junction-lB2-sketch.png) |
+| 15:38:57 | [153857-touch-vs-junction-tB1-eye.jpg](153857-touch-vs-junction-tB1-eye.jpg) |
+| 15:39:16 | [153916-touch-vs-junction-lB2-top.jpg](153916-touch-vs-junction-lB2-top.jpg) |
+| 15:39:35 | [153935-touch-vs-junction-lB2-eye.jpg](153935-touch-vs-junction-lB2-eye.jpg) |
+| 15:39:36 | [153936-touch-vs-junction-tC1-sketch.png](153936-touch-vs-junction-tC1-sketch.png) |
+| 15:39:57 | [153957-touch-vs-junction-tC1-top.jpg](153957-touch-vs-junction-tC1-top.jpg) |
+| 15:40:19 | [154019-touch-vs-junction-lC1-sketch.png](154019-touch-vs-junction-lC1-sketch.png) |
+| 15:40:19 | [154019-touch-vs-junction-tC1-eye.jpg](154019-touch-vs-junction-tC1-eye.jpg) |
+| 15:40:38 | [154038-touch-vs-junction-lC1-top.jpg](154038-touch-vs-junction-lC1-top.jpg) |
+| 15:40:58 | [154058-touch-vs-junction-lC1-eye.jpg](154058-touch-vs-junction-lC1-eye.jpg) |
+| 15:40:58 | [154058-touch-vs-junction-tC2-sketch.png](154058-touch-vs-junction-tC2-sketch.png) |
+| 15:41:19 | [154119-touch-vs-junction-tC2-top.jpg](154119-touch-vs-junction-tC2-top.jpg) |
+| 15:41:41 | [154141-touch-vs-junction-tC2-eye.jpg](154141-touch-vs-junction-tC2-eye.jpg) |
+| 15:41:42 | [154142-touch-vs-junction-lD1-sketch.png](154142-touch-vs-junction-lD1-sketch.png) |
+| 15:42:01 | [154201-touch-vs-junction-lD1-top.jpg](154201-touch-vs-junction-lD1-top.jpg) |
+| 15:42:20 | [154220-touch-vs-junction-lD1-eye.jpg](154220-touch-vs-junction-lD1-eye.jpg) |
+| 15:42:21 | [154221-touch-vs-junction-tD1-sketch.png](154221-touch-vs-junction-tD1-sketch.png) |
+| 15:42:42 | [154242-touch-vs-junction-tD1-top.jpg](154242-touch-vs-junction-tD1-top.jpg) |
+| 15:43:04 | [154304-touch-vs-junction-tD1-eye.jpg](154304-touch-vs-junction-tD1-eye.jpg) |
+| 15:43:05 | [154305-touch-vs-junction-lD2-sketch.png](154305-touch-vs-junction-lD2-sketch.png) |
+| 15:43:25 | [154325-touch-vs-junction-lD2-top.jpg](154325-touch-vs-junction-lD2-top.jpg) |
+| 15:43:44 | [154344-touch-vs-junction-lD2-eye.jpg](154344-touch-vs-junction-lD2-eye.jpg) |
+| 15:46:57 | [154657-touch-vs-junction-tA1-sketch.png](154657-touch-vs-junction-tA1-sketch.png) |
+| 15:47:21 | [154721-touch-vs-junction-tA1-top.jpg](154721-touch-vs-junction-tA1-top.jpg) |
+| 15:47:43 | [154743-touch-vs-junction-tA1-eye.jpg](154743-touch-vs-junction-tA1-eye.jpg) |
+| 15:47:44 | [154744-touch-vs-junction-lA2-sketch.png](154744-touch-vs-junction-lA2-sketch.png) |
+| 15:48:03 | [154803-touch-vs-junction-lA2-top.jpg](154803-touch-vs-junction-lA2-top.jpg) |
+| 15:48:22 | [154822-touch-vs-junction-lA2-eye.jpg](154822-touch-vs-junction-lA2-eye.jpg) |
+| 15:48:23 | [154823-touch-vs-junction-tA3-sketch.png](154823-touch-vs-junction-tA3-sketch.png) |
+| 15:48:45 | [154845-touch-vs-junction-tA3-top.jpg](154845-touch-vs-junction-tA3-top.jpg) |
+| 15:49:07 | [154907-touch-vs-junction-tA3-eye.jpg](154907-touch-vs-junction-tA3-eye.jpg) |
+| 15:49:08 | [154908-touch-vs-junction-lB1-sketch.png](154908-touch-vs-junction-lB1-sketch.png) |
+| 15:49:27 | [154927-touch-vs-junction-lB1-top.jpg](154927-touch-vs-junction-lB1-top.jpg) |
+| 15:49:47 | [154947-touch-vs-junction-lB1-eye.jpg](154947-touch-vs-junction-lB1-eye.jpg) |
+| 15:49:48 | [154948-touch-vs-junction-tB1-sketch.png](154948-touch-vs-junction-tB1-sketch.png) |
+| 15:50:10 | [155010-touch-vs-junction-tB1-top.jpg](155010-touch-vs-junction-tB1-top.jpg) |
+| 15:50:32 | [155032-touch-vs-junction-tB1-eye.jpg](155032-touch-vs-junction-tB1-eye.jpg) |
+| 15:50:33 | [155033-touch-vs-junction-lB2-sketch.png](155033-touch-vs-junction-lB2-sketch.png) |
+| 15:50:53 | [155053-touch-vs-junction-lB2-top.jpg](155053-touch-vs-junction-lB2-top.jpg) |
+| 15:51:13 | [155113-touch-vs-junction-lB2-eye.jpg](155113-touch-vs-junction-lB2-eye.jpg) |
+| 15:51:13 | [155113-touch-vs-junction-tC1-sketch.png](155113-touch-vs-junction-tC1-sketch.png) |
+| 15:51:36 | [155136-touch-vs-junction-tC1-top.jpg](155136-touch-vs-junction-tC1-top.jpg) |
+| 15:51:58 | [155158-touch-vs-junction-lC1-sketch.png](155158-touch-vs-junction-lC1-sketch.png) |
+| 15:51:58 | [155158-touch-vs-junction-tC1-eye.jpg](155158-touch-vs-junction-tC1-eye.jpg) |
+| 15:52:18 | [155218-touch-vs-junction-lC1-top.jpg](155218-touch-vs-junction-lC1-top.jpg) |
+| 15:52:38 | [155238-touch-vs-junction-lC1-eye.jpg](155238-touch-vs-junction-lC1-eye.jpg) |
+| 15:52:39 | [155239-touch-vs-junction-tC2-sketch.png](155239-touch-vs-junction-tC2-sketch.png) |
+| 15:53:00 | [155300-touch-vs-junction-tC2-top.jpg](155300-touch-vs-junction-tC2-top.jpg) |
+| 15:53:22 | [155322-touch-vs-junction-tC2-eye.jpg](155322-touch-vs-junction-tC2-eye.jpg) |
+| 15:53:23 | [155323-touch-vs-junction-tD1-sketch.png](155323-touch-vs-junction-tD1-sketch.png) |
+| 15:53:45 | [155345-touch-vs-junction-tD1-top.jpg](155345-touch-vs-junction-tD1-top.jpg) |
+| 15:54:09 | [155409-touch-vs-junction-lD1-sketch.png](155409-touch-vs-junction-lD1-sketch.png) |
+| 15:54:09 | [155409-touch-vs-junction-tD1-eye.jpg](155409-touch-vs-junction-tD1-eye.jpg) |
+| 15:54:29 | [155429-touch-vs-junction-lD1-top.jpg](155429-touch-vs-junction-lD1-top.jpg) |
+| 15:54:48 | [155448-touch-vs-junction-lD1-eye.jpg](155448-touch-vs-junction-lD1-eye.jpg) |
+| 15:54:49 | [155449-touch-vs-junction-tD3-sketch.png](155449-touch-vs-junction-tD3-sketch.png) |
+| 15:55:11 | [155511-touch-vs-junction-tD3-top.jpg](155511-touch-vs-junction-tD3-top.jpg) |
+| 15:55:33 | [155533-touch-vs-junction-tD3-eye.jpg](155533-touch-vs-junction-tD3-eye.jpg) |
+| 19:29:43 | [192943-road-hole-td1-tD1-top.jpg](192943-road-hole-td1-tD1-top.jpg) |
+| 19:30:06 | [193006-road-hole-td1-tD1-eye.jpg](193006-road-hole-td1-tD1-eye.jpg) |
+| 19:30:28 | [193028-road-hole-td1-w1-top.jpg](193028-road-hole-td1-w1-top.jpg) |
+| 19:30:50 | [193050-road-hole-td1-w1-eye.jpg](193050-road-hole-td1-w1-eye.jpg) |
+| 19:31:12 | [193112-road-hole-td1-w2-top.jpg](193112-road-hole-td1-w2-top.jpg) |
+| 19:31:33 | [193133-road-hole-td1-w2-eye.jpg](193133-road-hole-td1-w2-eye.jpg) |
+| 23:11:11 | [231111-xr-black-quest3-before-web-xr-headset-broken-layers.png](231111-xr-black-quest3-before-web-xr-headset-broken-layers.png) |
+| 23:11:11 | [231111-xr-black-quest3-before-web-xr-headset-opaque.png](231111-xr-black-quest3-before-web-xr-headset-opaque.png) |
+| 23:11:11 | [231111-xr-black-quest3-before-web-xr-page-broken-layers.jpg](231111-xr-black-quest3-before-web-xr-page-broken-layers.jpg) |
+| 23:11:11 | [231111-xr-black-quest3-before-web-xr-page-opaque.jpg](231111-xr-black-quest3-before-web-xr-page-opaque.jpg) |
+| 23:11:11 | [231111-xr-black-quest3-before-web-xr-page-quest3-layers.jpg](231111-xr-black-quest3-before-web-xr-page-quest3-layers.jpg) |
+| 23:11:11 | [231111-xr-black-quest3-before-web-xr-page-quest3-no-layers.jpg](231111-xr-black-quest3-before-web-xr-page-quest3-no-layers.jpg) |
+| 23:11:11 | [231111-xr-black-quest3-before-web-xr-page-quest3-switch.jpg](231111-xr-black-quest3-before-web-xr-page-quest3-switch.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-after.jpg](231530-xr-black-quest3-after-web-xr-after.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-blit-stopped.jpg](231530-xr-black-quest3-after-web-xr-blit-stopped.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-flat.jpg](231530-xr-black-quest3-after-web-xr-flat.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-headset-broken-layers.png](231530-xr-black-quest3-after-web-xr-headset-broken-layers.png) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-headset-opaque.png](231530-xr-black-quest3-after-web-xr-headset-opaque.png) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-headset-quest3-layers.png](231530-xr-black-quest3-after-web-xr-headset-quest3-layers.png) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-headset-quest3-switch.png](231530-xr-black-quest3-after-web-xr-headset-quest3-switch.png) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-lit-errors.jpg](231530-xr-black-quest3-after-web-xr-lit-errors.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-page-broken-layers.jpg](231530-xr-black-quest3-after-web-xr-page-broken-layers.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-page-opaque.jpg](231530-xr-black-quest3-after-web-xr-page-opaque.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-page-quest3-layers.jpg](231530-xr-black-quest3-after-web-xr-page-quest3-layers.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-page-quest3-no-layers.jpg](231530-xr-black-quest3-after-web-xr-page-quest3-no-layers.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-page-quest3-switch.jpg](231530-xr-black-quest3-after-web-xr-page-quest3-switch.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-pair.jpg](231530-xr-black-quest3-after-web-xr-pair.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-quest3-left.jpg](231530-xr-black-quest3-after-web-xr-quest3-left.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-quest3.jpg](231530-xr-black-quest3-after-web-xr-quest3.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-unsupported.jpg](231530-xr-black-quest3-after-web-xr-unsupported.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-xr-beacon-shot.jpg](231530-xr-black-quest3-after-web-xr-xr-beacon-shot.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-xr-computer-left.jpg](231530-xr-black-quest3-after-web-xr-xr-computer-left.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-xr-computer-right.jpg](231530-xr-black-quest3-after-web-xr-xr-computer-right.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-xr-computer.jpg](231530-xr-black-quest3-after-web-xr-xr-computer.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-xr-copy.png](231530-xr-black-quest3-after-web-xr-xr-copy.png) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-xr-down.jpg](231530-xr-black-quest3-after-web-xr-xr-down.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-xr-left.jpg](231530-xr-black-quest3-after-web-xr-xr-left.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-xr-menu-left.jpg](231530-xr-black-quest3-after-web-xr-xr-menu-left.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-xr-right.jpg](231530-xr-black-quest3-after-web-xr-xr-right.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-xr-standing-left.jpg](231530-xr-black-quest3-after-web-xr-xr-standing-left.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-xr-standing.jpg](231530-xr-black-quest3-after-web-xr-xr-standing.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-xr-sweep.mp4](231530-xr-black-quest3-after-web-xr-xr-sweep.mp4) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-xr-turned.jpg](231530-xr-black-quest3-after-web-xr-xr-turned.jpg) |
+| 23:15:30 | [231530-xr-black-quest3-after-web-xr-xr-view.jpg](231530-xr-black-quest3-after-web-xr-xr-view.jpg) |
+| 23:27:16 | [232716-xr-black-quest3-noon-web-xr-headset-broken-layers.png](232716-xr-black-quest3-noon-web-xr-headset-broken-layers.png) |
+| 23:27:16 | [232716-xr-black-quest3-noon-web-xr-headset-opaque.png](232716-xr-black-quest3-noon-web-xr-headset-opaque.png) |
+| 23:27:16 | [232716-xr-black-quest3-noon-web-xr-headset-quest3-layers.png](232716-xr-black-quest3-noon-web-xr-headset-quest3-layers.png) |
+| 23:27:16 | [232716-xr-black-quest3-noon-web-xr-headset-quest3-switch.png](232716-xr-black-quest3-noon-web-xr-headset-quest3-switch.png) |
+| 23:27:16 | [232716-xr-black-quest3-noon-web-xr-page-broken-layers.jpg](232716-xr-black-quest3-noon-web-xr-page-broken-layers.jpg) |
+| 23:27:16 | [232716-xr-black-quest3-noon-web-xr-page-opaque.jpg](232716-xr-black-quest3-noon-web-xr-page-opaque.jpg) |
+| 23:27:16 | [232716-xr-black-quest3-noon-web-xr-page-quest3-layers.jpg](232716-xr-black-quest3-noon-web-xr-page-quest3-layers.jpg) |
+| 23:27:16 | [232716-xr-black-quest3-noon-web-xr-page-quest3-no-layers.jpg](232716-xr-black-quest3-noon-web-xr-page-quest3-no-layers.jpg) |
+| 23:27:16 | [232716-xr-black-quest3-noon-web-xr-page-quest3-switch.jpg](232716-xr-black-quest3-noon-web-xr-page-quest3-switch.jpg) |
+| 23:59:20 | [235920-vr-log-window-web-xr-vr-site-without-xr.jpg](235920-vr-log-window-web-xr-vr-site-without-xr.jpg) |
+| 23:59:20 | [235920-vr-log-window-web-xr-xr-log-left.jpg](235920-vr-log-window-web-xr-xr-log-left.jpg) |
+| 23:59:20 | [235920-vr-log-window-web-xr-xr-log-scrolled-left.jpg](235920-vr-log-window-web-xr-xr-log-scrolled-left.jpg) |
+| 23:59:20 | [235920-vr-log-window-web-xr-xr-log.jpg](235920-vr-log-window-web-xr-xr-log.jpg) |
