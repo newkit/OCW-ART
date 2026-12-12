@@ -20,7 +20,7 @@
 | 01:49 | `ffa4cdab` (merge) | Merge main (start/restart v7.45) into merge/echo: the Echo rider is v7.46 |
 | 01:49 | `3ae8b1dd` | Memory examples: no echo_bot_at_start any more (per-rider Echo, spec 7) |
 | 02:01 | `3f561687` (merge) | Merge: a photo key – "Take a photo" on P (gamepad RB) in desktop and browser, unicorn flight included; the unicorn pin moves to B; "P: photo" in the HUD key line; Strava in the "Voice chat, map, Strava" controls group; key.tap KEY console command (spec 3.2.5, v7.46) |
-| 02:33 | `f864a58c` (merge) | Merge: the deploy server is the public server – PUBLIC_JOIN_INFO https://ocw.newk.it:44433/join.json (voice wss://ocw.newk.it:44433), Tenerife; Fly retired (machine stopped), FLY_JOIN_INFO, host_of ports, public::same_id on the last part of world ids, kiosk.env, preview site, status page without the Fly row (spec 11.6 Q1 (b) decided, v7.47) |
+| 02:33 | `f864a58c` (merge) | Merge: the deploy server is the public server – PUBLIC_JOIN_INFO https://ocw-test:44433/join.json (voice wss://ocw-test:44433), Tenerife; Fly retired (machine stopped), FLY_JOIN_INFO, host_of ports, public::same_id on the last part of world ids, kiosk.env, preview site, status page without the Fly row (spec 11.6 Q1 (b) decided, v7.47) |
 | 02:42 | `4df5738b` | Echo merge fixes: Echo riders take no start place (spec 6.1), the voice page's help fits 16:9 again, rustfmt |
 | 02:42 | `a30588ff` (merge) | Merge main (photo key, v7.46) into merge/echo: the Echo rider is v7.47 |
 | 02:54 | `0dae2852` (merge) | Merge: Settings → Heart-rate sensor page with discover/pair for ANT+ and Bluetooth (v7.48) |
@@ -40,10 +40,10 @@
 | 09:04 | `19b5f231` (merge) | Merge: left-handed touch buttons – controls.touch_hand left mirrors ☰ and the eye to the top right, the faster / slower words move to the left edge; the steering sides never swap (spec 3.2.3 Handedness, v7.54) |
 | 10:11 | `1943aae0` | Touch haptics: 10 ms on a tap step, 20 ms when the junction's choice locks, through navigator.vibrate where the browser has it; controls.haptics on/off (spec 3.2.3 Haptics, TS6, v7.55) |
 | 10:22 | `1fd1d428` | Scenes menu-touch-haptics / menu-unicorn-mode: five steps down to Settings (spec 3.2.3 Haptics, v7.55) |
-| 10:39 | `aa7c537e` | Planned: home page with account creation on ocw.newk.it – overview, Google or e-mail + password accounts, PostgreSQL on the deploy server, every app signing in there; steps H1 – H8, nine open questions (spec 9.2, v7.55) |
-| 10:40 | `17dd14fa` (merge) | Merge: planned home page and accounts on ocw.newk.it – overview page, sign-up with Google or e-mail and password, PostgreSQL on the deploy server, steps H1 – H8, open questions Q1 – Q9 (spec 9.2, v7.55) |
-| 11:03 | `ff819f8a` | Mail is sent by the deploy server itself: send-only Postfix with DKIM on ocw.newk.it, SPF / DKIM / DMARC through netcup's API; real sending waits for a dedicated IPv4 with reverse DNS ocw.newk.it (spec 9.2 Q2, v7.56) |
-| 11:04 | `1c54682d` (merge) | Merge: mail is sent by the deploy server itself – send-only Postfix with DKIM on ocw.newk.it, mail-setup / mail-dns / mail-test, SPF / DKIM / DMARC through netcup's API (deploy/server/netcup_dns.py), machine settings mail / mail_domain / dkim_selector / dns_zone; real sending waits for a dedicated IPv4 with reverse DNS (spec 9.2 Q2, v7.56) |
+| 10:39 | `aa7c537e` | Planned: home page with account creation on ocw-test – overview, Google or e-mail + password accounts, PostgreSQL on the deploy server, every app signing in there; steps H1 – H8, nine open questions (spec 9.2, v7.55) |
+| 10:40 | `17dd14fa` (merge) | Merge: planned home page and accounts on ocw-test – overview page, sign-up with Google or e-mail and password, PostgreSQL on the deploy server, steps H1 – H8, open questions Q1 – Q9 (spec 9.2, v7.55) |
+| 11:03 | `ff819f8a` | Mail is sent by the deploy server itself: send-only Postfix with DKIM on ocw-test, SPF / DKIM / DMARC through netcup's API; real sending waits for a dedicated IPv4 with reverse DNS ocw-test (spec 9.2 Q2, v7.56) |
+| 11:04 | `1c54682d` (merge) | Merge: mail is sent by the deploy server itself – send-only Postfix with DKIM on ocw-test, mail-setup / mail-dns / mail-test, SPF / DKIM / DMARC through netcup's API (deploy/server/netcup_dns.py), machine settings mail / mail_domain / dkim_selector / dns_zone; real sending waits for a dedicated IPv4 with reverse DNS (spec 9.2 Q2, v7.56) |
 | 11:30 | `21845814` (merge) | Merge: touch haptics – 10 ms on a tap step, 20 ms when the junction's choice locks, through navigator.vibrate where the browser has it; controls.haptics on/off; the unicorn's rows on their own Unicorn mode settings page (spec 3.2.3 Haptics, TS6, v7.57) |
 | 11:40 | `751e9931` | The art project's files move to the deploy server and the art domain becomes the OCW Build Diary's own site (spec 11.6 Q4, v7.56) |
 | 12:40 | `b732dabe` (merge) | Merge: the art project's artwork and files move to the deploy server (ocw-files.newk.it/art/) and the OCW Build Diary gets its own site on ocw-art.newk.it – art-sync --files/--site/--plan, ocw_site.py art-index, CSP for the art and files sites, art-site-shots.py; CLAUDE.md: publishing to the deploy server and the day agent's steps (spec 11.6 Q4 decided, v7.58) |
@@ -52,17 +52,17 @@
 | 14:40 | `6353312e` | Mail goes out through an authenticated SMTP relay (a newk.it mailbox) until the dedicated address with reverse DNS is there – machines.toml mail = "relay", relay_host / relay_port (587 STARTTLS, 465 TLS) / relay_tls / relay_tls_verify / relay_user / mail_from, the password in config/secrets.toml [mail_relay] (spec 9.2 H4, v7.59) |
 | 15:06 | `2eb62c8e` (merge) | Merge: mail goes out through an authenticated SMTP relay (a newk.it mailbox) until the dedicated address with reverse DNS is there – machines.toml mail = "relay", relay_host / relay_port / relay_tls / relay_tls_verify / relay_user / mail_from, the password in config/secrets.toml [mail_relay] (spec 9.2 H4, v7.60) |
 | 15:19 | `130ad9d4` | WIP accounts H2 |
-| 15:19 | `5744254d` | Home page and accounts: the 9.2 proposals accepted, Strava postponed (paid access); H1 built – the home page at the root of ocw.newk.it, the status page at /status, the imprint and privacy pages (spec 9.2, 11.6, v7.61) |
+| 15:19 | `5744254d` | Home page and accounts: the 9.2 proposals accepted, Strava postponed (paid access); H1 built – the home page at the root of ocw-test, the status page at /status, the imprint and privacy pages (spec 9.2, 11.6, v7.61) |
 | 15:25 | `27b4f885` | WIP accounts H2 (2) |
 | 15:32 | `1461f046` | WIP accounts H2 (3) |
 | 15:38 | `ba7cb773` | The road-closed barrier stands on the road with a gap to ride around (spec 18D, 18L, 5.2.1, v7.61) |
-| 15:41 | `92e1cdad` | PostgreSQL and the accounts service live on ocw.newk.it at /id: discovery, JWKS and the sign-in pages under https://ocw.newk.it:44433/id, Google and Strava "not available yet" until registered, PostgreSQL on its Unix socket only with peer authentication, a daily age-encrypted backup that refuses without the user's key (spec 9.2 H2, v7.61) |
+| 15:41 | `92e1cdad` | PostgreSQL and the accounts service live on ocw-test at /id: discovery, JWKS and the sign-in pages under https://ocw-test:44433/id, Google and Strava "not available yet" until registered, PostgreSQL on its Unix socket only with peer authentication, a daily age-encrypted backup that refuses without the user's key (spec 9.2 H2, v7.61) |
 | 15:48 | `51c5002d` | net check probes the voice server at LiveKit's /rtc/validate: the voice URL's root is the home page now (spec 9.2 H1, v7.61) |
-| 15:50 | `3d3114b3` (merge) | Merge: home page at the root of ocw.newk.it, the status page at /status, imprint and privacy pages; the 9.2 proposals accepted, Strava postponed; net check probes LiveKit's /rtc/validate (spec 9.2 H1, 11.6, v7.61) |
+| 15:50 | `3d3114b3` (merge) | Merge: home page at the root of ocw-test, the status page at /status, imprint and privacy pages; the 9.2 proposals accepted, Strava postponed; net check probes LiveKit's /rtc/validate (spec 9.2 H1, 11.6, v7.61) |
 | 15:50 | `c974be30` | Accounts kit: Strava off (postponed: its API needs a paid subscription) – no [strava] in the rendered config, no Strava secret (spec 9.2 H2) |
 | 16:17 | `33d13c70` (merge) | Merge origin/main (the home page H1) into accounts-h2: the /id route first in game_site(), before the home page's catch-all; spec row renumbered 7.62 |
 | 16:18 | `03e99835` (merge) | Merge the earlier WIP push of accounts-h2 (its content is in the squashed commit) |
-| 16:19 | `86fee820` (merge) | Merge: PostgreSQL and the accounts service live on ocw.newk.it at /id – accounts-setup, accounts-deploy, accounts-rollback, accounts-restore-test, ocw-server --backend-only, the device forms' absolute URLs, Google "not available yet" until registered, Strava off, daily age-encrypted backup (spec 9.2 H2, v7.62) |
+| 16:19 | `86fee820` (merge) | Merge: PostgreSQL and the accounts service live on ocw-test at /id – accounts-setup, accounts-deploy, accounts-rollback, accounts-restore-test, ocw-server --backend-only, the device forms' absolute URLs, Google "not available yet" until registered, Strava off, daily age-encrypted backup (spec 9.2 H2, v7.62) |
 | 17:40 | `2cb5d802` (merge) | Merge: the road-closed barrier stands on the road with a 1.6 m gap in the middle to ride around – barrier_layout, ocw_world::closure_gates, RoadNetwork::set_closure_gates, riding line and avoidance through the gap, wild-mode collisions, renderer (spec 18D, 18L, 5.2.1, v7.63) |
 | 19:29 | `efd121bd` | Touch mode for the menu: rows a finger high (48 px) on a touch device, pages paged earlier where the window is short – controls.touch auto/on/off (spec 3.2.2, v7.64) |
 | 20:12 | `f2a0f713` | Google's OAuth client from config/secrets.toml [google_oauth], pushed by accounts-setup – the client id into accounts.toml (over the entry's google_client_id), the secret only on ssh's stdin into accounts-secrets.env, ocw-accounts restarted only when it changed; placeholders keep Google "not available yet" (spec 9.2 H2, v7.64) |
@@ -117,7 +117,7 @@
 | 23:30 | `f2ec9227` | Use-case matrix: the junction exit row covered (v7.75) |
 | 23:33 | `f1f81377` | scripts/test-account-live.py --form: a real browser's e-mail sign-in post with a wrong password must answer 401, never "The page expired" (spec 9.2 H3/H5 live check) |
 | 23:37 | `da6aaedc` | test_home: test_sync_fill_resync no longer flaky – age the first sync's files before the second |
-| 23:38 | `be49522f` (merge) | The apps sign in at the public accounts server on ocw.newk.it by default; the public game server checks the tokens (spec 9.2 H3, v7.76) |
+| 23:38 | `be49522f` (merge) | The apps sign in at the public accounts server on ocw-test by default; the public game server checks the tokens (spec 9.2 H3, v7.76) |
 | 23:39 | `bcf880a5` | Built: the other riders never stop or jump because of the network – 6.2.1 N1 – N5 (spec 6.2.1, v7.76) |
 | 23:39 | `8dc6e0f9` | Every rider's bike lights on every screen, with a light budget (spec 9I-S2, Q3, v7.76) |
 | 23:39 | `11c00db1` | Smoothness tests S1 – S4 built: ride measures, ride tests through the simulated network, camera and streaming budget (spec 11.4.2, v7.73) |
@@ -203,8 +203,8 @@ Longest runs:
 
 | Task | Feature | Tokens | Output |
 |---|---|---|---|
-| agent: Opus: accounts H3 (apps use ocw.newk.it) | Other | 77.7 M | 132 k |
-| agent: Opus: accounts H2 on ocw.newk.it | Other | 76.1 M | 178 k |
+| agent: Opus: accounts H3 (apps use ocw-test) | Other | 77.7 M | 132 k |
+| agent: Opus: accounts H2 on ocw-test | Other | 76.1 M | 178 k |
 | agent: Opus: road-closed barrier on the road | Other | 75.5 M | 167 k |
 | agent: Opus: accounts H4+H5 (mail + e-mail accounts) | Other | 72.5 M | 207 k |
 | agent: Opus: fix junction choices ignored | Other | 70.8 M | 142 k |
@@ -212,7 +212,7 @@ Longest runs:
 | coordination: fyi, there are unused build capacities on mac and windows | Build, release & infra | 61.8 M | 29 k |
 | agent: Opus: test gaps T3,T4,T7,T8 | Other | 56.8 M | 127 k |
 | agent: Opus: smooth netcode N1–N5 | Other | 51.8 M | 167 k |
-| agent: Opus: move all art to ocw.newk.it | Other | 50.6 M | 145 k |
+| agent: Opus: move all art to ocw-test | Other | 50.6 M | 145 k |
 | agent: Opus: fix remote riders' bike lights | Riders & bikes | 48.1 M | 114 k |
 | coordination: accept proposals and start all (s1-4,N1-5,T1-8) | Other | 42.2 M | 32 k |
 | agent: Opus: next unblocked spec feature (4) | Planning & spec | 39.6 M | 105 k |
@@ -229,10 +229,10 @@ Longest runs:
 | agent: Opus: fix confirm button "page expired" | Other | 19.0 M | 67 k |
 | coordination: move all artwork and files to ocw-files. make sure nothing gets lost. update the… | Art project | 16.9 M | 24 k |
 | agent: Opus: merge per-rider Echo | Riders & bikes | 15.7 M | 52 k |
-| agent: Opus: release 0.2.8 + deploy ocw.newk.it | Build, release & infra | 15.5 M | 43 k |
+| agent: Opus: release 0.2.8 + deploy ocw-test | Build, release & infra | 15.5 M | 43 k |
 | agent: Opus: plan untested use cases | Planning & spec | 14.7 M | 64 k |
 | agent: Opus: merge server start + restart | Multiplayer & server | 14.2 M | 33 k |
-| agent: Opus: mail from ocw.newk.it | Other | 14.1 M | 77 k |
+| agent: Opus: mail from ocw-test | Other | 14.1 M | 77 k |
 | agent: Opus: finish T2/T6 (spec, checks) | Planning & spec | 13.2 M | 40 k |
 | coordination: yes | Other | 11.2 M | 11 k |
 | coordination: gamepad: the second (right) analogstick should be used to move the camera. plan … | Planning & spec | 10.9 M | 9 k |
@@ -278,13 +278,13 @@ Longest runs:
 
 | Time | Prompt |
 |---|---|
-| 04:18 | bump version and build a new release. drploy this release also to ocw.newk.it |
+| 04:18 | bump version and build a new release. drploy this release also to ocw-test |
 | 04:19 | yes, delete stopped fly app and remove the server instance. remove everything regarding fly so that we have no cost. |
 | 04:21 | remove vercel and leftovers |
 | 10:33 | do the planning for the account creation page. So the idea is that there is like a home page running on ocw.newkit, and that from there you  |
 | 10:34 | prepare the move of the data from the GitHub LFS to Marge. So what should go over are all the zip files for now. Leave the rest on LFS. How  |
-| 10:42 | where are the zips? all should go to ocw.newk.it. |
-| 10:44 | Lets sent email from ocw.newk.it. You can do the required domain settings for dmarc, spf and dkim yourself since you have the netcup api key |
+| 10:42 | where are the zips? all should go to ocw-test. |
+| 10:44 | Lets sent email from ocw-test. You can do the required domain settings for dmarc, spf and dkim yourself since you have the netcup api key |
 | 10:47 | what would free space on lfs? |
 | 11:02 | move all artwork and files to ocw-files. make sure nothing gets lost. update the readme and everything else. leave the ocw-art readme file l |
 | 14:25 | can  you send a testmail from ocw to <e-mail> |
@@ -338,14 +338,14 @@ Longest runs:
 | 7.52 | Decided: 6 Q2 – the deploy server's voice is a LiveKit of its own with fixed keys | 05:58 `68775c3a` (merge) | – |
 | 7.53 | Fly.io and Vercel removed | 05:59 `7c921313` (merge) | ok at 06:00, 97 suites, 4453 passed, 0 failed (commit) |
 | 7.54 | Left-handed touch buttons | 09:04 `19b5f231` (merge) | ok at 10:07 (commit) |
-| 7.55 | Planned: a home page with account creation on ocw.newk.it | 10:40 `17dd14fa` (merge) | – |
+| 7.55 | Planned: a home page with account creation on ocw-test | 10:40 `17dd14fa` (merge) | – |
 | 7.56 | Mail is sent by the deploy server itself | 11:04 `1c54682d` (merge) | ok at 11:04, 97 suites, 4455 passed, 0 failed (commit) |
 | 7.57 | Touch haptics | 11:30 `21845814` (merge) | – |
 | 7.58 | The art project's artwork and files moved to the deploy server, and the art project has a… | 12:40 `b732dabe` (merge) | ok at 13:33 (commit) |
 | 7.59 | "Road closed" signs at the ends of live closures | 14:05 `9b948beb` (merge) | ok at 14:36 (commit) |
 | 7.60 | Mail goes out through an authenticated SMTP relay | 15:06 `2eb62c8e` (merge) | – |
 | 7.61 | Home page and accounts | 15:50 `3d3114b3` (merge) | ok at 15:50 (commit) |
-| 7.62 | PostgreSQL and the accounts service are live on ocw.newk.it at https://ocw.newk.it:44433/… | 16:19 `86fee820` (merge) | ok at 16:20, 7 suites, 76 passed, 0 failed (commit) |
+| 7.62 | PostgreSQL and the accounts service are live on ocw-test at https://ocw-test:44433/… | 16:19 `86fee820` (merge) | ok at 16:20, 7 suites, 76 passed, 0 failed (commit) |
 | 7.63 | The road-closed barrier stands on the road with a gap to ride around | 17:40 `2cb5d802` (merge) | ok at 19:06 (commit) |
 | 7.64 | Google's OAuth client for the accounts service is kept in the coordinator's private confi… | 20:12 `f2a0f713` | – |
 | 7.65 | The imprint's contact e-mail is shown only as an image, and the imprint has no telephone… | 20:26 `004b132e` | – |
@@ -359,7 +359,7 @@ Longest runs:
 | 7.73 | E-mail accounts and the accounts service's mail are built | 22:39 `ba5d7882` (merge) | – |
 | 7.74 | Fixed: a mailed link's button answered "The page expired" | 22:39 `ba5d7882` (merge) | – |
 | 7.75 | The deploy server receives mail | 23:11 `6ced1680` (merge) | – |
-| 7.76 | The apps sign in at the public accounts server on ocw.newk.it by default, and the public… | 23:38 `be49522f` (merge) | – |
+| 7.76 | The apps sign in at the public accounts server on ocw-test by default, and the public… | 23:38 `be49522f` (merge) | – |
 | 7.77 | Fixed: the exit chosen at a junction is taken again | 23:44 `f182ba06` (merge) | ok at 23:44, 8 suites, 112 passed, 0 failed (commit) |
 
 Deploys:
@@ -389,9 +389,9 @@ Releases:
 | Merge: hairline with age | a43e2dc2 | 00:52 | 01:29 | merged |  |  |
 | Controls: P takes a photo | a8d6b3b5 | 01:02 | 02:31 | merged |  |  |
 | Merge: photo key P | a74eda3b | 01:02 | 02:31 | merged |  |  |
-| Public server moves to ocw.newk.it (11.6 Q1 b) | abac871c | 01:20 | 02:52 | merged |  |  |
+| Public server moves to ocw-test (11.6 Q1 b) | abac871c | 01:20 | 02:52 | merged |  |  |
 | Merge: ocw-server memory fix | a8e264bd | 01:29 | 01:29 | merged |  |  |
-| Merge: ocw.newk.it as the public server | a093ea88 | 01:30 | 02:52 | merged |  |  |
+| Merge: ocw-test as the public server | a093ea88 | 01:30 | 02:52 | merged |  |  |
 | Merge: server start place and restart | a91df423 | 01:48 | 01:48 | merged |  |  |
 | Server rides: one start place, restart on a server | a415e697 | 01:48 | 01:48 | merged |  |  |
 | Fly: ocw-server out of memory after 2.5 h – find and fix | a0624643 | 01:49 | 01:49 | merged |  |  |
@@ -399,19 +399,19 @@ Releases:
 | Merge: heart-rate sensor page | aa8ebce0 | 03:19 | 03:19 | merged |  |  |
 | Settings: heart-rate sensor with discover and pairing (ANT+ and Bluetooth) | abeb9f3e | 03:19 | 03:19 | merged |  |  |
 | Merge: Windows test fixes (hair curtain, path separators) | a0072f43 | 04:03 | 04:53 | merged |  |  |
-| Release 0.2.8 and deploy to ocw.newk.it | a59976d2 | 04:18 | 05:56 | merged |  |  |
+| Release 0.2.8 and deploy to ocw-test | a59976d2 | 04:18 | 05:56 | merged |  |  |
 | Remove Fly.io from the repo | aebdf88a | 04:21 | 06:52 | merged |  |  |
-| Merge: deploy kit (ocw.newk.it) and Fly/Vercel removal | a3d43239 | 05:56 | 06:52 | merged |  |  |
-| Tenerife server on ocw.newk.it (deploy kit) | a90e8024 | 06:52 | 06:52 | merged |  |  |
+| Merge: deploy kit (ocw-test) and Fly/Vercel removal | a3d43239 | 05:56 | 06:52 | merged |  |  |
+| Tenerife server on ocw-test (deploy kit) | a90e8024 | 06:52 | 06:52 | merged |  |  |
 | Next unblocked spec feature | a599f30e | 07:36 | 09:58 | merged |  |  |
 | Merge: left-handed touch layout | a1a88914 | 09:04 | 09:58 | merged |  |  |
 | Next unblocked spec feature (2) | a0be51b4 | 09:59 | 11:48 | merged |  |  |
-| Planning: home page and accounts on ocw.newk.it | a7cef646 | 10:33 | 10:48 | merged |  |  |
+| Planning: home page and accounts on ocw-test | a7cef646 | 10:33 | 10:48 | merged |  |  |
 | Merge: home page and accounts plan | a853b412 | 10:40 | 10:48 | merged |  |  |
-| Mail from ocw.newk.it (Postfix send-only, DKIM, SPF, DMARC) | a7f8d417 | 10:45 | 11:33 | merged |  |  |
+| Mail from ocw-test (Postfix send-only, DKIM, SPF, DMARC) | a7f8d417 | 10:45 | 11:33 | merged |  |  |
 | Merge: touch haptics | a7b1c3e0 | 10:58 | 11:48 | merged |  |  |
-| Move all art media and files to ocw.newk.it; standalone art site | af2f05dd | 11:03 | 12:57 | merged |  |  |
-| Merge: mail setup for ocw.newk.it | a2e4624a | 11:04 | 11:33 | merged |  |  |
+| Move all art media and files to ocw-test; standalone art site | af2f05dd | 11:03 | 12:57 | merged |  |  |
+| Merge: mail setup for ocw-test | a2e4624a | 11:04 | 11:33 | merged |  |  |
 | Merge: art move (OCW kit + OCW-ART publish) | a5fec0ba | 12:38 | 12:57 | merged |  |  |
 | OCW-ART: subcommand --help guard (publish safety) | a43f06b3 | 12:58 | 13:07 | merged |  |  |
 | Next unblocked spec feature (3) | a8a62213 | 13:08 | 15:07 | merged |  |  |
@@ -420,14 +420,14 @@ Releases:
 | Road-closed barrier on the road with a gap | ae947262 | 14:39 | 18:24 | merged |  |  |
 | Merge: mail relay | a9a6b818 | 14:41 | 15:07 | merged |  |  |
 | Home page H1 + 9.2 decisions (imprint, legal pages) | a251f26d | 15:01 | 16:25 | merged |  |  |
-| Accounts H2: PostgreSQL + ocw-accounts at /id on ocw.newk.it | abf5739e | 15:01 | 17:45 | merged |  |  |
+| Accounts H2: PostgreSQL + ocw-accounts at /id on ocw-test | abf5739e | 15:01 | 17:45 | merged |  |  |
 | Merge: home page H1 | a11889a0 | 15:49 | 16:25 | merged |  |  |
 | Merge: accounts H2 | a8f0a73b | 16:19 | 17:45 | merged |  |  |
 | Merge: road-closed barrier with gap | a3c5fb32 | 16:55 | 18:24 | merged |  |  |
 | Next unblocked spec feature (4) | a55b239e | 18:24 | 20:46 | merged |  |  |
 | Merge: touch menu rows | abc23faa | 19:39 | 20:46 | merged |  |  |
 | Google OAuth secret from secrets.toml | a700f28e | 20:09 | 20:13 | merged |  |  |
-| Accounts H3: apps use ocw.newk.it as account server | a037b7a1 | 20:19 | 23:37 | reported |  |  |
+| Accounts H3: apps use ocw-test as account server | a037b7a1 | 20:19 | 23:37 | reported |  |  |
 | Imprint: contact e-mail as image, no phone | adadefa6 | 20:20 | 20:29 | merged |  |  |
 | Accounts H4+H5: mail outbox, e-mail accounts | a3cfc9a6 | 20:22 | 23:26 | merged |  |  |
 | Mail: IMAP inbox for <e-mail> on the deploy server | afcf66d9 | 21:09 | 23:38 | merged |  |  |

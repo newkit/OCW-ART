@@ -9541,7 +9541,7 @@
   {
    "time": "06:17:51",
    "iso": "2026-12-01T06:17:51+01:00",
-   "text": "the in game function should be generic sign in and use the dign in fuction of ocw.newk.it. there it can be chosen if either via email, google (or later strava)"
+   "text": "the in game function should be generic sign in and use the dign in fuction of ocw-test. there it can be chosen if either via email, google (or later strava)"
   },
   {
    "time": "06:32:53",
@@ -11484,7 +11484,7 @@
   },
   {
    "agent": "a037b7a1",
-   "task": "Accounts H3: apps use ocw.newk.it as account server",
+   "task": "Accounts H3: apps use ocw-test as account server",
    "branch": "worktree-agent-a037b7a1f0c0733e3",
    "start": "2026-12-01T05:21:21+01:00",
    "end": "2026-12-01T05:21:21+01:00",
@@ -11539,7 +11539,7 @@
   },
   {
    "agent": "afb08e28",
-   "task": "Generic in-game sign-in via ocw.newk.it",
+   "task": "Generic in-game sign-in via ocw-test",
    "branch": "worktree-agent-afb08e280d6f0b50b",
    "start": "2026-12-01T06:18:09+01:00",
    "end": "2026-12-01T09:39:36+01:00",

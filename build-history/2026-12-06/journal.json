@@ -238,7 +238,7 @@
    "sha": "61b8b4ec",
    "time": "06:33:30",
    "merge": false,
-   "subject": "The browser app's public home is the deploy server: https://ocw.newk.it:44433/ride/, deployed with deploy-server.sh web-deploy (checked by SHA-256 on both sides, switched in one step, web-rollback), served by Caddy with the headers of make web-serve; the account page, the accounts' redirect URIs, the home page, the README, the status page and the desktop's bridge link point there; GitHub Pages stays as a mirror (spec 11.6, 9.2 Q8 (a), 14 Phase 10 B8, v8.48)",
+   "subject": "The browser app's public home is the deploy server: https://ocw-test:44433/ride/, deployed with deploy-server.sh web-deploy (checked by SHA-256 on both sides, switched in one step, web-rollback), served by Caddy with the headers of make web-serve; the account page, the accounts' redirect URIs, the home page, the README, the status page and the desktop's bridge link point there; GitHub Pages stays as a mirror (spec 11.6, 9.2 Q8 (a), 14 Phase 10 B8, v8.48)",
    "added": 701,
    "removed": 87
   },

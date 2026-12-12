@@ -231,7 +231,7 @@ Longest runs:
 | 06:13 | where to set the db backup key? whats the db passwd? |
 | 06:15 | is there a blocker for enaböing the login on the homepage? |
 | 06:16 | yes |
-| 06:17 | the in game function should be generic sign in and use the dign in fuction of ocw.newk.it. there it can be chosen if either via email, googl |
+| 06:17 | the in game function should be generic sign in and use the dign in fuction of ocw-test. there it can be chosen if either via email, googl |
 | 06:32 | the workflow on the homepage should be Login -> new formular: enter email and password. button there: no account? create. new dialog: use em |
 | 06:34 | i thought once created an account through google he could sign in with his google email address? |
 | 06:35 | a |
@@ -321,12 +321,12 @@ Releases:
 | Bug: network riders' bike lights not shown | ad99af92 | 04:32 | 08:17 | merged |  |  |
 | Dashboard answers 4.7.1 Q1-4/Q11 + 3.4.2 Q1 menu layout (Traffic under World, HR under Tra | a2b571d4 | 04:32 | 09:39 | merged |  |  |
 | Merge H3, live page, release 0.2.9 | afdab98d | 05:21 | 05:21 | merged |  |  |
-| Accounts H3: apps use ocw.newk.it as account server | a037b7a1 | 05:21 | 05:21 | merged |  |  |
+| Accounts H3: apps use ocw-test as account server | a037b7a1 | 05:21 | 05:21 | merged |  |  |
 | Bug: junction choices have no effect | acc6ac15 | 05:21 | 05:21 | merged |  |  |
 | Merge train: lights, climbing, T1/T5, T2/T6, T3/T4/T7/T8, S1-S4, N1-N5 | a5f842b2 | 05:21 | 08:17 | merged |  |  |
 | Home page: Create an account link | a01118be | 06:17 | 06:27 | merged |  |  |
 | Accounts H6: account page with website sign-in | ab47874f | 06:17 | 09:39 | merged |  |  |
-| Generic in-game sign-in via ocw.newk.it | afb08e28 | 06:18 | 09:39 | merged |  |  |
+| Generic in-game sign-in via ocw-test | afb08e28 | 06:18 | 09:39 | merged |  |  |
 | Merge: menu layout, H6 account page, generic sign-in | a3f84d88 | 08:10 | 09:39 | merged |  |  |
 | Fix pad bindings (camera, unicorn, video, fullscreen, restart) + browser Riders/Strava row | aaf6f884 | 09:41 | 11:08 | merged |  |  |
 | Right-stick camera 3.2.6 C1-C7 | a3f0d779 | 09:41 | 12:20 | merged |  |  |

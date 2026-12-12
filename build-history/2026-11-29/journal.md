@@ -47,12 +47,12 @@
 | 20:23 | `7513a968` | A restart asked for before the first snapshot is noticed too (the own count starts at 0 with the Welcome) |
 | 20:23 | `9a0ca125` | Spec 6.1: the restart regression test listed |
 | 21:00 | `ec58ab31` | Rejoin: short HUD notices (at most 36 characters, one line on a phone, clear of the browser's Devices panel) |
-| 21:02 | `43e8c7ea` | deploy kit: a netcup key with an API password is a legacy CCP key – sent as NC_Apikey and NC_Apikey_Legacy (acme.sh 3.1.6 reads both); ocw-acme accepts either. First Let's Encrypt certificate for ocw.newk.it, ocw-art.newk.it, ocw-files.newk.it issued by DNS-01 |
+| 21:02 | `43e8c7ea` | deploy kit: a netcup key with an API password is a legacy CCP key – sent as NC_Apikey and NC_Apikey_Legacy (acme.sh 3.1.6 reads both); ocw-acme accepts either. First Let's Encrypt certificate for ocw-test, ocw-art.newk.it, ocw-files.newk.it issued by DNS-01 |
 | 21:17 | `0bc2a4a8` | Desktop app stays in the foreground across its restarts (spec 3.2 Launch and restart, v7.36) |
 | 21:26 | `d4770377` | Server memory: jemalloc with background thread and no THP, world switch to the same package keeps its network, memory log line (spec 11.5 Memory, v7.36) |
 | 21:31 | `4e8e80b4` | Spec 7.36: the 52-minute show-mode ride ended at 98 MB |
 | 22:09 | `4bc78a59` | Spec: Phase 18 Q12 on hold – no adsb.lol key for now, live aircraft stay keyless |
-| 22:13 | `f9a18d16` | The deploy server is the public server: PUBLIC_JOIN_INFO = https://ocw.newk.it:44433/join.json, Fly retired (spec 11.6 Q1 (b), v7.38) |
+| 22:13 | `f9a18d16` | The deploy server is the public server: PUBLIC_JOIN_INFO = https://ocw-test:44433/join.json, Fly retired (spec 11.6 Q1 (b), v7.38) |
 | 22:13 | `71d0cf14` | The deploy server's voice is a LiveKit of its own with fixed keys; downloads mirrored, art later, reboots at 04:30 (spec 11.6 Q2 (b), Q3 (a), Q4 (c)/(d), Q5 (a), Q6 (b); v7.39) |
 | 22:19 | `04306887` (merge) | Merge worktree-agent-a9b3987ec19797e91: BLE trainer control writes (spec 3.4, v7.39) |
 | 22:20 | `2f9391ec` | Fly stopped on 2026-11-29 (not deleted): docs, spec 11.5/11.6, headers say so (spec 11.6 Q1, v7.38) |
@@ -139,7 +139,7 @@ Longest runs:
 | agent: Opus: face shapes (Q35 b) | Other | 90.9 M | 187 k |
 | agent: Opus: dedicated echo / mic test | Other | 79.4 M | 211 k |
 | agent: Opus: hairline with age (Q36 c) | Other | 79.1 M | 135 k |
-| agent: Opus: Tenerife server on ocw.newk.it | Multiplayer & server | 77.3 M | 158 k |
+| agent: Opus: Tenerife server on ocw-test | Multiplayer & server | 77.3 M | 158 k |
 | agent: Opus: HR sensor item in Settings | Other | 70.4 M | 156 k |
 | agent: Opus: Echo bot per-player, distinct, nearby | Multiplayer & server | 58.2 M | 141 k |
 | agent: Opus: prepare deploy-server machine type | Multiplayer & server | 44.1 M | 204 k |
@@ -149,21 +149,21 @@ Longest runs:
 | agent: Opus: app stays in foreground | Other | 32.0 M | 87 k |
 | agent: Opus: day 18 video + README | Art project | 29.6 M | 65 k |
 | coordination: mask the name <brand> ( as "<brand>") | Other | 20.5 M | 22 k |
-| agent: Opus: make ocw.newk.it the public server | Multiplayer & server | 20.5 M | 62 k |
+| agent: Opus: make ocw-test the public server | Multiplayer & server | 20.5 M | 62 k |
 | coordination: fyi, there are unused build capacities on mac and windows | Build, release & infra | 17.5 M | 9 k |
 | agent: Opus: P key takes a photo | Other | 16.3 M | 43 k |
 | agent: Opus: trainer power after key braking | Other | 12.6 M | 50 k |
 | coordination: is there a timeout or something blociking the rejoin on the server? after i was … | Multiplayer & server | 12.4 M | 12 k |
 | coordination: create a tag to the latest release and link it in the readme. make it a rule to … | Art project | 10.9 M | 11 k |
 | agent: Opus: BLE trainer command queue | Other | 10.6 M | 67 k |
-| coordination: whats the status on ocw.newk.it? | Other | 10.0 M | 4 k |
+| coordination: whats the status on ocw-test? | Other | 10.0 M | 4 k |
 | agent: Opus: merge neck/hands + faces | Other | 10.0 M | 28 k |
 | coordination: the lights in a tunnel should be centered over the road or centerd over lanes. | Materials & look | 9.3 M | 18 k |
-| coordination: no, stop fly.io server completely and switch to ocw.newk.it. | Multiplayer & server | 9.1 M | 5 k |
+| coordination: no, stop fly.io server completely and switch to ocw-test. | Multiplayer & server | 9.1 M | 5 k |
 | coordination: In menu -> Settings add an item for the HR sensor. Make sure there is a discover… | UI & menus | 8.6 M | 13 k |
 | coordination: update the readme. add an index. make sure this link is in the VR chapter: https… | Art project | 8.5 M | 4 k |
 | agent: Opus: finish hands on neck-fix branch | Other | 7.6 M | 12 k |
-| coordination: i added an ocw.newk.it deploy machine to machine.toml. see if you can reach the … | Audio & voice | 7.0 M | 9 k |
+| coordination: i added an ocw-test deploy machine to machine.toml. see if you can reach the … | Audio & voice | 7.0 M | 9 k |
 | coordination: recreated netcup credentials with a password this time, retry | Other | 6.7 M | 4 k |
 | coordination: dns records are created | Other | 6.2 M | 4 k |
 | agent: Opus: merge rejoin + net check | Other | 5.2 M | 17 k |
@@ -247,18 +247,18 @@ Longest runs:
 | 17:48 | is the artwork locally still safe? |
 | 17:49 | create a tag to the latest release and link it in the readme. make it a rule to always update latest when releasing |
 | 18:03 | what is the link to then join the tenrife ride? is there a discover mode to find all rides/routes on OCW server? can OCW server host multipl |
-| 18:09 | i added an ocw.newk.it deploy machine to machine.toml. see if you can reach the machine. create a list of ports you need to be forwarded for |
+| 18:09 | i added an ocw-test deploy machine to machine.toml. see if you can reach the machine. create a list of ports you need to be forwarded for |
 | 18:18 | okay, i allow all the ports, but we cannot use 443 on the firewall, i use 44433 and do portforwarding to 443. all ports should be open now,  |
 | 18:18 | whats the bootstrap user for? |
 | 18:19 | we dont need bootstrap. use the user user. you hav sudo there |
 | 18:21 | yes, use the 1TB disk for /srv. umount and delete the LV /dev/ocw-vg/srv. redestribute its space to os root and /var in a sensible way. |
-| 18:25 | The domains: is the game server ocw.newk.it on port 44433? Should the diary site and downloads use the same name, or separate subdomains? An |
+| 18:25 | The domains: is the game server ocw-test on port 44433? Should the diary site and downloads use the same name, or separate subdomains? An |
 | 18:27 | i suggest ocw-art.newk.it and ocw-files.newk.it |
 | 18:28 | do the disk as you suggested. |
 | 18:30 | dns records are created |
-| 18:31 | okay, switch fly back to lichtenstein. try deploying the teneriffa server on ocw.newk.it |
-| 18:33 | install this locale de_DE.UTF-8 on ocw.newk.it |
-| 18:34 | i cannot provide port 80 for ocw.newk.it for LE . is there another way? |
+| 18:31 | okay, switch fly back to lichtenstein. try deploying the teneriffa server on ocw-test |
+| 18:33 | install this locale de_DE.UTF-8 on ocw-test |
+| 18:34 | i cannot provide port 80 for ocw-test for LE . is there another way? |
 | 18:38 | i've added the netcup secrets to that file. note that there is a new password less key format now. try that and if it does not work i could  |
 | 18:41 | deploy the BT trainer fixed version to /var/tmp/ocw onm marge |
 | 18:47 | can the fly.io server host a ride in lichtenstein at noon that goes through the mountains? |
@@ -271,14 +271,14 @@ Longest runs:
 | 19:01 | is there a ping kind of status check via udp to the game server? |
 | 19:01 | yes |
 | 19:03 | yes |
-| 19:03 | whats the status on ocw.newk.it? |
+| 19:03 | whats the status on ocw-test? |
 | 20:10 | is there a way to teleport to another rider |
 | 20:11 | has the fly server crashed? |
 | 20:12 | Quiet Spinner is my buddy. I disabled echo, most probably its gone bc of that. |
 | 20:15 | i see 2026-11-29T19:14:41.295147Z  WARN ocw_desktop::ride::join: join failed: no answer from the server within 10 s (is it running, is UDP o |
 | 20:21 | 2026-11-29T19:14:41.295147Z  WARN ocw_desktop::ride::join: join failed: no answer from the server within 10 s (is it running, is UDP open on |
 | 20:31 | something is odd with the new server and port 44433: 2026-11-29T19:31:09.048260Z  INFO livekit_signaling::signal_stream: connecting to wss:/ |
-| 20:32 | nothing is listeing on 443 on ocw.newk.it |
+| 20:32 | nothing is listeing on 443 on ocw-test |
 | 20:37 | recreated netcup credentials with a password this time, retry |
 | 20:38 | but its not a legacy api key. would you like a legacy one? |
 | 20:40 | okay, legacy api key updated |
@@ -288,7 +288,7 @@ Longest runs:
 | 22:16 | watch the new server 7 days, ask me before the move |
 | 22:17 | whats the Fly deploy and 1 GB qestion? |
 | 22:18 | can we run a VR test wirelessly on the headset? |
-| 22:19 | no, stop fly.io server completely and switch to ocw.newk.it. |
+| 22:19 | no, stop fly.io server completely and switch to ocw-test. |
 | 22:26 | update the readme. add an index. make sure this link is in the VR chapter: https://newkit.github.io/OCW/xr/ |
 | 22:43 | fyi, there are unused build capacities on mac and windows |
 

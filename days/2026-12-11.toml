@@ -1,0 +1,96 @@
+# OCW Build Diary - day 31 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-11/.
+# Privacy check: every picture is the app's own render, a plan drawing or an emulated-headset test page
+# with made-up data; no desktop captures, no user names or home paths (the prompts are masked). Two
+# photographs of the tree-pit references (Wikimedia Commons, CC0, see refs.md) are shown with credit;
+# the CC BY-SA photographs are left out. No media withheld.
+
+title = "Big maps in pieces"
+tagline = "In which a region too big for one machine is built in two passes, the border between its pieces measures zero, a headset shows its first road, a steering plate joins the devices menu, dead ends learn to end and trees on roads get pits."
+hero = "164920-bf-two-pass-border-rider-before-after.jpg"
+bpm = 126
+key = "E"
+style = "electro"                   # day 22 garage, 23 darkchip, 24 ambient, 25 trance, 26 synthwave, 27 dub / funk / acid, 28 lofi, 29 house, 30 liquid drum & bass: 808 electro-funk (not heard since day 9) for a day of machines building pieces
+mode = "phrygian"
+outro = "Pieces that fit, a road in the headset, and ends that end like real ones."
+teaser = "NEXT TIME: dead ends and tree pits get built."
+timelapse_skip = ["*xr-sweep-*", "*vr-log-webxr*", "*vr-profiling*", "*webxr-combined*", "*-compare*", "*before-after*"]
+
+[[chapter]]
+time = "01:20"
+title = "Fog that stays out of clear days"
+caption = "The atmospheric fog is in as it is. On very clear days it almost vanishes, and the map's end gets a plain fade."
+shots = [
+  { split = ["012041-atmospheric-fog-r2-af-teide-road-noon-before.jpg", "012115-atmospheric-fog-r2-af-teide-road-noon-after.jpg"], seconds = 4.4, note = "before | after" },
+  { file = "085205-fog-very-clear-compare-vc-teide-west.jpg", seconds = 4.0, note = "very clear weather" },
+  { file = "085206-fog-map-border-compare-blackforest-west-above.jpg", seconds = 4.0, note = "the map's border" },
+]
+
+[[chapter]]
+time = "02:04"
+title = "Roads levelled, second try"
+caption = "Touching roads are levelled in the height solve, and the road hole fix comes along."
+shots = [
+  { file = "020445-junction-heights-v2-tA-eye-compare.jpg", seconds = 4.0, note = "before | after" },
+  { file = "020447-junction-heights-v2-t2359-eye-compare.jpg", seconds = 4.0 },
+]
+
+[[chapter]]
+time = "09:00"
+title = "The first road in the headset"
+caption = "The black picture is gone: in an emulated Quest 3 both eyes see a road, a sky and the controllers."
+shots = [
+  { file = "090041-2026-12-11-webxr-combined-live-headset-projection-layer.png", seconds = 5.0, note = "left eye | right eye", emoji = [["👀", 220, 220, 150]] },
+  { file = "080002-2026-12-11-webxr-combined-web-xr-xr-standing.jpg", seconds = 3.6, note = "standing level" },
+  { file = "123821-desktop-vr-log-compare.jpg", seconds = 3.8, note = "the log, on the desktop too" },
+]
+
+[[chapter]]
+time = "14:58"
+title = "Two passes for a big region"
+caption = "One road graph for the whole region, then the ground in pieces that each fit in memory. The seam tool measures every border."
+shots = [
+  { file = "164920-bf-two-pass-border-rider-before-after.jpg", seconds = 4.2, note = "at a piece border, before | after" },
+  { file = "164921-bf-two-pass-border-above-before-after.jpg", seconds = 4.0 },
+  { card = true, seconds = 9.0, text = "Liechtenstein built whole and in two pieces: terrain step at the border 0.000 m over 2,579 samples. The world build's peak memory fell from 9.1 to 4.0 GB.", emoji = [["🏁", 960, 230, 170]] },
+  { file = "185830-bf-two-pass-c3-at-cut-before-after.jpg", seconds = 4.2, note = "the grid, put together from pieces" },
+]
+
+[[chapter]]
+time = "19:41"
+title = "One Devices menu, and a steering plate"
+caption = "Trainer, heart rate, ANT+ and the search for devices sit together; the Elite Sterzo plate steers with its own page and a calibration."
+shots = [
+  { file = "194341-devices-menu-compare-trainer-vs-devices.png", seconds = 4.4, note = "before | after" },
+  { file = "194154-devices-menu-after-7-search-for-devices.png", seconds = 3.6 },
+  { file = "211534-devices-menu-after-10-steering-plate.png", seconds = 4.0, emoji = [["🚲", 220, 220, 150]] },
+]
+
+[[chapter]]
+time = "20:52"
+title = "A dead end should end"
+caption = "Planned to scale first: turning circles, hammers, rounded ends and tracks that fade into the field. Then the first ones built."
+shots = [
+  { file = "205200-dead-ends-plan-shapes.png", seconds = 6.0, note = "the shapes, 10 px = 1 m" },
+  { file = "232112-dead-ends-c1-compare-tanzplatz-above.jpg", seconds = 4.4, note = "before | after: a rounded end" },
+  { file = "232112-dead-ends-c1-compare-forest-track-rider.jpg", seconds = 4.0, note = "a forest track" },
+  { file = "232112-dead-ends-c1-compare-farm-track-above.jpg", seconds = 4.0 },
+]
+
+[[chapter]]
+time = "22:29"
+title = "What a town builds round a street tree"
+caption = "OSM trees that stand on a road get pits, kerb build-outs, islands or lifted crowns. Planned from real street photos (CC0, Wikimedia Commons)."
+shots = [
+  { file = "223224-tree-pits-plan-treatments.png", seconds = 7.0, note = "the treatments, to scale" },
+  { file = "222940-tree-pits-plan-refs-02-hoop-guard-parking-lane-berlin-de.jpg", seconds = 3.6, note = "hoop guard, Berlin (CC0, SupapleX)" },
+  { file = "222940-tree-pits-plan-refs-06-round-pit-steel-edge-barcelona-es.jpg", seconds = 3.6, note = "round pit, Barcelona (CC0, Fructibus)" },
+]
+
+[[chapter]]
+time = "23:56"
+title = "Plants last"
+caption = "Plants are placed and checked after the roads and tree boundaries, so none stands on a road."
+shots = [
+  { split = ["235609-plants-final-s1-plants-s1-before-osm-trees-primary-road.jpg", "235705-plants-final-s1-plants-s1-after-osm-trees-primary-road.jpg"], seconds = 4.6, note = "before | after" },
+]

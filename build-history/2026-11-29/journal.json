@@ -334,7 +334,7 @@
    "sha": "43e8c7ea",
    "time": "21:02:32",
    "merge": false,
-   "subject": "deploy kit: a netcup key with an API password is a legacy CCP key – sent as NC_Apikey and NC_Apikey_Legacy (acme.sh 3.1.6 reads both); ocw-acme accepts either. First Let's Encrypt certificate for ocw.newk.it, ocw-art.newk.it, ocw-files.newk.it issued by DNS-01",
+   "subject": "deploy kit: a netcup key with an API password is a legacy CCP key – sent as NC_Apikey and NC_Apikey_Legacy (acme.sh 3.1.6 reads both); ocw-acme accepts either. First Let's Encrypt certificate for ocw-test, ocw-art.newk.it, ocw-files.newk.it issued by DNS-01",
    "added": 17,
    "removed": 2
   },
@@ -374,7 +374,7 @@
    "sha": "f9a18d16",
    "time": "22:13:12",
    "merge": false,
-   "subject": "The deploy server is the public server: PUBLIC_JOIN_INFO = https://ocw.newk.it:44433/join.json, Fly retired (spec 11.6 Q1 (b), v7.38)",
+   "subject": "The deploy server is the public server: PUBLIC_JOIN_INFO = https://ocw-test:44433/join.json, Fly retired (spec 11.6 Q1 (b), v7.38)",
    "added": 335,
    "removed": 106
   },
@@ -8833,7 +8833,7 @@
   {
    "time": "18:09:12",
    "iso": "2026-11-29T18:09:12+01:00",
-   "text": "i added an ocw.newk.it deploy machine to machine.toml. see if you can reach the machine. create a list of ports you need to be forwarded for the server and voice to work there."
+   "text": "i added an ocw-test deploy machine to machine.toml. see if you can reach the machine. create a list of ports you need to be forwarded for the server and voice to work there."
   },
   {
    "time": "18:18:02",
@@ -8858,7 +8858,7 @@
   {
    "time": "18:25:55",
    "iso": "2026-11-29T18:25:55+01:00",
-   "text": "The domains: is the game server ocw.newk.it on port 44433? Should the diary site and downloads use the same name, or separate subdomains? And which e-mail address for Let's Encrypt? let's use different subdomains and have traeffic or ha proxy or webbunker choose which page to serve, choice of proxy is up to your skills. let me know which subdomains you need me to create.\n\nuse <e-mail> as email for LE"
+   "text": "The domains: is the game server ocw-test on port 44433? Should the diary site and downloads use the same name, or separate subdomains? And which e-mail address for Let's Encrypt? let's use different subdomains and have traeffic or ha proxy or webbunker choose which page to serve, choice of proxy is up to your skills. let me know which subdomains you need me to create.\n\nuse <e-mail> as email for LE"
   },
   {
    "time": "18:27:16",
@@ -8878,17 +8878,17 @@
   {
    "time": "18:31:37",
    "iso": "2026-11-29T18:31:37+01:00",
-   "text": "okay, switch fly back to lichtenstein. try deploying the teneriffa server on ocw.newk.it"
+   "text": "okay, switch fly back to lichtenstein. try deploying the teneriffa server on ocw-test"
   },
   {
    "time": "18:33:01",
    "iso": "2026-11-29T18:33:01+01:00",
-   "text": "install this locale de_DE.UTF-8 on ocw.newk.it"
+   "text": "install this locale de_DE.UTF-8 on ocw-test"
   },
   {
    "time": "18:34:02",
    "iso": "2026-11-29T18:34:02+01:00",
-   "text": "i cannot provide port 80 for ocw.newk.it for LE . is there another way?"
+   "text": "i cannot provide port 80 for ocw-test for LE . is there another way?"
   },
   {
    "time": "18:38:28",
@@ -8953,7 +8953,7 @@
   {
    "time": "19:03:14",
    "iso": "2026-11-29T19:03:14+01:00",
-   "text": "whats the status on ocw.newk.it?"
+   "text": "whats the status on ocw-test?"
   },
   {
    "time": "20:10:04",
@@ -8983,12 +8983,12 @@
   {
    "time": "20:31:35",
    "iso": "2026-11-29T20:31:35+01:00",
-   "text": "something is odd with the new server and port 44433:\n2026-11-29T19:31:09.048260Z  INFO livekit_signaling::signal_stream: connecting to wss://ocw.newk.it:44433/rtc/v1\n2026-11-29T19:31:09.065054Z  WARN livekit_signaling: signal connection failed on v1 path: Connection(\"IO error: Connection refused (os error 111)\")\n2026-11-29T19:31:09.082274Z  WARN livekit::rtc_engine: failed to connect: Signal(Connection(\"IO error: Connection refused (os error 111)\")), retrying... (1/3)\n2026-11-29T19:31:09.098994Z  INFO livekit_signaling::signal_stream: connecting to wss://ocw.newk.it:44433/rtc/v1\n2026-11-29T19:31:09.114876Z  WARN livekit_signaling: signal connection failed on v1 path: Connection(\"IO error: Connection refused (os error 111)\")\n2026-11-29T19:31:09.132220Z  WARN livekit::rtc_engine: failed to connect: Signal(Connection(\"IO error: Connection refused (os error 111)\")), retrying... (2/3)\n2026-11-29T19:31:09.143730Z  INFO livekit_signaling::signal_stream: connecting to wss://ocw.newk.it:44433/rtc/v1\n2026-11-29T19:31:09.160411Z  WARN livekit_signaling: signal connection failed on v1 path: Connection(\"IO error: Connection refused (os error 111)\")\n2026-11-29T19:31:09.177414Z  WARN livekit::rtc_engine: failed to connect: Signal(Connection(\"IO error: Connection refused (os error 111)\")), retrying... (3/3)\n2026-11-29T19:31:09.190899Z  INFO livekit_signaling::signal_stream: connecting to wss://ocw.newk.it:44433/rtc/v1\n2026-11-29T19:31:09.207462Z  WARN livekit_signaling: signal connection failed on v1 path: Connection(\"IO error: Connection refused (os error 111)\")\n2026-11-29T19:31:09.231263Z  INFO ocw_desktop::voice: voice: engine: signal failure: transport connection error: IO error: Connection refused (os error 111); retrying in 60 s\n2026-11-29T19:31:09.231275Z  INFO console: voice: engine: signal failure: transport connection error: IO error: Connection refused (os error 111); retrying in 60 s"
+   "text": "something is odd with the new server and port 44433:\n2026-11-29T19:31:09.048260Z  INFO livekit_signaling::signal_stream: connecting to wss://ocw-test:44433/rtc/v1\n2026-11-29T19:31:09.065054Z  WARN livekit_signaling: signal connection failed on v1 path: Connection(\"IO error: Connection refused (os error 111)\")\n2026-11-29T19:31:09.082274Z  WARN livekit::rtc_engine: failed to connect: Signal(Connection(\"IO error: Connection refused (os error 111)\")), retrying... (1/3)\n2026-11-29T19:31:09.098994Z  INFO livekit_signaling::signal_stream: connecting to wss://ocw-test:44433/rtc/v1\n2026-11-29T19:31:09.114876Z  WARN livekit_signaling: signal connection failed on v1 path: Connection(\"IO error: Connection refused (os error 111)\")\n2026-11-29T19:31:09.132220Z  WARN livekit::rtc_engine: failed to connect: Signal(Connection(\"IO error: Connection refused (os error 111)\")), retrying... (2/3)\n2026-11-29T19:31:09.143730Z  INFO livekit_signaling::signal_stream: connecting to wss://ocw-test:44433/rtc/v1\n2026-11-29T19:31:09.160411Z  WARN livekit_signaling: signal connection failed on v1 path: Connection(\"IO error: Connection refused (os error 111)\")\n2026-11-29T19:31:09.177414Z  WARN livekit::rtc_engine: failed to connect: Signal(Connection(\"IO error: Connection refused (os error 111)\")), retrying... (3/3)\n2026-11-29T19:31:09.190899Z  INFO livekit_signaling::signal_stream: connecting to wss://ocw-test:44433/rtc/v1\n2026-11-29T19:31:09.207462Z  WARN livekit_signaling: signal connection failed on v1 path: Connection(\"IO error: Connection refused (os error 111)\")\n2026-11-29T19:31:09.231263Z  INFO ocw_desktop::voice: voice: engine: signal failure: transport connection error: IO error: Connection refused (os error 111); retrying in 60 s\n2026-11-29T19:31:09.231275Z  INFO console: voice: engine: signal failure: transport connection error: IO error: Connection refused (os error 111); retrying in 60 s"
   },
   {
    "time": "20:32:18",
    "iso": "2026-11-29T20:32:18+01:00",
-   "text": "nothing is listeing on 443 on ocw.newk.it"
+   "text": "nothing is listeing on 443 on ocw-test"
   },
   {
    "time": "20:37:24",
@@ -9038,7 +9038,7 @@
   {
    "time": "22:19:18",
    "iso": "2026-11-29T22:19:18+01:00",
-   "text": "no, stop fly.io server completely and switch to ocw.newk.it."
+   "text": "no, stop fly.io server completely and switch to ocw-test."
   },
   {
    "time": "22:26:40",

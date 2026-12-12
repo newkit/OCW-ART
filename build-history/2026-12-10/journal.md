@@ -1,6 +1,6 @@
 # OCW build diary – day 30, 2026-12-10
 
-14 commits (4 merges), +1632 / −140 lines, 785 images, 10 videos, 0 sounds.
+25 commits (5 merges), +6041 / −300 lines, 855 images, 11 videos, 0 sounds.
 
 ## Commits
 
@@ -14,16 +14,27 @@
 | 08:46 | `2ac4bf12` | Memory guards on deb: scripts/capped.sh runs heavy local jobs in a memory-capped unit; the dashboard warns at 85 % memory used and names the biggest units (v1.17.0) |
 | 08:50 | `8f6eaef5` | Buildings standing in the road: the road narrowed only beside the house to at least 1 m, kerb and sidewalk dropped there, else the house cut back; canopies only where OSM shows them over the road (spec 4.8.13, v9.08) |
 | 09:21 | `898ce577` | Wheels on top of the road: the body keeps the road profile's own height (the terrain mesh gave only the slope, it can lie under the drawn road), stands on the wheel meshes' lowest points and the 2 cm road lift; the regression test checks the drawn wheel meshes against the road; scene car-slope-flat |
+| 09:26 | `a7dabf36` | WebXR: an XR frame without an app frame shows the last picture again instead of a cleared canvas, and GL errors stop a session only after three black probes in a row past the first 8 s (spec 14I) |
+| 09:27 | `564c197f` | A `standalone` quality level for standalone headsets: no far plants (their meshes dropped from the GPU), 2.5 km view, one 512 px shadow cascade over 25 m, render scale 0.6, the highest fixed foveation, 72 Hz (spec 14I, v9.09) |
+| 09:27 | `4fa996dd` | WebXR on the Quest 3: the standalone level in the session with its 0.6 layer and 72 Hz, and a warm-up eye that compiles the eyes' pipelines in the flat view instead of at Enter VR (spec 14I, v9.09) |
+| 09:27 | `2ece42cf` (merge) | Merge remote-tracking branch 'origin/main' into webxr-quest |
+| 11:35 | `a96e62eb` | Junction heights: touching roads are levelled in the height solve before places, strips and meshes are built (spec 4.8.10 W2c; scratch measurement, not merged) |
+| 11:37 | `0b3ec322` | WebXR: the app updates and draws in every XR frame also when the page has no focus – it drew outside them on a timer and the headset got a cleared canvas; the repeat-the-last-picture attempt dropped, presents inside / outside the XR frames logged (spec 14I, v9.09) |
 | 14:09 | `7b66ffd5` (merge) | Merge remote-tracking branch 'origin/car-slope' into merge/car-slope |
 | 14:09 | `8f1294d3` | Fixed: vehicles on slopes stand on all wheels, pitching and rolling with the road (spec v9.09) |
 | 14:13 | `a5129ede` | Buildings standing in the road are revisited after the junction fixes: the first count ran on the old, too large junction patches (spec 4.8.13) |
+| 14:29 | `31d41535` | Junction heights bounded by the solve without them: pairs and steps taken from a base solve, each road held within 2 m of it (the road taking the ramp) or the 0.3 m cap (the others) and within its class grade + 1 % (spec 4.8.10 W2c; scratch measurement, not merged) |
 | 14:43 | `ffd5cd2e` | Street lamps: another level is decided only from OSM (bridge, tunnel, layer); a road nothing separates blocks a lamp's foot at any height, and drawn place surfaces block like roads (spec 4.6, v9.09) |
 | 14:49 | `656e4675` (merge) | Merge remote-tracking branch 'origin/main' into merge/car-slope |
 | 19:13 | `d5e5d336` (merge) | Merge origin/lamp-levels: street lamp level check (spec 4.6, v9.10) |
+| 19:17 | `d01ac925` | Fixed: a place's mouth row in line with a way split no longer takes the next edge's height (tD1 wedge, Tenerife; spec 4.8.10 W2c) |
+| 19:32 | `b71e6011` | road-hole-td1: cargo fmt |
+| 19:56 | `b7280b55` | road-hole-td1: the regression test checks the row and 2 cm inside (the hand-over's 0.5 m pieces fall 3 cm by 10 cm) |
+| 23:38 | `2bb508cd` | Atmospheric fog recorded as its own feature: spec 4.6.4 (v9.11) |
 
 ## Builds and build servers
 
-80 build/test runs on the build machines, 32.5 h in total, 6 failed; 1438 server samples; cargo compiled 9285 crates in 7.0 h, 5.1 h waiting for build slots.
+81 build/test runs on the build machines, 34.8 h in total, 6 failed; 1438 server samples; cargo compiled 9285 crates in 7.0 h, 5.2 h waiting for build slots.
 
 | Machine | Runs | Hours | Cargo h | Crates | Waited h | Failed | Online |
 |---|---|---|---|---|---|---|---|
@@ -31,7 +42,7 @@
 | Win11Builder | 3 | 1.4 | 0.9 | 630 | 0.0 | 1 | 99% |
 | leela | 6 | 1.2 | 0.1 | 62 | 0.0 | 2 | 33% |
 | macos | 0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 100% |
-| marge | 68 | 28.2 | 4.8 | 8000 | 5.1 | 2 | 100% |
+| marge | 69 | 30.5 | 4.8 | 8000 | 5.2 | 2 | 100% |
 
 Failed runs:
 
@@ -44,11 +55,11 @@ Failed runs:
 
 Longest runs:
 
+- 137 min on marge: `WORLDS=tenerife VARIANTS=jh2 JH=jh2 bash scripts/junction-heights-check.sh build`
 - 136 min on marge: `bash k0run.sh > ~/k0run3.log 2>&1; grep -E "^===|no points|DGM1|LoD2|NO |DTM|lic`
 - 136 min on marge: `bash k0run.sh > ~/k0run.log 2>&1; tail -3 ~/k0run.log`
 - 83 min on marge: `make check > /tmp/ocw-quest-check.log 2>&1; echo "make check exit $?"; grep -E "`
 - 76 min on marge: `WEB_GPU=webxr scripts/build-web.sh && { scripts/test-web-xr.py --out test-output`
-- 69 min on Weela: `cargo build --release -p ocw-desktop; exit $LASTEXITCODE`
 
 ## Token usage
 
@@ -110,13 +121,13 @@ Longest runs:
 
 ## CO2 footprint (estimate)
 
-**≈ 7.4 kg CO2e (1.6–37)** – about as much as 71,600 web searches. 20 kWh (6.2–82). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+**≈ 7.4 kg CO2e (1.7–37)** – about as much as 72,000 web searches. 20 kWh (6.3–82). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
 
 | Part | kWh | kg CO2e | Range (kg) |
 |---|---|---|---|
 | Model work (tokens) | 17 | 6.4 | 1.1–35 |
-| Build machines and coordinator | 2.8 | 0.95 | 0.50–1.8 |
-| **Total** | 20 | 7.4 | 1.6–37 |
+| Build machines and coordinator | 2.9 | 0.98 | 0.52–1.9 |
+| **Total** | 20 | 7.4 | 1.7–37 |
 
 | Machine | Hours | kWh | kg CO2e |
 |---|---|---|---|
@@ -124,7 +135,7 @@ Longest runs:
 | Win11Builder | 1.4 busy | 0.19 | 0.065 |
 | deb | 24.0 (all day) | 0.60 | 0.21 |
 | leela | 0.7 busy | 0.051 | 0.018 |
-| marge | 11.9 busy | 1.8 | 0.61 |
+| marge | 12.6 busy | 1.9 | 0.65 |
 
 | Feature | kg CO2e (model work) |
 |---|---|
@@ -1081,6 +1092,77 @@ Longest runs:
 | 23:27:16 | [232716-xr-black-quest3-noon-web-xr-page-quest3-layers.jpg](232716-xr-black-quest3-noon-web-xr-page-quest3-layers.jpg) |
 | 23:27:16 | [232716-xr-black-quest3-noon-web-xr-page-quest3-no-layers.jpg](232716-xr-black-quest3-noon-web-xr-page-quest3-no-layers.jpg) |
 | 23:27:16 | [232716-xr-black-quest3-noon-web-xr-page-quest3-switch.jpg](232716-xr-black-quest3-noon-web-xr-page-quest3-switch.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-after.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-after.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-blit-stopped.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-blit-stopped.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-flat.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-flat.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-lit-errors.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-lit-errors.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-pair.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-pair.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-quest3-half-no-plants.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-quest3-half-no-plants.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-quest3-left.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-quest3-left.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-quest3.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-quest3.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-unsupported.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-unsupported.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-beacon-shot.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-beacon-shot.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-computer-left.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-computer-left.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-computer-right.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-computer-right.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-computer.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-computer.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-copy.png](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-copy.png) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-down.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-down.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-left.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-left.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-menu-left.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-menu-left.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-right.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-right.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-standing-left.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-standing-left.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-standing.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-standing.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-000.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-000.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-001.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-001.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-002.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-002.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-003.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-003.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-004.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-004.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-005.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-005.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-006.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-006.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-007.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-007.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-008.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-008.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-009.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-009.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-010.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-010.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-011.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-011.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-012.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-012.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-013.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-013.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-014.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-014.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-015.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-015.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-016.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-016.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-017.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-017.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-018.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-018.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-019.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-019.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-020.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-020.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-021.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-021.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-022.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-022.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-023.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-023.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-024.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-024.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-025.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-025.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-026.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-026.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-027.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-027.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-028.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-028.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-029.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-029.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-030.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-030.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-031.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-031.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-032.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-032.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-033.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-033.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-034.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-034.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-035.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-035.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-036.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-036.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-037.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-037.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-038.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-038.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-039.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-039.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-040.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-040.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-041.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-041.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-042.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-042.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-043.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-043.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-044.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-044.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-045.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-045.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-046.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-046.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-047.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep-047.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep.mp4](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-sweep.mp4) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-turned.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-turned.jpg) |
+| 23:56:10 | [235610-2026-12-11-vr-profiling-test-run-web-xr-xr-view.jpg](235610-2026-12-11-vr-profiling-test-run-web-xr-xr-view.jpg) |
 | 23:59:20 | [235920-vr-log-window-web-xr-vr-site-without-xr.jpg](235920-vr-log-window-web-xr-vr-site-without-xr.jpg) |
 | 23:59:20 | [235920-vr-log-window-web-xr-xr-log-left.jpg](235920-vr-log-window-web-xr-xr-log-left.jpg) |
 | 23:59:20 | [235920-vr-log-window-web-xr-xr-log-scrolled-left.jpg](235920-vr-log-window-web-xr-xr-log-scrolled-left.jpg) |

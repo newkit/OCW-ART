@@ -118,7 +118,7 @@
    "sha": "f864a58c",
    "time": "02:33:12",
    "merge": true,
-   "subject": "Merge: the deploy server is the public server – PUBLIC_JOIN_INFO https://ocw.newk.it:44433/join.json (voice wss://ocw.newk.it:44433), Tenerife; Fly retired (machine stopped), FLY_JOIN_INFO, host_of ports, public::same_id on the last part of world ids, kiosk.env, preview site, status page without the Fly row (spec 11.6 Q1 (b) decided, v7.47)",
+   "subject": "Merge: the deploy server is the public server – PUBLIC_JOIN_INFO https://ocw-test:44433/join.json (voice wss://ocw-test:44433), Tenerife; Fly retired (machine stopped), FLY_JOIN_INFO, host_of ports, public::same_id on the last part of world ids, kiosk.env, preview site, status page without the Fly row (spec 11.6 Q1 (b) decided, v7.47)",
    "added": 0,
    "removed": 0
   },
@@ -278,7 +278,7 @@
    "sha": "aa7c537e",
    "time": "10:39:34",
    "merge": false,
-   "subject": "Planned: home page with account creation on ocw.newk.it – overview, Google or e-mail + password accounts, PostgreSQL on the deploy server, every app signing in there; steps H1 – H8, nine open questions (spec 9.2, v7.55)",
+   "subject": "Planned: home page with account creation on ocw-test – overview, Google or e-mail + password accounts, PostgreSQL on the deploy server, every app signing in there; steps H1 – H8, nine open questions (spec 9.2, v7.55)",
    "added": 123,
    "removed": 3
   },
@@ -286,7 +286,7 @@
    "sha": "17dd14fa",
    "time": "10:40:25",
    "merge": true,
-   "subject": "Merge: planned home page and accounts on ocw.newk.it – overview page, sign-up with Google or e-mail and password, PostgreSQL on the deploy server, steps H1 – H8, open questions Q1 – Q9 (spec 9.2, v7.55)",
+   "subject": "Merge: planned home page and accounts on ocw-test – overview page, sign-up with Google or e-mail and password, PostgreSQL on the deploy server, steps H1 – H8, open questions Q1 – Q9 (spec 9.2, v7.55)",
    "added": 0,
    "removed": 0
   },
@@ -294,7 +294,7 @@
    "sha": "ff819f8a",
    "time": "11:03:11",
    "merge": false,
-   "subject": "Mail is sent by the deploy server itself: send-only Postfix with DKIM on ocw.newk.it, SPF / DKIM / DMARC through netcup's API; real sending waits for a dedicated IPv4 with reverse DNS ocw.newk.it (spec 9.2 Q2, v7.56)",
+   "subject": "Mail is sent by the deploy server itself: send-only Postfix with DKIM on ocw-test, SPF / DKIM / DMARC through netcup's API; real sending waits for a dedicated IPv4 with reverse DNS ocw-test (spec 9.2 Q2, v7.56)",
    "added": 1090,
    "removed": 16
   },
@@ -302,7 +302,7 @@
    "sha": "1c54682d",
    "time": "11:04:42",
    "merge": true,
-   "subject": "Merge: mail is sent by the deploy server itself – send-only Postfix with DKIM on ocw.newk.it, mail-setup / mail-dns / mail-test, SPF / DKIM / DMARC through netcup's API (deploy/server/netcup_dns.py), machine settings mail / mail_domain / dkim_selector / dns_zone; real sending waits for a dedicated IPv4 with reverse DNS (spec 9.2 Q2, v7.56)",
+   "subject": "Merge: mail is sent by the deploy server itself – send-only Postfix with DKIM on ocw-test, mail-setup / mail-dns / mail-test, SPF / DKIM / DMARC through netcup's API (deploy/server/netcup_dns.py), machine settings mail / mail_domain / dkim_selector / dns_zone; real sending waits for a dedicated IPv4 with reverse DNS (spec 9.2 Q2, v7.56)",
    "added": 0,
    "removed": 0
   },
@@ -374,7 +374,7 @@
    "sha": "5744254d",
    "time": "15:19:59",
    "merge": false,
-   "subject": "Home page and accounts: the 9.2 proposals accepted, Strava postponed (paid access); H1 built – the home page at the root of ocw.newk.it, the status page at /status, the imprint and privacy pages (spec 9.2, 11.6, v7.61)",
+   "subject": "Home page and accounts: the 9.2 proposals accepted, Strava postponed (paid access); H1 built – the home page at the root of ocw-test, the status page at /status, the imprint and privacy pages (spec 9.2, 11.6, v7.61)",
    "added": 1779,
    "removed": 49
   },
@@ -406,7 +406,7 @@
    "sha": "92e1cdad",
    "time": "15:41:55",
    "merge": false,
-   "subject": "PostgreSQL and the accounts service live on ocw.newk.it at /id: discovery, JWKS and the sign-in pages under https://ocw.newk.it:44433/id, Google and Strava \"not available yet\" until registered, PostgreSQL on its Unix socket only with peer authentication, a daily age-encrypted backup that refuses without the user's key (spec 9.2 H2, v7.61)",
+   "subject": "PostgreSQL and the accounts service live on ocw-test at /id: discovery, JWKS and the sign-in pages under https://ocw-test:44433/id, Google and Strava \"not available yet\" until registered, PostgreSQL on its Unix socket only with peer authentication, a daily age-encrypted backup that refuses without the user's key (spec 9.2 H2, v7.61)",
    "added": 2040,
    "removed": 95
   },
@@ -422,7 +422,7 @@
    "sha": "3d3114b3",
    "time": "15:50:04",
    "merge": true,
-   "subject": "Merge: home page at the root of ocw.newk.it, the status page at /status, imprint and privacy pages; the 9.2 proposals accepted, Strava postponed; net check probes LiveKit's /rtc/validate (spec 9.2 H1, 11.6, v7.61)",
+   "subject": "Merge: home page at the root of ocw-test, the status page at /status, imprint and privacy pages; the 9.2 proposals accepted, Strava postponed; net check probes LiveKit's /rtc/validate (spec 9.2 H1, 11.6, v7.61)",
    "added": 0,
    "removed": 0
   },
@@ -454,7 +454,7 @@
    "sha": "86fee820",
    "time": "16:19:35",
    "merge": true,
-   "subject": "Merge: PostgreSQL and the accounts service live on ocw.newk.it at /id – accounts-setup, accounts-deploy, accounts-rollback, accounts-restore-test, ocw-server --backend-only, the device forms' absolute URLs, Google \"not available yet\" until registered, Strava off, daily age-encrypted backup (spec 9.2 H2, v7.62)",
+   "subject": "Merge: PostgreSQL and the accounts service live on ocw-test at /id – accounts-setup, accounts-deploy, accounts-rollback, accounts-restore-test, ocw-server --backend-only, the device forms' absolute URLs, Google \"not available yet\" until registered, Strava off, daily age-encrypted backup (spec 9.2 H2, v7.62)",
    "added": 0,
    "removed": 0
   },
@@ -894,7 +894,7 @@
    "sha": "be49522f",
    "time": "23:38:06",
    "merge": true,
-   "subject": "The apps sign in at the public accounts server on ocw.newk.it by default; the public game server checks the tokens (spec 9.2 H3, v7.76)",
+   "subject": "The apps sign in at the public accounts server on ocw-test by default; the public game server checks the tokens (spec 9.2 H3, v7.76)",
    "added": 0,
    "removed": 0
   },
@@ -7977,7 +7977,7 @@
   {
    "time": "04:18:27",
    "iso": "2026-11-30T04:18:27+01:00",
-   "text": "bump version and build a new release. drploy this release also to ocw.newk.it"
+   "text": "bump version and build a new release. drploy this release also to ocw-test"
   },
   {
    "time": "04:19:54",
@@ -8002,12 +8002,12 @@
   {
    "time": "10:42:04",
    "iso": "2026-11-30T10:42:04+01:00",
-   "text": "where are the zips? all should go to ocw.newk.it."
+   "text": "where are the zips? all should go to ocw-test."
   },
   {
    "time": "10:44:22",
    "iso": "2026-11-30T10:44:22+01:00",
-   "text": "Lets sent email from ocw.newk.it. You can do the required domain settings for dmarc, spf and dkim yourself since you have the netcup api key. i will try to allocate a dedicated ip for ocw.newk.it, so we can use al ports (mail,443, etc)."
+   "text": "Lets sent email from ocw-test. You can do the required domain settings for dmarc, spf and dkim yourself since you have the netcup api key. i will try to allocate a dedicated ip for ocw-test, so we can use al ports (mail,443, etc)."
   },
   {
    "time": "10:47:42",
@@ -9742,12 +9742,12 @@
   },
   {
    "version": "7.55",
-   "title": "Planned: a home page with account creation on ocw.newk.it",
+   "title": "Planned: a home page with account creation on ocw-test",
    "commit": "17dd14fa",
    "sha": "17dd14faaf281e5ed238a549547fa2c07a7ef8aa",
    "time": "2026-11-30T10:40:25+01:00",
    "merge": true,
-   "subject": "Merge: planned home page and accounts on ocw.newk.it – overview page, sign-up with Google or e-mail and password, PostgreSQL on the deploy server, steps H1 – H8, open questions Q1 – Q9 (spec 9.2, v7.55)",
+   "subject": "Merge: planned home page and accounts on ocw-test – overview page, sign-up with Google or e-mail and password, PostgreSQL on the deploy server, steps H1 – H8, open questions Q1 – Q9 (spec 9.2, v7.55)",
    "branch": null,
    "check": null
   },
@@ -9758,7 +9758,7 @@
    "sha": "1c54682da235ede034b2b103b69b6aa34ff866c6",
    "time": "2026-11-30T11:04:42+01:00",
    "merge": true,
-   "subject": "Merge: mail is sent by the deploy server itself – send-only Postfix with DKIM on ocw.newk.it, mail-setup / mail-dns / mail-test, SPF / DKIM / DMARC through netcup's API (deploy/server/netcup_dns.py), machine settings mail / mail_domain / dkim_selector / dns_zone; real sending waits for a dedicated IPv4 with reverse DNS (spec 9.2 Q2, v7.56)",
+   "subject": "Merge: mail is sent by the deploy server itself – send-only Postfix with DKIM on ocw-test, mail-setup / mail-dns / mail-test, SPF / DKIM / DMARC through netcup's API (deploy/server/netcup_dns.py), machine settings mail / mail_domain / dkim_selector / dns_zone; real sending waits for a dedicated IPv4 with reverse DNS (spec 9.2 Q2, v7.56)",
    "branch": null,
    "check": {
     "machine": "marge",
@@ -9849,7 +9849,7 @@
    "sha": "3d3114b3fd6da7d8e67e62af9d23602eb81f6047",
    "time": "2026-11-30T15:50:04+01:00",
    "merge": true,
-   "subject": "Merge: home page at the root of ocw.newk.it, the status page at /status, imprint and privacy pages; the 9.2 proposals accepted, Strava postponed; net check probes LiveKit's /rtc/validate (spec 9.2 H1, 11.6, v7.61)",
+   "subject": "Merge: home page at the root of ocw-test, the status page at /status, imprint and privacy pages; the 9.2 proposals accepted, Strava postponed; net check probes LiveKit's /rtc/validate (spec 9.2 H1, 11.6, v7.61)",
    "branch": null,
    "check": {
     "machine": "marge",
@@ -9867,12 +9867,12 @@
   },
   {
    "version": "7.62",
-   "title": "PostgreSQL and the accounts service are live on ocw.newk.it at https://ocw.newk.it:44433/…",
+   "title": "PostgreSQL and the accounts service are live on ocw-test at https://ocw-test:44433/…",
    "commit": "86fee820",
    "sha": "86fee820f56df6a5e817c78f8f5161704226ed6f",
    "time": "2026-11-30T16:19:35+01:00",
    "merge": true,
-   "subject": "Merge: PostgreSQL and the accounts service live on ocw.newk.it at /id – accounts-setup, accounts-deploy, accounts-rollback, accounts-restore-test, ocw-server --backend-only, the device forms' absolute URLs, Google \"not available yet\" until registered, Strava off, daily age-encrypted backup (spec 9.2 H2, v7.62)",
+   "subject": "Merge: PostgreSQL and the accounts service live on ocw-test at /id – accounts-setup, accounts-deploy, accounts-rollback, accounts-restore-test, ocw-server --backend-only, the device forms' absolute URLs, Google \"not available yet\" until registered, Strava off, daily age-encrypted backup (spec 9.2 H2, v7.62)",
    "branch": null,
    "check": {
     "machine": "marge",
@@ -10063,12 +10063,12 @@
   },
   {
    "version": "7.76",
-   "title": "The apps sign in at the public accounts server on ocw.newk.it by default, and the public…",
+   "title": "The apps sign in at the public accounts server on ocw-test by default, and the public…",
    "commit": "be49522f",
    "sha": "be49522f630f8bfd553f0dffb9bc7cf42d6af14e",
    "time": "2026-11-30T23:38:06+01:00",
    "merge": true,
-   "subject": "The apps sign in at the public accounts server on ocw.newk.it by default; the public game server checks the tokens (spec 9.2 H3, v7.76)",
+   "subject": "The apps sign in at the public accounts server on ocw-test by default; the public game server checks the tokens (spec 9.2 H3, v7.76)",
    "branch": null,
    "check": null
   },
@@ -10247,7 +10247,7 @@
   },
   {
    "agent": "abac871c",
-   "task": "Public server moves to ocw.newk.it (11.6 Q1 b)",
+   "task": "Public server moves to ocw-test (11.6 Q1 b)",
    "branch": "worktree-agent-abac871c119309631",
    "start": "2026-11-30T01:20:33+01:00",
    "end": "2026-11-30T02:52:56+01:00",
@@ -10269,7 +10269,7 @@
   },
   {
    "agent": "a093ea88",
-   "task": "Merge: ocw.newk.it as the public server",
+   "task": "Merge: ocw-test as the public server",
    "branch": "merge/public",
    "start": "2026-11-30T01:30:28+01:00",
    "end": "2026-11-30T02:52:54+01:00",
@@ -10357,7 +10357,7 @@
   },
   {
    "agent": "a59976d2",
-   "task": "Release 0.2.8 and deploy to ocw.newk.it",
+   "task": "Release 0.2.8 and deploy to ocw-test",
    "branch": "main",
    "start": "2026-11-30T04:18:54+01:00",
    "end": "2026-11-30T05:56:18+01:00",
@@ -10379,7 +10379,7 @@
   },
   {
    "agent": "a3d43239",
-   "task": "Merge: deploy kit (ocw.newk.it) and Fly/Vercel removal",
+   "task": "Merge: deploy kit (ocw-test) and Fly/Vercel removal",
    "branch": "merge/kit",
    "start": "2026-11-30T05:56:16+01:00",
    "end": "2026-11-30T06:52:36+01:00",
@@ -10390,7 +10390,7 @@
   },
   {
    "agent": "a90e8024",
-   "task": "Tenerife server on ocw.newk.it (deploy kit)",
+   "task": "Tenerife server on ocw-test (deploy kit)",
    "branch": "worktree-agent-a90e80243b1138570",
    "start": "2026-11-30T06:52:39+01:00",
    "end": "2026-11-30T06:52:39+01:00",
@@ -10434,7 +10434,7 @@
   },
   {
    "agent": "a7cef646",
-   "task": "Planning: home page and accounts on ocw.newk.it",
+   "task": "Planning: home page and accounts on ocw-test",
    "branch": "worktree-agent-a7cef646ac30190e0",
    "start": "2026-11-30T10:33:50+01:00",
    "end": "2026-11-30T10:48:51+01:00",
@@ -10456,7 +10456,7 @@
   },
   {
    "agent": "a7f8d417",
-   "task": "Mail from ocw.newk.it (Postfix send-only, DKIM, SPF, DMARC)",
+   "task": "Mail from ocw-test (Postfix send-only, DKIM, SPF, DMARC)",
    "branch": "worktree-agent-a7f8d417cf4b9b0ee",
    "start": "2026-11-30T10:45:37+01:00",
    "end": "2026-11-30T11:33:02+01:00",
@@ -10478,7 +10478,7 @@
   },
   {
    "agent": "af2f05dd",
-   "task": "Move all art media and files to ocw.newk.it; standalone art site",
+   "task": "Move all art media and files to ocw-test; standalone art site",
    "branch": "worktree-agent-af2f05dd887bb39f0",
    "start": "2026-11-30T11:03:18+01:00",
    "end": "2026-11-30T12:57:38+01:00",
@@ -10489,7 +10489,7 @@
   },
   {
    "agent": "a2e4624a",
-   "task": "Merge: mail setup for ocw.newk.it",
+   "task": "Merge: mail setup for ocw-test",
    "branch": "merge/mail",
    "start": "2026-11-30T11:04:30+01:00",
    "end": "2026-11-30T11:33:00+01:00",
@@ -10588,7 +10588,7 @@
   },
   {
    "agent": "abf5739e",
-   "task": "Accounts H2: PostgreSQL + ocw-accounts at /id on ocw.newk.it",
+   "task": "Accounts H2: PostgreSQL + ocw-accounts at /id on ocw-test",
    "branch": "worktree-agent-abf5739ed4bcf239c",
    "start": "2026-11-30T15:01:58+01:00",
    "end": "2026-11-30T17:45:18+01:00",
@@ -10665,7 +10665,7 @@
   },
   {
    "agent": "a037b7a1",
-   "task": "Accounts H3: apps use ocw.newk.it as account server",
+   "task": "Accounts H3: apps use ocw-test as account server",
    "branch": "worktree-agent-a037b7a1f0c0733e3",
    "start": "2026-11-30T20:19:16+01:00",
    "end": "2026-11-30T23:37:24+01:00",
