@@ -22,7 +22,7 @@ growing diary video.
 [All files](https://ocw-files.newk.it:44433/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**33 build days** · **2407** commits · **24213** pictures · **615** videos · **36.59 billion** tokens · **≈ 786 kg CO2e (102–5,006) – about as much as 4,790 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
+**33 build days** · **2410** commits · **24214** pictures · **616** videos · **36.67 billion** tokens · **≈ 788 kg CO2e (102–5,016) – about as much as 4,800 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
 
 ## How the game grew
 
@@ -44,7 +44,7 @@ growing diary video.
 
 day zip and video: at the end of the day
 
-**0** commits · **0** merges · **0** pictures · **0** videos · **48 million** tokens · **≈ 0.92 kg CO2e (0.087–6.3)** (estimate) · music: lofi
+**0** commits · **0** merges · **1** pictures · **1** videos · **124 million** tokens · **≈ 2.5 kg CO2e (0.30–16)** (estimate) · music: lofi
 
 ### Day 32 · 2026-12-12 — Paint, letters and a way home
 
@@ -54,9 +54,9 @@ day zip and video: at the end of the day
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-12-12/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-32-2026-12-12.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-12-12.zip) (475.3 MB)
 
-Data: [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-12/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-12.zip) (43 MB)
+Data: [day script](days/2026-12-12.toml) · [journal](build-history/2026-12-12/journal.md) · [journal (JSON)](build-history/2026-12-12/journal.json) · [tokens](build-history/2026-12-12/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-12/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-12.zip) (43 MB)
 
-**67** commits · **27** merges · spec 9.32 → 9.61 · **342** pictures · **18** videos · **702 million** tokens · **≈ 18 kg CO2e (3.4–98)** (estimate) · music: chiptune
+**70** commits · **28** merges · spec 9.32 → 9.61 · **342** pictures · **18** videos · **702 million** tokens · **≈ 18 kg CO2e (3.5–98)** (estimate) · music: chiptune
 
 ### Day 31 · 2026-12-11 — Big maps in pieces
 
