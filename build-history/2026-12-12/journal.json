@@ -2410,11 +2410,11 @@
  "videos": 18,
  "sounds": 0,
  "builds": {
-  "runs": 330,
-  "seconds": 395705.9,
-  "cargo_s": 188009.5,
-  "compiled": 79010,
-  "wait_s": 41357.0,
+  "runs": 331,
+  "seconds": 400191.0,
+  "cargo_s": 191765.1,
+  "compiled": 81178,
+  "wait_s": 41503.0,
   "failed": [
    {
     "start": "2026-12-12T01:32:33+01:00",
@@ -3744,12 +3744,12 @@
     "wait_s": 4651.0
    },
    "leela": {
-    "runs": 123,
-    "seconds": 138371.80000000005,
+    "runs": 124,
+    "seconds": 142856.90000000005,
     "failed": 24,
-    "cargo_s": 59490.399999999994,
-    "compiled": 36012,
-    "wait_s": 12019.0
+    "cargo_s": 63245.99999999999,
+    "compiled": 38180,
+    "wait_s": 12165.0
    },
    "Win11Builder": {
     "runs": 10,
@@ -3863,7 +3863,7 @@
   {
    "time": "09:08:59",
    "iso": "2026-12-12T09:08:59+01:00",
-   "text": "the glitter is only in the black parts of the frame, see here for the original color: https://<name>.com/collections/flake-<name>%C2%AE/products/<name>-<name>%C2%AE. the pink/burgund part is a flip flop paint that goes from pink, burgund to green, see here for the original color: https://<name>.com/collections/<name>s%C2%AE/products/<name>-<name>-pearl%C2%AE. Let me know if you have problems seeing the paint samples."
+   "text": "the glitter is only in the black parts of the frame, see here for the original color: [link removed] the pink/burgund part is a flip flop paint that goes from pink, burgund to green, see here for the original color: [link removed] Let me know if you have problems seeing the paint samples."
   },
   {
    "time": "09:10:17",

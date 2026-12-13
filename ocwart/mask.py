@@ -211,6 +211,12 @@ def _private_words() -> list[tuple[str, str]]:
         conf = tomllib.loads(C.CONFIG.read_text())
     except tomllib.TOMLDecodeError as e:
         raise SystemExit(f"{C.CONFIG.name}: {e}") from None
+    guard = Path.home() / ".config" / "ocw-guard" / "blocked-terms"
+    blocked = []
+    if guard.is_file():  # the push guard's terms (outside every repository) are masked too
+        blocked = [t.strip() for t in guard.read_text().splitlines()
+                   if t.strip() and not t.lstrip().startswith("#")]
+    conf = dict(conf, mask_names=list(conf.get("mask_names", [])) + [t for t in blocked if t not in conf.get("mask_names", [])])
     return ([(u, "user") for u in conf.get("mask_users", []) if len(u) >= 3]
             + [(n, NAME_REP) for n in conf.get("mask_names", []) if len(n) >= 3]
             + [(k, SECRET_REP) for k in conf.get("mask_secrets", []) if len(k) >= 8]
@@ -253,11 +259,18 @@ def _mask_steps(secrets):
              for v, r in secrets if r == NAME_REP]
     brands = [("another company's brand", lambda t, v=v: re.sub(r"(?<![A-Za-z])" + re.escape(v) + r"(?![A-Za-z])", BRAND_REP, t, flags=re.I))
               for v, r in secrets if r == BRAND_REP]
+    words = [v for v, r in secrets if r in (NAME_REP, BRAND_REP)]
+    if words:  # a URL that holds a masked name or brand goes whole (user 2026-12-13)
+        url_rx = re.compile(r"(?:https?://|www\.)[^\s<>\"'`)\]]+", re.I)
+        word_rx = re.compile("|".join(re.escape(w) for w in words), re.I)
+        urls = [("a link with a masked name", lambda t: url_rx.sub(lambda m: "[link removed]" if word_rx.search(m.group(0)) else m.group(0), t))]
+    else:
+        urls = []
     homes = [("home directory", lambda t, v=v: t.replace(v, "~")) for v, r in secrets if r == "~"]
     homes.append(("home directory", lambda t: HOME_RE.sub("~", t)))
     users = [("build-machine user", lambda t, rx=_user_re(v): rx.sub("user", t))
              for v, r in secrets if r == "user"]
-    return [*keys, *hosts, *homes, *users, *names, *brands,
+    return [*keys, *hosts, *homes, *users, *urls, *names, *brands,
             ("e-mail address", lambda t: EMAIL_RE.sub("<e-mail>", t)),
             ("private IP address", lambda t: PRIVATE_IP_RE.sub("<ip>", t))]
 

@@ -79,13 +79,13 @@
 
 ## Builds and build servers
 
-330 build/test runs on the build machines, 109.9 h in total, 77 failed; 1438 server samples; cargo compiled 79010 crates in 52.2 h, 11.5 h waiting for build slots.
+331 build/test runs on the build machines, 111.2 h in total, 77 failed; 1438 server samples; cargo compiled 81178 crates in 53.3 h, 11.5 h waiting for build slots.
 
 | Machine | Runs | Hours | Cargo h | Crates | Waited h | Failed | Online |
 |---|---|---|---|---|---|---|---|
 | Weela | 0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 0% |
 | Win11Builder | 10 | 23.5 | 17.8 | 3695 | 2.7 | 2 | 99% |
-| leela | 123 | 38.4 | 16.5 | 36012 | 3.3 | 24 | 100% |
+| leela | 124 | 39.7 | 17.6 | 38180 | 3.4 | 24 | 100% |
 | macos | 95 | 11.3 | 6.7 | 17883 | 1.3 | 27 | 99% |
 | marge | 102 | 36.7 | 11.2 | 21420 | 4.1 | 24 | 100% |
 
@@ -290,7 +290,7 @@ Longest runs:
 | 08:04 | yes |
 | 08:15 | do you still have the unicorn newkit bike? havent seen it in the game. can you show me a rendering how it looks now? |
 | 09:01 | change the font on the newk it bike to gobold uplow |
-| 09:08 | the glitter is only in the black parts of the frame, see here for the original color: https://<name>.com/collections/flake-<name>%C2%AE/prod |
+| 09:08 | the glitter is only in the black parts of the frame, see here for the original color: [link removed] the pink/burgund part is a flip flop pa |
 | 09:10 | @"~/.claude/uploads/37d73bc5-711b-40d6-b58f-f92330e9a95a/091614a9-<name><name>shape_5000x.avif" here is an example for the glitter |
 | 09:10 | @"~/.claude/uploads/37d73bc5-711b-40d6-b58f-f92330e9a95a/63a657f4-TGBlack_5000x.avif" here is an example of the flip flop color |
 | 09:15 | the streaming world works. but the up key to increase the watts does not work. |
