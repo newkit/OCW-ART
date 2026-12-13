@@ -1,0 +1,124 @@
+# OCW Build Diary - day 33 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-13/.
+# Privacy check: every picture and clip is the app's own render with made-up riders (no desktop
+# captures, no user names or home paths). Join-test logs held the public server's address; the tool
+# masks it (<ip>) in everything that is published, and no log is shown in the video. Blocked-terms
+# check passed on all texts and file names.
+
+title = "Women on the road"
+tagline = "In which release 0.2.11 goes out, a streamed Black Forest is joined, five bodies and a wardrobe of hairstyles arrive, half the riders in the world are women and ten branches merge in one evening."
+hero = "154813-f5-women-in-the-world-compare-start-group.jpg"
+bpm = 130
+key = "D"
+style = "garage"                   # day 28 lofi, 29 house, 30 liquid drum & bass, 31 electro, 32 chiptune: skipping 2-step garage with a bouncing sub for a day of merges
+mode = "minor"
+outro = "Half the peloton are women now, and a streamed world can be joined."
+teaser = "NEXT TIME: Tenerife v21 and the server's leaner grid load settle in."
+timelapse_skip = ["*compare*", "*before-after*", "*-before-*", "*.txt", "*chosen*", "*preview*"]
+
+[[chapter]]
+time = "00:40"
+title = "Off the road and back"
+caption = "A GPX route that leaves the roads becomes a track through the meadow; the rider crosses the field and rejoins the road. The route library comes with the world package."
+shots = [
+  { file = "023439-wild-route-offroad-compare-meadow-7.5s-before-after.jpg", seconds = 4.4, note = "before | after" },
+  { file = "023438-wild-route-offroad-compare-meadow-12s-before-after.jpg", seconds = 4.0 },
+  { file = "024833-m8-route-library-after.jpg", seconds = 4.0, note = "routes from the world package" },
+]
+
+[[chapter]]
+time = "06:28"
+title = "Five bodies"
+caption = "Three feminine bodies, B, B-athletic and B-curvy, join A and C, with a women's cut of the kit. The same ride, before and after."
+shots = [
+  { file = "065954-scenes-f2-compare-bodies-b-side-before-after.jpg", seconds = 4.4, note = "before | after" },
+  { file = "065954-scenes-f2-compare-bodies-b-front-before-after.jpg", seconds = 4.0 },
+  { file = "065955-scenes-f2-compare-bodies-b-cut-standard-vs-women.jpg", seconds = 4.2, note = "standard cut | women's cut" },
+]
+
+[[chapter]]
+time = "07:12"
+title = "A press chooses"
+caption = "In the kit, face and body pickers, focus, hover and the arrows only preview; a press chooses."
+shots = [
+  { file = "071235-scenes-compare-press-jersey-preview.jpg", seconds = 3.6, note = "preview" },
+  { file = "071235-scenes-compare-press-jersey-chosen.jpg", seconds = 3.6, note = "chosen" },
+]
+
+[[chapter]]
+time = "09:11"
+title = "A streamed Black Forest"
+caption = "The test server's Black Forest streams to the rider: Karlsruhe, the Murg valley and the Rhine plain arrive as cells of one grid."
+shots = [
+  { file = "091144-bf-grid-pictures-palace.jpg", seconds = 4.0, note = "Karlsruhe" },
+  { file = "103151-bf-grid-pictures-climb-herrenalb.jpg", seconds = 4.0 },
+  { file = "103443-bf-grid-pictures-unicorn-rhine-plain.jpg", seconds = 4.0, note = "the Rhine plain" },
+  { file = "104548-bf-grid-pictures-border-ride-karlsbad.jpg", seconds = 4.0, note = "across a cell border" },
+]
+
+[[chapter]]
+time = "10:45"
+title = "Five faces"
+caption = "Faces from classic to round and long, a slider from female to male on every face, and make-up on the new Eyes and make-up page."
+shots = [
+  { file = "105817-e0505480-shot-wayland-f3-fine-5.jpg", seconds = 3.8, note = "fine" },
+  { file = "105952-e0505480-shot-wayland-f3-square-10.jpg", seconds = 3.8, note = "square" },
+  { file = "105006-shot-wayland-f3-makeup.jpg", seconds = 3.8, note = "make-up" },
+]
+
+[[chapter]]
+time = "11:15"
+title = "Release 0.2.11"
+caption = "Version 0.2.11 is released, with graph blocks capped at 64 MB and fetched in 4 MB parts."
+shots = [
+  { file = "120242-release-0.2.11-release-0.2.11-smoke.jpg", seconds = 4.5, note = "the release's smoke run" },
+]
+
+[[chapter]]
+time = "13:31"
+title = "Joining a streamed grid world"
+caption = "A server riding a streamed grid world can now be joined: the grid is loaded locally when its version and root match, else the server's version is streamed from the join info."
+shots = [
+  { file = "133744-2026-12-13-join-grid-leela-join-grid.jpg", seconds = 3.6, note = "connecting" },
+  { file = "145649-2026-12-13-join-grid-leela-join-grid-riding.jpg", seconds = 4.4, note = "riding in the joined world" },
+]
+
+[[chapter]]
+time = "13:36"
+title = "Hair, before and after"
+caption = "Ponytails, braids, buns, long styles, a pixie, a fringe on any style and a hair-tie colour, each bare and under the helmet."
+shots = [
+  { file = "133659-f4-compare-ponytail-bare-before-after.jpg", seconds = 3.6, note = "before | after" },
+  { file = "133700-f4-compare-two-braids-helmet-before-after.jpg", seconds = 3.6 },
+  { file = "133659-f4-compare-pixie-helmet-before-after.jpg", seconds = 3.6 },
+  { file = "141243-f4-ride-two-braids-chase.jpg", seconds = 3.6, note = "on the ride" },
+  { file = "141225-f4-ride-ponytail-fringe-side.mp4", seconds = 6.0, speed = 1 },
+]
+
+[[chapter]]
+time = "15:38"
+title = "Women in the world"
+caption = "Exactly half of the bots, the kiosk's show riders and the photographers are women, each with a seeded body, face, hair, make-up and the women's kit."
+shots = [
+  { file = "154813-f5-women-in-the-world-compare-start-group.jpg", seconds = 4.6, note = "before | after" },
+  { file = "154813-f5-women-in-the-world-compare-traffic.jpg", seconds = 4.0 },
+  { file = "154814-f5-women-in-the-world-compare-kiosk.jpg", seconds = 4.0, note = "the kiosk's riders" },
+  { file = "154815-f5-women-in-the-world-compare-group-video.mp4", seconds = 8.0, start = 1.0 },
+]
+
+[[chapter]]
+time = "17:04"
+title = "The model check"
+caption = "After a crash in the hosted app, a release build now fails when an embedded model is an LFS pointer file instead of a model."
+shots = [
+  { card = true, seconds = 7.0, text = "A release build, or OCW_REQUIRE_MODELS=1, fails when an embedded model is a pointer file." },
+]
+
+[[chapter]]
+time = "19:37"
+title = "Ten branches in one evening"
+caption = "Join-grid, bots' power range, wild-mode reverse, the steering log folder, a press to choose, off-road routes, the route library, rooms for events and the women's F2-F5: merged and fixed up, with a clean cargo lock at the end."
+shots = [
+  { card = true, seconds = 9.0, text = "19:37 – 22:36: ten branches merged on main, the merge fixes (routes, tests, rustfmt, the cargo lock) after them." },
+  { card = true, seconds = 6.0, text = "Later that evening: Tenerife v21, and a leaner way for the server to load its grid." },
+]

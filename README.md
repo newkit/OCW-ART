@@ -15,14 +15,14 @@ day becomes a short video (title, a time-lapse of the whole day, the story in
 chapters, today's features, the numbers), and the days are joined into one
 growing diary video.
 
-<p align="center"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-12/w/094055-newkit-paint-compare-newkit-paint-downtube-before-after.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
+<p align="center"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-13/w/154813-f5-women-in-the-world-compare-start-group.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
 
 **[The OCW Build Diary's site](https://ocw-art.newk.it:44433/)** (the diary video, a page per day with its video, pictures and journal) ·
 **▶ [Watch the whole diary](https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4)** ·
 [All files](https://ocw-files.newk.it:44433/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**33 build days** · **2410** commits · **24216** pictures · **618** videos · **36.69 billion** tokens · **≈ 789 kg CO2e (103–5,019) – about as much as 4,810 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
+**34 build days** · **2479** commits · **25217** pictures · **672** videos · **37.53 billion** tokens · **≈ 809 kg CO2e (106–5,139) – about as much as 4,930 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
 
 ## How the game grew
 
@@ -40,11 +40,23 @@ growing diary video.
 
 ## The build days
 
-### Day 33 · 2026-12-13 — (the day's story is written at the end of the day)
+### Day 34 · 2026-12-14 — (the day's story is written at the end of the day)
 
 day zip and video: at the end of the day
 
-**0** commits · **0** merges · **3** pictures · **3** videos · **143 million** tokens · **≈ 3.3 kg CO2e (0.48–20)** (estimate) · music: lofi
+**0** commits · **0** merges · **0** pictures · **0** videos · **4 million** tokens · **≈ 0.12 kg CO2e (0.024–0.60)** (estimate) · music: chiptune
+
+### Day 33 · 2026-12-13 — Women on the road
+
+*In which release 0.2.11 goes out, a streamed Black Forest is joined, five bodies and a wardrobe of hairstyles arrive, half the riders in the world are women and ten branches merge in one evening.*
+
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-33-2026-12-13.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-13/t/154813-f5-women-in-the-world-compare-start-group.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-33-2026-12-13.mp4">day video</a> (63 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-13/#37"><img src="https://ocw-art.newk.it:44433/days/2026-12-13/t/023439-wild-route-offroad-compare-meadow-7.5s-before-after.jpg.jpg" width="200" alt="wild route offroad compare meadow 7.5s before after"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-13/#392"><img src="https://ocw-art.newk.it:44433/days/2026-12-13/t/105817-e0505480-shot-wayland-f3-fine-5.jpg.jpg" width="200" alt="e0505480 shot wayland f3 fine 5"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-13/#1059"><img src="https://ocw-art.newk.it:44433/days/2026-12-13/t/154813-f5-women-in-the-world-compare-traffic.jpg.jpg" width="200" alt="f5 women in the world compare traffic"></a></td></tr></table>
+
+[Gallery](https://ocw-art.newk.it:44433/days/2026-12-13/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-33-2026-12-13.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-12-13.zip) (1.3 GB)
+
+Data: [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-13/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-13.zip) (82.3 MB)
+
+**65** commits · **16** merges · spec 9.63 → 9.88 · **1004** pictures · **57** videos · **988 million** tokens · **≈ 24 kg CO2e (3.9–139)** (estimate) · music: garage
 
 ### Day 32 · 2026-12-12 — Paint, letters and a way home
 
@@ -56,7 +68,7 @@ day zip and video: at the end of the day
 
 Data: [day script](days/2026-12-12.toml) · [journal](build-history/2026-12-12/journal.md) · [journal (JSON)](build-history/2026-12-12/journal.json) · [tokens](build-history/2026-12-12/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-12/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-12.zip) (43 MB)
 
-**70** commits · **28** merges · spec 9.32 → 9.61 · **342** pictures · **18** videos · **702 million** tokens · **≈ 18 kg CO2e (3.5–98)** (estimate) · music: chiptune
+**74** commits · **29** merges · spec 9.32 → 9.62 · **342** pictures · **18** videos · **702 million** tokens · **≈ 18 kg CO2e (3.5–98)** (estimate) · music: chiptune
 
 ### Day 31 · 2026-12-11 — Big maps in pieces
 
