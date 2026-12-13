@@ -243,6 +243,30 @@
    "removed": 7
   },
   {
+   "sha": "91872fac",
+   "time": "15:15:12",
+   "merge": false,
+   "subject": "World builder memory: the DTM parked on disk with a bounded tile cache, raw OSM areas and the DEM freed after their last use (spec 4.7)",
+   "added": 434,
+   "removed": 19
+  },
+  {
+   "sha": "19141281",
+   "time": "15:15:51",
+   "merge": false,
+   "subject": "World builder: jemalloc on Linux, so memory freed by a stage goes back to the OS (spec 4.7)",
+   "added": 15,
+   "removed": 0
+  },
+  {
+   "sha": "1f379785",
+   "time": "16:20:37",
+   "merge": false,
+   "subject": "Rooms in the game server (spec 6.2 Rooms, M4 stage 1): Hello.room (field 14, absent = main), connections bound to their room's game at the first message, an unknown room refused with Reject; --room ID=WORLD[#ROUTE] and --max-rooms, a RoomControl hook in Extras and Observer::rooms; each room its own GameServer with its own connection ids and LiveKit room; /join.json lists rooms[] and answers ?room=ID; join links carry room=; the client names its room in the Hello",
+   "added": 997,
+   "removed": 77
+  },
+  {
    "sha": "457d75dd",
    "time": "16:23:01",
    "merge": false,
@@ -259,6 +283,14 @@
    "removed": 0
   },
   {
+   "sha": "8210adba",
+   "time": "16:41:33",
+   "merge": false,
+   "subject": "Rooms in the apps (spec 6.2 Rooms, M4 stage 2): the browser page's room= (the room's join info, its Hello), the desktop's join link room in every hello, ocw-bot --room; the room id check shared in ocw_protocol::join; spec 6.2 Rooms and a 9.xx row",
+   "added": 153,
+   "removed": 23
+  },
+  {
    "sha": "156440a7",
    "time": "16:50:22",
    "merge": false,
@@ -267,12 +299,28 @@
    "removed": 3
   },
   {
+   "sha": "c32ee332",
+   "time": "16:57:32",
+   "merge": false,
+   "subject": "World builder memory: each OSM extract's areas thinned as it is read, the exact cut after the merge (spec 4.7)",
+   "added": 197,
+   "removed": 25
+  },
+  {
    "sha": "38c0cdcb",
    "time": "17:05:48",
    "merge": true,
    "subject": "Merge desktop-vr-log: Quest 3 black-picture fix, in-VR log panel, VR and desktop frame profiling, desktop VR log window",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "029bde8a",
+   "time": "17:07:44",
+   "merge": false,
+   "subject": "WebXR test: --measure LABEL, one measured VR ride in the emulated Quest 3 for before / after numbers",
+   "added": 52,
+   "removed": 1
   },
   {
    "sha": "484cba5c",
@@ -291,10 +339,58 @@
    "removed": 16
   },
   {
+   "sha": "9a836cfc",
+   "time": "19:02:21",
+   "merge": false,
+   "subject": "A `headset` quality level for standalone headsets (the `standalone` level renamed and cut further): no shadow maps, 2.4 km view (3 x 3 near tiles), roads simplified beyond 1.1 km, 4 riders; chosen in VR also in place of a flat level such as the start page's quality=low (xrquality= overrides); the flat HUD put away in VR; Enter VR waits for the warm-up (\"Preparing the headset view ...\") (spec 14I)",
+   "added": 908,
+   "removed": 113
+  },
+  {
+   "sha": "c6ccdd57",
+   "time": "19:30:10",
+   "merge": false,
+   "subject": "Spec 9.24: the headset quality level (14I The headset level), its measured numbers in the emulated Quest 3",
+   "added": 13,
+   "removed": 2
+  },
+  {
+   "sha": "543ad523",
+   "time": "19:47:28",
+   "merge": false,
+   "subject": "Elite Sterzo Smart steers the bike: the protocol, the steering core and both apps' glue (decision of 2026-12-11; spec 3.4.3, v9.20)",
+   "added": 3203,
+   "removed": 26
+  },
+  {
+   "sha": "e58be78c",
+   "time": "19:50:12",
+   "merge": false,
+   "subject": "One Devices menu: trainer, heart rate, steering and ANT+ in one place (decision of 2026-12-11; spec 3.2.1 Devices, v9.20)",
+   "added": 915,
+   "removed": 226
+  },
+  {
+   "sha": "02386d20",
+   "time": "20:31:21",
+   "merge": false,
+   "subject": "Height solve (B3): blocks run on all cores where their footprints do not meet, same bits as the fixed order (spec 4.8.10 B3)",
+   "added": 1366,
+   "removed": 761
+  },
+  {
    "sha": "4de1248e",
    "time": "20:31:34",
    "merge": true,
    "subject": "Merge origin/main (bf-two-pass, 9.20) into merge/desktop-vr-log; VR rows renumbered again to 9.21-9.27, header 9.27",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "cc6ec4d6",
+   "time": "20:31:40",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into wb-memory-cut",
    "added": 0,
    "removed": 0
   },
@@ -315,12 +411,68 @@
    "removed": 0
   },
   {
+   "sha": "777d5430",
+   "time": "20:33:29",
+   "merge": false,
+   "subject": "World builder roads pass: the DTM parked and the raw OSM areas freed as in package (spec 4.7)",
+   "added": 53,
+   "removed": 27
+  },
+  {
+   "sha": "45a52285",
+   "time": "20:49:45",
+   "merge": false,
+   "subject": "Web devices test: the bridge row is on Devices -> Trainer",
+   "added": 10,
+   "removed": 3
+  },
+  {
+   "sha": "b68e8d92",
+   "time": "20:53:06",
+   "merge": true,
+   "subject": "Merge origin/sterzo into devices-menu; Devices -> Steering drives the steering plate (spec 3.2.1 Devices, 3.4.3, v9.21)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "fa7e9bbe",
+   "time": "21:08:03",
+   "merge": false,
+   "subject": "Steering page test: borrow the rows before running their line",
+   "added": 6,
+   "removed": 3
+  },
+  {
+   "sha": "ac69524f",
+   "time": "21:14:12",
+   "merge": false,
+   "subject": "Steering page test: the bool setting steps to on",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "1bc4eaaf",
+   "time": "21:15:58",
+   "merge": false,
+   "subject": "Steering page: the calibration prompt only in the status line (the row's value wrapped)",
+   "added": 5,
+   "removed": 3
+  },
+  {
    "sha": "ddc58b8b",
    "time": "21:17:33",
    "merge": false,
    "subject": "Spec 9.22: grid from roads + pieces is 516 of 516 files byte-identical with stage 2",
    "added": 2,
    "removed": 2
+  },
+  {
+   "sha": "f8423cf3",
+   "time": "21:21:19",
+   "merge": false,
+   "subject": "The setting net.server = production or testing picks the server the desktop's defaults name: testing makes default mean the test server ocw-test.newk.it for the ride server and the sign-in together; explicit URLs and flags still win (v9.xx)",
+   "added": 161,
+   "removed": 7
   },
   {
    "sha": "f13e0d8c",
@@ -331,12 +483,52 @@
    "removed": 2
   },
   {
+   "sha": "1cda5dc8",
+   "time": "21:56:11",
+   "merge": true,
+   "subject": "Merge xr-headset-quality (VR headset level); spec row 9.24 renumbered to 9.28",
+   "added": 0,
+   "removed": 0
+  },
+  {
    "sha": "26026067",
    "time": "21:56:38",
    "merge": false,
    "subject": "Platform-independent checks run on the Mac too: fmt, clippy, crate tests, the wasm check and the spec lint go to macos when it is free (user rule, 2026-12-11)",
    "added": 2,
    "removed": 0
+  },
+  {
+   "sha": "cfa9917f",
+   "time": "21:56:40",
+   "merge": true,
+   "subject": "Merge devices-menu (unified Devices menu, Elite Sterzo); spec rows 9.20/9.21 renumbered to 9.29/9.30",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "e573f8c7",
+   "time": "21:57:15",
+   "merge": true,
+   "subject": "Merge origin/main into merge/vr-devices",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "c25bf8e8",
+   "time": "22:08:49",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into wb-memory-cut",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "b608be42",
+   "time": "22:09:26",
+   "merge": false,
+   "subject": "World builds need less than half the memory, with byte-identical packages: trial-city box 9.13 → 4.00 GB (spec 4.7 Build memory, v9.28)",
+   "added": 21,
+   "removed": 1
   },
   {
    "sha": "07d29273",
@@ -371,12 +563,28 @@
    "removed": 0
   },
   {
+   "sha": "d4c3bc43",
+   "time": "22:27:07",
+   "merge": true,
+   "subject": "Merge origin/main (dead ends, 9.28-9.31) into merge/vr-devices; VR and devices rows renumbered 9.32-9.34, header 9.34",
+   "added": 0,
+   "removed": 0
+  },
+  {
    "sha": "45e4285d",
    "time": "22:27:11",
    "merge": true,
    "subject": "Merge origin/main (9.31) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.32 and 9.33",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "4e9e845c",
+   "time": "22:28:56",
+   "merge": false,
+   "subject": "Dead ends end round: a round cap on every dead-end strip end, unpaved tracks fade into the ground over 10 m (dead-end plan step 1, spec 4.8.3 Dead ends, v9.28)",
+   "added": 1261,
+   "removed": 19
   },
   {
    "sha": "388302b4",
@@ -395,6 +603,30 @@
    "removed": 0
   },
   {
+   "sha": "40666885",
+   "time": "22:40:45",
+   "merge": false,
+   "subject": "App version 0.2.10; deploy-test.sh also builds and installs ocw-studio, world-builder, ocw-bot, ocw-portrait",
+   "added": 10,
+   "removed": 2
+  },
+  {
+   "sha": "eeb63d33",
+   "time": "22:40:45",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into version-0.2.10",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "d91be1bd",
+   "time": "23:20:32",
+   "merge": false,
+   "subject": "Dead ends: spread the fade's noise so the track gives way over the whole 10 m",
+   "added": 5,
+   "removed": 2
+  },
+  {
    "sha": "f4b9dfa5",
    "time": "23:27:06",
    "merge": true,
@@ -403,9 +635,9 @@
    "removed": 0
   }
  ],
- "merges": 21,
- "lines_added": 12248,
- "lines_removed": 1189,
+ "merges": 29,
+ "lines_added": 22034,
+ "lines_removed": 2530,
  "spec_versions": [
   "4.6",
   "4.6",
@@ -418,10 +650,23 @@
   "9.19",
   "4.7",
   "4.7",
+  "6.2",
+  "4.7",
+  "6.2",
   "4.7",
   "4.7",
+  "4.7",
+  "4.7",
+  "9.24",
+  "3.4",
+  "3.2",
+  "4.8",
   "9.22",
+  "4.7",
+  "3.2",
   "9.22",
+  "4.8",
+  "4.7",
   "4.8",
   "4.8",
   "4.8",
@@ -4397,10 +4642,10 @@
  "videos": 29,
  "sounds": 0,
  "builds": {
-  "runs": 189,
-  "seconds": 323045.7,
-  "cargo_s": 89753.6,
-  "compiled": 39979,
+  "runs": 190,
+  "seconds": 335977.4,
+  "cargo_s": 101615.6,
+  "compiled": 40609,
   "wait_s": 54383.0,
   "failed": [
    {
@@ -4830,11 +5075,11 @@
     "wait_s": 44168.0
    },
    "Win11Builder": {
-    "runs": 15,
-    "seconds": 39446.8,
+    "runs": 16,
+    "seconds": 52378.5,
     "failed": 7,
-    "cargo_s": 22634.0,
-    "compiled": 5546,
+    "cargo_s": 34496.0,
+    "compiled": 6176,
     "wait_s": 0.0
    },
    "leela": {
@@ -5331,14 +5576,14 @@
    "unit": "kg CO2e",
    "total": {
     "kwh": {
-     "low": 13.912,
-     "central": 46.1122,
-     "high": 202.1144
+     "low": 14.0795,
+     "central": 46.3843,
+     "high": 202.533
     },
     "kg": {
-     "low": 3.6469,
-     "central": 17.4883,
-     "high": 90.7836
+     "low": 3.6972,
+     "central": 17.5819,
+     "high": 90.9636
     }
    },
    "tokens": {
@@ -5462,14 +5707,14 @@
    },
    "machines": {
     "kwh": {
-     "low": 3.3791,
-     "central": 5.4691,
-     "high": 8.3937
+     "low": 3.5466,
+     "central": 5.7412,
+     "high": 8.8123
     },
     "kg": {
-     "low": 1.0137,
-     "central": 1.8814,
-     "high": 3.6093
+     "low": 1.064,
+     "central": 1.975,
+     "high": 3.7893
     },
     "per_machine": {
      "Weela": {
@@ -5487,17 +5732,17 @@
       }
      },
      "Win11Builder": {
-      "hours": 8.169,
+      "hours": 10.262,
       "all_day": false,
       "kwh": {
-       "low": 0.6535,
-       "central": 1.0619,
-       "high": 1.6337
+       "low": 0.8209,
+       "central": 1.334,
+       "high": 2.0523
       },
       "kg": {
-       "low": 0.196,
-       "central": 0.3653,
-       "high": 0.7025
+       "low": 0.2463,
+       "central": 0.4589,
+       "high": 0.8825
       }
      },
      "deb": {
@@ -5560,7 +5805,7 @@
    },
    "comparison": {
     "key": "car",
-    "value": 106.64,
+    "value": 107.21,
     "text": "about as much as 107 km by car"
    }
   }
@@ -6241,247 +6486,248 @@
   {
    "version": "9.18",
    "title": "Open question 4.7.3 Q7",
-   "commit": "9cd6fed5",
-   "sha": "9cd6fed560d03fb014ab1eceac26af25faf24540",
-   "time": "2026-12-11T16:23:01+01:00",
-   "merge": true,
-   "subject": "Merge origin/main into bf-two-pass",
-   "branch": "worktree-agent-a1ae324563fe8e05b",
-   "check": {
-    "machine": "marge",
-    "time": "2026-12-11T19:50:00+01:00",
-    "exit": 0,
-    "branch": "devices-menu",
-    "command": "make check > /tmp/devmenu-check.log 2>&1; echo \"CHECK EXIT $?\"; grep -E \"^error|FAILED|panicked|taller|test result: FAIL",
-    "log": "195000-marge-974617.log",
-    "how": "commit",
-    "suites": 2,
-    "passed": 428,
-    "failed": 2,
-    "failed_suites": 2
-   }
+   "commit": "7eda65f3",
+   "sha": "7eda65f31901d824084a104345418c6f4679c828",
+   "time": "2026-12-11T14:35:48+01:00",
+   "merge": false,
+   "subject": "Open question 4.7.3 Q7: building a large region in pieces that each fit in a build machine's memory (spec v9.18)"
   },
   {
    "version": "9.19",
    "title": "Large regions are built in two passes",
-   "commit": "9cd6fed5",
-   "sha": "9cd6fed560d03fb014ab1eceac26af25faf24540",
-   "time": "2026-12-11T16:23:01+01:00",
-   "merge": true,
-   "subject": "Merge origin/main into bf-two-pass",
-   "branch": "worktree-agent-a1ae324563fe8e05b",
-   "check": {
-    "machine": "marge",
-    "time": "2026-12-11T19:50:00+01:00",
-    "exit": 0,
-    "branch": "devices-menu",
-    "command": "make check > /tmp/devmenu-check.log 2>&1; echo \"CHECK EXIT $?\"; grep -E \"^error|FAILED|panicked|taller|test result: FAIL",
-    "log": "195000-marge-974617.log",
-    "how": "commit",
-    "suites": 2,
-    "passed": 428,
-    "failed": 2,
-    "failed_suites": 2
-   }
+   "commit": "41c77c4e",
+   "sha": "41c77c4e08a69931389d444110580ef7f227e260",
+   "time": "2026-12-11T14:58:07+01:00",
+   "merge": false,
+   "subject": "Large regions are built in two passes: one road graph, the ground in pieces (decision 4.7.3 Q7 C, spec 9.19); the border measuring tool seam.rs with unit tests"
   },
   {
    "version": "9.20",
    "title": "Two-pass build, stage 1 built",
-   "commit": "156440a7",
-   "sha": "156440a755869208d0b7a2675127f855acc8bac2",
-   "time": "2026-12-11T16:50:22+01:00",
-   "merge": false,
-   "subject": "Large regions build in two passes, stage 1: pieces on one solved road graph join without a seam (spec 4.7.3 Q7 (C), v9.20)"
+   "commit": "4de1248e",
+   "sha": "4de1248e249b1365de4a5e90077ac946a121bc4e",
+   "time": "2026-12-11T20:31:34+01:00",
+   "merge": true,
+   "subject": "Merge origin/main (bf-two-pass, 9.20) into merge/desktop-vr-log; VR rows renumbered again to 9.21-9.27, header 9.27",
+   "branch": "worktree-agent-a8ac908f748dae8b4",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-11T20:31:38+01:00",
+    "exit": 0,
+    "branch": "merge/desktop-vr-log",
+    "command": "make check && make test-web-xr",
+    "log": "203138-marge-1081278.log",
+    "how": "commit",
+    "suites": 103,
+    "passed": 5523,
+    "failed": 0,
+    "failed_suites": 0
+   }
   },
   {
    "version": "9.21",
    "title": "WebXR on the Quest 3",
-   "commit": "45e4285d",
-   "sha": "45e4285d5c3b5b6d4cdafb714cc035d3b5914d2d",
-   "time": "2026-12-11T22:27:11+01:00",
+   "commit": "4de1248e",
+   "sha": "4de1248e249b1365de4a5e90077ac946a121bc4e",
+   "time": "2026-12-11T20:31:34+01:00",
    "merge": true,
-   "subject": "Merge origin/main (9.31) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.32 and 9.33",
-   "branch": "worktree-agent-a1c7537ccdfbf7e00",
-   "check": null
+   "subject": "Merge origin/main (bf-two-pass, 9.20) into merge/desktop-vr-log; VR rows renumbered again to 9.21-9.27, header 9.27",
+   "branch": "worktree-agent-a8ac908f748dae8b4",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-11T20:31:38+01:00",
+    "exit": 0,
+    "branch": "merge/desktop-vr-log",
+    "command": "make check && make test-web-xr",
+    "log": "203138-marge-1081278.log",
+    "how": "commit",
+    "suites": 103,
+    "passed": 5523,
+    "failed": 0,
+    "failed_suites": 0
+   }
   },
   {
    "version": "9.22",
    "title": "Atmospheric fog recorded as a feature of its own",
-   "commit": "45e4285d",
-   "sha": "45e4285d5c3b5b6d4cdafb714cc035d3b5914d2d",
-   "time": "2026-12-11T22:27:11+01:00",
+   "commit": "4de1248e",
+   "sha": "4de1248e249b1365de4a5e90077ac946a121bc4e",
+   "time": "2026-12-11T20:31:34+01:00",
    "merge": true,
-   "subject": "Merge origin/main (9.31) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.32 and 9.33",
-   "branch": "worktree-agent-a1c7537ccdfbf7e00",
-   "check": null
+   "subject": "Merge origin/main (bf-two-pass, 9.20) into merge/desktop-vr-log; VR rows renumbered again to 9.21-9.27, header 9.27",
+   "branch": "worktree-agent-a8ac908f748dae8b4",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-11T20:31:38+01:00",
+    "exit": 0,
+    "branch": "merge/desktop-vr-log",
+    "command": "make check && make test-web-xr",
+    "log": "203138-marge-1081278.log",
+    "how": "commit",
+    "suites": 103,
+    "passed": 5523,
+    "failed": 0,
+    "failed_suites": 0
+   }
   },
   {
    "version": "9.23",
    "title": "The page's log is readable inside the headset",
-   "commit": "45e4285d",
-   "sha": "45e4285d5c3b5b6d4cdafb714cc035d3b5914d2d",
-   "time": "2026-12-11T22:27:11+01:00",
+   "commit": "4de1248e",
+   "sha": "4de1248e249b1365de4a5e90077ac946a121bc4e",
+   "time": "2026-12-11T20:31:34+01:00",
    "merge": true,
-   "subject": "Merge origin/main (9.31) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.32 and 9.33",
-   "branch": "worktree-agent-a1c7537ccdfbf7e00",
-   "check": null
+   "subject": "Merge origin/main (bf-two-pass, 9.20) into merge/desktop-vr-log; VR rows renumbered again to 9.21-9.27, header 9.27",
+   "branch": "worktree-agent-a8ac908f748dae8b4",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-11T20:31:38+01:00",
+    "exit": 0,
+    "branch": "merge/desktop-vr-log",
+    "command": "make check && make test-web-xr",
+    "log": "203138-marge-1081278.log",
+    "how": "commit",
+    "suites": 103,
+    "passed": 5523,
+    "failed": 0,
+    "failed_suites": 0
+   }
   },
   {
    "version": "9.24",
    "title": "WebXR: the picture goes into the headset through a WebXR Layers projection layer where th…",
-   "commit": "45e4285d",
-   "sha": "45e4285d5c3b5b6d4cdafb714cc035d3b5914d2d",
-   "time": "2026-12-11T22:27:11+01:00",
+   "commit": "4de1248e",
+   "sha": "4de1248e249b1365de4a5e90077ac946a121bc4e",
+   "time": "2026-12-11T20:31:34+01:00",
    "merge": true,
-   "subject": "Merge origin/main (9.31) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.32 and 9.33",
-   "branch": "worktree-agent-a1c7537ccdfbf7e00",
-   "check": null
+   "subject": "Merge origin/main (bf-two-pass, 9.20) into merge/desktop-vr-log; VR rows renumbered again to 9.21-9.27, header 9.27",
+   "branch": "worktree-agent-a8ac908f748dae8b4",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-11T20:31:38+01:00",
+    "exit": 0,
+    "branch": "merge/desktop-vr-log",
+    "command": "make check && make test-web-xr",
+    "log": "203138-marge-1081278.log",
+    "how": "commit",
+    "suites": 103,
+    "passed": 5523,
+    "failed": 0,
+    "failed_suites": 0
+   }
   },
   {
    "version": "9.25",
    "title": "The VR app profiles itself into the page log",
-   "commit": "45e4285d",
-   "sha": "45e4285d5c3b5b6d4cdafb714cc035d3b5914d2d",
-   "time": "2026-12-11T22:27:11+01:00",
+   "commit": "4de1248e",
+   "sha": "4de1248e249b1365de4a5e90077ac946a121bc4e",
+   "time": "2026-12-11T20:31:34+01:00",
    "merge": true,
-   "subject": "Merge origin/main (9.31) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.32 and 9.33",
-   "branch": "worktree-agent-a1c7537ccdfbf7e00",
-   "check": null
+   "subject": "Merge origin/main (bf-two-pass, 9.20) into merge/desktop-vr-log; VR rows renumbered again to 9.21-9.27, header 9.27",
+   "branch": "worktree-agent-a8ac908f748dae8b4",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-11T20:31:38+01:00",
+    "exit": 0,
+    "branch": "merge/desktop-vr-log",
+    "command": "make check && make test-web-xr",
+    "log": "203138-marge-1081278.log",
+    "how": "commit",
+    "suites": 103,
+    "passed": 5523,
+    "failed": 0,
+    "failed_suites": 0
+   }
   },
   {
    "version": "9.26",
    "title": "The frame profile is in every version",
-   "commit": "45e4285d",
-   "sha": "45e4285d5c3b5b6d4cdafb714cc035d3b5914d2d",
-   "time": "2026-12-11T22:27:11+01:00",
+   "commit": "4de1248e",
+   "sha": "4de1248e249b1365de4a5e90077ac946a121bc4e",
+   "time": "2026-12-11T20:31:34+01:00",
    "merge": true,
-   "subject": "Merge origin/main (9.31) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.32 and 9.33",
-   "branch": "worktree-agent-a1c7537ccdfbf7e00",
-   "check": null
+   "subject": "Merge origin/main (bf-two-pass, 9.20) into merge/desktop-vr-log; VR rows renumbered again to 9.21-9.27, header 9.27",
+   "branch": "worktree-agent-a8ac908f748dae8b4",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-11T20:31:38+01:00",
+    "exit": 0,
+    "branch": "merge/desktop-vr-log",
+    "command": "make check && make test-web-xr",
+    "log": "203138-marge-1081278.log",
+    "how": "commit",
+    "suites": 103,
+    "passed": 5523,
+    "failed": 0,
+    "failed_suites": 0
+   }
   },
   {
    "version": "9.27",
    "title": "The log is readable in the headset in PC VR too",
-   "commit": "45e4285d",
-   "sha": "45e4285d5c3b5b6d4cdafb714cc035d3b5914d2d",
-   "time": "2026-12-11T22:27:11+01:00",
+   "commit": "4de1248e",
+   "sha": "4de1248e249b1365de4a5e90077ac946a121bc4e",
+   "time": "2026-12-11T20:31:34+01:00",
    "merge": true,
-   "subject": "Merge origin/main (9.31) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.32 and 9.33",
-   "branch": "worktree-agent-a1c7537ccdfbf7e00",
-   "check": null
+   "subject": "Merge origin/main (bf-two-pass, 9.20) into merge/desktop-vr-log; VR rows renumbered again to 9.21-9.27, header 9.27",
+   "branch": "worktree-agent-a8ac908f748dae8b4",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-11T20:31:38+01:00",
+    "exit": 0,
+    "branch": "merge/desktop-vr-log",
+    "command": "make check && make test-web-xr",
+    "log": "203138-marge-1081278.log",
+    "how": "commit",
+    "suites": 103,
+    "passed": 5523,
+    "failed": 0,
+    "failed_suites": 0
+   }
   },
   {
    "version": "9.28",
    "title": "Dead ends",
-   "commit": "45e4285d",
-   "sha": "45e4285d5c3b5b6d4cdafb714cc035d3b5914d2d",
-   "time": "2026-12-11T22:27:11+01:00",
+   "commit": "d4c3bc43",
+   "sha": "d4c3bc43d1a0c2958cf109e3a4ed83a0656d32a5",
+   "time": "2026-12-11T22:27:07+01:00",
    "merge": true,
-   "subject": "Merge origin/main (9.31) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.32 and 9.33",
+   "subject": "Merge origin/main (dead ends, 9.28-9.31) into merge/vr-devices; VR and devices rows renumbered 9.32-9.34, header 9.34",
    "branch": "worktree-agent-a1c7537ccdfbf7e00",
    "check": null
   },
   {
    "version": "9.29",
    "title": "Dead ends",
-   "commit": "45e4285d",
-   "sha": "45e4285d5c3b5b6d4cdafb714cc035d3b5914d2d",
-   "time": "2026-12-11T22:27:11+01:00",
+   "commit": "d4c3bc43",
+   "sha": "d4c3bc43d1a0c2958cf109e3a4ed83a0656d32a5",
+   "time": "2026-12-11T22:27:07+01:00",
    "merge": true,
-   "subject": "Merge origin/main (9.31) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.32 and 9.33",
+   "subject": "Merge origin/main (dead ends, 9.28-9.31) into merge/vr-devices; VR and devices rows renumbered 9.32-9.34, header 9.34",
    "branch": "worktree-agent-a1c7537ccdfbf7e00",
    "check": null
   },
   {
    "version": "9.30",
    "title": "Dead ends",
-   "commit": "45e4285d",
-   "sha": "45e4285d5c3b5b6d4cdafb714cc035d3b5914d2d",
-   "time": "2026-12-11T22:27:11+01:00",
+   "commit": "d4c3bc43",
+   "sha": "d4c3bc43d1a0c2958cf109e3a4ed83a0656d32a5",
+   "time": "2026-12-11T22:27:07+01:00",
    "merge": true,
-   "subject": "Merge origin/main (9.31) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.32 and 9.33",
+   "subject": "Merge origin/main (dead ends, 9.28-9.31) into merge/vr-devices; VR and devices rows renumbered 9.32-9.34, header 9.34",
    "branch": "worktree-agent-a1c7537ccdfbf7e00",
    "check": null
   },
   {
    "version": "9.31",
    "title": "Dead ends",
-   "commit": "45e4285d",
-   "sha": "45e4285d5c3b5b6d4cdafb714cc035d3b5914d2d",
-   "time": "2026-12-11T22:27:11+01:00",
+   "commit": "d4c3bc43",
+   "sha": "d4c3bc43d1a0c2958cf109e3a4ed83a0656d32a5",
+   "time": "2026-12-11T22:27:07+01:00",
    "merge": true,
-   "subject": "Merge origin/main (9.31) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.32 and 9.33",
+   "subject": "Merge origin/main (dead ends, 9.28-9.31) into merge/vr-devices; VR and devices rows renumbered 9.32-9.34, header 9.34",
    "branch": "worktree-agent-a1c7537ccdfbf7e00",
    "check": null
-  },
-  {
-   "version": "9.32",
-   "title": "OSM trees on road surfaces get what a town builds round a street tree",
-   "commit": "f4b9dfa5",
-   "sha": "f4b9dfa5ab7db4bebc371fb2aeaf353cc3778500",
-   "time": "2026-12-11T23:27:06+01:00",
-   "merge": true,
-   "subject": "Merge origin/main (9.32) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.33 and 9.34",
-   "branch": "worktree-agent-ac43868aa10565127",
-   "check": {
-    "machine": "marge",
-    "time": "2026-12-11T23:24:17+01:00",
-    "exit": 0,
-    "branch": "worktree-agent-ac43868aa10565127",
-    "command": "cargo test -p ocw-render --lib -- place_mesh road_rules 2>&1 | grep -E \"^test |^error|^warning|panicked|test result|-->\"",
-    "log": "232417-marge-1503183.log",
-    "how": "commit",
-    "suites": 1,
-    "passed": 11,
-    "failed": 0,
-    "failed_suites": 0
-   }
-  },
-  {
-   "version": "9.33",
-   "title": "Two-pass build, stage 2 built",
-   "commit": "f4b9dfa5",
-   "sha": "f4b9dfa5ab7db4bebc371fb2aeaf353cc3778500",
-   "time": "2026-12-11T23:27:06+01:00",
-   "merge": true,
-   "subject": "Merge origin/main (9.32) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.33 and 9.34",
-   "branch": "worktree-agent-ac43868aa10565127",
-   "check": {
-    "machine": "marge",
-    "time": "2026-12-11T23:24:17+01:00",
-    "exit": 0,
-    "branch": "worktree-agent-ac43868aa10565127",
-    "command": "cargo test -p ocw-render --lib -- place_mesh road_rules 2>&1 | grep -E \"^test |^error|^warning|panicked|test result|-->\"",
-    "log": "232417-marge-1503183.log",
-    "how": "commit",
-    "suites": 1,
-    "passed": 11,
-    "failed": 0,
-    "failed_suites": 0
-   }
-  },
-  {
-   "version": "9.34",
-   "title": "Two-pass build, stage 3",
-   "commit": "f4b9dfa5",
-   "sha": "f4b9dfa5ab7db4bebc371fb2aeaf353cc3778500",
-   "time": "2026-12-11T23:27:06+01:00",
-   "merge": true,
-   "subject": "Merge origin/main (9.32) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.33 and 9.34",
-   "branch": "worktree-agent-ac43868aa10565127",
-   "check": {
-    "machine": "marge",
-    "time": "2026-12-11T23:24:17+01:00",
-    "exit": 0,
-    "branch": "worktree-agent-ac43868aa10565127",
-    "command": "cargo test -p ocw-render --lib -- place_mesh road_rules 2>&1 | grep -E \"^test |^error|^warning|panicked|test result|-->\"",
-    "log": "232417-marge-1503183.log",
-    "how": "commit",
-    "suites": 1,
-    "passed": 11,
-    "failed": 0,
-    "failed_suites": 0
-   }
   }
  ],
  "deploys": [],

@@ -15,14 +15,14 @@ day becomes a short video (title, a time-lapse of the whole day, the story in
 chapters, today's features, the numbers), and the days are joined into one
 growing diary video.
 
-<p align="center"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-11/w/164920-bf-two-pass-border-rider-before-after.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
+<p align="center"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-12/w/094055-newkit-paint-compare-newkit-paint-downtube-before-after.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
 
 **[The OCW Build Diary's site](https://ocw-art.newk.it:44433/)** (the diary video, a page per day with its video, pictures and journal) ·
 **▶ [Watch the whole diary](https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4)** ·
 [All files](https://ocw-files.newk.it:44433/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**32 build days** · **2311** commits · **23892** pictures · **597** videos · **35.88 billion** tokens · **≈ 768 kg CO2e (99–4,906) – about as much as 4,680 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
+**33 build days** · **2407** commits · **24213** pictures · **615** videos · **36.59 billion** tokens · **≈ 786 kg CO2e (102–5,006) – about as much as 4,790 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
 
 ## How the game grew
 
@@ -40,11 +40,23 @@ growing diary video.
 
 ## The build days
 
-### Day 32 · 2026-12-12 — (the day's story is written at the end of the day)
+### Day 33 · 2026-12-13 — (the day's story is written at the end of the day)
 
 day zip and video: at the end of the day
 
-**0** commits · **0** merges · **21** pictures · **0** videos · **37 million** tokens · **≈ 0.92 kg CO2e (0.15–5.3)** (estimate) · music: funk
+**0** commits · **0** merges · **0** pictures · **0** videos · **48 million** tokens · **≈ 0.92 kg CO2e (0.087–6.3)** (estimate) · music: lofi
+
+### Day 32 · 2026-12-12 — Paint, letters and a way home
+
+*In which a folding bike gets its mudguard the right way round, the newk it bike gets its paint and its letters, a workshop turns navy, plants are placed last, a world streams while you join and a rider on a wild ride learns to turn round.*
+
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-32-2026-12-12.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-12/t/094055-newkit-paint-compare-newkit-paint-downtube-before-after.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-32-2026-12-12.mp4">day video</a> (78.4 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-12/#3"><img src="https://ocw-art.newk.it:44433/days/2026-12-12/t/000032-plants-final-s1-plants-s1-after-osm-trees-primary-road.jpg.jpg" width="200" alt="plants final s1 plants s1 after osm trees primary road"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-12/#179"><img src="https://ocw-art.newk.it:44433/days/2026-12-12/t/111831-newkit-font-newkit-font-downtube-compare.jpg.jpg" width="200" alt="newkit font newkit font downtube compare"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-12/#317"><img src="https://ocw-art.newk.it:44433/days/2026-12-12/t/163941-steering-debug-log-steering-run.jpg.jpg" width="200" alt="steering debug log steering run"></a></td></tr></table>
+
+[Gallery](https://ocw-art.newk.it:44433/days/2026-12-12/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-32-2026-12-12.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-12-12.zip) (475.3 MB)
+
+Data: [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-12/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-12.zip) (43 MB)
+
+**67** commits · **27** merges · spec 9.32 → 9.61 · **342** pictures · **18** videos · **702 million** tokens · **≈ 18 kg CO2e (3.4–98)** (estimate) · music: chiptune
 
 ### Day 31 · 2026-12-11 — Big maps in pieces
 
@@ -54,9 +66,9 @@ day zip and video: at the end of the day
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-12-11/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-31-2026-12-11.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-12-11.zip) (526.1 MB)
 
-Data: [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-11/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-11.zip) (65.4 MB)
+Data: [day script](days/2026-12-11.toml) · [journal](build-history/2026-12-11/journal.md) · [journal (JSON)](build-history/2026-12-11/journal.json) · [tokens](build-history/2026-12-11/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-11/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-11.zip) (65.4 MB)
 
-**50** commits · **21** merges · spec 9.11 → 9.34 · **763** pictures · **29** videos · **617 million** tokens · **≈ 17 kg CO2e (3.6–91)** (estimate) · music: electro
+**79** commits · **29** merges · spec 9.11 → 9.31 · **763** pictures · **29** videos · **617 million** tokens · **≈ 18 kg CO2e (3.7–91)** (estimate) · music: electro
 
 ### Day 30 · 2026-12-10 — Four wheels on the ground
 

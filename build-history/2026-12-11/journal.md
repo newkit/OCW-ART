@@ -1,6 +1,6 @@
 # OCW build diary – day 31, 2026-12-11
 
-50 commits (21 merges), +12248 / −1189 lines, 763 images, 29 videos, 0 sounds.
+79 commits (29 merges), +22034 / −2530 lines, 763 images, 29 videos, 0 sounds.
 
 ## Commits
 
@@ -36,35 +36,64 @@
 | 14:36 | `c30cd6a7` | 4.7.3 Q7: point to the parallel branches (wb-memory-cut for the memory savings, bf-pieces for the measured piece build) |
 | 14:41 | `6c74fcfd` | Pieces of a large region must join absolutely seamlessly (spec 4.7.3 Q7 requirement) |
 | 14:58 | `41c77c4e` | Large regions are built in two passes: one road graph, the ground in pieces (decision 4.7.3 Q7 C, spec 9.19); the border measuring tool seam.rs with unit tests |
+| 15:15 | `91872fac` | World builder memory: the DTM parked on disk with a bounded tile cache, raw OSM areas and the DEM freed after their last use (spec 4.7) |
+| 15:15 | `19141281` | World builder: jemalloc on Linux, so memory freed by a stage goes back to the OS (spec 4.7) |
+| 16:20 | `1f379785` | Rooms in the game server (spec 6.2 Rooms, M4 stage 1): Hello.room (field 14, absent = main), connections bound to their room's game at the first message, an unknown room refused with Reject; --room ID=WORLD[#ROUTE] and --max-rooms, a RoomControl hook in Extras and Observer::rooms; each room its own GameServer with its own connection ids and LiveKit room; /join.json lists rooms[] and answers ?room=ID; join links carry room=; the client names its room in the Hello |
 | 16:23 | `457d75dd` | WIP two-pass build (spec 4.7.3 Q7 (C)) |
 | 16:23 | `9cd6fed5` (merge) | Merge origin/main into bf-two-pass |
+| 16:41 | `8210adba` | Rooms in the apps (spec 6.2 Rooms, M4 stage 2): the browser page's room= (the room's join info, its Hello), the desktop's join link room in every hello, ocw-bot --room; the room id check shared in ocw_protocol::join; spec 6.2 Rooms and a 9.xx row |
 | 16:50 | `156440a7` | Large regions build in two passes, stage 1: pieces on one solved road graph join without a seam (spec 4.7.3 Q7 (C), v9.20) |
+| 16:57 | `c32ee332` | World builder memory: each OSM extract's areas thinned as it is read, the exact cut after the merge (spec 4.7) |
 | 17:05 | `38c0cdcb` (merge) | Merge desktop-vr-log: Quest 3 black-picture fix, in-VR log panel, VR and desktop frame profiling, desktop VR log window |
+| 17:07 | `029bde8a` | WebXR test: --measure LABEL, one measured VR ride in the emulated Quest 3 for before / after numbers |
 | 18:55 | `484cba5c` | Two-pass build stage 2: the pieces join into exactly the whole package – bus stops, lines, car parks and aerodromes from the roads pass, river ribbon parts off the tiles left out (spec 4.7.3 Q7 (C), v9.21) |
 | 18:58 | `0d6d27a5` | Two-pass build, stage 3: the grid cut from a region's roads file and its pieces is the whole region's grid (spec 4.7.3 Q7 (C)) |
+| 19:02 | `9a836cfc` | A `headset` quality level for standalone headsets (the `standalone` level renamed and cut further): no shadow maps, 2.4 km view (3 x 3 near tiles), roads simplified beyond 1.1 km, 4 riders; chosen in VR also in place of a flat level such as the start page's quality=low (xrquality= overrides); the flat HUD put away in VR; Enter VR waits for the warm-up ("Preparing the headset view ...") (spec 14I) |
+| 19:30 | `c6ccdd57` | Spec 9.24: the headset quality level (14I The headset level), its measured numbers in the emulated Quest 3 |
+| 19:47 | `543ad523` | Elite Sterzo Smart steers the bike: the protocol, the steering core and both apps' glue (decision of 2026-12-11; spec 3.4.3, v9.20) |
+| 19:50 | `e58be78c` | One Devices menu: trainer, heart rate, steering and ANT+ in one place (decision of 2026-12-11; spec 3.2.1 Devices, v9.20) |
+| 20:31 | `02386d20` | Height solve (B3): blocks run on all cores where their footprints do not meet, same bits as the fixed order (spec 4.8.10 B3) |
 | 20:31 | `4de1248e` (merge) | Merge origin/main (bf-two-pass, 9.20) into merge/desktop-vr-log; VR rows renumbered again to 9.21-9.27, header 9.27 |
+| 20:31 | `cc6ec4d6` (merge) | Merge remote-tracking branch 'origin/main' into wb-memory-cut |
 | 20:32 | `a6060633` (merge) | Merge bf-two-pass-c2 |
 | 20:32 | `08e22ee3` (merge) | Merge bf-two-pass-c3: the grid cut from a roads file and its pieces (spec 9.22) |
+| 20:33 | `777d5430` | World builder roads pass: the DTM parked and the raw OSM areas freed as in package (spec 4.7) |
+| 20:49 | `45a52285` | Web devices test: the bridge row is on Devices -> Trainer |
+| 20:53 | `b68e8d92` (merge) | Merge origin/sterzo into devices-menu; Devices -> Steering drives the steering plate (spec 3.2.1 Devices, 3.4.3, v9.21) |
+| 21:08 | `fa7e9bbe` | Steering page test: borrow the rows before running their line |
+| 21:14 | `ac69524f` | Steering page test: the bool setting steps to on |
+| 21:15 | `1bc4eaaf` | Steering page: the calibration prompt only in the status line (the row's value wrapped) |
 | 21:17 | `ddc58b8b` | Spec 9.22: grid from roads + pieces is 516 of 516 files byte-identical with stage 2 |
+| 21:21 | `f8423cf3` | The setting net.server = production or testing picks the server the desktop's defaults name: testing makes default mean the test server ocw-test.newk.it for the ride server and the sign-in together; explicit URLs and flags still win (v9.xx) |
 | 21:55 | `f13e0d8c` | Dead ends: realistic turning places planned as a future improvement, forest roads with gravel turning circles and log-storage clearings (decision 2026-12-11; spec 4.8.14, v9.28) |
+| 21:56 | `1cda5dc8` (merge) | Merge xr-headset-quality (VR headset level); spec row 9.24 renumbered to 9.28 |
 | 21:56 | `26026067` | Platform-independent checks run on the Mac too: fmt, clippy, crate tests, the wasm check and the spec lint go to macos when it is free (user rule, 2026-12-11) |
+| 21:56 | `cfa9917f` (merge) | Merge devices-menu (unified Devices menu, Elite Sterzo); spec rows 9.20/9.21 renumbered to 9.29/9.30 |
+| 21:57 | `e573f8c7` (merge) | Merge origin/main into merge/vr-devices |
+| 22:08 | `c25bf8e8` (merge) | Merge remote-tracking branch 'origin/main' into wb-memory-cut |
+| 22:09 | `b608be42` | World builds need less than half the memory, with byte-identical packages: trial-city box 9.13 → 4.00 GB (spec 4.7 Build memory, v9.28) |
 | 22:10 | `07d29273` | Dead ends: the log piles are generated and turned into model files (decision 2026-12-11; spec 4.8.14 Q4, v9.29) |
 | 22:23 | `1d4bedec` | Dead ends: farm-yard track ends get a gravel turning circle that shrinks to fit, then a hammer, then a fade-out (decision 2026-12-11; spec 4.8.14 Q6, v9.30) |
 | 22:25 | `ad5a629a` | Dead ends: fitted turning places at residential dead ends over 60 m, driveway and footpath stubs, once round the circle, forest from OSM or Copernicus 40 % (decision 2026-12-11; spec 4.8.14 Q1-Q3, Q5, v9.31) |
 | 22:26 | `7b9cf3d9` (merge) | Merge dead-ends-spec: dead ends as a future improvement in the world build, all questions decided (spec 4.8.14, v9.28-9.31) |
+| 22:27 | `d4c3bc43` (merge) | Merge origin/main (dead ends, 9.28-9.31) into merge/vr-devices; VR and devices rows renumbered 9.32-9.34, header 9.34 |
 | 22:27 | `45e4285d` (merge) | Merge origin/main (9.31) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.32 and 9.33 |
+| 22:28 | `4e9e845c` | Dead ends end round: a round cap on every dead-end strip end, unpaved tracks fade into the ground over 10 m (dead-end plan step 1, spec 4.8.3 Dead ends, v9.28) |
 | 22:39 | `388302b4` | OSM trees on road surfaces get what a town builds round a street tree: pits, kerb build-outs, islands, lifted crowns (decision 2026-12-11; spec 4.6.5, v9.32) |
 | 22:40 | `70cd7e2c` (merge) | Merge tree-boundaries-spec: OSM trees on road surfaces get pits, kerb build-outs, islands and lifted crowns (spec 4.6.5, v9.32) |
+| 22:40 | `40666885` | App version 0.2.10; deploy-test.sh also builds and installs ocw-studio, world-builder, ocw-bot, ocw-portrait |
+| 22:40 | `eeb63d33` (merge) | Merge remote-tracking branch 'origin/main' into version-0.2.10 |
+| 23:20 | `d91be1bd` | Dead ends: spread the fade's noise so the track gives way over the whole 10 m |
 | 23:27 | `f4b9dfa5` (merge) | Merge origin/main (9.32) into merge/two-pass-c2c3: two-pass stages 2 and 3 numbered 9.33 and 9.34 |
 
 ## Builds and build servers
 
-189 build/test runs on the build machines, 89.7 h in total, 24 failed; 1438 server samples; cargo compiled 39979 crates in 24.9 h, 15.1 h waiting for build slots.
+190 build/test runs on the build machines, 93.3 h in total, 24 failed; 1438 server samples; cargo compiled 40609 crates in 28.2 h, 15.1 h waiting for build slots.
 
 | Machine | Runs | Hours | Cargo h | Crates | Waited h | Failed | Online |
 |---|---|---|---|---|---|---|---|
 | Weela | 1 | 0.3 | 0.3 | 15 | 0.0 | 0 | 13% |
-| Win11Builder | 15 | 11.0 | 6.3 | 5546 | 0.0 | 7 | 99% |
+| Win11Builder | 16 | 14.5 | 9.6 | 6176 | 0.0 | 7 | 99% |
 | leela | 61 | 20.7 | 7.4 | 13214 | 2.6 | 6 | 58% |
 | macos | 15 | 1.6 | 0.3 | 963 | 0.3 | 0 | 98% |
 | marge | 97 | 56.2 | 10.6 | 20241 | 12.3 | 11 | 99% |
@@ -99,10 +128,10 @@ Failed runs:
 Longest runs:
 
 - 366 min on marge: `OCW_CAP_GB=16 scripts/build-karlsruhe.sh forest && OCW_CAP_GB=16 scripts/build-k`
+- 216 min on Win11Builder: `cargo test --workspace`
 - 145 min on Win11Builder: `cargo test --workspace`
 - 117 min on marge: `make check`
 - 110 min on marge: `make check > /tmp/vrprof-check.log 2>&1; c=$?; echo CHECK_EXIT $c; grep -a "^err`
-- 103 min on leela: `make check`
 
 ## Token usage
 
@@ -166,18 +195,18 @@ Longest runs:
 
 ## CO2 footprint (estimate)
 
-**≈ 17 kg CO2e (3.6–91)** – about as much as 107 km by car. 46 kWh (14–202). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+**≈ 18 kg CO2e (3.7–91)** – about as much as 107 km by car. 46 kWh (14–203). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
 
 | Part | kWh | kg CO2e | Range (kg) |
 |---|---|---|---|
 | Model work (tokens) | 41 | 16 | 2.6–87 |
-| Build machines and coordinator | 5.5 | 1.9 | 1.0–3.6 |
-| **Total** | 46 | 17 | 3.6–91 |
+| Build machines and coordinator | 5.7 | 2.0 | 1.1–3.8 |
+| **Total** | 46 | 18 | 3.7–91 |
 
 | Machine | Hours | kWh | kg CO2e |
 |---|---|---|---|
 | Weela | 0.3 busy | 0.026 | 0.009 |
-| Win11Builder | 8.2 busy | 1.1 | 0.37 |
+| Win11Builder | 10.3 busy | 1.3 | 0.46 |
 | deb | 24.0 (all day) | 0.60 | 0.21 |
 | leela | 10.0 busy | 0.75 | 0.26 |
 | macos | 0.8 busy | 0.025 | 0.009 |
@@ -279,7 +308,7 @@ Longest runs:
 
 ## Features
 
-21 spec versions added, 18 landed by a merge; 0 deploys, 0 releases.
+18 spec versions added, 14 landed by a merge; 0 deploys, 0 releases.
 
 | Spec | Feature | Landed | Check (marge) |
 |---|---|---|---|
@@ -287,23 +316,20 @@ Longest runs:
 | 9.15 | Very clear weather has no atmospheric fog | 09:37 `3d540006` (merge) | ok at 16:13, 19 suites, 1013 passed, 0 failed (commit) |
 | 9.16 | Junction heights merged | 06:02 `672a2807` | – |
 | 9.17 | Road hole fix merged | 06:02 `672a2807` | – |
-| 9.18 | Open question 4.7.3 Q7 | 16:23 `9cd6fed5` (merge) | ok at 19:50, 2 suites, 428 passed, 2 failed (commit) |
-| 9.19 | Large regions are built in two passes | 16:23 `9cd6fed5` (merge) | ok at 19:50, 2 suites, 428 passed, 2 failed (commit) |
-| 9.20 | Two-pass build, stage 1 built | 16:50 `156440a7` | – |
-| 9.21 | WebXR on the Quest 3 | 22:27 `45e4285d` (merge) | – |
-| 9.22 | Atmospheric fog recorded as a feature of its own | 22:27 `45e4285d` (merge) | – |
-| 9.23 | The page's log is readable inside the headset | 22:27 `45e4285d` (merge) | – |
-| 9.24 | WebXR: the picture goes into the headset through a WebXR Layers projection layer where th… | 22:27 `45e4285d` (merge) | – |
-| 9.25 | The VR app profiles itself into the page log | 22:27 `45e4285d` (merge) | – |
-| 9.26 | The frame profile is in every version | 22:27 `45e4285d` (merge) | – |
-| 9.27 | The log is readable in the headset in PC VR too | 22:27 `45e4285d` (merge) | – |
-| 9.28 | Dead ends | 22:27 `45e4285d` (merge) | – |
-| 9.29 | Dead ends | 22:27 `45e4285d` (merge) | – |
-| 9.30 | Dead ends | 22:27 `45e4285d` (merge) | – |
-| 9.31 | Dead ends | 22:27 `45e4285d` (merge) | – |
-| 9.32 | OSM trees on road surfaces get what a town builds round a street tree | 23:27 `f4b9dfa5` (merge) | ok at 23:24, 1 suites, 11 passed, 0 failed (commit) |
-| 9.33 | Two-pass build, stage 2 built | 23:27 `f4b9dfa5` (merge) | ok at 23:24, 1 suites, 11 passed, 0 failed (commit) |
-| 9.34 | Two-pass build, stage 3 | 23:27 `f4b9dfa5` (merge) | ok at 23:24, 1 suites, 11 passed, 0 failed (commit) |
+| 9.18 | Open question 4.7.3 Q7 | 14:35 `7eda65f3` | – |
+| 9.19 | Large regions are built in two passes | 14:58 `41c77c4e` | – |
+| 9.20 | Two-pass build, stage 1 built | 20:31 `4de1248e` (merge) | ok at 20:31, 103 suites, 5523 passed, 0 failed (commit) |
+| 9.21 | WebXR on the Quest 3 | 20:31 `4de1248e` (merge) | ok at 20:31, 103 suites, 5523 passed, 0 failed (commit) |
+| 9.22 | Atmospheric fog recorded as a feature of its own | 20:31 `4de1248e` (merge) | ok at 20:31, 103 suites, 5523 passed, 0 failed (commit) |
+| 9.23 | The page's log is readable inside the headset | 20:31 `4de1248e` (merge) | ok at 20:31, 103 suites, 5523 passed, 0 failed (commit) |
+| 9.24 | WebXR: the picture goes into the headset through a WebXR Layers projection layer where th… | 20:31 `4de1248e` (merge) | ok at 20:31, 103 suites, 5523 passed, 0 failed (commit) |
+| 9.25 | The VR app profiles itself into the page log | 20:31 `4de1248e` (merge) | ok at 20:31, 103 suites, 5523 passed, 0 failed (commit) |
+| 9.26 | The frame profile is in every version | 20:31 `4de1248e` (merge) | ok at 20:31, 103 suites, 5523 passed, 0 failed (commit) |
+| 9.27 | The log is readable in the headset in PC VR too | 20:31 `4de1248e` (merge) | ok at 20:31, 103 suites, 5523 passed, 0 failed (commit) |
+| 9.28 | Dead ends | 22:27 `d4c3bc43` (merge) | – |
+| 9.29 | Dead ends | 22:27 `d4c3bc43` (merge) | – |
+| 9.30 | Dead ends | 22:27 `d4c3bc43` (merge) | – |
+| 9.31 | Dead ends | 22:27 `d4c3bc43` (merge) | – |
 
 ## Agent jobs
 

@@ -1,0 +1,145 @@
+# OCW Build Diary - day 32 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-12/.
+# Privacy check: every picture and clip is the app's own render or a plan drawing, with made-up data
+# (no desktop captures, no user names or home paths, no addresses). Two text logs that held a public
+# network address are withheld (build-history/withheld.txt). The prompts about the bike's paint
+# references are masked in the journal; no reference material is shown. Blocked-terms check passed.
+
+title = "Paint, letters and a way home"
+tagline = "In which a folding bike gets its mudguard the right way round, the newk it bike gets its paint and its letters, a workshop turns navy, plants are placed last, a world streams while you join and a rider on a wild ride learns to turn round."
+hero = "094055-newkit-paint-compare-newkit-paint-downtube-before-after.jpg"
+bpm = 134
+key = "A"
+style = "chiptune"                 # day 28 lofi, 29 house, 30 liquid drum & bass, 31 electro: 8-bit level-up music (last heard on day 16) for a day of paint, letters and small fixes
+mode = "minor"
+outro = "A bike in its own colours, a workshop in navy, and a world that arrives while you ride."
+teaser = "NEXT TIME: the Black Forest north build goes on."
+timelapse_skip = ["*compare*", "*before-after*", "*-before-*", "*.txt"]
+
+[[chapter]]
+time = "00:32"
+title = "Plants last"
+caption = "Plants are placed once, at the end of the build, after roads and tree boundaries: OSM-mapped trees stay where mapped."
+shots = [
+  { split = ["000032-plants-final-s1-plants-s1-before-osm-trees-primary-road.jpg", "000032-plants-final-s1-plants-s1-after-osm-trees-primary-road.jpg"], seconds = 4.6, note = "before | after" },
+  { split = ["000032-plants-final-s1-plants-s1-before-osm-trees-secondary-road.jpg", "000032-plants-final-s1-plants-s1-after-osm-trees-secondary-road.jpg"], seconds = 4.4 },
+]
+
+[[chapter]]
+time = "00:36"
+title = "Road rules, checked on the surface"
+caption = "Junction surfaces are measured before and after each rule: places, zebras that run across a whole arm, twin zebras painted as one."
+shots = [
+  { file = "003617-w2c-3-compare-adlerkreisel-top.jpg", seconds = 4.2, note = "before | after" },
+  { file = "003617-w2c-3-compare-triesen-island.jpg", seconds = 4.0 },
+  { file = "022608-w2c-4-compare-li-zebra-2638.jpg", seconds = 4.2, note = "a zebra, drawn whole" },
+  { file = "032530-w2c-4-compare-te-twin-2359.jpg", seconds = 4.0, note = "twin zebras as one" },
+]
+
+[[chapter]]
+time = "05:04"
+title = "Fences stop at the kerb"
+caption = "Barriers are cut back at the sidewalk's outer edge. Roads that cross a map-zone border meet on one shared seam line."
+shots = [
+  { file = "050440-w2c-5-shots-compare-te-fence-place9760.jpg", seconds = 4.2, note = "before | after" },
+  { file = "050440-w2c-5-shots-compare-li-hedge-place1803.jpg", seconds = 4.0 },
+  { file = "063255-w2c-6-compare-wayland-w2c6-seam-top.jpg", seconds = 4.2, note = "the zone border" },
+]
+
+[[chapter]]
+time = "08:37"
+title = "A world that streams"
+caption = "The streaming pilot: Liechtenstein arrives piece by piece from a files site while the rider is already riding."
+shots = [
+  { file = "084328-streaming-pilot-li-stream-cold-1.4km.jpg", seconds = 3.8, note = "cold start" },
+  { file = "085921-streaming-pilot-li-stream-1.4km.mp4", seconds = 8.0, start = 2.0, speed = 2 },
+  { file = "090532-streaming-pilot-li-compare-package-vs-stream.jpg", seconds = 4.2, note = "package | stream" },
+]
+
+[[chapter]]
+time = "08:49"
+title = "The mudguard turns round"
+caption = "On the folding bike the front mudguard now sits behind the front wheel, as on the real thing."
+shots = [
+  { file = "084938-folding-mudguard-compare-side-a-before-top-after-bottom.jpg", seconds = 4.4, note = "before (top) | after (bottom)" },
+  { file = "084938-folding-mudguard-compare-side-b-before-top-after-bottom.jpg", seconds = 4.0 },
+]
+
+[[chapter]]
+time = "09:40"
+title = "Sparkle and a colour that shifts"
+caption = "The newk it bike's paint: silver flakes on the black, a pink-to-burgundy-to-green shift on the rest."
+shots = [
+  { file = "094055-newkit-paint-compare-newkit-workshop-stand-before-after.jpg", seconds = 4.4, note = "before | after" },
+  { file = "094055-newkit-paint-compare-newkit-paint-downtube-before-after.jpg", seconds = 4.0 },
+  { file = "094055-newkit-paint-compare-newkit-paint-low-sun-before-after.jpg", seconds = 4.0, note = "low sun" },
+  { file = "094055-newkit-paint-compare-newkit-kaiserstuhl-vineyards-before-after.jpg", seconds = 4.0, note = "on the road" },
+]
+
+[[chapter]]
+time = "11:18"
+title = "Letters, traced from the artwork"
+caption = "The down tube word and the rims: first a font, then letters traced from the logo artwork - leaning, spaced, outlined as drawn."
+shots = [
+  { file = "111831-newkit-font-newkit-font-downtube-compare.jpg", seconds = 4.2, note = "before | after" },
+  { file = "135048-newkit-font-newkit-font-big-downtube-compare.jpg", seconds = 4.0 },
+  { file = "154026-newkit-font-newkit-font-big-downtube-compare.jpg", seconds = 4.4, note = "the traced letters" },
+  { file = "153448-3cf0eee4-shot-wayland-newkit-font-photo-a.jpg", seconds = 3.8 },
+]
+
+[[chapter]]
+time = "13:38"
+title = "Join first, stream the world"
+caption = "A join streams the server's world instead of downloading it first; the app can choose between servers and rooms. The up key adds watts."
+shots = [
+  { file = "133720-stream-on-join-compare.jpg", seconds = 4.4, note = "before | after" },
+  { file = "145711-stream-server-choice-production-join.jpg", seconds = 4.0, note = "a joined ride" },
+  { file = "150943-stream-server-choice-main-production-join.jpg", seconds = 4.0 },
+]
+
+[[chapter]]
+time = "14:14"
+title = "A navy workshop"
+caption = "The workshop walls turn navy with the newk it logo and the AUMER*92 SERVICE*COURSE logo under it; a spot lights every bike."
+shots = [
+  { file = "141445-aumer92-logo-wall-compare.jpg", seconds = 4.4, note = "before | after" },
+  { file = "141445-aumer92-logo-wide-compare.jpg", seconds = 4.0 },
+  { file = "141445-aumer92-logo-stand-compare.jpg", seconds = 4.0 },
+]
+
+[[chapter]]
+time = "15:03"
+title = "The bridge and the kerbs"
+caption = "Measured defects in Liechtenstein, before and after: bridge slab, kerb ends, overlaps and markings at a road's edge."
+shots = [
+  { file = "150340-w2c-7-bridge-bridge-wide-above.jpg", seconds = 4.0, note = "the bridge" },
+  { file = "160822-w2c-defects-compare-li-bridge-slab-wide.jpg", seconds = 4.4, note = "before | after" },
+  { file = "160822-w2c-defects-compare-li-kerb-end-place36.jpg", seconds = 4.0 },
+  { file = "160823-w2c-defects-compare-li-overlap-place3263.jpg", seconds = 4.0 },
+]
+
+[[chapter]]
+time = "16:39"
+title = "Wild ride: turn round"
+caption = "In wild mode a rider can now turn round on a route; the house collision check still holds when the road ends at a wall."
+shots = [
+  { file = "214907-wild-any-direction-compare-wild-u-turn-before-after.mp4", seconds = 8.0, note = "before | after" },
+  { file = "214913-wild-any-direction-compare-house-3.5s-before-after.jpg", seconds = 4.0, note = "a house in the way" },
+  { file = "214910-wild-any-direction-compare-wild-house-before-after.mp4", seconds = 6.0 },
+]
+
+[[chapter]]
+time = "16:39"
+title = "What the steering plate did"
+caption = "A debug log writes one line per frame: the plate's angles, the intent, the rider as predicted and as confirmed."
+shots = [
+  { file = "163941-steering-debug-log-steering-run.jpg", seconds = 4.4, note = "the run that was logged" },
+]
+
+[[chapter]]
+time = "19:25"
+title = "Black Forest north, in pieces"
+caption = "The two-pass build goes on: the grid's cells are spread over two machines, and a first test region reaches the road quality bar."
+shots = [
+  { card = true, seconds = 9.0, text = "Black Forest north, two-pass build under way: a 718.8 km test region built in 620 s, road quality 84.78 % (the bar is 80 %)." },
+]

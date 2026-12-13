@@ -265,3 +265,5 @@
 2026-12-05/122136-web-screenshot-fix-2026-12-05-leela-web-fix-allgpus2-webgpu-web-downloads-ocw-2026-12-05-1.webm
 2026-12-05/122724-perf-2026-12-05-leela-web-web-chromium-webgpu-hills-graph-graph.jpg
 2026-12-05/124242-perf-2026-12-05-leela-web-web-chromium-webgl2-hills-graph-graph.jpg
+2026-12-12/113149-stream-join-leela-stream-join-real-after-summary.txt
+2026-12-12/145635-stream-server-choice-testing-join-summary.txt
