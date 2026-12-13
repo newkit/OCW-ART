@@ -1,6 +1,6 @@
 # OCW build diary – day 32, 2026-12-12
 
-70 commits (28 merges), +13498 / −1858 lines, 342 images, 18 videos, 0 sounds.
+74 commits (29 merges), +14325 / −1878 lines, 342 images, 18 videos, 0 sounds.
 
 ## Commits
 
@@ -67,6 +67,8 @@
 | 15:09 | `069cc3e9` | Requests ask for an uncompressed body: streaming from the GitHub Pages mirror failed with "incomplete deflate stream" |
 | 15:10 | `c9f58ac8` (merge) | Merge remote-tracking branch 'origin/main' into newkit-font |
 | 15:26 | `3cf0eee4` | Spec 9.51: the "newk it" letters traced from the owner's logo artwork (no font): leaning and spaced as drawn, per-letter white outline with a gap; the down tube word centred on the tube |
+| 15:35 | `b244f866` | Wild mode rides in any direction: with a route loaded the rider turns round and rides against it; the off-track notice stays (spec 9.51, 2.2.1, 5.2.1) |
+| 16:16 | `0deb8cdd` | Wild any direction scene: straighten the plate after the half turn |
 | 16:26 | `14886a16` | Steering debug log: one JSON line per frame with the plate's angles, the intent and the rider as predicted and confirmed (spec 5.2.1, v9.51) |
 | 16:33 | `0d88be9a` (merge) | Merge origin/streaming-pilot into merge/pilot-traffic; streaming pilot row renumbered 9.40 -> 9.51, header 9.51 |
 | 16:33 | `ab540bb8` (merge) | Merge origin/traffic-order into merge/pilot-traffic; traffic row renumbered 9.39 -> 9.52, header 9.52 |
@@ -75,7 +77,9 @@
 | 19:20 | `5d29f898` (merge) | Merge origin/aumer92-workshop-logo; workshop logo row renumbered 9.49 -> 9.55, header 9.55; scenes.toml both sides kept |
 | 20:36 | `92398e0b` (merge) | Merge origin/stream-server-choice (stream on join, server choice, rooms); rows renumbered 9.49-9.53 -> 9.56-9.60, header 9.60 |
 | 20:36 | `dbb20044` (merge) | Merge origin/steering-debug-log; row renumbered 9.51 -> 9.61, header 9.61 |
+| 21:22 | `afabc0d9` | Wild mode with collisions on: houses stay solid across the turn round, the turn is drawn without a jump (spec 9.51) |
 | 23:41 | `39c58393` (merge) | Merge origin/w2c-7-gates (W2c gates); row renumbered 9.48 -> 9.62, header 9.62 |
+| 23:57 | `886492ca` (merge) | Merge origin/wild-any-direction (wild mode rides in any direction); row renumbered 9.51 -> 9.62, header 9.62 |
 
 ## Builds and build servers
 
@@ -331,7 +335,7 @@ Longest runs:
 
 ## Features
 
-18 spec versions added, 17 landed by a merge; 5 deploys, 1 releases.
+19 spec versions added, 18 landed by a merge; 5 deploys, 1 releases.
 
 | Spec | Feature | Landed | Check (marge) |
 |---|---|---|---|
@@ -353,6 +357,7 @@ Longest runs:
 | 9.59 | The setting net.server = production or testing picks the server the desktop's defaults na… | 20:36 `92398e0b` (merge) | – |
 | 9.60 | The selected server's files host is trusted for streaming and downloads | 20:36 `92398e0b` (merge) | – |
 | 9.61 | Steering debug log | 20:36 `dbb20044` (merge) | – |
+| 9.62 | Wild mode rides in any direction | 23:57 `886492ca` (merge) | – |
 
 Deploys:
 

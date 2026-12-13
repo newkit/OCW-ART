@@ -22,7 +22,7 @@ growing diary video.
 [All files](https://ocw-files.newk.it:44433/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**33 build days** · **2410** commits · **24214** pictures · **616** videos · **36.67 billion** tokens · **≈ 788 kg CO2e (102–5,016) – about as much as 4,800 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
+**33 build days** · **2410** commits · **24216** pictures · **618** videos · **36.69 billion** tokens · **≈ 789 kg CO2e (103–5,019) – about as much as 4,810 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
 
 ## How the game grew
 
@@ -44,7 +44,7 @@ growing diary video.
 
 day zip and video: at the end of the day
 
-**0** commits · **0** merges · **1** pictures · **1** videos · **124 million** tokens · **≈ 2.5 kg CO2e (0.30–16)** (estimate) · music: lofi
+**0** commits · **0** merges · **3** pictures · **3** videos · **143 million** tokens · **≈ 3.3 kg CO2e (0.48–20)** (estimate) · music: lofi
 
 ### Day 32 · 2026-12-12 — Paint, letters and a way home
 

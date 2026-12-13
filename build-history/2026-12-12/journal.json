@@ -491,6 +491,22 @@
    "removed": 355
   },
   {
+   "sha": "b244f866",
+   "time": "15:35:05",
+   "merge": false,
+   "subject": "Wild mode rides in any direction: with a route loaded the rider turns round and rides against it; the off-track notice stays (spec 9.51, 2.2.1, 5.2.1)",
+   "added": 636,
+   "removed": 11
+  },
+  {
+   "sha": "0deb8cdd",
+   "time": "16:16:21",
+   "merge": false,
+   "subject": "Wild any direction scene: straighten the plate after the half turn",
+   "added": 1,
+   "removed": 1
+  },
+  {
    "sha": "14886a16",
    "time": "16:26:50",
    "merge": false,
@@ -555,17 +571,33 @@
    "removed": 0
   },
   {
+   "sha": "afabc0d9",
+   "time": "21:22:00",
+   "merge": false,
+   "subject": "Wild mode with collisions on: houses stay solid across the turn round, the turn is drawn without a jump (spec 9.51)",
+   "added": 190,
+   "removed": 8
+  },
+  {
    "sha": "39c58393",
    "time": "23:41:57",
    "merge": true,
    "subject": "Merge origin/w2c-7-gates (W2c gates); row renumbered 9.48 -> 9.62, header 9.62",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "886492ca",
+   "time": "23:57:11",
+   "merge": true,
+   "subject": "Merge origin/wild-any-direction (wild mode rides in any direction); row renumbered 9.51 -> 9.62, header 9.62",
+   "added": 0,
+   "removed": 0
   }
  ],
- "merges": 28,
- "lines_added": 13498,
- "lines_removed": 1858,
+ "merges": 29,
+ "lines_added": 14325,
+ "lines_removed": 1878,
  "spec_versions": [
   "4.6",
   "9.35",
@@ -601,7 +633,9 @@
   "9.49",
   "9.43",
   "9.51",
-  "5.2"
+  "9.51",
+  "5.2",
+  "9.51"
  ],
  "tests": null,
  "media": [
@@ -5709,6 +5743,17 @@
    "time": "2026-12-12T20:36:26+01:00",
    "merge": true,
    "subject": "Merge origin/steering-debug-log; row renumbered 9.51 -> 9.61, header 9.61",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "9.62",
+   "title": "Wild mode rides in any direction",
+   "commit": "886492ca",
+   "sha": "886492ca989caaf5a69074c955c247e18971e82a",
+   "time": "2026-12-12T23:57:11+01:00",
+   "merge": true,
+   "subject": "Merge origin/wild-any-direction (wild mode rides in any direction); row renumbered 9.51 -> 9.62, header 9.62",
    "branch": null,
    "check": null
   }
