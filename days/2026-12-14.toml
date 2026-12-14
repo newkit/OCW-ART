@@ -1,0 +1,99 @@
+# OCW Build Diary - day 34 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-14/.
+# Privacy check: every picture and clip is the app's own render with made-up data (no desktop
+# captures, no user names, addresses or home paths). Blocked-terms check passed on all texts and
+# file names. Nothing withheld.
+
+title = "Lean at the start"
+tagline = "In which the game server and the browser both load a streamed world lean, Liechtenstein, Tenerife and Andorra ride as grids, the browser tells the rider how loading goes and release 0.2.12 goes out."
+hero = "123351-streamed-worlds-li-ride.jpg"
+bpm = 74
+key = "D"
+style = "dub"                      # day 29 house, 30 liquid drum & bass, 31 electro, 32 chiptune, 33 garage: roots dub, slow and spacious (not heard since day 12) for a day of lean loading
+mode = "dorian"
+outro = "A world no longer has to be loaded whole before the ride starts."
+teaser = "NEXT TIME: the lean grid reaches every world."
+timelapse_skip = ["*compare*", "*before-after*", "*-before-*", "*.txt", "*chosen*", "*preview*"]
+
+[[chapter]]
+time = "00:05"
+title = "A server that loads only what it needs"
+caption = "The game server opens a grid zone lean: the graph blocks at start, 1 km tiles only around its riders. Black Forest north peaks at 1.7 GB instead of 16 GB and loads in under 5 seconds."
+shots = [
+  { file = "000517-streamed-worlds-tf-j9-tf-latest-check.jpg", seconds = 4.0, note = "Tenerife on the lean server" },
+  { file = "104736-host-a-ride-streamed-compare-world-page.jpg", seconds = 4.4, note = "hosting: test routes | Black Forest north" },
+  { file = "104736-host-a-ride-streamed-compare-grid-world-page.jpg", seconds = 4.0 },
+]
+
+[[chapter]]
+time = "12:30"
+title = "Liechtenstein, a streamed world"
+caption = "Liechtenstein arrives as a grid: Vaduz, Triesenberg and Steg are cells that stream to the rider."
+shots = [
+  { file = "123057-streamed-worlds-li-vaduz-start.jpg", seconds = 4.0, note = "Vaduz" },
+  { file = "123133-streamed-worlds-li-triesenberg.jpg", seconds = 4.0, note = "Triesenberg" },
+  { file = "123209-streamed-worlds-li-steg.jpg", seconds = 4.0, note = "Steg" },
+  { file = "123513-streamed-worlds-li-ride.mp4", seconds = 8.0, speed = 1 },
+]
+
+[[chapter]]
+time = "14:06"
+title = "The browser rides lean too"
+caption = "The browser loads only the blocks around the start; the next ones come as the rider nears them. Connecting drops from 57 to 4.7 seconds and memory from 2.2 GB to 585 MB."
+shots = [
+  { file = "140723-web-lean-grid-before-riding-10s.jpg", seconds = 4.0, note = "before" },
+  { file = "144848-web-lean-grid-after-riding-10s.jpg", seconds = 4.0, note = "after" },
+  { file = "160100-web-lean-grid-compare-loading.jpg", seconds = 4.4, note = "before | after" },
+]
+
+[[chapter]]
+time = "16:23"
+title = "Loading that talks"
+caption = "While a world loads, the browser shows what it is doing, fast or slow: a block progress line instead of a silent wait."
+shots = [
+  { file = "174501-web-loading-feedback-compare-fast-load-3s.jpg", seconds = 4.4, note = "before | after, 3 s" },
+  { file = "174501-web-loading-feedback-compare-slow-load-32s.jpg", seconds = 4.4, note = "slow link, 32 s" },
+  { file = "174501-web-loading-feedback-compare-slow-load-100s.jpg", seconds = 4.4, note = "slow link, 100 s" },
+]
+
+[[chapter]]
+time = "16:36"
+title = "Steadier frames in the browser"
+caption = "The same ride on WebGPU and on WebGL 2, before and after the stutter work."
+shots = [
+  { file = "163655-web-stutter-before-webgpu-high-riding-10s.jpg", seconds = 3.6, note = "WebGPU, before" },
+  { file = "170059-web-stutter-after-webgpu-high-riding-10s.jpg", seconds = 3.6, note = "WebGPU, after" },
+  { file = "163811-web-stutter-before-webgl2-low-riding-10s.jpg", seconds = 3.6, note = "WebGL 2, before" },
+  { file = "170216-web-stutter-after-webgl2-low-riding-10s.jpg", seconds = 3.6, note = "WebGL 2, after" },
+]
+
+[[chapter]]
+time = "16:48"
+title = "Tenerife and Andorra as grids"
+caption = "Masca, Puerto and Las Cañadas on Tenerife; Ordino and Arcalís in Andorra: more worlds ride as streamed grids."
+shots = [
+  { file = "164832-streamed-worlds-tf-buenavista-masca.jpg", seconds = 4.0, note = "Buenavista to Masca" },
+  { file = "164914-streamed-worlds-tf-puerto-teide.jpg", seconds = 4.0, note = "Puerto de la Cruz" },
+  { file = "165241-streamed-worlds-tf-masca-ride.mp4", seconds = 8.0, speed = 1 },
+  { file = "165338-streamed-worlds-ad-ordino-arcalis.jpg", seconds = 4.0, note = "Ordino" },
+  { file = "165601-streamed-worlds-ad-arcalis-ride.jpg", seconds = 4.0, note = "Arcalís" },
+]
+
+[[chapter]]
+time = "18:26"
+title = "Tenerife, fixed"
+caption = "A second Tenerife build, before and after the routing fixes."
+shots = [
+  { file = "182657-streamed-worlds-tf-j9-compare-tf-buenavista-masca.jpg", seconds = 4.4, note = "before | after" },
+  { file = "182658-streamed-worlds-tf-j9-compare-tf-puerto-teide.jpg", seconds = 4.4 },
+  { file = "182658-streamed-worlds-tf-j9-compare-tf-canadas-portillo.jpg", seconds = 4.4 },
+]
+
+[[chapter]]
+time = "19:06"
+title = "Release 0.2.12"
+caption = "The AppImage of release 0.2.12 starts on X11 and streams Liechtenstein as the rider climbs."
+shots = [
+  { file = "190619-release-0.2.12-appimage-x11-stream-start.jpg", seconds = 4.0, note = "start" },
+  { file = "190722-release-0.2.12-appimage-x11-stream-1.4km.jpg", seconds = 4.0, note = "1.4 km in" },
+]
