@@ -15,14 +15,14 @@ day becomes a short video (title, a time-lapse of the whole day, the story in
 chapters, today's features, the numbers), and the days are joined into one
 growing diary video.
 
-<p align="center"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-14/w/123351-streamed-worlds-li-ride.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
+<p align="center"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-15/w/063412-webgl-pipeline-warmup-after-webgl2-high-end.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
 
 **[The OCW Build Diary's site](https://ocw-art.newk.it:44433/)** (the diary video, a page per day with its video, pictures and journal) ·
 **▶ [Watch the whole diary](https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4)** ·
 [All files](https://ocw-files.newk.it:44433/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**35 build days** · **2488** commits · **25331** pictures · **677** videos · **37.84 billion** tokens · **≈ 818 kg CO2e (108–5,186) – about as much as 4,990 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
+**36 build days** · **2520** commits · **25382** pictures · **678** videos · **38.15 billion** tokens · **≈ 826 kg CO2e (110–5,232) – about as much as 5,040 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
 
 ## How the game grew
 
@@ -40,23 +40,35 @@ growing diary video.
 
 ## The build days
 
-### Day 35 · 2026-12-15 — (the day's story is written at the end of the day)
+### Day 36 · 2026-12-16 — (the day's story is written at the end of the day)
 
 day zip and video: at the end of the day
 
-**0** commits · **0** merges · **0** pictures · **0** videos · **3 million** tokens · **≈ 0.12 kg CO2e (0.028–0.51)** (estimate) · music: house
+**0** commits · **0** merges · **0** pictures · **0** videos · **4 million** tokens · **≈ 0.092 kg CO2e (0.015–0.52)** (estimate) · music: synthwave
+
+### Day 35 · 2026-12-15 — Compiled before the start
+
+*In which the browser compiles its shaders under the loading cover, grid worlds list their own routes, OCW Studio opens streamed worlds, the build dashboard learns build priority and the desktop's Black Forest stutter is cured on a branch.*
+
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-35-2026-12-15.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-15/t/063412-webgl-pipeline-warmup-after-webgl2-high-end.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-35-2026-12-15.mp4">day video</a> (28.5 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-15/#1"><img src="https://ocw-art.newk.it:44433/days/2026-12-15/t/004721-dashboard-priority-before-cards.png.jpg" width="200" alt="dashboard priority before cards"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-15/#13"><img src="https://ocw-art.newk.it:44433/days/2026-12-15/t/042912-grid-route-list-final-host-grid-routes-compare.jpg.jpg" width="200" alt="grid route list final host grid routes compare"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-15/#41"><img src="https://ocw-art.newk.it:44433/days/2026-12-15/t/144431-desktop-bf-perf-oom-before-bf-perf-shot.jpg.jpg" width="200" alt="desktop bf perf oom before bf perf shot"></a></td></tr></table>
+
+[Gallery](https://ocw-art.newk.it:44433/days/2026-12-15/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-35-2026-12-15.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-12-15.zip) (148 MB)
+
+Data: [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-15/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-15.zip) (5 MB)
+
+**28** commits · **9** merges · spec 9.93 → 10.03 · **43** pictures · **1** videos · **308 million** tokens · **≈ 8.6 kg CO2e (1.8–46)** (estimate) · music: synthwave
 
 ### Day 34 · 2026-12-14 — Lean at the start
 
 *In which the game server and the browser both load a streamed world lean, Liechtenstein, Tenerife and Andorra ride as grids, the browser tells the rider how loading goes and release 0.2.12 goes out.*
 
-<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-34-2026-12-14.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-14/t/123351-streamed-worlds-li-ride.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-34-2026-12-14.mp4">day video</a> (53.3 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-14/#1"><img src="https://ocw-art.newk.it:44433/days/2026-12-14/t/000517-streamed-worlds-tf-j9-tf-latest-check.jpg.jpg" width="200" alt="streamed worlds tf j9 tf latest check"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-14/#43"><img src="https://ocw-art.newk.it:44433/days/2026-12-14/t/163655-web-stutter-before-webgpu-high-riding-10s.jpg.jpg" width="200" alt="web stutter before webgpu high riding 10s"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-14/#118"><img src="https://ocw-art.newk.it:44433/days/2026-12-14/t/190619-release-0.2.12-appimage-x11-stream-start.jpg.jpg" width="200" alt="release 0.2.12 appimage x11 stream start"></a></td></tr></table>
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-34-2026-12-14.mp4"><img src="https://ocw-art.newk.it:44433/days/2026-12-14/t/123351-streamed-worlds-li-ride.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-34-2026-12-14.mp4">day video</a> (53.3 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-14/#1"><img src="https://ocw-art.newk.it:44433/days/2026-12-14/t/000517-streamed-worlds-tf-j9-tf-latest-check.jpg.jpg" width="200" alt="streamed worlds tf j9 tf latest check"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-14/#51"><img src="https://ocw-art.newk.it:44433/days/2026-12-14/t/163655-web-stutter-before-webgpu-high-riding-10s.jpg.jpg" width="200" alt="web stutter before webgpu high riding 10s"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it:44433/days/2026-12-14/#126"><img src="https://ocw-art.newk.it:44433/days/2026-12-14/t/190619-release-0.2.12-appimage-x11-stream-start.jpg.jpg" width="200" alt="release 0.2.12 appimage x11 stream start"></a></td></tr></table>
 
 [Gallery](https://ocw-art.newk.it:44433/days/2026-12-14/) · [▶ Day video](https://ocw-files.newk.it:44433/art/videos/ocw-diary-day-34-2026-12-14.mp4) · [⇩ Day zip](https://ocw-files.newk.it:44433/art/days/ocw-build-history-2026-12-14.zip) (194.9 MB)
 
-Data: [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-14/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-14.zip) (9.5 MB)
+Data: [day script](days/2026-12-14.toml) · [journal](build-history/2026-12-14/journal.md) · [journal (JSON)](build-history/2026-12-14/journal.json) · [tokens](build-history/2026-12-14/tokens.json) · [pictures and videos](https://ocw-files.newk.it:44433/art/media/2026-12-14/) · [⇩ gallery zip](https://ocw-files.newk.it:44433/art/gallery/gallery-2026-12-14.zip) (10 MB)
 
-**9** commits · **4** merges · spec 9.89 → 9.92 · **114** pictures · **5** videos · **304 million** tokens · **≈ 8.5 kg CO2e (1.7–46)** (estimate) · music: dub
+**13** commits · **4** merges · spec 9.89 → 9.92 · **122** pictures · **5** videos · **304 million** tokens · **≈ 8.6 kg CO2e (1.7–46)** (estimate) · music: dub
 
 ### Day 33 · 2026-12-13 — Women on the road
 

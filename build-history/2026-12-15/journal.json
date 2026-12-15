@@ -1,0 +1,2265 @@
+{
+ "day": "2026-12-15",
+ "number": 35,
+ "commits": [
+  {
+   "sha": "b61f984a",
+   "time": "00:04:46",
+   "merge": true,
+   "subject": "Merge host-ride-streamed: the host rides streamed worlds",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "11a3544a",
+   "time": "00:04:46",
+   "merge": true,
+   "subject": "Merge fix-j9-tree-on-road: no collision trunk under a raised road",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "edf14904",
+   "time": "00:04:51",
+   "merge": false,
+   "subject": "Spec 9.94: stored trunks only where the plants check accepts them",
+   "added": 1,
+   "removed": 0
+  },
+  {
+   "sha": "b43a2fd8",
+   "time": "00:46:01",
+   "merge": false,
+   "subject": "Build dashboard: a build priority setting per machine, applied to new and running jobs (spec 11.2, v9.93, dashboard 1.18.0)",
+   "added": 687,
+   "removed": 36
+  },
+  {
+   "sha": "20c4dfca",
+   "time": "00:52:01",
+   "merge": false,
+   "subject": "Far plant meshes only within the tree range: with a limited tree range (Low, Medium, the render distance's) a chunk's far mesh is built from its recipes near the camera and dropped behind it, instead of uploaded for every resident tile (14 Phase 10, 10G, v9.93)",
+   "added": 246,
+   "removed": 8
+  },
+  {
+   "sha": "dd8aadf4",
+   "time": "00:52:04",
+   "merge": false,
+   "subject": "Dashboard 1.18.0: priority control styling, --build-machines / --token-file and OCW_BUILD_MACHINES for scratch instances",
+   "added": 15,
+   "removed": 6
+  },
+  {
+   "sha": "ef0ec4fd",
+   "time": "00:52:52",
+   "merge": false,
+   "subject": "test-remote: the source-line check cuts at the right length",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "12005437",
+   "time": "00:56:54",
+   "merge": false,
+   "subject": "OCW Studio opens streamed grid worlds lean: blocks near the camera, tiles streamed around it, map, routes and info on the loaded graph; read-only until 16H Q25 (spec 14 Phase 16, 4.7.4; v9.96, may be renumbered at merge)",
+   "added": 1690,
+   "removed": 73
+  },
+  {
+   "sha": "5516fbd8",
+   "time": "01:10:24",
+   "merge": false,
+   "subject": "Spec 9.93: the far plants only within the tree range, measured numbers, what stays open",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "f6b6f6cd",
+   "time": "01:13:47",
+   "merge": false,
+   "subject": "Studio on grids: a grid's route into blocks not loaded yet loads them first, then opens; the block channel's type named (clippy)",
+   "added": 133,
+   "removed": 14
+  },
+  {
+   "sha": "ee45e43b",
+   "time": "01:23:43",
+   "merge": true,
+   "subject": "Merge web-loading-feedback: one loading screen in the browser app (spec 9.95)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "248bf9b6",
+   "time": "03:24:29",
+   "merge": false,
+   "subject": "Spec 9.97: grid roots list their routes; one shared grid world id",
+   "added": 2149,
+   "removed": 158
+  },
+  {
+   "sha": "5889abbd",
+   "time": "04:22:13",
+   "merge": false,
+   "subject": "grid-routes-pictures: serve the grid over loopback for the desktop, retry the browser's route page",
+   "added": 25,
+   "removed": 8
+  },
+  {
+   "sha": "417b3183",
+   "time": "05:28:58",
+   "merge": false,
+   "subject": "Pipelines compiled after the start cover: count and variants in window.ocw.startCover() and web-lean-grid.py (14 Phase 10, 10G)",
+   "added": 116,
+   "removed": 4
+  },
+  {
+   "sha": "332f2f1d",
+   "time": "05:43:31",
+   "merge": false,
+   "subject": "Compile list: every compile with its pipeline state, published while compiles come (10G)",
+   "added": 26,
+   "removed": 5
+  },
+  {
+   "sha": "f6683130",
+   "time": "06:26:56",
+   "merge": false,
+   "subject": "Pipeline warm-up under the start cover: specimens of the houses, water, far plants, vertex-coloured layouts and weather particles in front of the camera; the ride's cover waits until no pipeline is waiting (14 Phase 10, 10G)",
+   "added": 644,
+   "removed": 5
+  },
+  {
+   "sha": "4ef5a48f",
+   "time": "06:43:58",
+   "merge": false,
+   "subject": "Spec 9.96: pipelines under the cover, measured; Q12 fewer shader variants on WebGL 2 (open)",
+   "added": 15,
+   "removed": 1
+  },
+  {
+   "sha": "2037908c",
+   "time": "10:17:53",
+   "merge": true,
+   "subject": "Merge web-stutter: streamed grids no longer rebuild the far view; steadier render distance (spec 9.96)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "033685b2",
+   "time": "10:18:15",
+   "merge": true,
+   "subject": "Merge webgl-pipeline-warmup: pipelines are compiled under the start cover; the cover waits for them (spec 9.97)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "fe9d2a9d",
+   "time": "10:21:24",
+   "merge": false,
+   "subject": "step_cover: allow clippy too_many_arguments after the merge (system parameters)",
+   "added": 1,
+   "removed": 0
+  },
+  {
+   "sha": "5de7dbfe",
+   "time": "11:52:37",
+   "merge": true,
+   "subject": "Merge dashboard-build-priority: build priority per machine in the build dashboard (spec 9.98)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "78306e69",
+   "time": "11:53:03",
+   "merge": true,
+   "subject": "Merge grid-route-list: route list in the grid root.json, one grid world id, route-index over several worlds (spec 9.99); Q14 decided: grid worlds are named by zone and area, shared rides also carry the version (spec 10.00)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "9b784708",
+   "time": "12:00:30",
+   "merge": false,
+   "subject": "Spec 10.01: WebGL 2 keeps the bikes' clear coat and brushed metal (Phase 10 Q12 (a) decided)",
+   "added": 4,
+   "removed": 7
+  },
+  {
+   "sha": "4ffc90c9",
+   "time": "12:15:40",
+   "merge": false,
+   "subject": "Streamed grids take no world patches: map fixes go to OpenStreetMap and reach everyone with the next grid version (16H Q25 (c), spec 9.97)",
+   "added": 9,
+   "removed": 12
+  },
+  {
+   "sha": "617f6105",
+   "time": "12:19:36",
+   "merge": false,
+   "subject": "studio signing tests: unique temp folder per test (a shared folder made the key test see the corrupt-key test's file on macOS)",
+   "added": 5,
+   "removed": 1
+  },
+  {
+   "sha": "25d0e426",
+   "time": "21:27:25",
+   "merge": true,
+   "subject": "Merge studio-streamed-grid: OCW Studio opens the streamed grid worlds; no world patches on grids (spec 10.02, 10.03)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "5a25438d",
+   "time": "21:27:29",
+   "merge": true,
+   "subject": "Merge fix-studio-signing-test-mac: the studio signing tests get their own temp folders",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "3cfc8c0c",
+   "time": "21:30:19",
+   "merge": false,
+   "subject": "Fix the merged signed_tests: open_lean takes the near point as an Option",
+   "added": 1,
+   "removed": 1
+  }
+ ],
+ "merges": 9,
+ "lines_added": 5769,
+ "lines_removed": 341,
+ "spec_versions": [
+  "9.94",
+  "11.2",
+  "9.93",
+  "9.95",
+  "9.97",
+  "9.96",
+  "9.96",
+  "9.97",
+  "9.98",
+  "9.99",
+  "10.01",
+  "9.97",
+  "10.02"
+ ],
+ "tests": null,
+ "media": [
+  {
+   "file": "004721-dashboard-priority-before-cards.png",
+   "time": "00:47:21",
+   "kind": "image"
+  },
+  {
+   "file": "005102-dashboard-priority-after-cards.png",
+   "time": "00:51:02",
+   "kind": "image"
+  },
+  {
+   "file": "011324-studio-grid-after-grid-routes-vaduz-malbun.jpg",
+   "time": "01:13:24",
+   "kind": "image"
+  },
+  {
+   "file": "011324-studio-grid-before-grid-folder.jpg",
+   "time": "01:13:24",
+   "kind": "image"
+  },
+  {
+   "file": "041216-grid-route-list-after-desktop-host-grid-world-after.jpg",
+   "time": "04:12:16",
+   "kind": "image"
+  },
+  {
+   "file": "041540-grid-route-list-after-desktop-host-grid-routes-after.jpg",
+   "time": "04:15:40",
+   "kind": "image"
+  },
+  {
+   "file": "042136-grid-route-list-after-web-routes-after.jpg",
+   "time": "04:21:36",
+   "kind": "image"
+  },
+  {
+   "file": "042219-grid-route-list-after-desktop-desktop-host-grid-world-after.jpg",
+   "time": "04:22:19",
+   "kind": "image"
+  },
+  {
+   "file": "042219-grid-route-list-before2-desktop-host-grid-world-before.jpg",
+   "time": "04:22:19",
+   "kind": "image"
+  },
+  {
+   "file": "042227-grid-route-list-after-desktop-desktop-host-grid-routes-after.jpg",
+   "time": "04:22:27",
+   "kind": "image"
+  },
+  {
+   "file": "042227-grid-route-list-before2-desktop-host-grid-routes-before.jpg",
+   "time": "04:22:27",
+   "kind": "image"
+  },
+  {
+   "file": "042823-grid-route-list-before2-web-routes-before.jpg",
+   "time": "04:28:23",
+   "kind": "image"
+  },
+  {
+   "file": "042912-grid-route-list-final-host-grid-routes-compare.jpg",
+   "time": "04:29:12",
+   "kind": "image"
+  },
+  {
+   "file": "042912-grid-route-list-final-web-routes-compare.jpg",
+   "time": "04:29:12",
+   "kind": "image"
+  },
+  {
+   "file": "053852-webgl-pipeline-warmup-before-webgl2-low-loading.jpg",
+   "time": "05:38:52",
+   "kind": "image"
+  },
+  {
+   "file": "053905-webgl-pipeline-warmup-before-webgl2-low-riding-10s.jpg",
+   "time": "05:39:05",
+   "kind": "image"
+  },
+  {
+   "file": "053955-webgl-pipeline-warmup-before-webgl2-low-end.jpg",
+   "time": "05:39:55",
+   "kind": "image"
+  },
+  {
+   "file": "054006-webgl-pipeline-warmup-before-webgl2-high-loading.jpg",
+   "time": "05:40:06",
+   "kind": "image"
+  },
+  {
+   "file": "054018-webgl-pipeline-warmup-before-webgl2-high-riding-10s.jpg",
+   "time": "05:40:18",
+   "kind": "image"
+  },
+  {
+   "file": "054110-webgl-pipeline-warmup-before-webgl2-high-end.jpg",
+   "time": "05:41:10",
+   "kind": "image"
+  },
+  {
+   "file": "054841-webgl-pipeline-warmup-inventory-webgl2-low-riding-10s.jpg",
+   "time": "05:48:41",
+   "kind": "image"
+  },
+  {
+   "file": "055231-webgl-pipeline-warmup-inventory-webgl2-low-end.jpg",
+   "time": "05:52:31",
+   "kind": "image"
+  },
+  {
+   "file": "055240-webgl-pipeline-warmup-inventory-webgl2-high-loading.jpg",
+   "time": "05:52:40",
+   "kind": "image"
+  },
+  {
+   "file": "055253-webgl-pipeline-warmup-inventory-webgl2-high-riding-10s.jpg",
+   "time": "05:52:53",
+   "kind": "image"
+  },
+  {
+   "file": "055644-webgl-pipeline-warmup-inventory-webgl2-high-end.jpg",
+   "time": "05:56:44",
+   "kind": "image"
+  },
+  {
+   "file": "055745-webgl-pipeline-warmup-list-webgl2-low-riding-10s.jpg",
+   "time": "05:57:45",
+   "kind": "image"
+  },
+  {
+   "file": "055754-webgl-pipeline-warmup-list-webgl2-low-end.jpg",
+   "time": "05:57:54",
+   "kind": "image"
+  },
+  {
+   "file": "063207-webgl-pipeline-warmup-after-webgl2-low-riding-10s.jpg",
+   "time": "06:32:07",
+   "kind": "image"
+  },
+  {
+   "file": "063257-webgl-pipeline-warmup-after-webgl2-low-end.jpg",
+   "time": "06:32:57",
+   "kind": "image"
+  },
+  {
+   "file": "063320-webgl-pipeline-warmup-after-webgl2-high-riding-10s.jpg",
+   "time": "06:33:20",
+   "kind": "image"
+  },
+  {
+   "file": "063412-webgl-pipeline-warmup-after-webgl2-high-end.jpg",
+   "time": "06:34:12",
+   "kind": "image"
+  },
+  {
+   "file": "063423-webgl-pipeline-warmup-after-long-webgl2-low-loading.jpg",
+   "time": "06:34:23",
+   "kind": "image"
+  },
+  {
+   "file": "063436-webgl-pipeline-warmup-after-long-webgl2-low-riding-10s.jpg",
+   "time": "06:34:36",
+   "kind": "image"
+  },
+  {
+   "file": "063826-webgl-pipeline-warmup-after-long-webgl2-low-end.jpg",
+   "time": "06:38:26",
+   "kind": "image"
+  },
+  {
+   "file": "063836-webgl-pipeline-warmup-after-long-webgl2-high-loading.jpg",
+   "time": "06:38:36",
+   "kind": "image"
+  },
+  {
+   "file": "063850-webgl-pipeline-warmup-after-long-webgl2-high-riding-10s.jpg",
+   "time": "06:38:50",
+   "kind": "image"
+  },
+  {
+   "file": "064240-webgl-pipeline-warmup-after-long-webgl2-high-end.jpg",
+   "time": "06:42:40",
+   "kind": "image"
+  },
+  {
+   "file": "072412-webgl-pipeline-warmup-compare-webgl2-low-end.jpg",
+   "time": "07:24:12",
+   "kind": "image"
+  },
+  {
+   "file": "072412-webgl-pipeline-warmup-compare-webgl2-low-loading.jpg",
+   "time": "07:24:12",
+   "kind": "image"
+  },
+  {
+   "file": "144431-desktop-bf-perf-oom-after-bf-perf-shot.jpg",
+   "time": "14:44:31",
+   "kind": "image"
+  },
+  {
+   "file": "144431-desktop-bf-perf-oom-before-bf-perf-shot.jpg",
+   "time": "14:44:31",
+   "kind": "image"
+  },
+  {
+   "file": "144432-desktop-bf-perf-oom-after-bf-perf-ride.jpg",
+   "time": "14:44:32",
+   "kind": "image"
+  },
+  {
+   "file": "144432-desktop-bf-perf-oom-after-bf-perf-ride.mp4",
+   "time": "14:44:32",
+   "kind": "video"
+  },
+  {
+   "file": "144439-desktop-bf-perf-oom-before-after-bf-perf-shot.jpg",
+   "time": "14:44:39",
+   "kind": "image"
+  }
+ ],
+ "images": 43,
+ "videos": 1,
+ "sounds": 0,
+ "builds": {
+  "runs": 115,
+  "seconds": 144753.2,
+  "cargo_s": 84150.0,
+  "compiled": 22701,
+  "wait_s": 27.0,
+  "failed": [
+   {
+    "start": "2026-12-15T03:24:32+01:00",
+    "seconds": 1.3,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a0d39b39a7baf3aef",
+    "branch": "grid-route-list",
+    "commit": "248bf9b6",
+    "command": "make check > test-output/make-check-grid-route-list.log 2>&1; echo \"make check exit $?\"; tail -40 test-output/make-check-grid-route-list.log",
+    "exit": 1,
+    "log": "032432-marge-1430966.log",
+    "sync_s": 0.7,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-15T10:18:18+01:00",
+    "seconds": 136.9,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a5e5a8afdd30597c5",
+    "branch": "merge/web-stutter-warmup",
+    "commit": "033685b2",
+    "command": "make check",
+    "exit": 2,
+    "log": "101818-marge-2248312.log",
+    "sync_s": 1.1,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 669,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-15T10:18:28+01:00",
+    "seconds": 142.0,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a5e5a8afdd30597c5",
+    "branch": "merge/web-stutter-warmup",
+    "commit": "033685b2",
+    "command": "make check",
+    "exit": 2,
+    "log": "101828-marge-2248726.log",
+    "sync_s": 0.9,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 7,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-15T10:21:12+01:00",
+    "seconds": 13.5,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a5e5a8afdd30597c5",
+    "branch": "merge/web-stutter-warmup",
+    "commit": "033685b2",
+    "command": "make check",
+    "exit": 2,
+    "log": "102112-marge-2251875.log",
+    "sync_s": 0.8,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 5,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-15T12:01:09+01:00",
+    "seconds": 809.4,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-ab090b0d1b54be82f",
+    "branch": "studio-streamed-grid",
+    "commit": "f6b6f6cd-dirty",
+    "command": "cargo fmt --all --check && cargo clippy -p ocw-studio --all-targets -- -D warnings && cargo test -p ocw-studio",
+    "exit": 101,
+    "log": "120109-macos-2418613.log",
+    "sync_s": 3.1,
+    "cargo_s": 773.0,
+    "cargo_builds": 2,
+    "compiled": 998,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-15T13:42:17+01:00",
+    "seconds": 567.6,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a4f780687920fe27c",
+    "branch": "desktop-bf-perf-oom",
+    "commit": "fe9d2a9d-dirty",
+    "command": "CARGO_PROFILE_RELEASE_DEBUG=line-tables-only cargo build --release -p ocw-desktop --features dhat-heap --target-dir target-dhat 2>&1 | grep -E \"^(error|warning)\" -A5 | head -30; cp target-dhat/rele...",
+    "exit": 2,
+    "log": "134217-marge-2644876.log",
+    "sync_s": 0.8,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-15T21:27:35+01:00",
+    "seconds": 150.6,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-ae9f24c99c68e520d",
+    "branch": "merge/studio-grid-signing",
+    "commit": "5a25438d",
+    "command": "make check",
+    "exit": 2,
+    "log": "212735-marge-3627350.log",
+    "sync_s": 1.2,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 671,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-15T23:01:47+01:00",
+    "seconds": 7.4,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-af81502fa3184bcc5",
+    "branch": "ride-gpx-export",
+    "commit": "9b784708-dirty",
+    "command": "cargo fmt --all --check && cargo test -p ocw-client -p ocw-desktop -p ocw-web 2>&1 | tail -60",
+    "exit": 1,
+    "log": "230147-marge-3780264.log",
+    "sync_s": 1.1,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-15T23:01:47+01:00",
+    "seconds": 15.2,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-af81502fa3184bcc5",
+    "branch": "ride-gpx-export",
+    "commit": "9b784708-dirty",
+    "command": "cargo fmt --all --check && cargo clippy -p ocw-client --all-targets -- -D warnings && cargo test -p ocw-client ride_gpx settings && cargo check -p ocw-client --target wasm32-unknown-unknown",
+    "exit": 1,
+    "log": "230147-macos-3780266.log",
+    "sync_s": 9.2,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-15T23:08:37+01:00",
+    "seconds": 827.9,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-af81502fa3184bcc5",
+    "branch": "ride-gpx-export",
+    "commit": "9b784708-dirty",
+    "command": "cargo fmt --all --check && cargo clippy -p ocw-client --all-targets -- -D warnings && cargo test -p ocw-client ride_gpx && cargo check -p ocw-client -p ocw-web --target wasm32-unknown-unknown",
+    "exit": 101,
+    "log": "230837-macos-3793212.log",
+    "sync_s": 1.1,
+    "cargo_s": 709.0,
+    "cargo_builds": 2,
+    "compiled": 1388,
+    "wait_s": null
+   }
+  ],
+  "machines": {
+   "marge": {
+    "runs": 73,
+    "seconds": 42529.799999999996,
+    "failed": 7,
+    "cargo_s": 14482.6,
+    "compiled": 12759,
+    "wait_s": 19.0
+   },
+   "macos": {
+    "runs": 30,
+    "seconds": 8950.3,
+    "failed": 3,
+    "cargo_s": 3484.4,
+    "compiled": 2786,
+    "wait_s": 8.0
+   },
+   "Win11Builder": {
+    "runs": 6,
+    "seconds": 28433.699999999997,
+    "failed": 0,
+    "cargo_s": 21594.0,
+    "compiled": 3152,
+    "wait_s": 0.0
+   },
+   "leela": {
+    "runs": 6,
+    "seconds": 64839.4,
+    "failed": 0,
+    "cargo_s": 44589.0,
+    "compiled": 4004,
+    "wait_s": 0.0
+   }
+  },
+  "online": {
+   "leela": 1.0,
+   "marge": 1.0,
+   "Weela": 0.0,
+   "Win11Builder": 0.9853760445682451,
+   "macos": 1.0
+  },
+  "samples": 1436
+ },
+ "prompts": [
+  {
+   "time": "00:03:57",
+   "iso": "2026-12-15T00:03:57+01:00",
+   "text": "yes, merge both branches and release the  streaming maps on the ocw-test server"
+  },
+  {
+   "time": "00:25:42",
+   "iso": "2026-12-15T00:25:42+01:00",
+   "text": "yes"
+  },
+  {
+   "time": "00:26:07",
+   "iso": "2026-12-15T00:26:07+01:00",
+   "text": "here a super slow web log from firefox on leelq linux"
+  },
+  {
+   "time": "00:29:41",
+   "iso": "2026-12-15T00:29:41+01:00",
+   "text": "make ocw-studio work on th streaming map"
+  },
+  {
+   "time": "00:31:14",
+   "iso": "2026-12-15T00:31:14+01:00",
+   "text": "here is the log i before forgot [pasted page log left out]"
+  },
+  {
+   "time": "00:31:41",
+   "iso": "2026-12-15T00:31:41+01:00",
+   "text": "how to switch the dekstop app to ocw-test"
+  },
+  {
+   "time": "00:37:43",
+   "iso": "2026-12-15T00:37:43+01:00",
+   "text": "Add a setting to the build dashboard where we can select the priority of the build job or the build jobs running on that build machine. So remember that I told you to lower the priority of the build jobs on first Mac and then I think also on the Linux machines. Make this configurable by the user through the build dashboard."
+  },
+  {
+   "time": "10:17:24",
+   "iso": "2026-12-15T10:17:24+01:00",
+   "text": "yes, and release it then on ocw-test"
+  },
+  {
+   "time": "11:49:57",
+   "iso": "2026-12-15T11:49:57+01:00",
+   "text": "whats grid-route-list about?"
+  },
+  {
+   "time": "11:51:49",
+   "iso": "2026-12-15T11:51:49+01:00",
+   "text": "yes, merge dashboard-build-priority and grid-route-list and Q14: a plus b"
+  },
+  {
+   "time": "11:52:09",
+   "iso": "2026-12-15T11:52:09+01:00",
+   "text": "elaborate Q25 and Q10"
+  },
+  {
+   "time": "12:00:15",
+   "iso": "2026-12-15T12:00:15+01:00",
+   "text": "q25: c, Q12: a"
+  },
+  {
+   "time": "12:39:07",
+   "iso": "2026-12-15T12:39:07+01:00",
+   "text": "yes"
+  },
+  {
+   "time": "12:42:57",
+   "iso": "2026-12-15T12:42:57+01:00",
+   "text": "i've tried the ocw-desktop app on linux (leela) in the black forest. there is a severe performance impact now, the app does not run fluently anymore. one suspect are the many trees, but it could be anything. investigate and fix the performance. test headless as well as on a machine with a GPU (leela or marge, macos). in the end the app was killed with OOM, that also should not happen and needs to be fixed."
+  },
+  {
+   "time": "13:23:11",
+   "iso": "2026-12-15T13:23:11+01:00",
+   "text": "i ran the official release build OpenCyclingWorld-0.2.12-650d7d43-linux-x86_64 on leela"
+  },
+  {
+   "time": "16:11:06",
+   "iso": "2026-12-15T16:11:06+01:00",
+   "text": "is there a way we could speed up build and merges buy running the checks more efficiently?"
+  },
+  {
+   "time": "16:15:50",
+   "iso": "2026-12-15T16:15:50+01:00",
+   "text": "yes, do all 1.-6. now"
+  },
+  {
+   "time": "22:11:02",
+   "iso": "2026-12-15T22:11:02+01:00",
+   "text": "is it now possible to upload a GPX when hosting a ride?"
+  },
+  {
+   "time": "22:48:16",
+   "iso": "2026-12-15T22:48:16+01:00",
+   "text": "do more planning for that feature"
+  },
+  {
+   "time": "22:50:37",
+   "iso": "2026-12-15T22:50:37+01:00",
+   "text": "add the feature to upload a gpx in the browser when creating a hosted ride there."
+  },
+  {
+   "time": "22:53:12",
+   "iso": "2026-12-15T22:53:12+01:00",
+   "text": "the calendar has a formatting bug btw in which the first colum has the width of the headline, but it should be decoupled from that."
+  },
+  {
+   "time": "22:54:53",
+   "iso": "2026-12-15T22:54:53+01:00",
+   "text": "G1: b,"
+  },
+  {
+   "time": "22:55:59",
+   "iso": "2026-12-15T22:55:59+01:00",
+   "text": "g2: what would be needed to make ride across worlds possible? Actually, plan for a concept to get rid of a map concept. there is one world and one after another we will have to prepare the entire globe as tiles, so we have to overcome that thinking."
+  },
+  {
+   "time": "22:58:39",
+   "iso": "2026-12-15T22:58:39+01:00",
+   "text": "G3: a, g4: as proposed, G5: b, plus a general behavior to save the ridden track as gpx next to the strava file"
+  },
+  {
+   "time": "23:00:05",
+   "iso": "2026-12-15T23:00:05+01:00",
+   "text": "g6: a, g7: b"
+  },
+  {
+   "time": "23:02:50",
+   "iso": "2026-12-15T23:02:50+01:00",
+   "text": "what was the idea to break up the big road tiles/blocks?"
+  },
+  {
+   "time": "23:11:39",
+   "iso": "2026-12-15T23:11:39+01:00",
+   "text": "W1: a, W2: a, W3: a, W4: c, W5: c, W6: b, W7: elaborate, W8: a"
+  },
+  {
+   "time": "23:15:07",
+   "iso": "2026-12-15T23:15:07+01:00",
+   "text": "W7: about c, how can a ride have an index if he is streaming the map from the server?"
+  },
+  {
+   "time": "23:19:37",
+   "iso": "2026-12-15T23:19:37+01:00",
+   "text": "what was the simpler idea about breaking road tiles?"
+  },
+  {
+   "time": "23:22:19",
+   "iso": "2026-12-15T23:22:19+01:00",
+   "text": "more details about the quad tree"
+  },
+  {
+   "time": "23:26:36",
+   "iso": "2026-12-15T23:26:36+01:00",
+   "text": "what about the hysteresis? how do we implement the height pinning?"
+  },
+  {
+   "time": "23:35:00",
+   "iso": "2026-12-15T23:35:00+01:00",
+   "text": "lets do uniform 8km blocks for now"
+  },
+  {
+   "time": "23:36:21",
+   "iso": "2026-12-15T23:36:21+01:00",
+   "text": "w7: c"
+  },
+  {
+   "time": "23:36:38",
+   "iso": "2026-12-15T23:36:38+01:00",
+   "text": "merge: faster-merge-checks"
+  },
+  {
+   "time": "23:37:31",
+   "iso": "2026-12-15T23:37:31+01:00",
+   "text": "elaborate: Should I start the GPX features, with a GPX that leaves the world cut at the edge for now?"
+  },
+  {
+   "time": "23:39:23",
+   "iso": "2026-12-15T23:39:23+01:00",
+   "text": "yes"
+  },
+  {
+   "time": "23:48:16",
+   "iso": "2026-12-15T23:48:16+01:00",
+   "text": "automerge on"
+  }
+ ],
+ "tokens": {
+  "total": {
+   "input": 3786,
+   "cache_write": 13050672,
+   "cache_read": 293975006,
+   "output": 1007593,
+   "total": 308037057,
+   "messages": 1707
+  },
+  "features": {
+   "Multiplayer & server": {
+    "input": 32,
+    "cache_write": 115928,
+    "cache_read": 1296199,
+    "output": 9797,
+    "total": 1421956,
+    "messages": 11
+   },
+   "Other": {
+    "input": 2596,
+    "cache_write": 7920853,
+    "cache_read": 194704931,
+    "output": 670972,
+    "total": 203299352,
+    "messages": 1172
+   },
+   "UI & menus": {
+    "input": 296,
+    "cache_write": 673175,
+    "cache_read": 16030919,
+    "output": 88179,
+    "total": 16792569,
+    "messages": 130
+   },
+   "Build, release & infra": {
+    "input": 78,
+    "cache_write": 314156,
+    "cache_read": 2632678,
+    "output": 11035,
+    "total": 2957947,
+    "messages": 31
+   },
+   "Worlds & terrain": {
+    "input": 586,
+    "cache_write": 1909738,
+    "cache_read": 53026237,
+    "output": 181176,
+    "total": 55117737,
+    "messages": 273
+   },
+   "Planning & spec": {
+    "input": 198,
+    "cache_write": 2116822,
+    "cache_read": 26284042,
+    "output": 46434,
+    "total": 28447496,
+    "messages": 90
+   }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 6.6911,
+     "central": 22.9113,
+     "high": 102.2267
+    },
+    "kg": {
+     "low": 1.7973,
+     "central": 8.6322,
+     "high": 45.8727
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 4.2001,
+     "central": 18.7666,
+     "high": 95.7616
+    },
+    "kg": {
+     "low": 1.05,
+     "central": 7.2064,
+     "high": 43.0927
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 3.8009,
+       "central": 17.1502,
+       "high": 87.8695
+      },
+      "kg": {
+       "low": 0.9502,
+       "central": 6.5857,
+       "high": 39.5413
+      }
+     },
+     "user-sonnet-5-5": {
+      "factor": 0.6,
+      "kwh": {
+       "low": 0.3992,
+       "central": 1.6165,
+       "high": 7.892
+      },
+      "kg": {
+       "low": 0.0998,
+       "central": 0.6207,
+       "high": 3.5514
+      }
+     }
+    },
+    "model_factor": 0.9457,
+    "features": {
+     "Multiplayer & server": {
+      "low": 0.009,
+      "central": 0.0459,
+      "high": 0.2354
+     },
+     "Other": {
+      "low": 0.661,
+      "central": 4.6472,
+      "high": 28.0648
+     },
+     "UI & menus": {
+      "low": 0.0628,
+      "central": 0.4097,
+      "high": 2.3972
+     },
+     "Build, release & infra": {
+      "low": 0.0206,
+      "central": 0.101,
+      "high": 0.5035
+     },
+     "Worlds & terrain": {
+      "low": 0.1663,
+      "central": 1.2206,
+      "high": 7.4967
+     },
+     "Planning & spec": {
+      "low": 0.1363,
+      "central": 0.7819,
+      "high": 4.2939
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 2.491,
+     "central": 4.1447,
+     "high": 6.4651
+    },
+    "kg": {
+     "low": 0.7473,
+     "central": 1.4258,
+     "high": 2.78
+    },
+    "per_machine": {
+     "Win11Builder": {
+      "hours": 6.568,
+      "all_day": false,
+      "kwh": {
+       "low": 0.5255,
+       "central": 0.8539,
+       "high": 1.3137
+      },
+      "kg": {
+       "low": 0.1576,
+       "central": 0.2937,
+       "high": 0.5649
+      }
+     },
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "leela": {
+      "hours": 13.679,
+      "all_day": false,
+      "kwh": {
+       "low": 0.6155,
+       "central": 1.0259,
+       "high": 1.6414
+      },
+      "kg": {
+       "low": 0.1847,
+       "central": 0.3529,
+       "high": 0.7058
+      }
+     },
+     "macos": {
+      "hours": 2.385,
+      "all_day": false,
+      "kwh": {
+       "low": 0.0477,
+       "central": 0.0715,
+       "high": 0.093
+      },
+      "kg": {
+       "low": 0.0143,
+       "central": 0.0246,
+       "high": 0.04
+      }
+     },
+     "marge": {
+      "hours": 10.623,
+      "all_day": false,
+      "kwh": {
+       "low": 1.0623,
+       "central": 1.5934,
+       "high": 2.337
+      },
+      "kg": {
+       "low": 0.3187,
+       "central": 0.5481,
+       "high": 1.0049
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "burger",
+    "value": 0.7,
+    "text": "about as much as 0.70 beef burgers"
+   }
+  }
+ },
+ "incidents": {
+  "auto": [
+   {
+    "time": "00:00:51",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Weela",
+    "text": "Weela unreachable (no route to host)"
+   },
+   {
+    "time": "00:00:51",
+    "kind": "disk-full",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "disk home on macos at 96 %"
+   },
+   {
+    "time": "00:21:14",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a09cdbcff127205c5/ (0.0 GB)"
+   },
+   {
+    "time": "00:21:14",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a99613c9983b557e5/ (0.0 GB)"
+   },
+   {
+    "time": "00:21:14",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-ab886c17ece2bab7f/ (0.0 GB)"
+   },
+   {
+    "time": "00:24:51",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW/target (19.7 GB)"
+   },
+   {
+    "time": "00:52:27",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor alert  (0.0 GB)"
+   },
+   {
+    "time": "00:52:30",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a0eb3b759feb13978/ (0.0 GB)"
+   },
+   {
+    "time": "00:52:30",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a3bffa51d30d0cfa2/ (0.0 GB)"
+   },
+   {
+    "time": "00:52:30",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a47df65f2f6d3e64f/target (9.3 GB)"
+   },
+   {
+    "time": "00:52:30",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-aca12fe4f3f6386c9/ (0.0 GB)"
+   },
+   {
+    "time": "01:21:41",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-merge-host-ride-j9/target (54.0 GB)"
+   },
+   {
+    "time": "01:23:29",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-merge-host-ride-j9/target (21.9 GB)"
+   },
+   {
+    "time": "01:23:37",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-host-ride-streamed/target (60.1 GB)"
+   },
+   {
+    "time": "01:23:39",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-host-ride-streamed/target (14.9 GB)"
+   },
+   {
+    "time": "01:23:49",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-host-ride-streamed/target (44.1 GB)"
+   },
+   {
+    "time": "01:23:51",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-fix-j9-tree-on-road/target (9.9 GB)"
+   },
+   {
+    "time": "01:23:53",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-fix-j9-tree-on-road/target (6.3 GB)"
+   },
+   {
+    "time": "02:38:50",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-merge-web-loading-feedback/target (54.0 GB)"
+   },
+   {
+    "time": "02:40:37",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-web-loading-feedback/target (7.5 GB)"
+   },
+   {
+    "time": "02:40:43",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-web-loading-feedback/target (23.0 GB)"
+   },
+   {
+    "time": "02:40:55",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-web-loading-feedback/target (54.4 GB)"
+   },
+   {
+    "time": "03:28:37",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "03:29:38",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "03:31:13",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "03:37:38",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (ssh error)"
+   },
+   {
+    "time": "03:38:38",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "04:32:31",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "04:42:31",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "04:52:31",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "05:37:09",
+    "kind": "disk-full",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "disk C: on Win11Builder at 90 %"
+   },
+   {
+    "time": "08:55:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a3b9cf0b40cbf0ccc/ (0.0 GB)"
+   },
+   {
+    "time": "08:55:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a9236ac646995a021/ (0.0 GB)"
+   },
+   {
+    "time": "08:55:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-ab18479c7c2ff5bd4/ (0.0 GB)"
+   },
+   {
+    "time": "08:55:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-add2bafdd6a4b0c43/ (0.0 GB)"
+   },
+   {
+    "time": "11:18:30",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "11:21:30",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "11:38:40",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-web-stutter/target (6.4 GB)"
+   },
+   {
+    "time": "11:38:48",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-web-stutter/target (35.9 GB)"
+   },
+   {
+    "time": "11:39:10",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-web-stutter/target (67.5 GB)"
+   },
+   {
+    "time": "11:39:13",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-webgl-pipeline-warmup/target (58.3 GB)"
+   },
+   {
+    "time": "11:39:13",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-webgl-pipeline-warmup/target (12.7 GB)"
+   },
+   {
+    "time": "11:39:21",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-merge-web-stutter-warmup/target (54.1 GB)"
+   },
+   {
+    "time": "11:40:49",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-merge-web-stutter-warmup/target (22.0 GB)"
+   },
+   {
+    "time": "11:56:26",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a61e55158bce4740b/ (0.0 GB)"
+   },
+   {
+    "time": "12:47:37",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "12:48:37",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "12:56:45",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-aa822ba7b91d3a262/ (0.0 GB)"
+   },
+   {
+    "time": "13:51:42",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "13:52:42",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "13:55:42",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "13:56:44",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "13:58:44",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "14:00:43",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "16:42:22",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "16:44:23",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "16:45:23",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "16:48:23",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "16:53:24",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "16:54:24",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "17:01:24",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (ssh error)"
+   },
+   {
+    "time": "17:02:24",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "17:09:24",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (ssh error)"
+   },
+   {
+    "time": "17:10:24",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "19:59:09",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a125e69b5981e0797/ (0.0 GB)"
+   },
+   {
+    "time": "21:01:34",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "21:05:35",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-memfix-before/ (0.0 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a04ad556d76069e0d/target (18.8 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a2c89e06798607f0d/ (0.0 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a43d6ec0bd80728f8/ (0.0 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a47df65f2f6d3e64f/target (59.9 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete tmp/ocw-chromium-15d0qgh9 (0.1 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete tmp/ocw-chromium-5cwt27m1 (0.1 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete tmp/ocw-chromium-8eoehe8e (0.5 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete tmp/ocw-chromium-bojiqgov (0.5 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete tmp/ocw-chromium-c8dqtlbv (0.0 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete tmp/ocw-chromium-cccqr8uh (0.5 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete tmp/ocw-chromium-fajbztmo (0.5 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete tmp/ocw-chromium-gxqbptxf (0.9 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete tmp/ocw-chromium-jz9q22f9 (0.1 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete tmp/ocw-chromium-ni8w1159 (1.4 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete tmp/ocw-chromium-pfl1j14t (0.5 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete tmp/ocw-chromium-tzph_3ye (0.5 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete tmp/ocw-chromium-v66x2afp (0.6 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete tmp/ocw-chromium-wxkm7e8a (0.5 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete tmp/ocw-chromium-z3s4ra85 (0.0 GB)"
+   },
+   {
+    "time": "21:10:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete tmp/ocw-chromium-zz3n49ay (0.1 GB)"
+   },
+   {
+    "time": "21:13:25",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "21:17:39",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-grid-route-list/target (77.7 GB)"
+   },
+   {
+    "time": "21:17:40",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-grid-route-list/target (9.5 GB)"
+   },
+   {
+    "time": "21:18:15",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-merge-dashboard-priority-grid-routes/target (54.2 GB)"
+   },
+   {
+    "time": "21:26:06",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-merge-dashboard-priority-grid-routes/target (22.0 GB)"
+   },
+   {
+    "time": "21:40:29",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "21:50:29",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "22:00:29",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "22:10:29",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "23:04:03",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-studio-streamed-grid/target (62.8 GB)"
+   },
+   {
+    "time": "23:04:04",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-studio-streamed-grid/target (9.2 GB)"
+   },
+   {
+    "time": "23:04:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-fix-studio-signing-test-mac/target (9.5 GB)"
+   },
+   {
+    "time": "23:04:14",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-fix-studio-signing-test-mac/target (7.1 GB)"
+   },
+   {
+    "time": "23:04:24",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-merge-studio-grid-signing/target (54.4 GB)"
+   },
+   {
+    "time": "23:05:18",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-merge-studio-grid-signing/target (22.0 GB)"
+   },
+   {
+    "time": "23:08:37",
+    "kind": "runs-failed",
+    "source": "remote.sh",
+    "machine": "macos, marge",
+    "text": "10 failed remote.sh runs (macos 3, marge 7)"
+   }
+  ],
+  "notes": "",
+  "noted": []
+ },
+ "features": [
+  {
+   "version": "9.93",
+   "title": "Host a ride offers the streamed grid worlds and their routes instead of the installed wor…",
+   "commit": "b61f984a",
+   "sha": "b61f984aa9233bc0b8c2d93dec855db447218d16",
+   "time": "2026-12-15T00:04:46+01:00",
+   "merge": true,
+   "subject": "Merge host-ride-streamed: the host rides streamed worlds",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "9.94",
+   "title": "Plants: stored trunks only where the plants check accepts them",
+   "commit": "edf14904",
+   "sha": "edf14904ace1d4cd0eb318929a524dbff1c36c8b",
+   "time": "2026-12-15T00:04:51+01:00",
+   "merge": false,
+   "subject": "Spec 9.94: stored trunks only where the plants check accepts them"
+  },
+  {
+   "version": "9.95",
+   "title": "The browser's loading screen is one screen from the page's start to the ride, on the star…",
+   "commit": "ee45e43b",
+   "sha": "ee45e43bf6bf9a8b854117863d3e7fe18e0b24da",
+   "time": "2026-12-15T01:23:43+01:00",
+   "merge": true,
+   "subject": "Merge web-loading-feedback: one loading screen in the browser app (spec 9.95)",
+   "branch": null,
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-15T03:23:59+01:00",
+    "exit": 0,
+    "branch": "grid-route-list",
+    "command": "cargo test -p world-builder two_grids 2>&1 | grep -A8 panicked",
+    "log": "032359-marge-1430217.log",
+    "how": "commit",
+    "suites": 1,
+    "passed": 0,
+    "failed": 1,
+    "failed_suites": 1
+   }
+  },
+  {
+   "version": "9.96",
+   "title": "The browser's stutter on a streamed grid fixed",
+   "commit": "2037908c",
+   "sha": "2037908cd0ac32f64496b99539532b2e688edcb6",
+   "time": "2026-12-15T10:17:53+01:00",
+   "merge": true,
+   "subject": "Merge web-stutter: streamed grids no longer rebuild the far view; steadier render distance (spec 9.96)",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "9.97",
+   "title": "The browser compiles the ride's render pipelines under the start cover",
+   "commit": "033685b2",
+   "sha": "033685b26298536bcbdfe51007ed912b4b4d7d6a",
+   "time": "2026-12-15T10:18:15+01:00",
+   "merge": true,
+   "subject": "Merge webgl-pipeline-warmup: pipelines are compiled under the start cover; the cover waits for them (spec 9.97)",
+   "branch": null,
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-15T10:21:12+01:00",
+    "exit": 2,
+    "branch": "merge/web-stutter-warmup",
+    "command": "make check",
+    "log": "102112-marge-2251875.log",
+    "how": "commit",
+    "suites": 0,
+    "passed": 0,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "9.98",
+   "title": "The build priority is chosen in the build dashboard, per machine, and can be applied to r…",
+   "commit": "5de7dbfe",
+   "sha": "5de7dbfe929366010e836521c248c71282c53136",
+   "time": "2026-12-15T11:52:37+01:00",
+   "merge": true,
+   "subject": "Merge dashboard-build-priority: build priority per machine in the build dashboard (spec 9.98)",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "9.99",
+   "title": "Grid worlds",
+   "commit": "78306e69",
+   "sha": "78306e69e7f2e539bf4ec530298f68a1b587196a",
+   "time": "2026-12-15T11:53:03+01:00",
+   "merge": true,
+   "subject": "Merge grid-route-list: route list in the grid root.json, one grid world id, route-index over several worlds (spec 9.99); Q14 decided: grid worlds are named by zone and area, shared rides also carry the version (spec 10.00)",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "10.00",
+   "title": "Grid worlds are named by zone and area",
+   "commit": "78306e69",
+   "sha": "78306e69e7f2e539bf4ec530298f68a1b587196a",
+   "time": "2026-12-15T11:53:03+01:00",
+   "merge": true,
+   "subject": "Merge grid-route-list: route list in the grid root.json, one grid world id, route-index over several worlds (spec 9.99); Q14 decided: grid worlds are named by zone and area, shared rides also carry the version (spec 10.00)",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "10.01",
+   "title": "WebGL 2 keeps the bikes' clear coat and brushed metal",
+   "commit": "9b784708",
+   "sha": "9b784708c37f50e02d3e3a89c7b8d7ed92db26f9",
+   "time": "2026-12-15T12:00:30+01:00",
+   "merge": false,
+   "subject": "Spec 10.01: WebGL 2 keeps the bikes' clear coat and brushed metal (Phase 10 Q12 (a) decided)"
+  },
+  {
+   "version": "10.02",
+   "title": "OCW Studio opens the streamed grid worlds",
+   "commit": "25d0e426",
+   "sha": "25d0e42675b52f9e9f04947ae656d4f219c57770",
+   "time": "2026-12-15T21:27:25+01:00",
+   "merge": true,
+   "subject": "Merge studio-streamed-grid: OCW Studio opens the streamed grid worlds; no world patches on grids (spec 10.02, 10.03)",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "10.03",
+   "title": "Streamed grids take no world patches",
+   "commit": "25d0e426",
+   "sha": "25d0e42675b52f9e9f04947ae656d4f219c57770",
+   "time": "2026-12-15T21:27:25+01:00",
+   "merge": true,
+   "subject": "Merge studio-streamed-grid: OCW Studio opens the streamed grid worlds; no world patches on grids (spec 10.02, 10.03)",
+   "branch": null,
+   "check": null
+  }
+ ],
+ "deploys": [],
+ "releases": [],
+ "agent_jobs": [
+  {
+   "agent": "merge-a5",
+   "task": "merge host-ride+j9",
+   "branch": "merge/host-ride-j9",
+   "start": "2026-12-15T00:04:39+01:00",
+   "end": "2026-12-15T02:40:56+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 3
+  },
+  {
+   "agent": "artday-1",
+   "task": "day video 2026-12-14",
+   "branch": "main",
+   "start": "2026-12-15T00:04:43+01:00",
+   "end": "2026-12-15T00:55:37+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a4e5f9de",
+   "task": "Loading feedback points 2 and 3",
+   "branch": "web-loading-feedback",
+   "start": "2026-12-15T00:17:53+01:00",
+   "end": "2026-12-15T00:17:53+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "agent-ab",
+   "task": "Studio on streamed grids",
+   "branch": "studio-streamed-grid",
+   "start": "2026-12-15T00:30:10+01:00",
+   "end": "2026-12-15T02:02:07+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "ac616b8e",
+   "task": "Dashboard build priority setting",
+   "branch": "dashboard-build-priority",
+   "start": "2026-12-15T00:38:13+01:00",
+   "end": "2026-12-15T00:52:16+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "agent-a0",
+   "task": "Grid route list + shared world id",
+   "branch": "grid-route-list",
+   "start": "2026-12-15T02:49:26+01:00",
+   "end": "2026-12-15T04:29:30+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "web-stut",
+   "task": "Browser stutter: far-view churn and Firefox tiles",
+   "branch": "web-stutter",
+   "start": "2026-12-15T05:24:35+01:00",
+   "end": "2026-12-15T05:24:35+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a6ad84c8",
+   "task": "webgl-pipeline-warmup",
+   "branch": "webgl-pipeline-warmup",
+   "start": "2026-12-15T05:25:34+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "agent-a6",
+   "task": "webgl-pipeline-warmup",
+   "branch": "webgl-pipeline-warmup",
+   "start": "2026-12-15T05:25:36+01:00",
+   "end": "2026-12-15T07:23:46+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a5e5a8af",
+   "task": "merge-web-stutter-warmup",
+   "branch": "merge/web-stutter-warmup",
+   "start": "2026-12-15T10:17:48+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "merge-we",
+   "task": "web-stutter",
+   "branch": "web-stutter",
+   "start": "2026-12-15T11:40:52+01:00",
+   "end": "2026-12-15T11:40:55+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "ac7ecf70",
+   "task": "merge-dashboard-grid-routes",
+   "branch": "merge/dashboard-priority-grid-routes",
+   "start": "2026-12-15T11:52:21+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "q25",
+   "task": "studio-q25",
+   "branch": "studio-streamed-grid",
+   "start": "2026-12-15T12:00:49+01:00",
+   "end": "2026-12-15T12:15:49+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "ad31aa1a",
+   "task": "studio-signing-mac",
+   "branch": "fix-studio-signing-test-mac",
+   "start": "2026-12-15T12:16:14+01:00",
+   "end": "2026-12-15T12:29:13+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 3
+  },
+  {
+   "agent": "a4f78068",
+   "task": "desktop-bf-perf-oom",
+   "branch": "desktop-bf-perf-oom",
+   "start": "2026-12-15T12:43:19+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "agent-a4",
+   "task": "desktop-bf-perf-oom",
+   "branch": "desktop-bf-perf-oom",
+   "start": "2026-12-15T12:43:22+01:00",
+   "end": "2026-12-15T20:48:58+01:00",
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 5
+  },
+  {
+   "agent": "a42d2ea3",
+   "task": "faster-merge-checks",
+   "branch": "faster-merge-checks",
+   "start": "2026-12-15T16:16:21+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "merge-da",
+   "task": "dashboard-build-priority",
+   "branch": "dashboard-build-priority",
+   "start": "2026-12-15T21:26:15+01:00",
+   "end": "2026-12-15T21:26:18+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "ae9f24c9",
+   "task": "merge-studio-grid-signing",
+   "branch": "merge/studio-grid-signing",
+   "start": "2026-12-15T21:26:54+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "af81502f",
+   "task": "ride-gpx-export",
+   "branch": "ride-gpx-export",
+   "start": "2026-12-15T22:59:01+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "gpx1",
+   "task": "ride-gpx-export",
+   "branch": "ride-gpx-export",
+   "start": "2026-12-15T22:59:06+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "merge-st",
+   "task": "studio-streamed-grid",
+   "branch": "studio-streamed-grid",
+   "start": "2026-12-15T23:05:20+01:00",
+   "end": "2026-12-15T23:05:24+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a09b1798",
+   "task": "merge-faster-merge-checks",
+   "branch": "merge/faster-merge-checks",
+   "start": "2026-12-15T23:37:00+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a43299d5",
+   "task": "gpx-grid-import",
+   "branch": "gpx-grid-import",
+   "start": "2026-12-15T23:39:52+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  }
+ ]
+}

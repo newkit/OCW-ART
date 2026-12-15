@@ -267,3 +267,14 @@
 2026-12-05/124242-perf-2026-12-05-leela-web-web-chromium-webgl2-hills-graph-graph.jpg
 2026-12-12/113149-stream-join-leela-stream-join-real-after-summary.txt
 2026-12-12/145635-stream-server-choice-testing-join-summary.txt
+# 2026-12-15: OCW Studio pictures and clip whose side panel shows the build account's home path (Source row) or the checkout path
+2026-12-15/011324-studio-grid-after-grid-vaduz-info.jpg
+2026-12-15/011324-studio-grid-after-grid-flown-north.jpg
+2026-12-15/011324-studio-grid-after-grid-flyover.mp4
+2026-12-15/011324-studio-grid-compare-before-package-after-grid.jpg
+2026-12-15/011324-studio-grid-before-package-vaduz.jpg
+2026-12-15/121525-studio-q25-q25.jpg
+2026-12-15/logs/011324-studio-grid-after-grid-flown-north.log
+2026-12-15/logs/011324-studio-grid-after-grid-flyover.log
+2026-12-15/logs/011324-studio-grid-after-grid-routes-vaduz-malbun.log
+2026-12-15/logs/011324-studio-grid-after-grid-vaduz-info.log

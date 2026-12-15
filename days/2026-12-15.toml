@@ -1,0 +1,65 @@
+# OCW Build Diary - day 35 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-15/.
+# Privacy check: every picture and clip is the app's own render with made-up data (no desktop
+# captures, no user names, addresses or home paths). Blocked-terms check passed on all texts and
+# file names. Withheld: five OCW Studio pictures / one clip whose panel shows a home path (withheld.txt).
+
+title = "Compiled before the start"
+tagline = "In which the browser compiles its shaders under the loading cover, grid worlds list their own routes, OCW Studio opens streamed worlds, the build dashboard learns build priority and the desktop's Black Forest stutter is cured on a branch."
+hero = "063412-webgl-pipeline-warmup-after-webgl2-high-end.jpg"
+bpm = 100
+key = "F"
+style = "synthwave"                # day 31 electro, 32 chiptune, 33 garage, 34 dub: synthwave, gated snares and an analog arpeggio (last heard on day 26)
+mode = "aeolian"
+outro = "The waiting moved to where nobody is watching the road."
+teaser = "NEXT TIME: more worlds on the grid, more fixes for the stutter."
+timelapse_skip = ["*compare*", "*before-after*", "*-before-*", "*.txt", "*chosen*", "*preview*"]
+
+[[chapter]]
+time = "00:47"
+title = "Build priority per machine"
+caption = "The build dashboard gets a priority setting for every build machine: it applies to new and to running jobs, so a user's own computer stays quiet."
+shots = [
+  { file = "004721-dashboard-priority-before-cards.png", seconds = 4.0, note = "before" },
+  { file = "005102-dashboard-priority-after-cards.png", seconds = 4.4, note = "after" },
+]
+
+[[chapter]]
+time = "01:13"
+title = "OCW Studio opens streamed worlds"
+caption = "Studio loads a grid world lean: the blocks near the camera, the map, the routes and the info. Grids are read-only; a map fix goes to OpenStreetMap and reaches everyone with the next grid version."
+shots = [
+  { file = "011324-studio-grid-after-grid-routes-vaduz-malbun.jpg", seconds = 5.0, note = "the Vaduz - Malbun route on a streamed grid" },
+]
+
+[[chapter]]
+time = "04:12"
+title = "Grids list their own routes"
+caption = "A grid's root file now carries its route list, and all its zones share one world id, so the desktop host page and the browser show the same routes."
+shots = [
+  { file = "042912-grid-route-list-final-host-grid-routes-compare.jpg", seconds = 4.4, note = "desktop, before | after" },
+  { file = "042912-grid-route-list-final-web-routes-compare.jpg", seconds = 4.4, note = "browser, before | after" },
+  { file = "042136-grid-route-list-after-web-routes-after.jpg", seconds = 3.6, note = "browser" },
+]
+
+[[chapter]]
+time = "05:38"
+title = "Shaders compiled under the cover"
+caption = "On WebGL 2 the first seconds of a ride used to hitch while pipelines compiled. Now the start cover lists them, compiles them and waits until none is pending."
+shots = [
+  { file = "053905-webgl-pipeline-warmup-before-webgl2-low-riding-10s.jpg", seconds = 3.6, note = "Low, before" },
+  { file = "063207-webgl-pipeline-warmup-after-webgl2-low-riding-10s.jpg", seconds = 3.6, note = "Low, after" },
+  { file = "054018-webgl-pipeline-warmup-before-webgl2-high-riding-10s.jpg", seconds = 3.6, note = "High, before" },
+  { file = "063320-webgl-pipeline-warmup-after-webgl2-high-riding-10s.jpg", seconds = 3.6, note = "High, after" },
+  { file = "072412-webgl-pipeline-warmup-compare-webgl2-low-loading.jpg", seconds = 4.4, note = "loading, before | after" },
+]
+
+[[chapter]]
+time = "14:44"
+title = "Black Forest without the stutter"
+caption = "On the desktop, Black Forest north stuttered and ate memory. Branch work, before and after, same place and rider."
+shots = [
+  { file = "144431-desktop-bf-perf-oom-before-bf-perf-shot.jpg", seconds = 3.6, note = "before" },
+  { file = "144431-desktop-bf-perf-oom-after-bf-perf-shot.jpg", seconds = 3.6, note = "after" },
+  { file = "144432-desktop-bf-perf-oom-after-bf-perf-ride.mp4", seconds = 8.0, speed = 1 },
+]

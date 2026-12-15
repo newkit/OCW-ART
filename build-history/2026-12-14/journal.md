@@ -1,6 +1,6 @@
 # OCW build diary – day 34, 2026-12-14
 
-9 commits (4 merges), +4663 / −290 lines, 114 images, 5 videos, 0 sounds.
+13 commits (4 merges), +6955 / −436 lines, 122 images, 5 videos, 0 sounds.
 
 ## Commits
 
@@ -8,23 +8,27 @@
 |---|---|---|
 | 00:05 | `d6e571a2` | The game server loads a grid zone lean: graph blocks at open, 1 km tiles only around its riders (spec 4.7.4, v9.89); world packages deprecated (v9.90) |
 | 00:06 | `b7074b81` (merge) | Merge main (Cargo.lock fix) into server-lean-grid |
+| 10:36 | `e9b5e16c` | Host a ride offers the streamed grid worlds and their routes instead of the installed world packages (3.2.1 Host a ride, 4.7.4; spec v9.93, may be renumbered at merge) |
 | 13:09 | `a4c6bb11` (merge) | Merge server-lean-grid: the game server loads a grid zone lean – graph blocks at open, 1 km tiles only around its riders (peak 16.2 → 1.69 GB, load 52 → 4.7 s on BF north; ocw-test 19.3 → 2.6 GB, 6.5 min → 26 s); world packages deprecated (4.7.4, v9.89, v9.90) |
 | 15:01 | `c9efb9ae` | Browser sign-in: one refresh at a time across tabs and loads (Web Locks, stored-token re-read, bfcache restore); spec 9.1, v9.91 |
 | 16:00 | `0d17d773` | The browser rides a grid zone lean: only the graph blocks around its start before it connects, the next ones as the rider nears them, the tiles streamed around the rider (spec 4.7.4, 14 Phase 10, v9.91) |
 | 16:03 | `fb560167` (merge) | Merge web-refresh-lock: one sign-in renewal at a time in the browser (Web Locks, stored-token re-read, bfcache), so a reload no longer signs the rider out (v9.91) |
 | 16:03 | `35252bec` (merge) | Merge web-lean-grid: the browser rides a grid zone lean – the blocks around its start, the next ones as the rider nears them (connect 57 → 4.7 s, wasm peak 2.2 GB → 585 MB on BF north), the block progress line, the memory guard keeps the rider's tiles (4.7.4, v9.92) |
 | 16:20 | `650d7d43` | Release 0.2.12 |
+| 16:42 | `d23c5bd5` | Browser loading feedback: one loading screen from the page's start to the ride on the start cover, a moving indicator, the time since the page started and a still-working note after 30 s; a ride's cover has no fixed 45 s limit any more (14 Phase 10, 10G *One loading screen*; 4.7.4; v9.93) |
+| 17:10 | `20dd1f01` | Browser stutter on a streamed grid: the far view is no longer rebuilt for every streamed tile, and the render distance no longer reads its own stalls as "too far" (4.7.4 S-3b, 14 Phase 10, 10G, v9.93) |
+| 18:03 | `b141699b` | Plants: OBST stores only the trunks the plants check accepts – no stored trunk under a raised road (Tenerife J9, spec 4.6.1) |
 | 19:04 | `9cf25a51` | README: the latest release is v0.2.12 |
 
 ## Builds and build servers
 
-95 build/test runs on the build machines, 29.4 h in total, 24 failed; 1428 server samples; cargo compiled 12188 crates in 5.6 h, 2.5 h waiting for build slots.
+97 build/test runs on the build machines, 44.9 h in total, 24 failed; 1428 server samples; cargo compiled 13811 crates in 12.5 h, 2.5 h waiting for build slots.
 
 | Machine | Runs | Hours | Cargo h | Crates | Waited h | Failed | Online |
 |---|---|---|---|---|---|---|---|
 | Weela | 0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 0% |
 | Win11Builder | 3 | 1.3 | 0.6 | 60 | 0.0 | 0 | 99% |
-| leela | 10 | 8.7 | 0.5 | 27 | 0.0 | 4 | 100% |
+| leela | 12 | 24.2 | 7.5 | 1650 | 0.0 | 4 | 100% |
 | macos | 34 | 3.2 | 1.3 | 4016 | 0.1 | 4 | 99% |
 | marge | 48 | 16.2 | 3.2 | 8085 | 2.4 | 16 | 100% |
 
@@ -57,11 +61,11 @@ Failed runs:
 
 Longest runs:
 
+- 476 min on leela: `make check 2>&1 | tail -40`
+- 454 min on leela: `make check && echo CHECK-OK`
 - 243 min on leela: `scripts/streamed-world.sh andorra package`
 - 223 min on marge: `scripts/streamed-world.sh tenerife data package grid sign summary`
 - 103 min on leela: `scripts/streamed-world-shots.sh 32n-liechtenstein 47893 -- "shot:li-vaduz-start:`
-- 95 min on marge: `OCW_STREAMED_KEEP=1 scripts/streamed-world.sh tenerife package grid sign summary`
-- 75 min on leela: `scripts/release-web.sh`
 
 ## Token usage
 
@@ -109,19 +113,19 @@ Longest runs:
 
 ## CO2 footprint (estimate)
 
-**≈ 8.5 kg CO2e (1.7–46)** – about as much as 405 party balloons of pure CO2. 23 kWh (6.3–103). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+**≈ 8.6 kg CO2e (1.7–46)** – about as much as 406 party balloons of pure CO2. 23 kWh (6.3–104). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
 
 | Part | kWh | kg CO2e | Range (kg) |
 |---|---|---|---|
 | Model work (tokens) | 20 | 7.5 | 1.1–44 |
-| Build machines and coordinator | 3.1 | 1.1 | 0.54–2.1 |
-| **Total** | 23 | 8.5 | 1.7–46 |
+| Build machines and coordinator | 3.1 | 1.1 | 0.56–2.1 |
+| **Total** | 23 | 8.6 | 1.7–46 |
 
 | Machine | Hours | kWh | kg CO2e |
 |---|---|---|---|
 | Win11Builder | 1.3 busy | 0.17 | 0.059 |
 | deb | 24.0 (all day) | 0.60 | 0.21 |
-| leela | 13.1 busy | 0.98 | 0.34 |
+| leela | 13.9 busy | 1.0 | 0.36 |
 | macos | 2.7 busy | 0.080 | 0.027 |
 | marge | 8.3 busy | 1.2 | 0.43 |
 
@@ -266,6 +270,14 @@ Releases:
 | Time | File |
 |---|---|
 | 00:05:17 | [000517-streamed-worlds-tf-j9-tf-latest-check.jpg](000517-streamed-worlds-tf-j9-tf-latest-check.jpg) |
+| 01:07:30 | [010730-web-stutter-after2-webgpu-high-loading.jpg](010730-web-stutter-after2-webgpu-high-loading.jpg) |
+| 01:07:44 | [010744-web-stutter-after2-webgpu-high-riding-10s.jpg](010744-web-stutter-after2-webgpu-high-riding-10s.jpg) |
+| 01:08:33 | [010833-web-stutter-after2-webgpu-high-end.jpg](010833-web-stutter-after2-webgpu-high-end.jpg) |
+| 01:08:43 | [010843-web-stutter-after2-webgl2-low-loading.jpg](010843-web-stutter-after2-webgl2-low-loading.jpg) |
+| 01:08:56 | [010856-web-stutter-after2-webgl2-low-riding-10s.jpg](010856-web-stutter-after2-webgl2-low-riding-10s.jpg) |
+| 01:09:46 | [010946-web-stutter-after2-webgl2-low-end.jpg](010946-web-stutter-after2-webgl2-low-end.jpg) |
+| 05:25:07 | [052507-web-stutter-compare-webgl2-low-end.jpg](052507-web-stutter-compare-webgl2-low-end.jpg) |
+| 05:25:07 | [052507-web-stutter-compare-webgpu-high-end.jpg](052507-web-stutter-compare-webgpu-high-end.jpg) |
 | 10:33:23 | [103323-host-a-ride-streamed-before-world-page.jpg](103323-host-a-ride-streamed-before-world-page.jpg) |
 | 10:34:56 | [103456-host-a-ride-streamed-before-grid-world-page.jpg](103456-host-a-ride-streamed-before-grid-world-page.jpg) |
 | 10:36:29 | [103629-host-a-ride-streamed-before-grid-route-page.jpg](103629-host-a-ride-streamed-before-grid-route-page.jpg) |

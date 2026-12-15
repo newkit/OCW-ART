@@ -19,6 +19,14 @@
    "removed": 0
   },
   {
+   "sha": "e9b5e16c",
+   "time": "10:36:28",
+   "merge": false,
+   "subject": "Host a ride offers the streamed grid worlds and their routes instead of the installed world packages (3.2.1 Host a ride, 4.7.4; spec v9.93, may be renumbered at merge)",
+   "added": 878,
+   "removed": 41
+  },
+  {
    "sha": "a4c6bb11",
    "time": "13:09:50",
    "merge": true,
@@ -67,6 +75,30 @@
    "removed": 35
   },
   {
+   "sha": "d23c5bd5",
+   "time": "16:42:52",
+   "merge": false,
+   "subject": "Browser loading feedback: one loading screen from the page's start to the ride on the start cover, a moving indicator, the time since the page started and a still-working note after 30 s; a ride's cover has no fixed 45 s limit any more (14 Phase 10, 10G *One loading screen*; 4.7.4; v9.93)",
+   "added": 729,
+   "removed": 58
+  },
+  {
+   "sha": "20dd1f01",
+   "time": "17:10:13",
+   "merge": false,
+   "subject": "Browser stutter on a streamed grid: the far view is no longer rebuilt for every streamed tile, and the render distance no longer reads its own stalls as \"too far\" (4.7.4 S-3b, 14 Phase 10, 10G, v9.93)",
+   "added": 519,
+   "removed": 39
+  },
+  {
+   "sha": "b141699b",
+   "time": "18:03:53",
+   "merge": false,
+   "subject": "Plants: OBST stores only the trunks the plants check accepts – no stored trunk under a raised road (Tenerife J9, spec 4.6.1)",
+   "added": 166,
+   "removed": 8
+  },
+  {
    "sha": "9cf25a51",
    "time": "19:04:35",
    "merge": false,
@@ -76,18 +108,60 @@
   }
  ],
  "merges": 4,
- "lines_added": 4663,
- "lines_removed": 290,
+ "lines_added": 6955,
+ "lines_removed": 436,
  "spec_versions": [
   "4.7",
+  "9.93",
   "9.1",
-  "4.7"
+  "4.7",
+  "4.6"
  ],
  "tests": null,
  "media": [
   {
    "file": "000517-streamed-worlds-tf-j9-tf-latest-check.jpg",
    "time": "00:05:17",
+   "kind": "image"
+  },
+  {
+   "file": "010730-web-stutter-after2-webgpu-high-loading.jpg",
+   "time": "01:07:30",
+   "kind": "image"
+  },
+  {
+   "file": "010744-web-stutter-after2-webgpu-high-riding-10s.jpg",
+   "time": "01:07:44",
+   "kind": "image"
+  },
+  {
+   "file": "010833-web-stutter-after2-webgpu-high-end.jpg",
+   "time": "01:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "010843-web-stutter-after2-webgl2-low-loading.jpg",
+   "time": "01:08:43",
+   "kind": "image"
+  },
+  {
+   "file": "010856-web-stutter-after2-webgl2-low-riding-10s.jpg",
+   "time": "01:08:56",
+   "kind": "image"
+  },
+  {
+   "file": "010946-web-stutter-after2-webgl2-low-end.jpg",
+   "time": "01:09:46",
+   "kind": "image"
+  },
+  {
+   "file": "052507-web-stutter-compare-webgl2-low-end.jpg",
+   "time": "05:25:07",
+   "kind": "image"
+  },
+  {
+   "file": "052507-web-stutter-compare-webgpu-high-end.jpg",
+   "time": "05:25:07",
    "kind": "image"
   },
   {
@@ -681,14 +755,14 @@
    "kind": "image"
   }
  ],
- "images": 114,
+ "images": 122,
  "videos": 5,
  "sounds": 0,
  "builds": {
-  "runs": 95,
-  "seconds": 105748.2,
-  "cargo_s": 19981.2,
-  "compiled": 12188,
+  "runs": 97,
+  "seconds": 161571.2,
+  "cargo_s": 45089.5,
+  "compiled": 13811,
   "wait_s": 9070.0,
   "failed": [
    {
@@ -1110,11 +1184,11 @@
     "wait_s": 8691.0
    },
    "leela": {
-    "runs": 10,
-    "seconds": 31304.9,
+    "runs": 12,
+    "seconds": 87127.9,
     "failed": 4,
-    "cargo_s": 1832.0,
-    "compiled": 27,
+    "cargo_s": 26940.3,
+    "compiled": 1650,
     "wait_s": 4.0
    },
    "macos": {
@@ -1279,14 +1353,14 @@
    "unit": "kg CO2e",
    "total": {
     "kwh": {
-     "low": 6.2818,
-     "central": 22.5853,
-     "high": 103.454
+     "low": 6.3186,
+     "central": 22.6467,
+     "high": 103.5522
     },
     "kg": {
-     "low": 1.6612,
-     "central": 8.5499,
-     "high": 46.4576
+     "low": 1.6722,
+     "central": 8.571,
+     "high": 46.4998
     }
    },
    "tokens": {
@@ -1364,14 +1438,14 @@
    },
    "machines": {
     "kwh": {
-     "low": 1.8146,
-     "central": 3.0732,
-     "high": 4.8373
+     "low": 1.8514,
+     "central": 3.1346,
+     "high": 4.9355
     },
     "kg": {
-     "low": 0.5444,
-     "central": 1.0572,
-     "high": 2.0801
+     "low": 0.5554,
+     "central": 1.0783,
+     "high": 2.1223
     },
     "per_machine": {
      "Win11Builder": {
@@ -1403,17 +1477,17 @@
       }
      },
      "leela": {
-      "hours": 13.084,
+      "hours": 13.902,
       "all_day": false,
       "kwh": {
-       "low": 0.5888,
-       "central": 0.9813,
-       "high": 1.57
+       "low": 0.6256,
+       "central": 1.0427,
+       "high": 1.6682
       },
       "kg": {
-       "low": 0.1766,
-       "central": 0.3376,
-       "high": 0.6751
+       "low": 0.1877,
+       "central": 0.3587,
+       "high": 0.7173
       }
      },
      "macos": {
@@ -1448,8 +1522,8 @@
    },
    "comparison": {
     "key": "balloons",
-    "value": 405.21,
-    "text": "about as much as 405 party balloons of pure CO2"
+    "value": 406.21,
+    "text": "about as much as 406 party balloons of pure CO2"
    }
   }
  },
