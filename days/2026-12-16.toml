@@ -1,0 +1,125 @@
+# OCW Build Diary - day 36 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-16/.
+# Privacy check: every picture and clip is the app's own render or page with made-up data (no desktop
+# captures, no user names, addresses or home paths). Blocked-terms check passed on all texts and
+# file names. Withheld: the 467 pictures / clips swept up from old checkouts on leela's cleanup (old
+# test media of earlier days, not this day's work; withheld.txt).
+
+title = "A room that waits for you"
+tagline = "In which a ride's room gets a countdown and joins by itself, a hosted route comes from the server, the camera learns to reset, GPX files import on the web, the browser's stutter gives way and a Quest 3 rides from Linux."
+hero = "194754-room-wait-web-merged-web-room-wait-webgl2-opens-countdown.jpg"
+bpm = 126
+key = "A"
+style = "acid"                     # day 32 chiptune, 33 garage, 34 dub, 35 synthwave: a squelching 303 line over a driving kit (last heard on day 29)
+mode = "minor"
+outro = "The room opens when you are ready, and the headset needs no cable."
+teaser = "NEXT TIME: the VR ride without the nausea, more routes on the grid."
+timelapse_skip = ["*compare*", "*before-after*", "*-before-*", "*.txt", "*chosen*", "*preview*", "*leela-leftovers*"]
+
+[[chapter]]
+time = "01:25"
+title = "Paths without a home"
+caption = "The apps show file paths privacy-safe: the home folder as a tilde, the data folder as a tag, links without user info."
+shots = [
+  { file = "012644-studio-safe-paths-studio-grid-before.jpg", seconds = 3.6, note = "before" },
+  { file = "012559-studio-safe-paths-studio-grid-after.jpg", seconds = 4.4, note = "after" },
+]
+
+[[chapter]]
+time = "03:01"
+title = "GPX routes on streamed worlds"
+caption = "A GPX track is imported onto only the blocks it crosses, cut where it leaves the world and trimmed near home."
+shots = [
+  { file = "030129-gpx-grid-import-gpx-import-report.jpg", seconds = 4.0, note = "the import report" },
+  { file = "030129-gpx-grid-import-gpx-import-ride.jpg", seconds = 4.0, note = "riding it" },
+  { file = "083226-gpx-grid-import-gpx-import-ride-9km.jpg", seconds = 4.0, note = "a 9 km track" },
+]
+
+[[chapter]]
+time = "14:05"
+title = "Host a ride from a GPX"
+caption = "On the desktop: import a file, see the preview with its off-road parts in orange, host it; joiners may save the route."
+shots = [
+  { file = "140535-gpx-host-desktop-01-host-route-import-gpx.jpg", seconds = 3.6, note = "import" },
+  { file = "140548-gpx-host-desktop-02-gpx-preview.jpg", seconds = 4.4, note = "preview" },
+  { file = "140606-gpx-host-desktop-03-hosting-join-link.jpg", seconds = 3.6, note = "hosting" },
+  { file = "140715-gpx-host-desktop-05-save-this-route.jpg", seconds = 3.6, note = "a joiner saves it" },
+]
+
+[[chapter]]
+time = "14:08"
+title = "GPX import in the browser"
+caption = "The same import on the web, on WebGPU and on WebGL 2: pick a file, see it listed, ride it."
+shots = [
+  { file = "202551-gpx-import-web-merged-gpx-web-webgpu-entry.jpg", seconds = 3.2, note = "entry" },
+  { file = "202551-gpx-import-web-merged-gpx-web-webgpu-listed.jpg", seconds = 3.2, note = "listed" },
+  { file = "204250-gpx-import-web-merged-gpx-web-webgl2-preview.jpg", seconds = 3.2, note = "WebGL 2 preview" },
+  { file = "204250-gpx-import-web-merged-gpx-web-webgl2-riding.jpg", seconds = 3.6, note = "riding" },
+]
+
+[[chapter]]
+time = "14:18"
+title = "The room that waits"
+caption = "Joining a ride whose room is not open yet no longer ends in an error: the page shows the start time, a countdown and how many wait, and joins by itself when the room opens."
+shots = [
+  { file = "194754-room-wait-web-merged-web-room-wait-webgl2-opens.jpg", seconds = 3.6, note = "waiting" },
+  { file = "194754-room-wait-web-merged-web-room-wait-webgl2-opens-countdown.jpg", seconds = 4.4, note = "the countdown" },
+  { file = "194754-room-wait-web-merged-web-room-wait-webgl2-live.jpg", seconds = 3.6, note = "live" },
+  { file = "194754-room-wait-web-merged-web-room-wait-webgl2-ended.jpg", seconds = 3.2, note = "ended" },
+  { file = "192522-room-wait-web-compare-unknown.jpg", seconds = 4.0, note = "before | after" },
+]
+
+[[chapter]]
+time = "15:33"
+title = "A hosted route comes from the server"
+caption = "A custom GPX said not found: the uploaded route was looked up by name. Now a hosted ride takes it from the server."
+shots = [
+  { file = "205535-hosted-route-merged-room-wait-webgl2-opens-countdown.jpg", seconds = 3.6, note = "the waiting card, with its route" },
+  { file = "205535-hosted-route-merged-room-wait-webgl2-live.jpg", seconds = 3.6, note = "the ride starts" },
+]
+
+[[chapter]]
+time = "16:47"
+title = "Camera reset after a while"
+caption = "A setting resets the orbited camera view after 2, 10, 20 or 30 seconds, or never; the reset brings back the direction and the zoom."
+shots = [
+  { file = "194008-camera-reset-after-compare-camera-page.jpg", seconds = 4.4, note = "the Camera page, before | after" },
+  { file = "175601-camera-reset-after-orbited.jpg", seconds = 3.6, note = "orbited" },
+  { file = "175605-camera-reset-after-after-reset-2s.jpg", seconds = 3.6, note = "2 s later" },
+  { file = "182337-camera-reset-after-orbit-and-reset.mp4", seconds = 8.0, speed = 1 },
+]
+
+[[chapter]]
+time = "21:25"
+title = "Release 0.2.13"
+caption = "The version is bumped and the release built; the latest tag follows it."
+shots = [
+  { file = "230526-release-0.2.13-x11-ride.jpg", seconds = 3.8, note = "X11" },
+  { file = "230539-release-0.2.13-wayland-ride.jpg", seconds = 3.8, note = "Wayland" },
+]
+
+[[chapter]]
+time = "21:34"
+title = "The stutter in the browser"
+caption = "On WebGL 2 the ride hitched: mean 29 fps, the slowest 1 % at 82 ms. After three rounds of fixes: 48 fps and 43 ms."
+shots = [
+  { file = "213436-web-webgl2-stutter-before-chromium-riding-10s.jpg", seconds = 3.6, note = "before" },
+  { file = "221722-web-webgl2-stutter-after-chromium-riding-10s.jpg", seconds = 3.6, note = "after" },
+  { file = "222453-web-webgl2-stutter-compare-before-after-end.jpg", seconds = 5.0, note = "29 fps | 48 fps" },
+]
+
+[[chapter]]
+time = "21:44"
+title = "Leela cleans house"
+caption = "Old and merged agent worktrees on leela are removed, then the forgotten folders in its source directory: about 140 GB come back."
+shots = [
+  { card = true, seconds = 8.0, text = "21:44 - leela's source folders from November and early December are deleted: about 140 GB freed, the checkouts still in use stay.", emoji = [["🧹", 960, 230, 170]] },
+]
+
+[[chapter]]
+time = "22:20"
+title = "A Quest 3 rides from Linux"
+caption = "WiVRn streams the headset from a Linux machine: no Windows PC or cable needed. On Tenerife the first VR ride worked."
+shots = [
+  { card = true, seconds = 9.0, text = "22:20 - WiVRn on the Quest 3, the server on leela: the first VR ride from Linux, on Tenerife. It worked; the rider stopped at 23:23, a little queasy.", emoji = [["🚀", 960, 230, 170]] },
+]

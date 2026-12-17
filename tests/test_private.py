@@ -214,6 +214,24 @@ class LeaveOutTest(Fixture):
         self.assertIn(REPO, (self.hist / "2026-12-06" / "journal.json").read_text(), "day 26 as before")
 
 
+class PromptLineTest(Fixture):
+    def test_a_prompt_with_a_listing_that_names_it_is_left_out(self):
+        """A pasted directory listing: one line names the checkout; the
+        whole prompt is left out (the check works per line)."""
+        listing = "see the old folders:\n" + "\n".join(
+            f"drwxr-xr-x 4 ada ada 4096 Nov 16 {d}" for d in ("OCW-x", f"{NAME}-roles", "before-HEAD"))
+        tr = self.tmp / "transcripts" / "-home-ada-src-OCW"
+        tr.mkdir(parents=True)
+        lines = [json.dumps({"type": "user", "timestamp": "2026-12-16T11:00:00Z",
+                             "message": {"role": "user", "content": t}})
+                 for t in (listing, "Ada Rider rides the pilot world")]
+        (tr / "s.jsonl").write_text("\n".join(lines) + "\n")
+        with mock.patch.object(prompts, "TRANSCRIPTS", str(self.tmp / "transcripts")), \
+                mock.patch.dict(os.environ, {"TZ": "UTC"}):
+            got = prompts.prompts_of("2026-12-16")
+        self.assertEqual([p["text"] for p in got], ["Ada Rider rides the pilot world"])
+
+
 class LeaveOutCheckTest(Fixture):
     """check-masked (make check, the collector) fails on a mention in a day
     from 2026-12-07 on and passes day 26's published journal."""

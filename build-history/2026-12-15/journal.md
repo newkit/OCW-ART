@@ -1,6 +1,6 @@
 # OCW build diary – day 35, 2026-12-15
 
-28 commits (9 merges), +5769 / −341 lines, 43 images, 1 videos, 0 sounds.
+32 commits (10 merges), +7271 / −396 lines, 43 images, 1 videos, 0 sounds.
 
 ## Commits
 
@@ -31,21 +31,25 @@
 | 12:00 | `9b784708` | Spec 10.01: WebGL 2 keeps the bikes' clear coat and brushed metal (Phase 10 Q12 (a) decided) |
 | 12:15 | `4ffc90c9` | Streamed grids take no world patches: map fixes go to OpenStreetMap and reach everyone with the next grid version (16H Q25 (c), spec 9.97) |
 | 12:19 | `617f6105` | studio signing tests: unique temp folder per test (a shared folder made the key test see the corrupt-key test's file on macOS) |
+| 16:31 | `da186424` | Faster merges: a warm merge checkout per machine, the check split across machines, Windows once a day after the push (spec 11.2) |
+| 20:48 | `30dbaace` | Spec 10.02: Faster merges: a warm merge checkout per machine, the check split across machines, Windows once a day after the push (decided 2026-12-15; 11.2, measured) |
 | 21:27 | `25d0e426` (merge) | Merge studio-streamed-grid: OCW Studio opens the streamed grid worlds; no world patches on grids (spec 10.02, 10.03) |
 | 21:27 | `5a25438d` (merge) | Merge fix-studio-signing-test-mac: the studio signing tests get their own temp folders |
 | 21:30 | `3cfc8c0c` | Fix the merged signed_tests: open_lean takes the near point as an Option |
+| 23:22 | `eadcbd94` | Every saved ride also gets a GPX file next to its FIT (spec 10.02) |
+| 23:37 | `202386e3` (merge) | Merge faster-merge-checks: warm merge checkout per machine, the check split across machines, Windows once a day after the push (spec 10.04) |
 
 ## Builds and build servers
 
-115 build/test runs on the build machines, 40.2 h in total, 10 failed; 1436 server samples; cargo compiled 22701 crates in 23.4 h, 0.0 h waiting for build slots.
+119 build/test runs on the build machines, 47.0 h in total, 11 failed; 1436 server samples; cargo compiled 24538 crates in 28.3 h, 0.0 h waiting for build slots.
 
 | Machine | Runs | Hours | Cargo h | Crates | Waited h | Failed | Online |
 |---|---|---|---|---|---|---|---|
 | Weela | 0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 0% |
 | Win11Builder | 6 | 7.9 | 6.0 | 3152 | 0.0 | 0 | 99% |
-| leela | 6 | 18.0 | 12.4 | 4004 | 0.0 | 0 | 100% |
+| leela | 8 | 23.1 | 16.4 | 4844 | 0.0 | 1 | 100% |
 | macos | 30 | 2.5 | 1.0 | 2786 | 0.0 | 3 | 100% |
-| marge | 73 | 11.8 | 4.0 | 12759 | 0.0 | 7 | 100% |
+| marge | 75 | 13.4 | 4.9 | 13756 | 0.0 | 7 | 100% |
 
 Failed runs:
 
@@ -59,14 +63,15 @@ Failed runs:
 - 23:01 marge: `cargo fmt --all --check && cargo test -p ocw-client -p ocw-desktop -p ocw-web 2>` (exit 1, log `build-log/230147-marge-3780264.log`)
 - 23:01 macos: `cargo fmt --all --check && cargo clippy -p ocw-client --all-targets -- -D warnin` (exit 1, log `build-log/230147-macos-3780266.log`)
 - 23:08 macos: `cargo fmt --all --check && cargo clippy -p ocw-client --all-targets -- -D warnin` (exit 101, log `build-log/230837-macos-3793212.log`)
+- 23:38 leela: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/233814-leela-3953399.log`)
 
 Longest runs:
 
 - 564 min on leela: `make check`
 - 229 min on leela: `ocw_rc=0; ocw_s=$(date +%s); ( make test-wasm ); ocw_x=$?; echo "@@step wasm/tes`
+- 156 min on leela: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s`
+- 152 min on leela: `cargo test -p ocw-desktop --bin ocw-desktop gpx 2>&1 | grep -v "^\s*Compiling" |`
 - 132 min on leela: `make check > /tmp/web-stutter-check.txt 2>&1; echo EXIT=$?; grep -E "^error|FAIL`
-- 125 min on leela: `make check > /tmp/web-stutter-check.txt 2>&1; echo EXIT=$?; grep -E "^error|FAIL`
-- 93 min on Win11Builder: `cargo test --workspace`
 
 ## Token usage
 
@@ -126,19 +131,19 @@ Longest runs:
 
 ## CO2 footprint (estimate)
 
-**≈ 8.6 kg CO2e (1.8–46)** – about as much as 0.70 beef burgers. 23 kWh (6.7–102). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+**≈ 8.7 kg CO2e (1.8–46)** – about as much as 0.70 beef burgers. 23 kWh (6.8–103). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
 
 | Part | kWh | kg CO2e | Range (kg) |
 |---|---|---|---|
 | Model work (tokens) | 19 | 7.2 | 1.1–43 |
-| Build machines and coordinator | 4.1 | 1.4 | 0.75–2.8 |
-| **Total** | 23 | 8.6 | 1.8–46 |
+| Build machines and coordinator | 4.4 | 1.5 | 0.78–2.9 |
+| **Total** | 23 | 8.7 | 1.8–46 |
 
 | Machine | Hours | kWh | kg CO2e |
 |---|---|---|---|
 | Win11Builder | 6.6 busy | 0.85 | 0.29 |
 | deb | 24.0 (all day) | 0.60 | 0.21 |
-| leela | 13.7 busy | 1.0 | 0.35 |
+| leela | 16.5 busy | 1.2 | 0.42 |
 | macos | 2.4 busy | 0.071 | 0.025 |
 | marge | 10.6 busy | 1.6 | 0.55 |
 
@@ -197,7 +202,7 @@ Longest runs:
 
 ## Features
 
-11 spec versions added, 9 landed by a merge; 0 deploys, 0 releases.
+12 spec versions added, 10 landed by a merge; 0 deploys, 0 releases.
 
 | Spec | Feature | Landed | Check (marge) |
 |---|---|---|---|
@@ -212,6 +217,7 @@ Longest runs:
 | 10.01 | WebGL 2 keeps the bikes' clear coat and brushed metal | 12:00 `9b784708` | – |
 | 10.02 | OCW Studio opens the streamed grid worlds | 21:27 `25d0e426` (merge) | – |
 | 10.03 | Streamed grids take no world patches | 21:27 `25d0e426` (merge) | – |
+| 10.04 | Faster merges | 23:37 `202386e3` (merge) | ok at 23:38, 18 suites, 6 passed, 0 failed (commit) |
 
 ## Agent jobs
 

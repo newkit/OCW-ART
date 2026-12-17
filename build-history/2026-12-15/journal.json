@@ -203,6 +203,22 @@
    "removed": 1
   },
   {
+   "sha": "da186424",
+   "time": "16:31:17",
+   "merge": false,
+   "subject": "Faster merges: a warm merge checkout per machine, the check split across machines, Windows once a day after the push (spec 11.2)",
+   "added": 1084,
+   "removed": 48
+  },
+  {
+   "sha": "30dbaace",
+   "time": "20:48:49",
+   "merge": false,
+   "subject": "Spec 10.02: Faster merges: a warm merge checkout per machine, the check split across machines, Windows once a day after the push (decided 2026-12-15; 11.2, measured)",
+   "added": 10,
+   "removed": 1
+  },
+  {
    "sha": "25d0e426",
    "time": "21:27:25",
    "merge": true,
@@ -225,11 +241,27 @@
    "subject": "Fix the merged signed_tests: open_lean takes the near point as an Option",
    "added": 1,
    "removed": 1
+  },
+  {
+   "sha": "eadcbd94",
+   "time": "23:22:38",
+   "merge": false,
+   "subject": "Every saved ride also gets a GPX file next to its FIT (spec 10.02)",
+   "added": 408,
+   "removed": 6
+  },
+  {
+   "sha": "202386e3",
+   "time": "23:37:27",
+   "merge": true,
+   "subject": "Merge faster-merge-checks: warm merge checkout per machine, the check split across machines, Windows once a day after the push (spec 10.04)",
+   "added": 0,
+   "removed": 0
   }
  ],
- "merges": 9,
- "lines_added": 5769,
- "lines_removed": 341,
+ "merges": 10,
+ "lines_added": 7271,
+ "lines_removed": 396,
  "spec_versions": [
   "9.94",
   "11.2",
@@ -243,7 +275,11 @@
   "9.99",
   "10.01",
   "9.97",
-  "10.02"
+  "11.2",
+  "10.02",
+  "10.02",
+  "10.02",
+  "10.04"
  ],
  "tests": null,
  "media": [
@@ -472,10 +508,10 @@
  "videos": 1,
  "sounds": 0,
  "builds": {
-  "runs": 115,
-  "seconds": 144753.2,
-  "cargo_s": 84150.0,
-  "compiled": 22701,
+  "runs": 119,
+  "seconds": 169101.2,
+  "cargo_s": 101726.3,
+  "compiled": 24538,
   "wait_s": 27.0,
   "failed": [
    {
@@ -647,15 +683,32 @@
     "cargo_builds": 2,
     "compiled": 1388,
     "wait_s": null
+   },
+   {
+    "start": "2026-12-15T23:38:14+01:00",
+    "seconds": 9360.4,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-a09b17986fff9bffe",
+    "branch": "merge/faster-merge-checks",
+    "commit": "202386e3",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo \"@@step lint/fmt $ocw_x $(($(date +%s) - ocw_s))\"; [ $ocw_x = 0 ] || ocw_rc=1; ocw_s=$(date +%s); ( cargo clippy --worksp...",
+    "exit": 1,
+    "log": "233814-leela-3953399.log",
+    "sync_s": 2.7,
+    "cargo_s": 5439.0,
+    "cargo_builds": 3,
+    "compiled": 840,
+    "wait_s": null
    }
   ],
   "machines": {
    "marge": {
-    "runs": 73,
-    "seconds": 42529.799999999996,
+    "runs": 75,
+    "seconds": 48382.9,
     "failed": 7,
-    "cargo_s": 14482.6,
-    "compiled": 12759,
+    "cargo_s": 17502.9,
+    "compiled": 13756,
     "wait_s": 19.0
    },
    "macos": {
@@ -675,11 +728,11 @@
     "wait_s": 0.0
    },
    "leela": {
-    "runs": 6,
-    "seconds": 64839.4,
-    "failed": 0,
-    "cargo_s": 44589.0,
-    "compiled": 4004,
+    "runs": 8,
+    "seconds": 83334.3,
+    "failed": 1,
+    "cargo_s": 59145.0,
+    "compiled": 4844,
     "wait_s": 0.0
    }
   },
@@ -943,14 +996,14 @@
    "unit": "kg CO2e",
    "total": {
     "kwh": {
-     "low": 6.6911,
-     "central": 22.9113,
-     "high": 102.2267
+     "low": 6.8159,
+     "central": 23.1193,
+     "high": 102.5595
     },
     "kg": {
-     "low": 1.7973,
-     "central": 8.6322,
-     "high": 45.8727
+     "low": 1.8347,
+     "central": 8.7037,
+     "high": 46.0158
     }
    },
    "tokens": {
@@ -1028,14 +1081,14 @@
    },
    "machines": {
     "kwh": {
-     "low": 2.491,
-     "central": 4.1447,
-     "high": 6.4651
+     "low": 2.6158,
+     "central": 4.3527,
+     "high": 6.7979
     },
     "kg": {
-     "low": 0.7473,
-     "central": 1.4258,
-     "high": 2.78
+     "low": 0.7847,
+     "central": 1.4973,
+     "high": 2.9231
     },
     "per_machine": {
      "Win11Builder": {
@@ -1067,17 +1120,17 @@
       }
      },
      "leela": {
-      "hours": 13.679,
+      "hours": 16.452,
       "all_day": false,
       "kwh": {
-       "low": 0.6155,
-       "central": 1.0259,
-       "high": 1.6414
+       "low": 0.7403,
+       "central": 1.2339,
+       "high": 1.9742
       },
       "kg": {
-       "low": 0.1847,
-       "central": 0.3529,
-       "high": 0.7058
+       "low": 0.2221,
+       "central": 0.4245,
+       "high": 0.8489
       }
      },
      "macos": {
@@ -1841,11 +1894,11 @@
     "text": "janitor delete OCW-merge-studio-grid-signing/target (22.0 GB)"
    },
    {
-    "time": "23:08:37",
+    "time": "23:38:14",
     "kind": "runs-failed",
     "source": "remote.sh",
-    "machine": "macos, marge",
-    "text": "10 failed remote.sh runs (macos 3, marge 7)"
+    "machine": "leela, macos, marge",
+    "text": "11 failed remote.sh runs (leela 1, macos 3, marge 7)"
    }
   ],
   "notes": "",
@@ -1992,6 +2045,29 @@
    "subject": "Merge studio-streamed-grid: OCW Studio opens the streamed grid worlds; no world patches on grids (spec 10.02, 10.03)",
    "branch": null,
    "check": null
+  },
+  {
+   "version": "10.04",
+   "title": "Faster merges",
+   "commit": "202386e3",
+   "sha": "202386e3fa0ba0755625c5a254084c6e61dc4249",
+   "time": "2026-12-15T23:37:27+01:00",
+   "merge": true,
+   "subject": "Merge faster-merge-checks: warm merge checkout per machine, the check split across machines, Windows once a day after the push (spec 10.04)",
+   "branch": null,
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-15T23:38:14+01:00",
+    "exit": 0,
+    "branch": "merge/faster-merge-checks",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( make test-wasm ); ocw_x=$?; echo \"@@step wasm/test-wasm $ocw_x $(($(date +%s) - ocw_s))\";",
+    "log": "233814-marge-3953400.log",
+    "how": "commit",
+    "suites": 18,
+    "passed": 6,
+    "failed": 0,
+    "failed_suites": 0
+   }
   }
  ],
  "deploys": [],

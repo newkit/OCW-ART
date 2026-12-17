@@ -94,7 +94,8 @@ def prompts_of(day: str) -> list[dict]:
                         "text": text})
     secrets = _secrets()
     if P.on(day):  # a prompt that mentions a private source is left out (3.18)
-        out = [p_ for p_ in out if not P.mentions(p_["text"])]
+        out = [p_ for p_ in out
+               if not P.mentions(p_["text"]) and not P.mentions(json.dumps(p_["text"], ensure_ascii=False))]  # as one JSON line, like check-masked sees it
     for p_ in out:
         p_["text"] = mask(p_["text"], secrets, day=day)
     out.sort(key=lambda p_: p_["time"])
@@ -221,7 +222,7 @@ def tokens_of(day: str) -> dict:
                 task = "agent: " + agent
             else:
                 p = " ".join((last_prompt or "(session start)").split())
-                short = "" if P.on(day) and P.mentions(p) else \
+                short = "" if P.on(day) and (P.mentions(p) or P.mentions(json.dumps(last_prompt or "", ensure_ascii=False))) else \
                     mask(p[:80] + ("…" if len(p) > 80 else ""), secrets, day=day)
                 task = "coordination: " + short if short else "coordination"
             feat = feature_of(agent if agent is not None else (last_prompt or ""))
