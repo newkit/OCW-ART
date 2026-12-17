@@ -32,7 +32,7 @@ Version 3.22 – 10 December 2026
 | 3.5 | **The gallery plans with its real page size** (2026-11-29; the publish of day 17 stopped with "901 MB is over the budget of 900 MB": the planner kept 200 KB for the HTML, the 18 days' pages take 9.7 MB): when the built site is over the budget, the tiers are planned again with the pages' real size, so one more old day steps down (reduced, then thumbnails only) within the same 900 MB budget (§6.3) |
 | 3.6 | **A day zip over 2 GB is split** (2026-11-29: day 18's zip, 2.17 GB, was refused by GitHub – "size must be less than 2147483648" – and `gh release upload --clobber` had already removed some of the old videos, uploaded again at once): `publish` puts a day whose zip reaches 2 GB into `ocw-build-history-DAY.zip` without its videos and `ocw-build-history-DAY-videos.zip` with them; `SHA256SUMS` lists both, the README links "⇩ Videos zip" next to the day zip, the gallery's lightbox points a video's full size to the videos zip, `fetch` downloads and unpacks both |
 | 3.7 | **Other companies' brands are masked** (user 2026-11-29: "mask the name <brand> (as \"<brand>\")"; a prompt of day 18 named a kit maker the user had asked to leave out, and it showed in the day video's prompt bubble and the journal): `mask_brands` in the git-ignored `ocw-art.toml` → `<brand>`, in any case, as a word of its own; day 18's journal, video and zips were made again with it (§2.5) |
-| 3.9 | **The artwork and files moved to OCW's deploy server; the art project has its own site** (user 2026-11-30: "move all artwork and files to ocw-files. make sure nothing gets lost. update the readme and everything else. leave the ocw-art readme file linking the new file locations. create a standalone site for the artproject served on ocw-art.newk.it"; OCW spec 11.6 Q4, before "(c) for now, later move everything"; §6.4): every file is on <https://ocw-files.newk.it:44433/art/> – `days/` (the day zips, `index.md`), `videos/` (the day videos, the diary), `gallery/` (the gallery zips), `media/DAY/` (every published picture, video and sound), each folder with its `SHA256SUMS` and a plain index – and the site, the former gallery with a home page (what the diary is, the diary video, the days) and a page per day (its video, its pictures and clips playing from the files server, its journal, its zips), on <https://ocw-art.newk.it:44433/>; no cookies, no tracking, nothing from other sites (a Content-Security-Policy says so). Moved on 2026-11-30: the release's 63 assets (13.1 GB) and the 17,179 published media (10.5 GB: the 12,775 Git LFS files and the media of days 18 and 19 that the LFS budget had left local), each checked by SHA-256 on the server against the release's `SHA256SUMS` and sizes and the LFS oids; `build-history/MANIFEST.tsv` (tracked) lists every file with its size, SHA-256, source and URL. `publish_target = "server"` (default; `files_base_url`, `site_base_url`, `deploy_machine`): `make publish` sends the files and the site through OCW's `scripts/deploy-server.sh art-sync`, the collector no longer commits to Git LFS, the README links the new places. Only days that passed the end-of-day check go out; withheld files stay on the dev machine. Nothing on GitHub is deleted (the release, LFS and Pages stay until the user decides) |
+| 3.9 | **The artwork and files moved to OCW's deploy server; the art project has its own site** (user 2026-11-30: "move all artwork and files to ocw-files. make sure nothing gets lost. update the readme and everything else. leave the ocw-art readme file linking the new file locations. create a standalone site for the artproject served on ocw-art.newk.it"; OCW spec 11.6 Q4, before "(c) for now, later move everything"; §6.4): every file is on <https://ocw-files.newk.it/art/> – `days/` (the day zips, `index.md`), `videos/` (the day videos, the diary), `gallery/` (the gallery zips), `media/DAY/` (every published picture, video and sound), each folder with its `SHA256SUMS` and a plain index – and the site, the former gallery with a home page (what the diary is, the diary video, the days) and a page per day (its video, its pictures and clips playing from the files server, its journal, its zips), on <https://ocw-art.newk.it/>; no cookies, no tracking, nothing from other sites (a Content-Security-Policy says so). Moved on 2026-11-30: the release's 63 assets (13.1 GB) and the 17,179 published media (10.5 GB: the 12,775 Git LFS files and the media of days 18 and 19 that the LFS budget had left local), each checked by SHA-256 on the server against the release's `SHA256SUMS` and sizes and the LFS oids; `build-history/MANIFEST.tsv` (tracked) lists every file with its size, SHA-256, source and URL. `publish_target = "server"` (default; `files_base_url`, `site_base_url`, `deploy_machine`): `make publish` sends the files and the site through OCW's `scripts/deploy-server.sh art-sync`, the collector no longer commits to Git LFS, the README links the new places. Only days that passed the end-of-day check go out; withheld files stay on the dev machine. Nothing on GitHub is deleted (the release, LFS and Pages stay until the user decides) |
 | 3.8 | **A deploy server's public domains stay, its address is masked** (2026-11-30, day 19: the public game server moved to the self-hosted deploy server, whose host in `config/machines.toml` is its game domain ocw.newk.it, so the mask had turned every "ocw.newk.it" into "ocw" – the user: the domains ocw.newk.it, ocw-art.newk.it and ocw-files.newk.it may appear, its IP address never): a host that is one of the machine's `game_domain` / `art_domain` / `files_domain` is no mask word, the machine's `public_host` is masked as `<ip>` (§2.5) |
 | 3.10 | **Every command answers `--help` and does nothing else; `publish` needs DAY or `--all`** (2026-11-30: `diary.py publish --help` was taken as a publish of every day and deleted and rebuilt day zips before it was stopped): each `diary.py` command parses its arguments before it reads or writes anything; `-h`/`--help` prints its usage and exits 0, an unknown option, a stray argument or a malformed DAY exits 2 (never taken as a day or ignored); `publish` without DAY refuses unless `--all` (every day with commits) or `--videos` is given, `make publish` passes `ALL=1` as `--all`; `bin/collect.sh --help` prints the usage before it takes the lock (§5) |
 | 3.11 | **The LFS budget warning only while the media go to Git LFS** (2026-12-01: since 3.9 the collector no longer commits to Git LFS, yet every `diary.py collect` – and the `art.json` status on OCW's build dashboard – still warned "LFS budget (nearly) reached … lfs_policy = \"pictures\" … or more LFS storage"): the collector warns only with `publish_target = "github"`; with `"server"` it says nothing (`art.json`'s `lfs` gains `in_use: false`). `diary.py lfs-budget` still reports the budget, and with `"server"` says a reached budget needs nothing done instead of the advice. `lfs_policy` and `lfs_budget_gib` are unchanged (§2.8, §6.4) |
@@ -110,11 +110,11 @@ selection happens only in the video.
   of OCW-ART, one commit per day, within a budget (§2.8). They never go into
   plain git, and never into OCW (OCW spec §11.3; OCW's history was
   rewritten on 2026-11-12 to remove them).
-- **Seen:** on the art project's site, <https://ocw-art.newk.it:44433/> (§6, §6.4; until
+- **Seen:** on the art project's site, <https://ocw-art.newk.it/> (§6, §6.4; until
   2026-11-30 the gallery on GitHub Pages): every picture and video, day by
   day, with the day videos and the journals.
 - **Published:** one zip per day, `ocw-build-history-YYYY-MM-DD.zip`, since
-  2026-11-30 on the deploy server, <https://ocw-files.newk.it:44433/art/days/>, next to the
+  2026-11-30 on the deploy server, <https://ocw-files.newk.it/art/days/>, next to the
   videos and every picture and video (§6.4); before on the GitHub release
   [`build-history`](https://github.com/newkit/OCW-ART/releases/tag/build-history) of OCW-ART,
   which keeps its copies. `diary.py fetch` (`make fetch DAY=…`) restores a day on
@@ -473,7 +473,7 @@ What got built each day, and by which agent job, is part of the record.
 
 **Since 2026-11-30 (v3.9) no new media go into Git LFS:** with
 `publish_target = "server"` (§6.4) the pictures and videos are published
-on the deploy server (https://ocw-files.newk.it:44433/art/media/), the hourly collector no
+on the deploy server (https://ocw-files.newk.it/art/media/), the hourly collector no
 longer commits to LFS, and the end-of-day step drops `lfs-commit`. Every
 file in LFS (days 1 – 17, 12,775 files, 7.2 GiB) is on the server too. The
 LFS commands stay for `publish_target = "github"`; `lfs_policy` and
@@ -1148,7 +1148,7 @@ like an e-mail address).
 
 "I miss seeing the actual photos and videos": a static web site shows the
 whole archive, day by day – since 2026-11-30 the art project's own site on
-OCW's deploy server, **<https://ocw-art.newk.it:44433/>** (§6.4); before at
+OCW's deploy server, **<https://ocw-art.newk.it/>** (§6.4); before at
 <https://newkit.github.io/OCW-ART/> (GitHub Pages of OCW-ART, which still
 serves its last copy).
 
@@ -1258,7 +1258,7 @@ on ocw-art.newk.it." OCW's deploy server (OCW spec 11.6) serves both; OCW's
 kit sends them (`scripts/deploy-server.sh art-sync MACHINE`), its Caddy
 configuration is part of the kit.
 
-**The files**, <https://ocw-files.newk.it:44433/art/> (OCW's `files_domain`, folder `art/`):
+**The files**, <https://ocw-files.newk.it/art/> (OCW's `files_domain`, folder `art/`):
 
 | Folder | What | Cache |
 |---|---|---|
@@ -1272,7 +1272,7 @@ Each folder has its `SHA256SUMS` (`media/` one for all and one per day) and
 a plain `index.html` (name, size, SHA-256; no script). Byte ranges work
 (video seeking, resumed downloads).
 
-**The site**, <https://ocw-art.newk.it:44433/> (OCW's `art_domain`): the gallery of §6, built
+**The site**, <https://ocw-art.newk.it/> (OCW's `art_domain`): the gallery of §6, built
 by `diary.py gallery build` into `build-history/.work/gallery/site/`, with
 
 - a **home page**: what the diary is, the whole diary video (playing from

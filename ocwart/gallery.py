@@ -1,7 +1,7 @@
 """The gallery (ART-PROJECT §6): a static web site of the archive's pictures
 and videos – since 2026-11-30 the art project's standalone site on the
-deploy server (publish_target "server", §6.4: https://ocw-art.newk.it:44433/,
-its full-size files on https://ocw-files.newk.it:44433/art/), before on
+deploy server (publish_target "server", §6.4: https://ocw-art.newk.it/,
+its full-size files on https://ocw-files.newk.it/art/), before on
 GitHub Pages of newkit/OCW-ART (publish_target "github").
 
     build    thumbnails (320 px), web copies (1280 px) and video poster frames

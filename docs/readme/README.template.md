@@ -17,9 +17,9 @@ growing diary video.
 
 {{hero}}
 
-**[The OCW Build Diary's site](https://ocw-art.newk.it:44433/)** (the diary video, a page per day with its video, pictures and journal) ·
-**▶ [Watch the whole diary](https://ocw-files.newk.it:44433/art/videos/ocw-build-diary.mp4)** ·
-[All files](https://ocw-files.newk.it:44433/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
+**[The OCW Build Diary's site](https://ocw-art.newk.it/)** (the diary video, a page per day with its video, pictures and journal) ·
+**▶ [Watch the whole diary](https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4)** ·
+[All files](https://ocw-files.newk.it/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
 {{totals}}
@@ -62,7 +62,7 @@ flowchart LR
    by the tool (a style per day). Then the diary is rebuilt.
 4. **Publish** (to OCW's self-hosted deploy server since 2026-11-30): the
    day zip, the videos and every picture and video of the day go to
-   [ocw-files.newk.it](https://ocw-files.newk.it:44433/art/), the site to [ocw-art.newk.it](https://ocw-art.newk.it:44433/), and
+   [ocw-files.newk.it](https://ocw-files.newk.it/art/), the site to [ocw-art.newk.it](https://ocw-art.newk.it/), and
    this README is regenerated.
 
 ## Layout
@@ -88,12 +88,12 @@ OCW-ART/
 
 | What | Where |
 |---|---|
-| The site: the diary video, a page per day (its video, every picture and video, its journal) | [https://ocw-art.newk.it:44433/](https://ocw-art.newk.it:44433/) |
-| Every picture and video, full size, day by day | [`media/`](https://ocw-files.newk.it:44433/art/media/) – one folder per day with its `SHA256SUMS` |
-| The day zips (full size, text masked) and the archive's index | [`days/`](https://ocw-files.newk.it:44433/art/days/) ([SHA256SUMS](https://ocw-files.newk.it:44433/art/days/SHA256SUMS)) |
-| The day videos and the whole diary | [`videos/`](https://ocw-files.newk.it:44433/art/videos/) ([SHA256SUMS](https://ocw-files.newk.it:44433/art/videos/SHA256SUMS)) |
-| The gallery zips (thumbnails and web copies per day) | [`gallery/`](https://ocw-files.newk.it:44433/art/gallery/) |
-| Every published file with its size, SHA-256, source and URL | [`build-history/MANIFEST.tsv`](build-history/MANIFEST.tsv) (also [on the server](https://ocw-files.newk.it:44433/art/MANIFEST.tsv)) |
+| The site: the diary video, a page per day (its video, every picture and video, its journal) | [https://ocw-art.newk.it/](https://ocw-art.newk.it/) |
+| Every picture and video, full size, day by day | [`media/`](https://ocw-files.newk.it/art/media/) – one folder per day with its `SHA256SUMS` |
+| The day zips (full size, text masked) and the archive's index | [`days/`](https://ocw-files.newk.it/art/days/) ([SHA256SUMS](https://ocw-files.newk.it/art/days/SHA256SUMS)) |
+| The day videos and the whole diary | [`videos/`](https://ocw-files.newk.it/art/videos/) ([SHA256SUMS](https://ocw-files.newk.it/art/videos/SHA256SUMS)) |
+| The gallery zips (thumbnails and web copies per day) | [`gallery/`](https://ocw-files.newk.it/art/gallery/) |
+| Every published file with its size, SHA-256, source and URL | [`build-history/MANIFEST.tsv`](build-history/MANIFEST.tsv) (also [on the server](https://ocw-files.newk.it/art/MANIFEST.tsv)) |
 | Each day's story: chapters, shots, captions | [`days/`](days/) – one `DAY.toml` per day |
 | Each day's journal: commits, merges, spec versions, builds, prompts, incidents, features | `build-history/DAY/journal.md` and `journal.json` (linked under each day above) |
 | Token usage per day and agent | `build-history/DAY/tokens.json` (linked under each day above) |
@@ -105,8 +105,8 @@ OCW-ART/
 | Where | What |
 |---|---|
 | `build-history/` on the dev machine | the archive: everything, full size |
-| [ocw-files.newk.it/art/](https://ocw-files.newk.it:44433/art/) (OCW's deploy server) | **since 2026-11-30:** the day zips, the videos, the gallery zips and every published picture and video, each folder with its `SHA256SUMS` ([§6.4](docs/ART-PROJECT.md#64-the-site-and-the-files-on-the-deploy-server-decided-by-the-user-2026-11-30)) |
-| [ocw-art.newk.it](https://ocw-art.newk.it:44433/) (OCW's deploy server) | **since 2026-11-30:** the site – pages, thumbnails, web copies |
+| [ocw-files.newk.it/art/](https://ocw-files.newk.it/art/) (OCW's deploy server) | **since 2026-11-30:** the day zips, the videos, the gallery zips and every published picture and video, each folder with its `SHA256SUMS` ([§6.4](docs/ART-PROJECT.md#64-the-site-and-the-files-on-the-deploy-server-decided-by-the-user-2026-11-30)) |
+| [ocw-art.newk.it](https://ocw-art.newk.it/) (OCW's deploy server) | **since 2026-11-30:** the site – pages, thumbnails, web copies |
 | Git LFS of this repository | until 2026-11-27: the day folders' pictures and videos (all of them are on the files server too) |
 | the release [`build-history`](https://github.com/newkit/OCW-ART/releases/tag/build-history) and [GitHub Pages](https://newkit.github.io/OCW-ART/) | until 2026-11-30: the day zips, videos and gallery (copied to the server, checked by SHA-256; removing them is a later decision) |
 

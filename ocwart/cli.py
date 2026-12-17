@@ -30,7 +30,7 @@
                                 zips, videos and the day's pictures and
                                 videos: to the deploy server's files
                                 (publish_target "server", the default:
-                                https://ocw-files.newk.it:44433/art/), else
+                                https://ocw-files.newk.it/art/), else
                                 to the release `build-history` (--all:
                                 every day with commits, never by default;
                                 --videos: only the videos and SHA256SUMS)
@@ -60,7 +60,7 @@
                                 the site (§6, §6.4): build it locally
                                 (build-history/.work/gallery/site/), publish
                                 it with the files (server: art-sync to
-                                https://ocw-art.newk.it:44433/; github: the
+                                https://ocw-art.newk.it/; github: the
                                 release's gallery zips and Pages), deploy
                                 only the built site, or preview it
     diary.py readme             regenerate README.md (the visual overview:

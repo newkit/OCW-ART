@@ -62,8 +62,8 @@ class UrlTest(unittest.TestCase):
         with mock.patch.dict(os.environ, {}, clear=False), mock.patch.object(files, "setting",
                                                                              lambda k, e, d: d):
             self.assertEqual(files.target(), "server")
-            self.assertEqual(files.files_url(), "https://ocw-files.newk.it:44433/art/")
-            self.assertEqual(files.site_url(), "https://ocw-art.newk.it:44433/")
+            self.assertEqual(files.files_url(), "https://ocw-files.newk.it/art/")
+            self.assertEqual(files.site_url(), "https://ocw-art.newk.it/")
             self.assertEqual(files.machine(), "ocw")
 
     def test_the_example_config_names_every_setting(self):

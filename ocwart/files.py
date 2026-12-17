@@ -5,12 +5,12 @@ standalone site for the artproject served on ocw-art.newk.it").
 `publish_target` (ocw-art.toml / OCW_ART_PUBLISH_TARGET):
 
   server  (default) the deploy server of OCW (spec 11.6): the files under
-          `files_base_url` (https://ocw-files.newk.it:44433/art/), one folder
+          `files_base_url` (https://ocw-files.newk.it/art/), one folder
           per kind – days/ (the day zips and index.md), videos/ (the day and
           diary videos), gallery/ (the gallery zips), media/DAY/ (every
           published picture, video and sound) – each with its SHA256SUMS
           and a plain index; the site (the gallery pages) at `site_base_url`
-          (https://ocw-art.newk.it:44433/). The deploy kit's `scripts/deploy-server.sh
+          (https://ocw-art.newk.it/). The deploy kit's `scripts/deploy-server.sh
           art-sync MACHINE` sends both from build-history/.work/server/.
   github  the former way: the GitHub release `build-history`, Git LFS and
           GitHub Pages (kept for a machine without the deploy server).
@@ -36,8 +36,8 @@ from . import core as C
 from .core import ART, AUDIO, IMAGE, log, sha, VIDEO
 
 TARGETS = ("server", "github")
-DEFAULT_FILES_URL = "https://ocw-files.newk.it:44433/art/"
-DEFAULT_SITE_URL = "https://ocw-art.newk.it:44433/"
+DEFAULT_FILES_URL = "https://ocw-files.newk.it/art/"
+DEFAULT_SITE_URL = "https://ocw-art.newk.it/"
 DEFAULT_MACHINE = "ocw"
 AREAS = ("days", "videos", "gallery", "media")
 MEDIA = IMAGE | VIDEO | AUDIO

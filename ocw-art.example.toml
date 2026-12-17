@@ -44,10 +44,10 @@ ocw_repo = "../OCW"
 # The public folder of the files (day zips in days/, videos in videos/,
 # gallery zips in gallery/, every picture and video in media/DAY/), a URL
 # ending in "/". Default below. Environment: OCW_ART_FILES_URL.
-# files_base_url = "https://ocw-files.newk.it:44433/art/"
+# files_base_url = "https://ocw-files.newk.it/art/"
 # The art site's address (the pages, thumbnails and web copies), a URL ending
 # in "/". Default below. Environment: OCW_ART_SITE_URL.
-# site_base_url = "https://ocw-art.newk.it:44433/"
+# site_base_url = "https://ocw-art.newk.it/"
 # The brand font's private folder (OCW spec 3.2.7 *Brand font*): where this
 # machine keeps gobold-uplow.otf (the videos' titles) and the
 # gobold-uplow*.woff2 web files (the site on the deploy server), made by
