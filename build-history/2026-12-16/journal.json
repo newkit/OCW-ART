@@ -259,6 +259,14 @@
    "removed": 75
   },
   {
+   "sha": "eee8eabe",
+   "time": "14:25:44",
+   "merge": false,
+   "subject": "Import a GPX in the browser: preview, ride, kept in the page (spec 2.7 stage 3, v10.11)",
+   "added": 3006,
+   "removed": 49
+  },
+  {
    "sha": "2e6780af",
    "time": "14:31:34",
    "merge": false,
@@ -323,6 +331,14 @@
    "removed": 0
   },
   {
+   "sha": "e8a941fb",
+   "time": "16:17:10",
+   "merge": false,
+   "subject": "test-web-gpx: shoot the ride once the start cover is off (spec 2.7 stage 3)",
+   "added": 4,
+   "removed": 4
+  },
+  {
    "sha": "ca0b9a0c",
    "time": "16:47:31",
    "merge": false,
@@ -371,6 +387,22 @@
    "removed": 0
   },
   {
+   "sha": "e1ce9fa3",
+   "time": "19:26:41",
+   "merge": true,
+   "subject": "Merge gpx-import-web: import a GPX in the browser, preview, ride, kept in the page (spec 10.14)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "ca2b8fe0",
+   "time": "19:26:58",
+   "merge": true,
+   "subject": "Merge origin/main into merge/gpx-import-web; this row is spec 10.14",
+   "added": 0,
+   "removed": 0
+  },
+  {
    "sha": "911bf652",
    "time": "19:41:03",
    "merge": true,
@@ -391,6 +423,14 @@
    "time": "20:35:05",
    "merge": true,
    "subject": "Merge main into merge/camera-reset-after",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "52a2b7bc",
+   "time": "20:44:12",
+   "merge": true,
+   "subject": "Merge origin/main into merge/gpx-import-web; this row is spec 10.15",
    "added": 0,
    "removed": 0
   },
@@ -443,12 +483,28 @@
    "removed": 1
   },
   {
+   "sha": "d1279d2d",
+   "time": "21:43:21",
+   "merge": false,
+   "subject": "PC VR from Linux to a Meta Quest through WiVRn: make deps-vr-wivrn, scripts/vr-wivrn.sh, make test-vr-wivrn (spec 14 Phase 11, 11K)",
+   "added": 537,
+   "removed": 5
+  },
+  {
    "sha": "a55fbb91",
    "time": "21:53:10",
    "merge": false,
    "subject": "WebGL 2 frame: no per-mesh metadata uniform buffers (vendored bevy_render), cheaper wheel contacts, WorldSet::owner without the polygon test for one member, the logged power is the ridden one; entity census in the 2 s log",
    "added": 256,
    "removed": 79
+  },
+  {
+   "sha": "5c6d09a7",
+   "time": "21:59:20",
+   "merge": true,
+   "subject": "Merge origin/main into merge/gpx-import-web; this row is spec 10.16",
+   "added": 0,
+   "removed": 0
   },
   {
    "sha": "bc02dd1e",
@@ -499,12 +555,68 @@
    "removed": 0
   },
   {
+   "sha": "a559e044",
+   "time": "23:02:17",
+   "merge": false,
+   "subject": "Fixed: the browser's menu hover and camera drag need no keyboard focus on the canvas (spec 10.16)",
+   "added": 597,
+   "removed": 4
+  },
+  {
+   "sha": "7781ee95",
+   "time": "23:05:17",
+   "merge": false,
+   "subject": "vr-wivrn.sh: WiVRn is found and run with the account's own XDG dirs; OCW_VR_FRESH=DIR gives only ocw-desktop fresh dirs (spec 11K)",
+   "added": 125,
+   "removed": 13
+  },
+  {
    "sha": "a5caa217",
    "time": "23:10:51",
    "merge": false,
    "subject": "README: the latest release is v0.2.13",
    "added": 1,
    "removed": 1
+  },
+  {
+   "sha": "f2b61a39",
+   "time": "23:17:30",
+   "merge": false,
+   "subject": "--vr decides the start: a local ride, no start question in the headset (spec 14 Phase 11, 11K)",
+   "added": 31,
+   "removed": 4
+  },
+  {
+   "sha": "7f8d3d9f",
+   "time": "23:21:04",
+   "merge": false,
+   "subject": "Fixed: the browser's pointer at a capped pixel ratio lands where it is drawn (Firefox keeps the device's pixels)",
+   "added": 302,
+   "removed": 49
+  },
+  {
+   "sha": "e08e36a5",
+   "time": "23:24:03",
+   "merge": false,
+   "subject": "Spec 11K: the first WiVRn ride worked and made the user motion-sick – comfort in VR is a topic",
+   "added": 2,
+   "removed": 2
+  },
+  {
+   "sha": "7c9de932",
+   "time": "23:28:06",
+   "merge": true,
+   "subject": "Merge vr-wivrn-linux: PC VR from Linux to a Meta Quest through WiVRn (spec 10.16)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "d7e1e203",
+   "time": "23:29:24",
+   "merge": true,
+   "subject": "Merge origin/main into merge/gpx-import-web; this row stays spec 10.16",
+   "added": 0,
+   "removed": 0
   },
   {
    "sha": "4214f175",
@@ -529,11 +641,35 @@
    "subject": "Merge web-webgl2-stutter: smoother browser app on WebGL 2 (spec 10.17)",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "53623ab8",
+   "time": "23:51:58",
+   "merge": false,
+   "subject": "Browser pointer: the factor from the canvas also without an override; spec 10.16 row; test script hardening",
+   "added": 24,
+   "removed": 10
+  },
+  {
+   "sha": "1b1d074f",
+   "time": "23:57:32",
+   "merge": false,
+   "subject": "Spec 10.17: VR runtime chosen by a setting vr.runtime (11E Q18 (b), decided 2026-12-16); planned, not built",
+   "added": 4,
+   "removed": 7
+  },
+  {
+   "sha": "477983db",
+   "time": "23:58:15",
+   "merge": true,
+   "subject": "Merge main into merge/vr-wivrn-linux: renumber the WiVRn rows to 10.17 / 10.18 (spec 10.17)",
+   "added": 0,
+   "removed": 0
   }
  ],
- "merges": 29,
- "lines_added": 12305,
- "lines_removed": 745,
+ "merges": 36,
+ "lines_added": 16937,
+ "lines_removed": 892,
  "spec_versions": [
   "10.04",
   "10.04",
@@ -553,18 +689,30 @@
   "10.10",
   "10.11",
   "2.7",
+  "2.7",
   "6.2",
   "10.11",
   "10.12",
   "10.12",
+  "2.7",
   "10.11",
   "10.13",
   "10.14",
   "10.14",
+  "10.14",
+  "10.14",
+  "10.15",
   "10.15",
   "10.16",
   "10.16",
   "10.16",
+  "10.16",
+  "10.16",
+  "10.16",
+  "10.16",
+  "10.17",
+  "10.16",
+  "10.17",
   "10.17"
  ],
  "tests": null,
@@ -4867,33 +5015,33 @@
   {
    "version": "10.14",
    "title": "Waiting card for a ride's room",
-   "commit": "089015a3",
-   "sha": "089015a3cf210e691deeebced98a8f38612e2d80",
-   "time": "2026-12-16T20:35:05+01:00",
+   "commit": "d33f6654",
+   "sha": "d33f665417cd4ff2109f143f11014bcd52ce41dc",
+   "time": "2026-12-16T19:26:17+01:00",
    "merge": true,
-   "subject": "Merge main into merge/camera-reset-after",
-   "branch": "worktree-agent-a720d409f71ae7c6e",
+   "subject": "Merge room-wait-web: a waiting card with countdown and auto-join for a ride's room (spec 10.14)",
+   "branch": null,
    "check": null
   },
   {
    "version": "10.15",
    "title": "Fixed: a hosted ride's uploaded route is taken from the server, not looked up by name",
-   "commit": "93d5eb06",
-   "sha": "93d5eb0608c8eef0159acf0fbb1b693148f0ecde",
-   "time": "2026-12-16T21:25:29+01:00",
+   "commit": "55d44021",
+   "sha": "55d44021e57824dfa0caf74f7b6f8af74c440bba",
+   "time": "2026-12-16T19:51:03+01:00",
    "merge": true,
-   "subject": "Merge main into merge/camera-reset-after",
-   "branch": "worktree-agent-a042595711576a509",
+   "subject": "Merge fix-hosted-route-from-server: a hosted ride's uploaded route comes from the server, not a name lookup (spec 10.15)",
+   "branch": null,
    "check": {
     "machine": "marge",
-    "time": "2026-12-16T21:38:32+01:00",
+    "time": "2026-12-16T17:03:12+01:00",
     "exit": 0,
-    "branch": "vr-wivrn-linux",
-    "command": "make test-vr-wivrn; scripts/vr-wivrn.sh status; pgrep -a wivrn || echo \"no wivrn process left\"",
-    "log": "213832-marge-2748842.log",
+    "branch": "fix-hosted-route-from-server",
+    "command": "cargo test -p ocw-world text_round_trip && cargo test -p ocw-server -- a_rooms_ route_text join && cargo test -p ocw-web",
+    "log": "170312-marge-2116722.log",
     "how": "commit",
-    "suites": 0,
-    "passed": 0,
+    "suites": 21,
+    "passed": 65,
     "failed": 0,
     "failed_suites": 0
    }
@@ -4901,71 +5049,35 @@
   {
    "version": "10.16",
    "title": "Reset camera view after",
-   "commit": "93d5eb06",
-   "sha": "93d5eb0608c8eef0159acf0fbb1b693148f0ecde",
-   "time": "2026-12-16T21:25:29+01:00",
+   "commit": "477983db",
+   "sha": "477983db865caa16d726196272f204d1bed7289e",
+   "time": "2026-12-16T23:58:15+01:00",
    "merge": true,
-   "subject": "Merge main into merge/camera-reset-after",
-   "branch": "worktree-agent-a042595711576a509",
-   "check": {
-    "machine": "marge",
-    "time": "2026-12-16T21:38:32+01:00",
-    "exit": 0,
-    "branch": "vr-wivrn-linux",
-    "command": "make test-vr-wivrn; scripts/vr-wivrn.sh status; pgrep -a wivrn || echo \"no wivrn process left\"",
-    "log": "213832-marge-2748842.log",
-    "how": "commit",
-    "suites": 0,
-    "passed": 0,
-    "failed": 0,
-    "failed_suites": 0
-   }
+   "subject": "Merge main into merge/vr-wivrn-linux: renumber the WiVRn rows to 10.17 / 10.18 (spec 10.17)",
+   "branch": "worktree-agent-a8aefe119a91dc6c6",
+   "check": null
   },
   {
    "version": "10.17",
-   "title": "The browser's WebGL 2 frame",
-   "commit": "b10e36c9",
-   "sha": "b10e36c9be3251f70d17102b3c273f6b49eb019c",
-   "time": "2026-12-16T23:50:31+01:00",
+   "title": "PC VR from Linux to a Meta Quest through WiVRn on marge and leela",
+   "commit": "477983db",
+   "sha": "477983db865caa16d726196272f204d1bed7289e",
+   "time": "2026-12-16T23:58:15+01:00",
    "merge": true,
-   "subject": "Merge web-webgl2-stutter: smoother browser app on WebGL 2 (spec 10.17)",
-   "branch": null,
-   "check": {
-    "machine": "marge",
-    "time": "2026-12-16T23:50:51+01:00",
-    "exit": 0,
-    "branch": "merge/web-webgl2-stutter",
-    "command": "ocw_rc=0; ocw_s=$(date +%s); ( make test-wasm ); ocw_x=$?; echo \"@@step wasm/test-wasm $ocw_x $(($(date +%s) - ocw_s))\";",
-    "log": "235051-marge-3189806.log",
-    "how": "commit",
-    "suites": 18,
-    "passed": 6,
-    "failed": 0,
-    "failed_suites": 0
-   }
+   "subject": "Merge main into merge/vr-wivrn-linux: renumber the WiVRn rows to 10.17 / 10.18 (spec 10.17)",
+   "branch": "worktree-agent-a8aefe119a91dc6c6",
+   "check": null
   },
   {
    "version": "10.18",
-   "title": "The browser site names its build",
-   "commit": "b10e36c9",
-   "sha": "b10e36c9be3251f70d17102b3c273f6b49eb019c",
-   "time": "2026-12-16T23:50:31+01:00",
+   "title": "VR runtime chosen by a setting",
+   "commit": "477983db",
+   "sha": "477983db865caa16d726196272f204d1bed7289e",
+   "time": "2026-12-16T23:58:15+01:00",
    "merge": true,
-   "subject": "Merge web-webgl2-stutter: smoother browser app on WebGL 2 (spec 10.17)",
-   "branch": null,
-   "check": {
-    "machine": "marge",
-    "time": "2026-12-16T23:50:51+01:00",
-    "exit": 0,
-    "branch": "merge/web-webgl2-stutter",
-    "command": "ocw_rc=0; ocw_s=$(date +%s); ( make test-wasm ); ocw_x=$?; echo \"@@step wasm/test-wasm $ocw_x $(($(date +%s) - ocw_s))\";",
-    "log": "235051-marge-3189806.log",
-    "how": "commit",
-    "suites": 18,
-    "passed": 6,
-    "failed": 0,
-    "failed_suites": 0
-   }
+   "subject": "Merge main into merge/vr-wivrn-linux: renumber the WiVRn rows to 10.17 / 10.18 (spec 10.17)",
+   "branch": "worktree-agent-a8aefe119a91dc6c6",
+   "check": null
   }
  ],
  "deploys": [],

@@ -1,6 +1,6 @@
 # OCW build diary – day 36, 2026-12-16
 
-66 commits (29 merges), +12305 / −745 lines, 279 images, 5 videos, 0 sounds.
+83 commits (36 merges), +16937 / −892 lines, 279 images, 5 videos, 0 sounds.
 
 ## Commits
 
@@ -38,6 +38,7 @@
 | 12:44 | `4f348b87` (merge) | Merge origin/main into merge/gpx-grid-import; this row is spec 10.10 |
 | 13:45 | `07f0c4fd` | Windows catch-up tests the commit it names: forced, verified checkout; fail hard (spec 10.11) |
 | 14:14 | `61d9e1c1` | Host a ride from a GPX on the desktop: import, preview, host; joiners may save the route (spec 2.7 stage 2, G5; v10.11) |
+| 14:25 | `eee8eabe` | Import a GPX in the browser: preview, ride, kept in the page (spec 2.7 stage 3, v10.11) |
 | 14:31 | `2e6780af` | Waiting for a ride's room: the join answer tells a planned ride's times and how many wait (spec 6.2, R1 - R5, stage 1) |
 | 15:33 | `ae4007c8` | Fixed: a hosted ride's uploaded route is taken from the server, not looked up by name |
 | 15:50 | `fe81fb68` (merge) | Merge gpx-host-desktop: host a ride from a GPX on the desktop; joiners may save the route (spec 10.11) |
@@ -46,32 +47,48 @@
 | 15:55 | `c52bf24f` | Waiting card for a ride's room: countdown, auto-join, clear end states – spec 10.12 |
 | 16:11 | `c5155bdb` | Join info test: route_from_server left out or marked |
 | 16:14 | `23e6e381` (merge) | Merge fix-windows-catchup-checkout: the Windows catch-up tests the commit it names (spec 10.12) |
+| 16:17 | `e8a941fb` | test-web-gpx: shoot the ride once the start cover is off (spec 2.7 stage 3) |
 | 16:47 | `ca0b9a0c` | Reset camera view after: 2 s, 10 s, 20 s, 30 s or never (default never), the same for every input; the reset brings back the direction and the zoom |
 | 17:03 | `242b7523` | Route texts keep a '#' in the route's name (an uploaded GPX's title) |
 | 17:03 | `f2aefcd2` | Spec 10.11: the route text's name keeps '#' |
 | 17:24 | `0c76211f` (merge) | Merge room-wait-server: the join answer tells a planned ride's times and how many wait (spec 10.13) |
 | 17:25 | `c1311a95` | Waiting card: the server's ride kinds group, race, tt in words (Group ride, Race, Time trial) |
 | 19:26 | `d33f6654` (merge) | Merge room-wait-web: a waiting card with countdown and auto-join for a ride's room (spec 10.14) |
+| 19:26 | `e1ce9fa3` (merge) | Merge gpx-import-web: import a GPX in the browser, preview, ride, kept in the page (spec 10.14) |
+| 19:26 | `ca2b8fe0` (merge) | Merge origin/main into merge/gpx-import-web; this row is spec 10.14 |
 | 19:41 | `911bf652` (merge) | Merge camera-reset-after: Reset camera view after 2s/10s/20s/30s/never (spec 10.14) |
 | 19:51 | `55d44021` (merge) | Merge fix-hosted-route-from-server: a hosted ride's uploaded route comes from the server, not a name lookup (spec 10.15) |
 | 20:35 | `089015a3` (merge) | Merge main into merge/camera-reset-after |
+| 20:44 | `52a2b7bc` (merge) | Merge origin/main into merge/gpx-import-web; this row is spec 10.15 |
 | 21:11 | `43270d88` | Web perf diagnostics: draws by kind in the 2 s log; web-lean-grid.py --grid for a solo grid ride |
 | 21:16 | `5924fa9a` | Fix: web-preview-site passes a build id, so the page log shows the build (spec 10.16) |
 | 21:25 | `93584b85` | Release 0.2.13 |
 | 21:25 | `93d5eb06` (merge) | Merge main into merge/camera-reset-after |
 | 21:26 | `e462f00a` | scripts/web-grid-firefox.py: the solo grid ride in Playwright's Firefox |
 | 21:38 | `3a299344` | build-web.sh WEB_KEEP_NAMES; web-lean-grid.py --cpu-profile |
+| 21:43 | `d1279d2d` | PC VR from Linux to a Meta Quest through WiVRn: make deps-vr-wivrn, scripts/vr-wivrn.sh, make test-vr-wivrn (spec 14 Phase 11, 11K) |
 | 21:53 | `a55fbb91` | WebGL 2 frame: no per-mesh metadata uniform buffers (vendored bevy_render), cheaper wheel contacts, WorldSet::owner without the polygon test for one member, the logged power is the ridden one; entity census in the 2 s log |
+| 21:59 | `5c6d09a7` (merge) | Merge origin/main into merge/gpx-import-web; this row is spec 10.16 |
 | 22:04 | `bc02dd1e` | Ground detail chunks wait as bare placeholders: no visibility components until their meshes come (17,600 entities the visibility systems walked every frame) |
 | 22:12 | `5ae8977b` (merge) | Merge fix-site-build-id: web-preview-site passes a build id (spec 10.16) |
 | 22:13 | `98fea65a` | Photographer: a planning round is scored one spot a frame in the apps (no 0.2 - 0.6 s frame every 5 s) |
 | 22:24 | `02bcdca3` | Spec 10.16: the browser's WebGL 2 frame (10G Draws by kind); vendor README: the allocator change; web-lean-grid.py --time, the 10 s shot after the cover |
 | 22:39 | `83de7b08` | Web session test: at 0 W the rider may roll; compare the held and the ridden speed |
 | 22:57 | `266d8c6d` (merge) | Merge main into merge/camera-reset-after |
+| 23:02 | `a559e044` | Fixed: the browser's menu hover and camera drag need no keyboard focus on the canvas (spec 10.16) |
+| 23:05 | `7781ee95` | vr-wivrn.sh: WiVRn is found and run with the account's own XDG dirs; OCW_VR_FRESH=DIR gives only ocw-desktop fresh dirs (spec 11K) |
 | 23:10 | `a5caa217` | README: the latest release is v0.2.13 |
+| 23:17 | `f2b61a39` | --vr decides the start: a local ride, no start question in the headset (spec 14 Phase 11, 11K) |
+| 23:21 | `7f8d3d9f` | Fixed: the browser's pointer at a capped pixel ratio lands where it is drawn (Firefox keeps the device's pixels) |
+| 23:24 | `e08e36a5` | Spec 11K: the first WiVRn ride worked and made the user motion-sick – comfort in VR is a topic |
+| 23:28 | `7c9de932` (merge) | Merge vr-wivrn-linux: PC VR from Linux to a Meta Quest through WiVRn (spec 10.16) |
+| 23:29 | `d7e1e203` (merge) | Merge origin/main into merge/gpx-import-web; this row stays spec 10.16 |
 | 23:35 | `4214f175` | Photographer: collapsed if (clippy) |
 | 23:49 | `695fc334` (merge) | Merge main into merge/camera-reset-after |
 | 23:50 | `b10e36c9` (merge) | Merge web-webgl2-stutter: smoother browser app on WebGL 2 (spec 10.17) |
+| 23:51 | `53623ab8` | Browser pointer: the factor from the canvas also without an override; spec 10.16 row; test script hardening |
+| 23:57 | `1b1d074f` | Spec 10.17: VR runtime chosen by a setting vr.runtime (11E Q18 (b), decided 2026-12-16); planned, not built |
+| 23:58 | `477983db` (merge) | Merge main into merge/vr-wivrn-linux: renumber the WiVRn rows to 10.17 / 10.18 (spec 10.17) |
 
 ## Builds and build servers
 
@@ -260,11 +277,11 @@ Longest runs:
 | 10.11 | Host a ride from a GPX on the desktop | 15:50 `fe81fb68` (merge) | ok at 18:20, 13 suites, 1322 passed, 0 failed (commit) |
 | 10.12 | Windows catch-up tests the commit it names | 16:14 `23e6e381` (merge) | – |
 | 10.13 | Waiting for a ride's room | 17:24 `0c76211f` (merge) | – |
-| 10.14 | Waiting card for a ride's room | 20:35 `089015a3` (merge) | – |
-| 10.15 | Fixed: a hosted ride's uploaded route is taken from the server, not looked up by name | 21:25 `93d5eb06` (merge) | ok at 21:38 (commit) |
-| 10.16 | Reset camera view after | 21:25 `93d5eb06` (merge) | ok at 21:38 (commit) |
-| 10.17 | The browser's WebGL 2 frame | 23:50 `b10e36c9` (merge) | ok at 23:50, 18 suites, 6 passed, 0 failed (commit) |
-| 10.18 | The browser site names its build | 23:50 `b10e36c9` (merge) | ok at 23:50, 18 suites, 6 passed, 0 failed (commit) |
+| 10.14 | Waiting card for a ride's room | 19:26 `d33f6654` (merge) | – |
+| 10.15 | Fixed: a hosted ride's uploaded route is taken from the server, not looked up by name | 19:51 `55d44021` (merge) | ok at 17:03, 21 suites, 65 passed, 0 failed (commit) |
+| 10.16 | Reset camera view after | 23:58 `477983db` (merge) | – |
+| 10.17 | PC VR from Linux to a Meta Quest through WiVRn on marge and leela | 23:58 `477983db` (merge) | – |
+| 10.18 | VR runtime chosen by a setting | 23:58 `477983db` (merge) | – |
 
 Releases:
 

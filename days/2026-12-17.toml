@@ -1,0 +1,149 @@
+# OCW Build Diary - day 37 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-17/.
+# Privacy check: every picture is the app's own render or page with made-up data (no desktop
+# captures, no user names, addresses or home paths). Text-only build logs (*.txt, *.md of the
+# two-pass runs, which name build machines) are not used and are skipped in the time-lapse.
+# Withheld: the old test media of earlier days that the collector swept up late (withheld.txt).
+
+title = "Every road is rideable"
+tagline = "In which all roads come into the world with signs for bikes, one build driver builds every region, every bike and rider option gets a button, the World menu lists the streamed worlds, the globe lets you ride from here, and the public links move to the standard HTTPS port."
+hero = "214259-globe-pick-after-5-riding-from-the-pick.jpg"
+bpm = 136
+key = "D"
+style = "trance"                   # day 33 garage, 34 dub, 35 synthwave, 36 acid: a rolling trance with a supersaw lead and a long build (last heard on day 5)
+mode = "minor"
+outro = "Every road is open, and the globe says where you start."
+teaser = "NEXT TIME: more of the one world, block by block."
+timelapse_skip = ["*compare*", "*before-after*", "*-before-*", "*.txt", "*.md", "*chosen*", "*preview*", "*leela-leftovers*", "*rescued*"]
+
+[[chapter]]
+time = "00:20"
+title = "The pointer in Firefox"
+caption = "At fractional pixel ratios (1.25, 1.5, 1.75) menu clicks, hover and the camera drag missed in Firefox. The motion now comes from the cursor's positions; Firefox and Chromium both pass."
+shots = [
+  { file = "003642-web-pointer-firefox-after-firefox-1.25-medium-camera-before.png", seconds = 3.4, note = "Firefox, 1.25" },
+  { file = "003658-web-pointer-firefox-after-firefox-1.25-medium-camera-dragged.png", seconds = 3.6, note = "dragged" },
+  { file = "004136-web-pointer-firefox-after-firefox-1.5-medium-menu-hover-settings.png", seconds = 3.2, note = "menu hover" },
+  { file = "012523-web-pointer-firefox-compare-firefox-1.5-low-menu.jpg", seconds = 4.2, note = "before | after" },
+]
+
+[[chapter]]
+time = "15:10"
+title = "All roads, with signs"
+caption = "Roads closed to bikes used to be cut out of the world. Now every road is there and rideable; closed ones get a 'no bicycles' sign post, 'dismount' roads a 'dismount' post."
+shots = [
+  { file = "151057-bikeno-before-raw-l613-north-before-yaw40.jpg", seconds = 3.4, note = "before" },
+  { file = "151053-bikeno-after-raw-l613-north-after-yaw40.jpg", seconds = 3.6, note = "after" },
+  { file = "153724-bikeno-after-raw-l613-north-after-ground.jpg", seconds = 3.6, note = "at the sign" },
+  { file = "153819-bikeno-l613-north-before-after.jpg", seconds = 4.4, note = "before | after" },
+]
+
+[[chapter]]
+time = "15:46"
+title = "Kerbs are off"
+caption = "The game draws no kerbs and the world builder prepares none; the kerb work waits for a later round."
+shots = [
+  { file = "154648-kerbs-off-before-adlerkreisel-rider.jpg", seconds = 3.4, note = "before" },
+  { file = "154754-kerbs-off-after-adlerkreisel-rider.jpg", seconds = 3.4, note = "after" },
+  { file = "154911-kerbs-off-compare-adlerkreisel-top.jpg", seconds = 4.0, note = "a roundabout from above" },
+  { file = "154912-kerbs-off-compare-triesen-island.jpg", seconds = 4.0, note = "a traffic island" },
+]
+
+[[chapter]]
+time = "16:06"
+title = "One world, in blocks"
+caption = "The planned globe as one streamed world: built region by region from uniform 8 km road blocks, stages E1 to E7 planned. Old road blocks go with the first publish."
+shots = [
+  { card = true, seconds = 8.0, text = "16:06 - One world: the globe as one streamed world, built region by region, uniform 8 km road blocks. Stages E1 - E7 are planned; old apps will get 'please update' at once.", emoji = [["🛣️", 960, 230, 170]] },
+]
+
+[[chapter]]
+time = "16:19"
+title = "The chest at the right height"
+caption = "On the feminine bodies the chest's centre now sits at the middle of the upper arm; bodies A and C stay as they were."
+shots = [
+  { file = "201710-female-chest-compare-stand-b-front-before-after.png", seconds = 4.2, note = "front, before | after" },
+  { file = "201710-female-chest-compare-stand-b-side-before-after.png", seconds = 4.2, note = "side" },
+  { file = "201712-female-chest-compare-bike-b-athletic-side-before-after.png", seconds = 4.2, note = "athletic, on the bike" },
+  { file = "201713-female-chest-compare-stand-b-curvy-three-quarter-before-after.png", seconds = 4.2, note = "curvy" },
+]
+
+[[chapter]]
+time = "16:50"
+title = "A button for every option"
+caption = "A coverage check: every bike and rider option that is built must be on the model and in the lists, or the tests fail. The rider gets thirteen buttons, pushed apart where they overlap."
+shots = [
+  { file = "173123-buttons-before-stand-side.jpg", seconds = 3.4, note = "before" },
+  { file = "172953-0a6be792-shot-wayland-buttons-stand-side.jpg", seconds = 3.6, note = "after" },
+  { file = "173034-0a6be792-shot-wayland-buttons-stand-cockpit.jpg", seconds = 3.4, note = "the cockpit" },
+  { file = "173127-buttons-compare-dress-whole.jpg", seconds = 4.2, note = "dressing room, before | after" },
+]
+
+[[chapter]]
+time = "17:51"
+title = "One build driver"
+caption = "One script with a small config per region builds Black Forest north, Liechtenstein, Andorra and Tenerife; the older scripts are gone."
+shots = [
+  { card = true, seconds = 8.0, text = "17:51 - scripts/two-pass-build.sh: one build driver for every region, a config file for each. A new region gets a config, not a new script.", emoji = [["🔁", 960, 230, 170]] },
+]
+
+[[chapter]]
+time = "18:14"
+title = "The World menu lists the streamed worlds"
+caption = "World, Change world shows the server's streamed worlds with their regions, each selectable; the 'No world package found' row is gone."
+shots = [
+  { file = "181418-world-menu-before-change-world.jpg", seconds = 3.4, note = "before" },
+  { file = "182059-world-menu-after-change-world-public.jpg", seconds = 3.6, note = "after" },
+  { file = "183239-world-menu-after-region-selected.jpg", seconds = 3.4, note = "a region selected" },
+  { file = "183411-world-menu-after-riding-black-forest-north.jpg", seconds = 3.6, note = "riding it" },
+  { file = "183741-world-menu-compare-before-after.jpg", seconds = 4.2, note = "before | after" },
+]
+
+[[chapter]]
+time = "19:37"
+title = "One world, part one: heights per block"
+caption = "The first build stage: road heights are solved per 8 km block, and neighbouring blocks agree on their borders by contract."
+shots = [
+  { card = true, seconds = 8.0, text = "19:37 - E1, part 1: road heights solved block by block, with border contracts so the roads meet at every seam.", emoji = [["🏁", 960, 230, 170]] },
+]
+
+[[chapter]]
+time = "21:04"
+title = "Build slots that let go"
+caption = "A job that left daemons behind kept its build slot for hours. Now the job runs with the lock closed, and the dashboard marks stale holders."
+shots = [
+  { card = true, seconds = 8.0, text = "21:04 - A build slot is freed when its job ends, even if it leaves daemons running. 24.9 hours of the day were spent waiting for slots.", emoji = [["⚡", 960, 230, 170]] },
+]
+
+[[chapter]]
+time = "21:19"
+title = "Ride from here, on the globe"
+caption = "Change world shows the globe beside the list: turn and zoom it down to about 2 km of ground, click a point and ride from there. Places not built yet say so."
+shots = [
+  { file = "211941-globe-pick-before-change-world.jpg", seconds = 3.4, note = "before" },
+  { file = "214259-globe-pick-after-1-globe-earth.jpg", seconds = 3.6, note = "the globe" },
+  { file = "214259-globe-pick-after-2-globe-black-forest-north.jpg", seconds = 3.6, note = "zoomed in" },
+  { file = "214259-globe-pick-after-3-pick-ride-from-here.jpg", seconds = 3.6, note = "ride from here" },
+  { file = "214259-globe-pick-after-4-not-built-yet.jpg", seconds = 3.4, note = "not built yet" },
+  { file = "214259-globe-pick-after-5-riding-from-the-pick.jpg", seconds = 4.0, note = "riding from the pick" },
+  { file = "214309-globe-pick-compare-before-after-globe.jpg", seconds = 4.2, note = "before | after" },
+]
+
+[[chapter]]
+time = "22:41"
+title = "Sidewalks off"
+caption = "The same junction pictures with the sidewalks switched off: the roads stand clear."
+shots = [
+  { file = "224107-sidewalks-off-before-adlerkreisel-rider.jpg", seconds = 3.4, note = "before" },
+  { file = "224216-sidewalks-off-after-adlerkreisel-rider.jpg", seconds = 3.4, note = "after" },
+  { file = "224344-sidewalks-off-compare-adlerkreisel-top.jpg", seconds = 4.0, note = "from above" },
+  { file = "224345-sidewalks-off-compare-schaan-mouth.jpg", seconds = 4.0, note = "a junction mouth" },
+]
+
+[[chapter]]
+time = "23:00"
+title = "Public links on the standard port"
+caption = "The links the apps hand out to the public server now use the standard HTTPS port."
+shots = [
+  { card = true, seconds = 7.0, text = "The public links moved to the standard HTTPS port: join and download links no longer carry a port number.", emoji = [["✅", 960, 230, 170]] },
+]

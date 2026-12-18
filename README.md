@@ -15,14 +15,14 @@ day becomes a short video (title, a time-lapse of the whole day, the story in
 chapters, today's features, the numbers), and the days are joined into one
 growing diary video.
 
-<p align="center"><a href="https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it/days/2026-12-16/w/194754-room-wait-web-merged-web-room-wait-webgl2-opens-countdown.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
+<p align="center"><a href="https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it/days/2026-12-17/w/214259-globe-pick-after-5-riding-from-the-pick.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
 
 **[The OCW Build Diary's site](https://ocw-art.newk.it/)** (the diary video, a page per day with its video, pictures and journal) ·
 **▶ [Watch the whole diary](https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4)** ·
 [All files](https://ocw-files.newk.it/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**37 build days** · **2590** commits · **25819** pictures · **683** videos · **38.65 billion** tokens · **≈ 840 kg CO2e (112–5,306) – about as much as 5,120 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
+**38 build days** · **2660** commits · **25998** pictures · **685** videos · **39.36 billion** tokens · **≈ 858 kg CO2e (115–5,409) – about as much as 5,230 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
 
 ## How the game grew
 
@@ -40,11 +40,23 @@ growing diary video.
 
 ## The build days
 
-### Day 37 · 2026-12-17 — (the day's story is written at the end of the day)
+### Day 38 · 2026-12-18 — (the day's story is written at the end of the day)
 
 day zip and video: at the end of the day
 
-**0** commits · **0** merges · **158** pictures · **0** videos · **36 million** tokens · **≈ 0.76 kg CO2e (0.13–4.4)** (estimate) · music: funk
+**1** commits · **1** merges · spec 10.35 → 10.37 · **18** pictures · **2** videos · **103 million** tokens · **≈ 2.5 kg CO2e (0.39–15)** (estimate) · music: lofi
+
+### Day 37 · 2026-12-17 — Every road is rideable
+
+*In which all roads come into the world with signs for bikes, one build driver builds every region, every bike and rider option gets a button, the World menu lists the streamed worlds, the globe lets you ride from here, and the public links move to the standard HTTPS port.*
+
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-37-2026-12-17.mp4"><img src="https://ocw-art.newk.it/days/2026-12-17/t/214259-globe-pick-after-5-riding-from-the-pick.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-37-2026-12-17.mp4">day video</a> (53.8 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-17/#47"><img src="https://ocw-art.newk.it/days/2026-12-17/t/003642-web-pointer-firefox-after-firefox-1.25-medium-camera-before.png.jpg" width="200" alt="web pointer firefox after firefox 1.25 medium camera before"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-17/#245"><img src="https://ocw-art.newk.it/days/2026-12-17/t/173123-buttons-before-stand-side.jpg.jpg" width="200" alt="buttons before stand side"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-17/#305"><img src="https://ocw-art.newk.it/days/2026-12-17/t/224107-sidewalks-off-before-adlerkreisel-rider.jpg.jpg" width="200" alt="sidewalks off before adlerkreisel rider"></a></td></tr></table>
+
+[Gallery](https://ocw-art.newk.it/days/2026-12-17/) · [▶ Day video](https://ocw-files.newk.it/art/videos/ocw-diary-day-37-2026-12-17.mp4) · [⇩ Day zip](https://ocw-files.newk.it/art/days/ocw-build-history-2026-12-17.zip) (323 MB)
+
+Data: [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-17/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-17.zip) (31.2 MB)
+
+**52** commits · **27** merges · spec 10.19 → 10.34 · **319** pictures · **0** videos · **651 million** tokens · **≈ 16 kg CO2e (2.8–93)** (estimate) · music: trance
 
 ### Day 36 · 2026-12-16 — A room that waits for you
 
@@ -54,9 +66,9 @@ day zip and video: at the end of the day
 
 [Gallery](https://ocw-art.newk.it/days/2026-12-16/) · [▶ Day video](https://ocw-files.newk.it/art/videos/ocw-diary-day-36-2026-12-16.mp4) · [⇩ Day zip](https://ocw-files.newk.it/art/days/ocw-build-history-2026-12-16.zip) (204.4 MB)
 
-Data: [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-16/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-16.zip) (30.5 MB)
+Data: [day script](days/2026-12-16.toml) · [journal](build-history/2026-12-16/journal.md) · [journal (JSON)](build-history/2026-12-16/journal.json) · [tokens](build-history/2026-12-16/tokens.json) · [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-16/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-16.zip) (30.5 MB)
 
-**66** commits · **29** merges · spec 10.05 → 10.18 · **279** pictures · **5** videos · **468 million** tokens · **≈ 13 kg CO2e (2.7–70)** (estimate) · music: acid
+**83** commits · **36** merges · spec 10.05 → 10.18 · **279** pictures · **5** videos · **468 million** tokens · **≈ 13 kg CO2e (2.7–70)** (estimate) · music: acid
 
 ### Day 35 · 2026-12-15 — Compiled before the start
 

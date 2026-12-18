@@ -1,0 +1,4807 @@
+{
+ "day": "2026-12-17",
+ "number": 37,
+ "commits": [
+  {
+   "sha": "1b1ddf39",
+   "time": "00:09:53",
+   "merge": false,
+   "subject": "Browser pointer: the motion from the cursor's positions (no delta past a smaller canvas); test waits for answers and arrows",
+   "added": 56,
+   "removed": 23
+  },
+  {
+   "sha": "089fa806",
+   "time": "00:13:40",
+   "merge": true,
+   "subject": "Merge origin/main into merge/gpx-import-web; this row is spec 10.17",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "48fd0e84",
+   "time": "01:26:42",
+   "merge": true,
+   "subject": "Merge fix-web-pointer-firefox: menu clicks, hover and camera drag at fractional pixel ratios in Firefox and Chromium (spec 10.19)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "9ce65dc9",
+   "time": "01:32:20",
+   "merge": true,
+   "subject": "Merge origin/main into merge/gpx-import-web; this row is spec 10.19",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "71d23ad6",
+   "time": "01:44:45",
+   "merge": true,
+   "subject": "Merge main into merge/vr-wivrn-linux: renumber the WiVRn rows to 10.19 / 10.20 (spec 10.19)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "fa490dbc",
+   "time": "02:17:31",
+   "merge": true,
+   "subject": "Merge origin/main into merge/gpx-import-web; this row is spec 10.20",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "101da30b",
+   "time": "02:28:45",
+   "merge": true,
+   "subject": "Merge main into merge/vr-wivrn-linux: renumber the WiVRn rows to 10.20 / 10.21 (spec 10.20)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "9e5fc6b8",
+   "time": "02:53:16",
+   "merge": true,
+   "subject": "Merge main into merge/vr-wivrn-linux: renumber the WiVRn rows to 10.21 / 10.22 (spec 10.21)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "9ff43f7b",
+   "time": "03:12:02",
+   "merge": false,
+   "subject": "VR runtime chosen by vr.runtime / --vr-runtime: a plain --vr finds WiVRn without the script (spec 10.23, 11E Q18 (b))",
+   "added": 741,
+   "removed": 4
+  },
+  {
+   "sha": "bd15a9c1",
+   "time": "03:14:35",
+   "merge": false,
+   "subject": "Menu test: left / right are command lines",
+   "added": 5,
+   "removed": 5
+  },
+  {
+   "sha": "5ca6e209",
+   "time": "04:02:21",
+   "merge": true,
+   "subject": "Merge vr-runtime-setting: VR runtime chosen by vr.runtime / --vr-runtime, a plain --vr finds WiVRn (spec 10.23)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "bd6b91df",
+   "time": "15:07:14",
+   "merge": false,
+   "subject": "All roads are in the world and rideable; roads closed to bikes get \"no bicycles\" sign posts, bicycle=dismount roads \"dismount\" sign posts (decision 2026-12-17; spec 2.2.1, 4.4, v10.24)",
+   "added": 953,
+   "removed": 120
+  },
+  {
+   "sha": "3fd01d5e",
+   "time": "15:49:31",
+   "merge": false,
+   "subject": "Kerbs are off: the game draws none and the world builder prepares none; all kerb work moves to W2d (spec 4.8.10 W2d, v10.24)",
+   "added": 258,
+   "removed": 40
+  },
+  {
+   "sha": "deef7a1a",
+   "time": "16:06:03",
+   "merge": false,
+   "subject": "One world: the globe as one streamed world built region by region, uniform 8 km road blocks, W1 - W8 decided; stages E1 - E7 planned (spec 4.7.5, version 10.24)",
+   "added": 76,
+   "removed": 4
+  },
+  {
+   "sha": "ddcf3816",
+   "time": "16:22:46",
+   "merge": false,
+   "subject": "Old road blocks go with the first E1 publish: old apps get \"please update\" at once (4.7.5 Q1 (b), spec 10.25)",
+   "added": 4,
+   "removed": 7
+  },
+  {
+   "sha": "ce48fd66",
+   "time": "16:26:54",
+   "merge": false,
+   "subject": "Spec 9.98: the headless (software Vulkan) 10 min numbers of the Black Forest north ride",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "5a532b1e",
+   "time": "16:28:11",
+   "merge": true,
+   "subject": "Merge desktop-bf-perf-oom: steady frames and bounded memory on the Black Forest north streamed ride (spec 10.26)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "0a6be792",
+   "time": "16:50:48",
+   "merge": false,
+   "subject": "Every bike and rider option built is on the model and in the lists; a button for every part category, moved apart where they overlap (spec 10.24)",
+   "added": 1974,
+   "removed": 79
+  },
+  {
+   "sha": "58638972",
+   "time": "17:08:01",
+   "merge": false,
+   "subject": "Coverage and marker tests: clippy fixes",
+   "added": 3,
+   "removed": 3
+  },
+  {
+   "sha": "e51bf6fe",
+   "time": "17:16:47",
+   "merge": false,
+   "subject": "Kerbs-off tests: no assertion on a constant (clippy)",
+   "added": 9,
+   "removed": 3
+  },
+  {
+   "sha": "3ab6777d",
+   "time": "17:20:08",
+   "merge": true,
+   "subject": "Merge kerbs-off: kerbs are off – the game draws none and the world builder prepares none; kerb work moves to W2d (spec 10.27)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "8f027fd8",
+   "time": "17:51:48",
+   "merge": false,
+   "subject": "One build driver for every region: scripts/two-pass-build.sh with a config per region (Black Forest north, Liechtenstein, Andorra, Tenerife) replaces streamed-world.sh (spec 4.7, version 10.27)",
+   "added": 1943,
+   "removed": 30
+  },
+  {
+   "sha": "c4093dce",
+   "time": "17:56:40",
+   "merge": false,
+   "subject": "The World menu lists the streamed worlds from the server with their regions, each selectable; the 'No world package found' row is gone (spec 3.2.1, 10.24)",
+   "added": 1774,
+   "removed": 23
+  },
+  {
+   "sha": "6ee657b7",
+   "time": "18:34:54",
+   "merge": false,
+   "subject": "World list: areas without a thousands separator (the menu row never breaks the number)",
+   "added": 8,
+   "removed": 16
+  },
+  {
+   "sha": "a4e3f84c",
+   "time": "18:35:33",
+   "merge": false,
+   "subject": "Workshop test: the jersey's button is now the eighth of the thirteen",
+   "added": 3,
+   "removed": 3
+  },
+  {
+   "sha": "fa2bd3fe",
+   "time": "18:35:34",
+   "merge": true,
+   "subject": "Merge bicycle-no-roads-kept: all roads in the world and rideable, 'no bicycles' and 'dismount' sign posts (spec 10.28)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "2223c80d",
+   "time": "18:45:47",
+   "merge": true,
+   "subject": "Merge build-drivers: one build driver for every region – scripts/two-pass-build.sh with a config per region (spec 10.28)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "faeb79cd",
+   "time": "18:59:55",
+   "merge": true,
+   "subject": "Merge options-coverage-check: every bike and rider option on the model and in the lists (a gap fails the tests); 13 rider buttons, pushed apart where they overlap (spec 10.29)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "50ba7d7a",
+   "time": "19:05:36",
+   "merge": true,
+   "subject": "Merge origin/main into merge/build-drivers (row renumbered to 10.29)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "b8382df7",
+   "time": "19:11:19",
+   "merge": false,
+   "subject": "Streamed worlds test: no useless format! (clippy)",
+   "added": 3,
+   "removed": 3
+  },
+  {
+   "sha": "f51e6c4d",
+   "time": "19:21:29",
+   "merge": true,
+   "subject": "Merge world-menu-streamed: World → Change world lists the server's streamed worlds with their regions, each selectable (spec 10.29)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "e5408e8e",
+   "time": "19:30:01",
+   "merge": false,
+   "subject": "Black Forest north config: far view and the preview signing key, as the live test grid (spec 4.7 One build driver)",
+   "added": 2,
+   "removed": 0
+  },
+  {
+   "sha": "df2b5965",
+   "time": "19:37:08",
+   "merge": false,
+   "subject": "E1 built (part 1): the road graph is solved per 8 km block with border contracts (spec 4.7.5)",
+   "added": 2688,
+   "removed": 25
+  },
+  {
+   "sha": "e1e07079",
+   "time": "19:43:57",
+   "merge": true,
+   "subject": "Merge origin/main into merge/options-coverage-check (row renumbered to 10.30)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "1a8d3952",
+   "time": "19:56:59",
+   "merge": true,
+   "subject": "Merge origin/main into merge/world-menu-streamed (row renumbered to 10.30)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "57b54ad7",
+   "time": "20:17:29",
+   "merge": false,
+   "subject": "Feminine bodies: the chest's centre sits at the height of the middle of the upper arm (decision 2026-12-17, 4S Q1 (b); spec 14 Phase 4, 4S F2, v10.31)",
+   "added": 289,
+   "removed": 16
+  },
+  {
+   "sha": "bc66b0f6",
+   "time": "20:28:26",
+   "merge": true,
+   "subject": "Merge origin/main into merge/world-menu-streamed (row renumbered to 10.31)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "50db0328",
+   "time": "20:40:10",
+   "merge": true,
+   "subject": "Merge one-world-e1: road heights solved per 8 km block with border contracts (E1 part 1, spec 10.31)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "dab087c7",
+   "time": "20:40:16",
+   "merge": false,
+   "subject": "Spec: E1 reference renumbered to 10.31",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "7c04f0f7",
+   "time": "21:04:05",
+   "merge": false,
+   "subject": "A build slot is released when the job ends even if it leaves daemons: the job runs with the lock fd closed; the dashboard marks stale slot holders (spec 11.2, 10.32)",
+   "added": 31,
+   "removed": 6
+  },
+  {
+   "sha": "d7f6546c",
+   "time": "21:04:55",
+   "merge": true,
+   "subject": "Merge slot-lock-daemons: a build slot is freed when its job ends, even if the job leaves daemons running (spec 10.32)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "47bab45f",
+   "time": "21:07:50",
+   "merge": false,
+   "subject": "Sidewalks are off together with the kerbs: the game draws none, the world builder prepares none; both move to W2d, which places them only on a clear and smooth road outline (spec 4.8.10 W2d, v10.31)",
+   "added": 402,
+   "removed": 114
+  },
+  {
+   "sha": "258ce1ed",
+   "time": "21:10:26",
+   "merge": true,
+   "subject": "Merge origin/main into merge/one-world-e1 (row renumbered to 10.32)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "c17f0e96",
+   "time": "21:43:27",
+   "merge": false,
+   "subject": "World → Change world shows the globe beside the list: turn and zoom it down to about 2 km of ground, click a point and ride from there (spec 10.32, 3.2.1 Start point on the globe)",
+   "added": 2007,
+   "removed": 63
+  },
+  {
+   "sha": "fda00735",
+   "time": "21:50:21",
+   "merge": true,
+   "subject": "Merge origin/main into merge/slot-lock-daemons (row renumbered to 10.33)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "c70656e0",
+   "time": "21:58:59",
+   "merge": true,
+   "subject": "Merge female-chest-height: the chest centre at the middle of the upper arm on bodies B, B-athletic and B-curvy; A and C unchanged (spec 10.33)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "dccd5d0a",
+   "time": "22:48:21",
+   "merge": true,
+   "subject": "Merge globe-ride-from-here: pick a start point on the globe in Change world and ride from there (spec 10.33)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "3240b061",
+   "time": "22:51:15",
+   "merge": true,
+   "subject": "Merge origin/main into merge/female-chest-height (row renumbered to 10.34)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "0e8480c1",
+   "time": "22:51:23",
+   "merge": false,
+   "subject": "Spec: remove leftover conflict marker line",
+   "added": 0,
+   "removed": 1
+  },
+  {
+   "sha": "a0f02683",
+   "time": "22:52:26",
+   "merge": true,
+   "subject": "Merge sidewalks-off: sidewalks off together with the kerbs until W2d, which places both only on a clear and smooth road outline (spec 10.34)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "8ffa6d82",
+   "time": "22:54:19",
+   "merge": false,
+   "subject": "Spec 10.34: names on the globe always come from the streamed map; name index added to E4 (3.2.1 Q1 decided)",
+   "added": 5,
+   "removed": 8
+  },
+  {
+   "sha": "2bd42dd7",
+   "time": "23:33:34",
+   "merge": true,
+   "subject": "Merge origin/main into merge/globe-ride-from-here (rows renumbered to 10.35 / 10.36)",
+   "added": 0,
+   "removed": 0
+  }
+ ],
+ "merges": 27,
+ "lines_added": 13236,
+ "lines_removed": 598,
+ "spec_versions": [
+  "10.17",
+  "10.19",
+  "10.19",
+  "10.19",
+  "10.20",
+  "10.20",
+  "10.21",
+  "10.23",
+  "10.23",
+  "2.2",
+  "4.8",
+  "4.7",
+  "10.25",
+  "9.98",
+  "10.26",
+  "10.24",
+  "10.27",
+  "4.7",
+  "3.2",
+  "10.28",
+  "10.28",
+  "10.29",
+  "10.29",
+  "4.7",
+  "4.7",
+  "10.31",
+  "11.2",
+  "10.32",
+  "4.8",
+  "10.32",
+  "10.33",
+  "10.33",
+  "10.34",
+  "10.34"
+ ],
+ "tests": null,
+ "media": [
+  {
+   "file": "002044-web-pointer-firefox-before-firefox-1.25-medium-camera-before.png",
+   "time": "00:20:44",
+   "kind": "image"
+  },
+  {
+   "file": "002053-web-pointer-firefox-before-firefox-1.25-medium-camera-dragged.png",
+   "time": "00:20:53",
+   "kind": "image"
+  },
+  {
+   "file": "002059-web-pointer-firefox-before-firefox-1.25-medium-camera-wheel.png",
+   "time": "00:20:59",
+   "kind": "image"
+  },
+  {
+   "file": "002119-web-pointer-firefox-before-firefox-1.25-medium-menu-hover-settings.png",
+   "time": "00:21:19",
+   "kind": "image"
+  },
+  {
+   "file": "002123-web-pointer-firefox-before-firefox-1.25-medium-menu-settings.png",
+   "time": "00:21:23",
+   "kind": "image"
+  },
+  {
+   "file": "002134-web-pointer-firefox-before-firefox-1.25-medium-menu-arrow.png",
+   "time": "00:21:34",
+   "kind": "image"
+  },
+  {
+   "file": "002206-web-pointer-firefox-before-firefox-1.25-medium-unfocused-menu-hover.png",
+   "time": "00:22:06",
+   "kind": "image"
+  },
+  {
+   "file": "002225-web-pointer-firefox-before-firefox-1.25-medium-unfocused-camera-dragged.png",
+   "time": "00:22:25",
+   "kind": "image"
+  },
+  {
+   "file": "002254-web-pointer-firefox-before-firefox-1.25-low-camera-before.png",
+   "time": "00:22:54",
+   "kind": "image"
+  },
+  {
+   "file": "002302-web-pointer-firefox-before-firefox-1.25-low-camera-dragged.png",
+   "time": "00:23:02",
+   "kind": "image"
+  },
+  {
+   "file": "002305-web-pointer-firefox-before-firefox-1.25-low-camera-wheel.png",
+   "time": "00:23:05",
+   "kind": "image"
+  },
+  {
+   "file": "002356-web-pointer-firefox-before-firefox-1.25-low-menu-hover-settings.png",
+   "time": "00:23:56",
+   "kind": "image"
+  },
+  {
+   "file": "002358-web-pointer-firefox-before-firefox-1.25-low-menu-settings.png",
+   "time": "00:23:58",
+   "kind": "image"
+  },
+  {
+   "file": "002403-web-pointer-firefox-before-firefox-1.25-low-menu-arrow.png",
+   "time": "00:24:03",
+   "kind": "image"
+  },
+  {
+   "file": "002428-web-pointer-firefox-before-firefox-1.25-low-unfocused-menu-hover.png",
+   "time": "00:24:28",
+   "kind": "image"
+  },
+  {
+   "file": "002442-web-pointer-firefox-before-firefox-1.25-low-unfocused-camera-dragged.png",
+   "time": "00:24:42",
+   "kind": "image"
+  },
+  {
+   "file": "002530-web-pointer-firefox-before-firefox-1.5-medium-camera-before.png",
+   "time": "00:25:30",
+   "kind": "image"
+  },
+  {
+   "file": "002543-web-pointer-firefox-before-firefox-1.5-medium-camera-dragged.png",
+   "time": "00:25:43",
+   "kind": "image"
+  },
+  {
+   "file": "002550-web-pointer-firefox-before-firefox-1.5-medium-camera-wheel.png",
+   "time": "00:25:50",
+   "kind": "image"
+  },
+  {
+   "file": "002619-web-pointer-firefox-before-firefox-1.5-medium-menu-hover-settings.png",
+   "time": "00:26:19",
+   "kind": "image"
+  },
+  {
+   "file": "002623-web-pointer-firefox-before-firefox-1.5-medium-menu-settings.png",
+   "time": "00:26:23",
+   "kind": "image"
+  },
+  {
+   "file": "002635-web-pointer-firefox-before-firefox-1.5-medium-menu-arrow.png",
+   "time": "00:26:35",
+   "kind": "image"
+  },
+  {
+   "file": "002710-web-pointer-firefox-before-firefox-1.5-medium-unfocused-menu-hover.png",
+   "time": "00:27:10",
+   "kind": "image"
+  },
+  {
+   "file": "002729-web-pointer-firefox-before-firefox-1.5-medium-unfocused-camera-dragged.png",
+   "time": "00:27:29",
+   "kind": "image"
+  },
+  {
+   "file": "002757-web-pointer-firefox-before-firefox-1.5-low-camera-before.png",
+   "time": "00:27:57",
+   "kind": "image"
+  },
+  {
+   "file": "002807-web-pointer-firefox-before-firefox-1.5-low-camera-dragged.png",
+   "time": "00:28:07",
+   "kind": "image"
+  },
+  {
+   "file": "002812-web-pointer-firefox-before-firefox-1.5-low-camera-wheel.png",
+   "time": "00:28:12",
+   "kind": "image"
+  },
+  {
+   "file": "002902-web-pointer-firefox-before-firefox-1.5-low-menu-hover-settings.png",
+   "time": "00:29:02",
+   "kind": "image"
+  },
+  {
+   "file": "002907-web-pointer-firefox-before-firefox-1.5-low-menu-settings.png",
+   "time": "00:29:07",
+   "kind": "image"
+  },
+  {
+   "file": "002941-web-pointer-firefox-before-firefox-1.5-low-unfocused-menu-hover.png",
+   "time": "00:29:41",
+   "kind": "image"
+  },
+  {
+   "file": "002958-web-pointer-firefox-before-firefox-1.5-low-unfocused-camera-dragged.png",
+   "time": "00:29:58",
+   "kind": "image"
+  },
+  {
+   "file": "003053-web-pointer-firefox-before-firefox-1.75-medium-camera-before.png",
+   "time": "00:30:53",
+   "kind": "image"
+  },
+  {
+   "file": "003113-web-pointer-firefox-before-firefox-1.75-medium-camera-dragged.png",
+   "time": "00:31:13",
+   "kind": "image"
+  },
+  {
+   "file": "003123-web-pointer-firefox-before-firefox-1.75-medium-camera-wheel.png",
+   "time": "00:31:23",
+   "kind": "image"
+  },
+  {
+   "file": "003204-web-pointer-firefox-before-firefox-1.75-medium-menu-hover-settings.png",
+   "time": "00:32:04",
+   "kind": "image"
+  },
+  {
+   "file": "003208-web-pointer-firefox-before-firefox-1.75-medium-menu-settings.png",
+   "time": "00:32:08",
+   "kind": "image"
+  },
+  {
+   "file": "003221-web-pointer-firefox-before-firefox-1.75-medium-menu-arrow.png",
+   "time": "00:32:21",
+   "kind": "image"
+  },
+  {
+   "file": "003257-web-pointer-firefox-before-firefox-1.75-medium-unfocused-menu-hover.png",
+   "time": "00:32:57",
+   "kind": "image"
+  },
+  {
+   "file": "003321-web-pointer-firefox-before-firefox-1.75-medium-unfocused-camera-dragged.png",
+   "time": "00:33:21",
+   "kind": "image"
+  },
+  {
+   "file": "003354-web-pointer-firefox-before-firefox-1.75-low-camera-before.png",
+   "time": "00:33:54",
+   "kind": "image"
+  },
+  {
+   "file": "003403-web-pointer-firefox-before-firefox-1.75-low-camera-dragged.png",
+   "time": "00:34:03",
+   "kind": "image"
+  },
+  {
+   "file": "003407-web-pointer-firefox-before-firefox-1.75-low-camera-wheel.png",
+   "time": "00:34:07",
+   "kind": "image"
+  },
+  {
+   "file": "003500-web-pointer-firefox-before-firefox-1.75-low-menu-hover-settings.png",
+   "time": "00:35:00",
+   "kind": "image"
+  },
+  {
+   "file": "003505-web-pointer-firefox-before-firefox-1.75-low-menu-settings.png",
+   "time": "00:35:05",
+   "kind": "image"
+  },
+  {
+   "file": "003533-web-pointer-firefox-before-firefox-1.75-low-unfocused-menu-hover.png",
+   "time": "00:35:33",
+   "kind": "image"
+  },
+  {
+   "file": "003549-web-pointer-firefox-before-firefox-1.75-low-unfocused-camera-dragged.png",
+   "time": "00:35:49",
+   "kind": "image"
+  },
+  {
+   "file": "003642-web-pointer-firefox-after-firefox-1.25-medium-camera-before.png",
+   "time": "00:36:42",
+   "kind": "image"
+  },
+  {
+   "file": "003658-web-pointer-firefox-after-firefox-1.25-medium-camera-dragged.png",
+   "time": "00:36:58",
+   "kind": "image"
+  },
+  {
+   "file": "003706-web-pointer-firefox-after-firefox-1.25-medium-camera-wheel.png",
+   "time": "00:37:06",
+   "kind": "image"
+  },
+  {
+   "file": "003736-web-pointer-firefox-after-firefox-1.25-medium-menu-hover-settings.png",
+   "time": "00:37:36",
+   "kind": "image"
+  },
+  {
+   "file": "003740-web-pointer-firefox-after-firefox-1.25-medium-menu-settings.png",
+   "time": "00:37:40",
+   "kind": "image"
+  },
+  {
+   "file": "003800-web-pointer-firefox-after-firefox-1.25-medium-menu-arrow.png",
+   "time": "00:38:00",
+   "kind": "image"
+  },
+  {
+   "file": "003828-web-pointer-firefox-after-firefox-1.25-medium-unfocused-menu-hover.png",
+   "time": "00:38:28",
+   "kind": "image"
+  },
+  {
+   "file": "003853-web-pointer-firefox-after-firefox-1.25-medium-unfocused-camera-dragged.png",
+   "time": "00:38:53",
+   "kind": "image"
+  },
+  {
+   "file": "003926-web-pointer-firefox-after-firefox-1.25-low-camera-before.png",
+   "time": "00:39:26",
+   "kind": "image"
+  },
+  {
+   "file": "003935-web-pointer-firefox-after-firefox-1.25-low-camera-dragged.png",
+   "time": "00:39:35",
+   "kind": "image"
+  },
+  {
+   "file": "003939-web-pointer-firefox-after-firefox-1.25-low-camera-wheel.png",
+   "time": "00:39:39",
+   "kind": "image"
+  },
+  {
+   "file": "004000-web-pointer-firefox-after-firefox-1.25-low-menu-hover-settings.png",
+   "time": "00:40:00",
+   "kind": "image"
+  },
+  {
+   "file": "004002-web-pointer-firefox-after-firefox-1.25-low-menu-settings.png",
+   "time": "00:40:02",
+   "kind": "image"
+  },
+  {
+   "file": "004010-web-pointer-firefox-after-firefox-1.25-low-menu-arrow.png",
+   "time": "00:40:10",
+   "kind": "image"
+  },
+  {
+   "file": "004022-web-pointer-firefox-after-firefox-1.25-low-unfocused-menu-hover.png",
+   "time": "00:40:22",
+   "kind": "image"
+  },
+  {
+   "file": "004037-web-pointer-firefox-after-firefox-1.25-low-unfocused-camera-dragged.png",
+   "time": "00:40:37",
+   "kind": "image"
+  },
+  {
+   "file": "004112-web-pointer-firefox-after-firefox-1.5-medium-camera-before.png",
+   "time": "00:41:12",
+   "kind": "image"
+  },
+  {
+   "file": "004119-web-pointer-firefox-after-firefox-1.5-medium-camera-dragged.png",
+   "time": "00:41:19",
+   "kind": "image"
+  },
+  {
+   "file": "004123-web-pointer-firefox-after-firefox-1.5-medium-camera-wheel.png",
+   "time": "00:41:23",
+   "kind": "image"
+  },
+  {
+   "file": "004136-web-pointer-firefox-after-firefox-1.5-medium-menu-hover-settings.png",
+   "time": "00:41:36",
+   "kind": "image"
+  },
+  {
+   "file": "004137-web-pointer-firefox-after-firefox-1.5-medium-menu-settings.png",
+   "time": "00:41:37",
+   "kind": "image"
+  },
+  {
+   "file": "004142-web-pointer-firefox-after-firefox-1.5-medium-menu-arrow.png",
+   "time": "00:41:42",
+   "kind": "image"
+  },
+  {
+   "file": "004151-web-pointer-firefox-after-firefox-1.5-medium-unfocused-menu-hover.png",
+   "time": "00:41:51",
+   "kind": "image"
+  },
+  {
+   "file": "004201-web-pointer-firefox-after-firefox-1.5-medium-unfocused-camera-dragged.png",
+   "time": "00:42:01",
+   "kind": "image"
+  },
+  {
+   "file": "004223-web-pointer-firefox-after-firefox-1.5-low-camera-before.png",
+   "time": "00:42:23",
+   "kind": "image"
+  },
+  {
+   "file": "004230-web-pointer-firefox-after-firefox-1.5-low-camera-dragged.png",
+   "time": "00:42:30",
+   "kind": "image"
+  },
+  {
+   "file": "004234-web-pointer-firefox-after-firefox-1.5-low-camera-wheel.png",
+   "time": "00:42:34",
+   "kind": "image"
+  },
+  {
+   "file": "004251-web-pointer-firefox-after-firefox-1.5-low-menu-hover-settings.png",
+   "time": "00:42:51",
+   "kind": "image"
+  },
+  {
+   "file": "004253-web-pointer-firefox-after-firefox-1.5-low-menu-settings.png",
+   "time": "00:42:53",
+   "kind": "image"
+  },
+  {
+   "file": "004300-web-pointer-firefox-after-firefox-1.5-low-menu-arrow.png",
+   "time": "00:43:00",
+   "kind": "image"
+  },
+  {
+   "file": "004310-web-pointer-firefox-after-firefox-1.5-low-unfocused-menu-hover.png",
+   "time": "00:43:10",
+   "kind": "image"
+  },
+  {
+   "file": "004319-web-pointer-firefox-after-firefox-1.5-low-unfocused-camera-dragged.png",
+   "time": "00:43:19",
+   "kind": "image"
+  },
+  {
+   "file": "004348-web-pointer-firefox-after-firefox-1.75-medium-camera-before.png",
+   "time": "00:43:48",
+   "kind": "image"
+  },
+  {
+   "file": "004355-web-pointer-firefox-after-firefox-1.75-medium-camera-dragged.png",
+   "time": "00:43:55",
+   "kind": "image"
+  },
+  {
+   "file": "004359-web-pointer-firefox-after-firefox-1.75-medium-camera-wheel.png",
+   "time": "00:43:59",
+   "kind": "image"
+  },
+  {
+   "file": "004411-web-pointer-firefox-after-firefox-1.75-medium-menu-hover-settings.png",
+   "time": "00:44:11",
+   "kind": "image"
+  },
+  {
+   "file": "004413-web-pointer-firefox-after-firefox-1.75-medium-menu-settings.png",
+   "time": "00:44:13",
+   "kind": "image"
+  },
+  {
+   "file": "004429-web-pointer-firefox-after-firefox-1.75-medium-menu-arrow.png",
+   "time": "00:44:29",
+   "kind": "image"
+  },
+  {
+   "file": "004446-web-pointer-firefox-after-firefox-1.75-medium-unfocused-menu-hover.png",
+   "time": "00:44:46",
+   "kind": "image"
+  },
+  {
+   "file": "004506-web-pointer-firefox-after-firefox-1.75-medium-unfocused-camera-dragged.png",
+   "time": "00:45:06",
+   "kind": "image"
+  },
+  {
+   "file": "004529-web-pointer-firefox-after-firefox-1.75-low-camera-before.png",
+   "time": "00:45:29",
+   "kind": "image"
+  },
+  {
+   "file": "004534-web-pointer-firefox-after-firefox-1.75-low-camera-dragged.png",
+   "time": "00:45:34",
+   "kind": "image"
+  },
+  {
+   "file": "004537-web-pointer-firefox-after-firefox-1.75-low-camera-wheel.png",
+   "time": "00:45:37",
+   "kind": "image"
+  },
+  {
+   "file": "004553-web-pointer-firefox-after-firefox-1.75-low-menu-hover-settings.png",
+   "time": "00:45:53",
+   "kind": "image"
+  },
+  {
+   "file": "004554-web-pointer-firefox-after-firefox-1.75-low-menu-settings.png",
+   "time": "00:45:54",
+   "kind": "image"
+  },
+  {
+   "file": "004558-web-pointer-firefox-after-firefox-1.75-low-menu-arrow.png",
+   "time": "00:45:58",
+   "kind": "image"
+  },
+  {
+   "file": "004607-web-pointer-firefox-after-firefox-1.75-low-unfocused-menu-hover.png",
+   "time": "00:46:07",
+   "kind": "image"
+  },
+  {
+   "file": "004616-web-pointer-firefox-after-firefox-1.75-low-unfocused-camera-dragged.png",
+   "time": "00:46:16",
+   "kind": "image"
+  },
+  {
+   "file": "004636-web-pointer-firefox-old-fe81fb68-firefox-1.25-low-camera-before.png",
+   "time": "00:46:36",
+   "kind": "image"
+  },
+  {
+   "file": "004639-web-pointer-firefox-old-fe81fb68-firefox-1.25-low-camera-dragged.png",
+   "time": "00:46:39",
+   "kind": "image"
+  },
+  {
+   "file": "004642-web-pointer-firefox-old-fe81fb68-firefox-1.25-low-camera-wheel.png",
+   "time": "00:46:42",
+   "kind": "image"
+  },
+  {
+   "file": "004714-web-pointer-firefox-old-fe81fb68-firefox-1.25-low-menu-hover-settings.png",
+   "time": "00:47:14",
+   "kind": "image"
+  },
+  {
+   "file": "004715-web-pointer-firefox-old-fe81fb68-firefox-1.25-low-menu-settings.png",
+   "time": "00:47:15",
+   "kind": "image"
+  },
+  {
+   "file": "004717-web-pointer-firefox-old-fe81fb68-firefox-1.25-low-menu-arrow.png",
+   "time": "00:47:17",
+   "kind": "image"
+  },
+  {
+   "file": "004735-web-pointer-firefox-old-fe81fb68-firefox-1.25-low-unfocused-menu-hover.png",
+   "time": "00:47:35",
+   "kind": "image"
+  },
+  {
+   "file": "004744-web-pointer-firefox-old-fe81fb68-firefox-1.25-low-unfocused-camera-dragged.png",
+   "time": "00:47:44",
+   "kind": "image"
+  },
+  {
+   "file": "004756-web-pointer-firefox-chromium-before-chromium-1.25-medium-camera-before.png",
+   "time": "00:47:56",
+   "kind": "image"
+  },
+  {
+   "file": "004758-web-pointer-firefox-chromium-before-chromium-1.25-medium-camera-dragged.png",
+   "time": "00:47:58",
+   "kind": "image"
+  },
+  {
+   "file": "004801-web-pointer-firefox-chromium-before-chromium-1.25-medium-camera-wheel.png",
+   "time": "00:48:01",
+   "kind": "image"
+  },
+  {
+   "file": "004826-web-pointer-firefox-chromium-before-chromium-1.25-medium-menu-hover-settings.png",
+   "time": "00:48:26",
+   "kind": "image"
+  },
+  {
+   "file": "004826-web-pointer-firefox-chromium-before-chromium-1.25-medium-menu-settings.png",
+   "time": "00:48:26",
+   "kind": "image"
+  },
+  {
+   "file": "004903-web-pointer-firefox-chromium-before-chromium-1.25-medium-unfocused-menu-hover.png",
+   "time": "00:49:03",
+   "kind": "image"
+  },
+  {
+   "file": "004912-web-pointer-firefox-chromium-before-chromium-1.25-medium-unfocused-camera-dragged.png",
+   "time": "00:49:12",
+   "kind": "image"
+  },
+  {
+   "file": "004924-web-pointer-firefox-chromium-before-chromium-1.25-low-camera-before.png",
+   "time": "00:49:24",
+   "kind": "image"
+  },
+  {
+   "file": "004927-web-pointer-firefox-chromium-before-chromium-1.25-low-camera-dragged.png",
+   "time": "00:49:27",
+   "kind": "image"
+  },
+  {
+   "file": "004930-web-pointer-firefox-chromium-before-chromium-1.25-low-camera-wheel.png",
+   "time": "00:49:30",
+   "kind": "image"
+  },
+  {
+   "file": "004936-web-pointer-firefox-chromium-before-chromium-1.25-low-menu-hover-settings.png",
+   "time": "00:49:36",
+   "kind": "image"
+  },
+  {
+   "file": "004937-web-pointer-firefox-chromium-before-chromium-1.25-low-menu-settings.png",
+   "time": "00:49:37",
+   "kind": "image"
+  },
+  {
+   "file": "005014-web-pointer-firefox-chromium-before-chromium-1.25-low-unfocused-menu-hover.png",
+   "time": "00:50:14",
+   "kind": "image"
+  },
+  {
+   "file": "005023-web-pointer-firefox-chromium-before-chromium-1.25-low-unfocused-camera-dragged.png",
+   "time": "00:50:23",
+   "kind": "image"
+  },
+  {
+   "file": "005038-web-pointer-firefox-chromium-before-chromium-1.5-medium-camera-before.png",
+   "time": "00:50:38",
+   "kind": "image"
+  },
+  {
+   "file": "005042-web-pointer-firefox-chromium-before-chromium-1.5-medium-camera-dragged.png",
+   "time": "00:50:42",
+   "kind": "image"
+  },
+  {
+   "file": "005045-web-pointer-firefox-chromium-before-chromium-1.5-medium-camera-wheel.png",
+   "time": "00:50:45",
+   "kind": "image"
+  },
+  {
+   "file": "005116-web-pointer-firefox-chromium-before-chromium-1.5-medium-menu-hover-settings.png",
+   "time": "00:51:16",
+   "kind": "image"
+  },
+  {
+   "file": "005116-web-pointer-firefox-chromium-before-chromium-1.5-medium-menu-settings.png",
+   "time": "00:51:16",
+   "kind": "image"
+  },
+  {
+   "file": "005154-web-pointer-firefox-chromium-before-chromium-1.5-medium-unfocused-menu-hover.png",
+   "time": "00:51:54",
+   "kind": "image"
+  },
+  {
+   "file": "005203-web-pointer-firefox-chromium-before-chromium-1.5-medium-unfocused-camera-dragged.png",
+   "time": "00:52:03",
+   "kind": "image"
+  },
+  {
+   "file": "005216-web-pointer-firefox-chromium-before-chromium-1.5-low-camera-before.png",
+   "time": "00:52:16",
+   "kind": "image"
+  },
+  {
+   "file": "005221-web-pointer-firefox-chromium-before-chromium-1.5-low-camera-dragged.png",
+   "time": "00:52:21",
+   "kind": "image"
+  },
+  {
+   "file": "005224-web-pointer-firefox-chromium-before-chromium-1.5-low-camera-wheel.png",
+   "time": "00:52:24",
+   "kind": "image"
+  },
+  {
+   "file": "005230-web-pointer-firefox-chromium-before-chromium-1.5-low-menu-hover-settings.png",
+   "time": "00:52:30",
+   "kind": "image"
+  },
+  {
+   "file": "005231-web-pointer-firefox-chromium-before-chromium-1.5-low-menu-settings.png",
+   "time": "00:52:31",
+   "kind": "image"
+  },
+  {
+   "file": "005309-web-pointer-firefox-chromium-before-chromium-1.5-low-unfocused-menu-hover.png",
+   "time": "00:53:09",
+   "kind": "image"
+  },
+  {
+   "file": "005317-web-pointer-firefox-chromium-before-chromium-1.5-low-unfocused-camera-dragged.png",
+   "time": "00:53:17",
+   "kind": "image"
+  },
+  {
+   "file": "005334-web-pointer-firefox-chromium-after-chromium-1.25-medium-camera-before.png",
+   "time": "00:53:34",
+   "kind": "image"
+  },
+  {
+   "file": "005339-web-pointer-firefox-chromium-after-chromium-1.25-medium-camera-dragged.png",
+   "time": "00:53:39",
+   "kind": "image"
+  },
+  {
+   "file": "005342-web-pointer-firefox-chromium-after-chromium-1.25-medium-camera-wheel.png",
+   "time": "00:53:42",
+   "kind": "image"
+  },
+  {
+   "file": "005347-web-pointer-firefox-chromium-after-chromium-1.25-medium-menu-hover-settings.png",
+   "time": "00:53:47",
+   "kind": "image"
+  },
+  {
+   "file": "005348-web-pointer-firefox-chromium-after-chromium-1.25-medium-menu-settings.png",
+   "time": "00:53:48",
+   "kind": "image"
+  },
+  {
+   "file": "005414-web-pointer-firefox-chromium-after-chromium-1.25-medium-unfocused-menu-hover.png",
+   "time": "00:54:14",
+   "kind": "image"
+  },
+  {
+   "file": "005422-web-pointer-firefox-chromium-after-chromium-1.25-medium-unfocused-camera-dragged.png",
+   "time": "00:54:22",
+   "kind": "image"
+  },
+  {
+   "file": "005435-web-pointer-firefox-chromium-after-chromium-1.25-low-camera-before.png",
+   "time": "00:54:35",
+   "kind": "image"
+  },
+  {
+   "file": "005439-web-pointer-firefox-chromium-after-chromium-1.25-low-camera-dragged.png",
+   "time": "00:54:39",
+   "kind": "image"
+  },
+  {
+   "file": "005442-web-pointer-firefox-chromium-after-chromium-1.25-low-camera-wheel.png",
+   "time": "00:54:42",
+   "kind": "image"
+  },
+  {
+   "file": "005448-web-pointer-firefox-chromium-after-chromium-1.25-low-menu-hover-settings.png",
+   "time": "00:54:48",
+   "kind": "image"
+  },
+  {
+   "file": "005449-web-pointer-firefox-chromium-after-chromium-1.25-low-menu-settings.png",
+   "time": "00:54:49",
+   "kind": "image"
+  },
+  {
+   "file": "005514-web-pointer-firefox-chromium-after-chromium-1.25-low-unfocused-menu-hover.png",
+   "time": "00:55:14",
+   "kind": "image"
+  },
+  {
+   "file": "005522-web-pointer-firefox-chromium-after-chromium-1.25-low-unfocused-camera-dragged.png",
+   "time": "00:55:22",
+   "kind": "image"
+  },
+  {
+   "file": "005537-web-pointer-firefox-chromium-after-chromium-1.5-medium-camera-before.png",
+   "time": "00:55:37",
+   "kind": "image"
+  },
+  {
+   "file": "005541-web-pointer-firefox-chromium-after-chromium-1.5-medium-camera-dragged.png",
+   "time": "00:55:41",
+   "kind": "image"
+  },
+  {
+   "file": "005544-web-pointer-firefox-chromium-after-chromium-1.5-medium-camera-wheel.png",
+   "time": "00:55:44",
+   "kind": "image"
+  },
+  {
+   "file": "005549-web-pointer-firefox-chromium-after-chromium-1.5-medium-menu-hover-settings.png",
+   "time": "00:55:49",
+   "kind": "image"
+  },
+  {
+   "file": "005549-web-pointer-firefox-chromium-after-chromium-1.5-medium-menu-settings.png",
+   "time": "00:55:49",
+   "kind": "image"
+  },
+  {
+   "file": "005614-web-pointer-firefox-chromium-after-chromium-1.5-medium-unfocused-menu-hover.png",
+   "time": "00:56:14",
+   "kind": "image"
+  },
+  {
+   "file": "005622-web-pointer-firefox-chromium-after-chromium-1.5-medium-unfocused-camera-dragged.png",
+   "time": "00:56:22",
+   "kind": "image"
+  },
+  {
+   "file": "005633-web-pointer-firefox-chromium-after-chromium-1.5-low-camera-before.png",
+   "time": "00:56:33",
+   "kind": "image"
+  },
+  {
+   "file": "005637-web-pointer-firefox-chromium-after-chromium-1.5-low-camera-dragged.png",
+   "time": "00:56:37",
+   "kind": "image"
+  },
+  {
+   "file": "005640-web-pointer-firefox-chromium-after-chromium-1.5-low-camera-wheel.png",
+   "time": "00:56:40",
+   "kind": "image"
+  },
+  {
+   "file": "005645-web-pointer-firefox-chromium-after-chromium-1.5-low-menu-hover-settings.png",
+   "time": "00:56:45",
+   "kind": "image"
+  },
+  {
+   "file": "005646-web-pointer-firefox-chromium-after-chromium-1.5-low-menu-settings.png",
+   "time": "00:56:46",
+   "kind": "image"
+  },
+  {
+   "file": "005712-web-pointer-firefox-chromium-after-chromium-1.5-low-unfocused-menu-hover.png",
+   "time": "00:57:12",
+   "kind": "image"
+  },
+  {
+   "file": "005720-web-pointer-firefox-chromium-after-chromium-1.5-low-unfocused-camera-dragged.png",
+   "time": "00:57:20",
+   "kind": "image"
+  },
+  {
+   "file": "012523-web-pointer-firefox-compare-firefox-1.5-low-menu.jpg",
+   "time": "01:25:23",
+   "kind": "image"
+  },
+  {
+   "file": "151053-bikeno-after-raw-l613-north-after-yaw40.jpg",
+   "time": "15:10:53",
+   "kind": "image"
+  },
+  {
+   "file": "151057-bikeno-before-raw-l613-north-before-yaw40.jpg",
+   "time": "15:10:57",
+   "kind": "image"
+  },
+  {
+   "file": "151144-bikeno-before-raw-l613-north-before-yaw150.jpg",
+   "time": "15:11:44",
+   "kind": "image"
+  },
+  {
+   "file": "151149-bikeno-after-raw-l613-north-after-yaw150.jpg",
+   "time": "15:11:49",
+   "kind": "image"
+  },
+  {
+   "file": "151238-bikeno-after-raw-l613-north-after-yaw220.jpg",
+   "time": "15:12:38",
+   "kind": "image"
+  },
+  {
+   "file": "151238-bikeno-before-raw-l613-north-before-yaw220.jpg",
+   "time": "15:12:38",
+   "kind": "image"
+  },
+  {
+   "file": "153224-bikeno-before-raw-l613-north-before-ground.jpg",
+   "time": "15:32:24",
+   "kind": "image"
+  },
+  {
+   "file": "153313-bikeno-before-raw-l613-before-aerial.jpg",
+   "time": "15:33:13",
+   "kind": "image"
+  },
+  {
+   "file": "153724-bikeno-after-raw-l613-north-after-ground.jpg",
+   "time": "15:37:24",
+   "kind": "image"
+  },
+  {
+   "file": "153819-bikeno-l613-north-before-after.jpg",
+   "time": "15:38:19",
+   "kind": "image"
+  },
+  {
+   "file": "154648-kerbs-off-before-adlerkreisel-rider.jpg",
+   "time": "15:46:48",
+   "kind": "image"
+  },
+  {
+   "file": "154701-kerbs-off-before-adlerkreisel-top.jpg",
+   "time": "15:47:01",
+   "kind": "image"
+  },
+  {
+   "file": "154715-kerbs-off-before-landstrasse-split-top.jpg",
+   "time": "15:47:15",
+   "kind": "image"
+  },
+  {
+   "file": "154728-kerbs-off-before-schaan-mouth.jpg",
+   "time": "15:47:28",
+   "kind": "image"
+  },
+  {
+   "file": "154741-kerbs-off-before-triesen-island.jpg",
+   "time": "15:47:41",
+   "kind": "image"
+  },
+  {
+   "file": "154754-kerbs-off-after-adlerkreisel-rider.jpg",
+   "time": "15:47:54",
+   "kind": "image"
+  },
+  {
+   "file": "154808-kerbs-off-after-adlerkreisel-top.jpg",
+   "time": "15:48:08",
+   "kind": "image"
+  },
+  {
+   "file": "154821-kerbs-off-after-landstrasse-split-top.jpg",
+   "time": "15:48:21",
+   "kind": "image"
+  },
+  {
+   "file": "154834-kerbs-off-after-schaan-mouth.jpg",
+   "time": "15:48:34",
+   "kind": "image"
+  },
+  {
+   "file": "154848-kerbs-off-after-triesen-island.jpg",
+   "time": "15:48:48",
+   "kind": "image"
+  },
+  {
+   "file": "154911-kerbs-off-compare-adlerkreisel-rider.jpg",
+   "time": "15:49:11",
+   "kind": "image"
+  },
+  {
+   "file": "154911-kerbs-off-compare-adlerkreisel-top.jpg",
+   "time": "15:49:11",
+   "kind": "image"
+  },
+  {
+   "file": "154911-kerbs-off-compare-landstrasse-split-top.jpg",
+   "time": "15:49:11",
+   "kind": "image"
+  },
+  {
+   "file": "154911-kerbs-off-compare-schaan-mouth.jpg",
+   "time": "15:49:11",
+   "kind": "image"
+  },
+  {
+   "file": "154912-kerbs-off-compare-triesen-island.jpg",
+   "time": "15:49:12",
+   "kind": "image"
+  },
+  {
+   "file": "161957-female-chest-before-stand-a-front.png",
+   "time": "16:19:57",
+   "kind": "image"
+  },
+  {
+   "file": "161957-female-chest-before-stand-a-side.png",
+   "time": "16:19:57",
+   "kind": "image"
+  },
+  {
+   "file": "161957-female-chest-before-stand-a-three-quarter.png",
+   "time": "16:19:57",
+   "kind": "image"
+  },
+  {
+   "file": "161957-female-chest-before-stand-b-athletic-front.png",
+   "time": "16:19:57",
+   "kind": "image"
+  },
+  {
+   "file": "161957-female-chest-before-stand-b-athletic-side.png",
+   "time": "16:19:57",
+   "kind": "image"
+  },
+  {
+   "file": "161957-female-chest-before-stand-b-athletic-three-quarter.png",
+   "time": "16:19:57",
+   "kind": "image"
+  },
+  {
+   "file": "161957-female-chest-before-stand-b-curvy-front.png",
+   "time": "16:19:57",
+   "kind": "image"
+  },
+  {
+   "file": "161957-female-chest-before-stand-b-curvy-side.png",
+   "time": "16:19:57",
+   "kind": "image"
+  },
+  {
+   "file": "161957-female-chest-before-stand-b-curvy-three-quarter.png",
+   "time": "16:19:57",
+   "kind": "image"
+  },
+  {
+   "file": "161957-female-chest-before-stand-b-front.png",
+   "time": "16:19:57",
+   "kind": "image"
+  },
+  {
+   "file": "161957-female-chest-before-stand-b-side.png",
+   "time": "16:19:57",
+   "kind": "image"
+  },
+  {
+   "file": "161957-female-chest-before-stand-b-three-quarter.png",
+   "time": "16:19:57",
+   "kind": "image"
+  },
+  {
+   "file": "161958-female-chest-before-bike-b-athletic-side.png",
+   "time": "16:19:58",
+   "kind": "image"
+  },
+  {
+   "file": "161958-female-chest-before-bike-b-athletic-three-quarter-front.png",
+   "time": "16:19:58",
+   "kind": "image"
+  },
+  {
+   "file": "161958-female-chest-before-bike-b-curvy-side.png",
+   "time": "16:19:58",
+   "kind": "image"
+  },
+  {
+   "file": "161958-female-chest-before-bike-b-curvy-three-quarter-front.png",
+   "time": "16:19:58",
+   "kind": "image"
+  },
+  {
+   "file": "161958-female-chest-before-bike-b-side.png",
+   "time": "16:19:58",
+   "kind": "image"
+  },
+  {
+   "file": "161958-female-chest-before-bike-b-three-quarter-front.png",
+   "time": "16:19:58",
+   "kind": "image"
+  },
+  {
+   "file": "161958-female-chest-before-measure-b-athletic.png",
+   "time": "16:19:58",
+   "kind": "image"
+  },
+  {
+   "file": "161958-female-chest-before-measure-b-curvy.png",
+   "time": "16:19:58",
+   "kind": "image"
+  },
+  {
+   "file": "161958-female-chest-before-measure-b.png",
+   "time": "16:19:58",
+   "kind": "image"
+  },
+  {
+   "file": "161958-female-chest-before-silhouette-b-athletic.png",
+   "time": "16:19:58",
+   "kind": "image"
+  },
+  {
+   "file": "161958-female-chest-before-silhouette-b-curvy.png",
+   "time": "16:19:58",
+   "kind": "image"
+  },
+  {
+   "file": "161958-female-chest-before-silhouette-b.png",
+   "time": "16:19:58",
+   "kind": "image"
+  },
+  {
+   "file": "161958-female-chest-before-stand-c-front.png",
+   "time": "16:19:58",
+   "kind": "image"
+  },
+  {
+   "file": "161958-female-chest-before-stand-c-side.png",
+   "time": "16:19:58",
+   "kind": "image"
+  },
+  {
+   "file": "161958-female-chest-before-stand-c-three-quarter.png",
+   "time": "16:19:58",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-bike-b-athletic-side.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-bike-b-athletic-three-quarter-front.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-bike-b-curvy-side.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-bike-b-curvy-three-quarter-front.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-bike-b-side.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-bike-b-three-quarter-front.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-measure-b-athletic.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-measure-b-curvy.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-measure-b.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-silhouette-b-athletic.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-silhouette-b-curvy.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-silhouette-b.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-stand-b-athletic-front.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-stand-b-athletic-side.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-stand-b-athletic-three-quarter.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-stand-b-curvy-front.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-stand-b-curvy-side.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-stand-b-curvy-three-quarter.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-stand-b-front.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-stand-b-side.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "164748-female-chest-after-stand-b-three-quarter.png",
+   "time": "16:47:48",
+   "kind": "image"
+  },
+  {
+   "file": "170452-female-chest-before2-measure-b-athletic.png",
+   "time": "17:04:52",
+   "kind": "image"
+  },
+  {
+   "file": "170452-female-chest-before2-measure-b-curvy.png",
+   "time": "17:04:52",
+   "kind": "image"
+  },
+  {
+   "file": "170452-female-chest-before2-measure-b.png",
+   "time": "17:04:52",
+   "kind": "image"
+  },
+  {
+   "file": "172953-0a6be792-shot-wayland-buttons-stand-side.jpg",
+   "time": "17:29:53",
+   "kind": "image"
+  },
+  {
+   "file": "173014-0a6be792-shot-wayland-buttons-stand-front34.jpg",
+   "time": "17:30:14",
+   "kind": "image"
+  },
+  {
+   "file": "173034-0a6be792-shot-wayland-buttons-stand-cockpit.jpg",
+   "time": "17:30:34",
+   "kind": "image"
+  },
+  {
+   "file": "173054-0a6be792-shot-wayland-buttons-dress-whole.jpg",
+   "time": "17:30:54",
+   "kind": "image"
+  },
+  {
+   "file": "173112-0a6be792-shot-wayland-buttons-dress-head.jpg",
+   "time": "17:31:12",
+   "kind": "image"
+  },
+  {
+   "file": "173123-buttons-before-dress-head.jpg",
+   "time": "17:31:23",
+   "kind": "image"
+  },
+  {
+   "file": "173123-buttons-before-dress-whole.jpg",
+   "time": "17:31:23",
+   "kind": "image"
+  },
+  {
+   "file": "173123-buttons-before-stand-cockpit.jpg",
+   "time": "17:31:23",
+   "kind": "image"
+  },
+  {
+   "file": "173123-buttons-before-stand-front34.jpg",
+   "time": "17:31:23",
+   "kind": "image"
+  },
+  {
+   "file": "173123-buttons-before-stand-side.jpg",
+   "time": "17:31:23",
+   "kind": "image"
+  },
+  {
+   "file": "173126-buttons-compare-stand-front34.jpg",
+   "time": "17:31:26",
+   "kind": "image"
+  },
+  {
+   "file": "173126-buttons-compare-stand-side.jpg",
+   "time": "17:31:26",
+   "kind": "image"
+  },
+  {
+   "file": "173127-buttons-compare-dress-head.jpg",
+   "time": "17:31:27",
+   "kind": "image"
+  },
+  {
+   "file": "173127-buttons-compare-dress-whole.jpg",
+   "time": "17:31:27",
+   "kind": "image"
+  },
+  {
+   "file": "173127-buttons-compare-stand-cockpit.jpg",
+   "time": "17:31:27",
+   "kind": "image"
+  },
+  {
+   "file": "181418-world-menu-before-change-world.jpg",
+   "time": "18:14:18",
+   "kind": "image"
+  },
+  {
+   "file": "182059-world-menu-after-change-world-public.jpg",
+   "time": "18:20:59",
+   "kind": "image"
+  },
+  {
+   "file": "183206-world-menu-after-change-world-testserver.jpg",
+   "time": "18:32:06",
+   "kind": "image"
+  },
+  {
+   "file": "183239-world-menu-after-region-selected.jpg",
+   "time": "18:32:39",
+   "kind": "image"
+  },
+  {
+   "file": "183411-world-menu-after-riding-black-forest-north.jpg",
+   "time": "18:34:11",
+   "kind": "image"
+  },
+  {
+   "file": "183734-world-menu-after-change-world-testserver.jpg",
+   "time": "18:37:34",
+   "kind": "image"
+  },
+  {
+   "file": "183741-world-menu-compare-before-after.jpg",
+   "time": "18:37:41",
+   "kind": "image"
+  },
+  {
+   "file": "201125-female-chest-main-before-measure-b-athletic.png",
+   "time": "20:11:25",
+   "kind": "image"
+  },
+  {
+   "file": "201125-female-chest-main-before-measure-b-curvy.png",
+   "time": "20:11:25",
+   "kind": "image"
+  },
+  {
+   "file": "201125-female-chest-main-before-measure-b.png",
+   "time": "20:11:25",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-bike-b-athletic-side.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-bike-b-athletic-three-quarter-front.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-bike-b-curvy-side.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-bike-b-side.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-bike-b-three-quarter-front.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-measure-b-athletic.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-measure-b-curvy.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-measure-b.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-silhouette-b-athletic.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-silhouette-b-curvy.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-silhouette-b.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-stand-b-athletic-front.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-stand-b-athletic-side.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-stand-b-athletic-three-quarter.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-stand-b-curvy-front.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-stand-b-curvy-side.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-stand-b-curvy-three-quarter.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-stand-b-front.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-stand-b-side.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201620-female-chest-after2-stand-b-three-quarter.png",
+   "time": "20:16:20",
+   "kind": "image"
+  },
+  {
+   "file": "201621-female-chest-after2-bike-b-curvy-three-quarter-front.png",
+   "time": "20:16:21",
+   "kind": "image"
+  },
+  {
+   "file": "201710-female-chest-compare-stand-b-front-before-after.png",
+   "time": "20:17:10",
+   "kind": "image"
+  },
+  {
+   "file": "201710-female-chest-compare-stand-b-side-before-after.png",
+   "time": "20:17:10",
+   "kind": "image"
+  },
+  {
+   "file": "201710-female-chest-compare-stand-b-three-quarter-before-after.png",
+   "time": "20:17:10",
+   "kind": "image"
+  },
+  {
+   "file": "201711-female-chest-compare-bike-b-side-before-after.png",
+   "time": "20:17:11",
+   "kind": "image"
+  },
+  {
+   "file": "201711-female-chest-compare-measure-b-before-after.png",
+   "time": "20:17:11",
+   "kind": "image"
+  },
+  {
+   "file": "201711-female-chest-compare-stand-b-athletic-front-before-after.png",
+   "time": "20:17:11",
+   "kind": "image"
+  },
+  {
+   "file": "201711-female-chest-compare-stand-b-athletic-side-before-after.png",
+   "time": "20:17:11",
+   "kind": "image"
+  },
+  {
+   "file": "201712-female-chest-compare-bike-b-athletic-side-before-after.png",
+   "time": "20:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "201712-female-chest-compare-measure-b-athletic-before-after.png",
+   "time": "20:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "201712-female-chest-compare-stand-b-athletic-three-quarter-before-after.png",
+   "time": "20:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "201712-female-chest-compare-stand-b-curvy-front-before-after.png",
+   "time": "20:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "201713-female-chest-compare-bike-b-curvy-side-before-after.png",
+   "time": "20:17:13",
+   "kind": "image"
+  },
+  {
+   "file": "201713-female-chest-compare-measure-b-curvy-before-after.png",
+   "time": "20:17:13",
+   "kind": "image"
+  },
+  {
+   "file": "201713-female-chest-compare-stand-b-curvy-side-before-after.png",
+   "time": "20:17:13",
+   "kind": "image"
+  },
+  {
+   "file": "201713-female-chest-compare-stand-b-curvy-three-quarter-before-after.png",
+   "time": "20:17:13",
+   "kind": "image"
+  },
+  {
+   "file": "211941-globe-pick-before-change-world.jpg",
+   "time": "21:19:41",
+   "kind": "image"
+  },
+  {
+   "file": "214259-globe-pick-after-1-globe-earth.jpg",
+   "time": "21:42:59",
+   "kind": "image"
+  },
+  {
+   "file": "214259-globe-pick-after-2-globe-black-forest-north.jpg",
+   "time": "21:42:59",
+   "kind": "image"
+  },
+  {
+   "file": "214259-globe-pick-after-3-pick-ride-from-here.jpg",
+   "time": "21:42:59",
+   "kind": "image"
+  },
+  {
+   "file": "214259-globe-pick-after-4-not-built-yet.jpg",
+   "time": "21:42:59",
+   "kind": "image"
+  },
+  {
+   "file": "214259-globe-pick-after-5-riding-from-the-pick.jpg",
+   "time": "21:42:59",
+   "kind": "image"
+  },
+  {
+   "file": "214309-globe-pick-compare-before-after-globe.jpg",
+   "time": "21:43:09",
+   "kind": "image"
+  },
+  {
+   "file": "214309-globe-pick-compare-before-after.jpg",
+   "time": "21:43:09",
+   "kind": "image"
+  },
+  {
+   "file": "224107-sidewalks-off-before-adlerkreisel-rider.jpg",
+   "time": "22:41:07",
+   "kind": "image"
+  },
+  {
+   "file": "224120-sidewalks-off-before-adlerkreisel-top.jpg",
+   "time": "22:41:20",
+   "kind": "image"
+  },
+  {
+   "file": "224134-sidewalks-off-before-landstrasse-split-top.jpg",
+   "time": "22:41:34",
+   "kind": "image"
+  },
+  {
+   "file": "224148-sidewalks-off-before-schaan-mouth.jpg",
+   "time": "22:41:48",
+   "kind": "image"
+  },
+  {
+   "file": "224202-sidewalks-off-before-triesen-island.jpg",
+   "time": "22:42:02",
+   "kind": "image"
+  },
+  {
+   "file": "224216-sidewalks-off-after-adlerkreisel-rider.jpg",
+   "time": "22:42:16",
+   "kind": "image"
+  },
+  {
+   "file": "224230-sidewalks-off-after-adlerkreisel-top.jpg",
+   "time": "22:42:30",
+   "kind": "image"
+  },
+  {
+   "file": "224243-sidewalks-off-after-landstrasse-split-top.jpg",
+   "time": "22:42:43",
+   "kind": "image"
+  },
+  {
+   "file": "224257-sidewalks-off-after-schaan-mouth.jpg",
+   "time": "22:42:57",
+   "kind": "image"
+  },
+  {
+   "file": "224311-sidewalks-off-after-triesen-island.jpg",
+   "time": "22:43:11",
+   "kind": "image"
+  },
+  {
+   "file": "224344-sidewalks-off-compare-adlerkreisel-rider.jpg",
+   "time": "22:43:44",
+   "kind": "image"
+  },
+  {
+   "file": "224344-sidewalks-off-compare-adlerkreisel-top.jpg",
+   "time": "22:43:44",
+   "kind": "image"
+  },
+  {
+   "file": "224345-sidewalks-off-compare-landstrasse-split-top.jpg",
+   "time": "22:43:45",
+   "kind": "image"
+  },
+  {
+   "file": "224345-sidewalks-off-compare-schaan-mouth.jpg",
+   "time": "22:43:45",
+   "kind": "image"
+  },
+  {
+   "file": "224345-sidewalks-off-compare-triesen-island.jpg",
+   "time": "22:43:45",
+   "kind": "image"
+  }
+ ],
+ "images": 319,
+ "videos": 0,
+ "sounds": 0,
+ "builds": {
+  "runs": 295,
+  "seconds": 367140.9,
+  "cargo_s": 130110.8,
+  "compiled": 46604,
+  "wait_s": 104241.0,
+  "failed": [
+   {
+    "start": "2026-12-17T03:12:07+01:00",
+    "seconds": 128.1,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a783039e39a6029fd",
+    "branch": "vr-runtime-setting",
+    "commit": "9ff43f7b",
+    "command": "cargo clippy -p ocw-xr -p ocw-xr-openxr -p ocw-client --all-targets -- -D warnings && cargo clippy -p ocw-desktop --all-targets --features vr -- -D warnings && cargo test -p ocw-xr runtime && cargo...",
+    "exit": 101,
+    "log": "031207-marge-3927811.log",
+    "sync_s": 1.1,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 574,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T14:49:03+01:00",
+    "seconds": 543.6,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a76090e1105450cb4",
+    "branch": "bicycle-no-roads-kept",
+    "commit": "5ca6e209-dirty",
+    "command": "mkdir -p $HOME/src/OCW/data/bikeno-test && scripts/fixtures/bikeno-pictures.sh build $HOME/src/OCW/data/bikeno-test/after.ocwpkg",
+    "exit": 2,
+    "log": "144903-marge-1188535.log",
+    "sync_s": 0.7,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T14:58:17+01:00",
+    "seconds": 32.6,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a76090e1105450cb4",
+    "branch": "bicycle-no-roads-kept",
+    "commit": "5ca6e209-dirty",
+    "command": "scripts/fixtures/bikeno-pictures.sh build $HOME/src/OCW/data/bikeno-test/after.ocwpkg",
+    "exit": 1,
+    "log": "145817-marge-1200137.log",
+    "sync_s": 0.8,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T15:56:38+01:00",
+    "seconds": 3.1,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-a6127d19b42e84f4d",
+    "branch": "worktree-agent-a6127d19b42e84f4d",
+    "commit": "5ca6e209-dirty",
+    "command": "cargo run --release -p ocw-assets --example body-preview -- test-output/female-chest/before 2>&1 | tail -30",
+    "exit": 1,
+    "log": "155638-macos-1338622.log",
+    "sync_s": 2.5,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T16:06:03+01:00",
+    "seconds": 2.1,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-ad9ff25129e60d9b0",
+    "branch": "worktree-agent-ad9ff25129e60d9b0",
+    "commit": "deef7a1a",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( python3 tools/build-dashboard/spec_questions.py lint SPECIFICATION.md ); ocw_x=$?; echo \"@@step spec-lint/spec-lint $ocw_x $(($(date +%s) - ocw_s))\"; [ $ocw_x = 0 ] |...",
+    "exit": 1,
+    "log": "160603-macos-1361042.log",
+    "sync_s": 1.3,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T16:06:13+01:00",
+    "seconds": 6.7,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-ad9ff25129e60d9b0",
+    "branch": "worktree-agent-ad9ff25129e60d9b0",
+    "commit": "deef7a1a",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo \"@@step lint/fmt $ocw_x $(($(date +%s) - ocw_s))\"; [ $ocw_x = 0 ] || ocw_rc=1; ocw_s=$(date +%s); ( cargo clippy --worksp...",
+    "exit": 1,
+    "log": "160613-macos-1361482.log",
+    "sync_s": 0.2,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 6
+   },
+   {
+    "start": "2026-12-17T16:09:28+01:00",
+    "seconds": 331.3,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-abdf48a5a2e3204d2",
+    "branch": "worktree-agent-abdf48a5a2e3204d2",
+    "commit": "5ca6e209-dirty",
+    "command": "cargo run -q -p ocw-assets -- coverage",
+    "exit": 1,
+    "log": "160928-macos-1422656.log",
+    "sync_s": 9.2,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 255
+   },
+   {
+    "start": "2026-12-17T16:14:42+01:00",
+    "seconds": 1729.8,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-ad9ff25129e60d9b0",
+    "branch": "worktree-agent-ad9ff25129e60d9b0",
+    "commit": "deef7a1a",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( python3 tools/build-dashboard/spec_questions.py lint SPECIFICATION.md ); ocw_x=$?; echo \"@@step spec-lint/spec-lint $ocw_x $(($(date +%s) - ocw_s))\"; [ $ocw_x = 0 ] |...",
+    "exit": 143,
+    "log": "161442-marge-1431933.log",
+    "sync_s": null,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T16:06:13+01:00",
+    "seconds": 2238.7,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-ad9ff25129e60d9b0",
+    "branch": "worktree-agent-ad9ff25129e60d9b0",
+    "commit": "deef7a1a",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then cargo nextest run --no-fail-fast -p ocw-desktop -p ocw-render -p ocw-portrait -p ocw-spike -p world-builder -p ocw-wo...",
+    "exit": 143,
+    "log": "160613-marge-1361483.log",
+    "sync_s": 1.0,
+    "cargo_s": 1091.0,
+    "cargo_builds": 1,
+    "compiled": 737,
+    "wait_s": 825
+   },
+   {
+    "start": "2026-12-17T16:43:58+01:00",
+    "seconds": 364.3,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-a76090e1105450cb4",
+    "branch": "bicycle-no-roads-kept",
+    "commit": "bd6b91df",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo \"@@step lint/fmt $ocw_x $(($(date +%s) - ocw_s))\"; [ $ocw_x = 0 ] || ocw_rc=1; ocw_s=$(date +%s); ( cargo clippy --worksp...",
+    "exit": 1,
+    "log": "164358-macos-1503695.log",
+    "sync_s": 1.3,
+    "cargo_s": 36.0,
+    "cargo_builds": 8,
+    "compiled": 167,
+    "wait_s": 147
+   },
+   {
+    "start": "2026-12-17T16:44:11+01:00",
+    "seconds": 699.8,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-ab4cd737feb7dea52",
+    "branch": "build-drivers",
+    "commit": "a9d8b87e",
+    "command": "OCW_TP_NAME=bf-proof-2pass-20261217 OCW_TP_DATA=$HOME/src/OCW/data/blackforest scripts/two-pass/step.sh scripts/two-pass/bf-proof.conf roads",
+    "exit": 2,
+    "log": "164411-marge-1504696.log",
+    "sync_s": 0.7,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T15:49:33+01:00",
+    "seconds": 5211.5,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-af256cea618fd5981",
+    "branch": "kerbs-off",
+    "commit": "3fd01d5e",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo \"@@step lint/fmt $ocw_x $(($(date +%s) - ocw_s))\"; [ $ocw_x = 0 ] || ocw_rc=1; ocw_s=$(date +%s); ( cargo clippy --worksp...",
+    "exit": 1,
+    "log": "154933-marge-1326957.log",
+    "sync_s": 1.5,
+    "cargo_s": 4097.4,
+    "cargo_builds": 12,
+    "compiled": 2512,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T17:20:11+01:00",
+    "seconds": 3.4,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-a8b59734aacfe5e65",
+    "branch": "merge/kerbs-off",
+    "commit": "3ab6777d",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo \"@@step lint/fmt $ocw_x $(($(date +%s) - ocw_s))\"; [ $ocw_x = 0 ] || ocw_rc=1; ocw_s=$(date +%s); ( cargo clippy --worksp...",
+    "exit": 255,
+    "log": "172011-macos-1626785.log",
+    "sync_s": null,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T17:19:02+01:00",
+    "seconds": 227.7,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-ab4cd737feb7dea52",
+    "branch": "build-drivers",
+    "commit": "40a06086",
+    "command": "OCW_TP_NAME=liechtenstein-hooktest OCW_TP_DATA=$HOME/src/OCW/data/pilot scripts/two-pass/step.sh scripts/two-pass/liechtenstein.conf roads",
+    "exit": 1,
+    "log": "171902-marge-1620971.log",
+    "sync_s": 0.7,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T17:19:53+01:00",
+    "seconds": 1976.0,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-abdf48a5a2e3204d2",
+    "branch": "options-coverage-check",
+    "commit": "58638972",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo \"@@step lint/fmt $ocw_x $(($(date +%s) - ocw_s))\"; [ $ocw_x = 0 ] || ocw_rc=1; ocw_s=$(date +%s); ( cargo clippy --worksp...",
+    "exit": 1,
+    "log": "171953-marge-1625207.log",
+    "sync_s": 1.3,
+    "cargo_s": 1285.0,
+    "cargo_builds": 4,
+    "compiled": 1547,
+    "wait_s": 177
+   },
+   {
+    "start": "2026-12-17T18:05:09+01:00",
+    "seconds": 1741.1,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-a76090e1105450cb4",
+    "branch": "bicycle-no-roads-kept",
+    "commit": "bd6b91df",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( if command -v clang++-21 >/dev/null 2>&1; then CC=clang-21 CXX=clang++-21 cargo clippy --workspace --all-targets --features ocw-desktop/voice -- -D warnings; elif [ \"...",
+    "exit": 1,
+    "log": "180509-leela-1712634.log",
+    "sync_s": 1.0,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 1740
+   },
+   {
+    "start": "2026-12-17T18:35:03+01:00",
+    "seconds": 1749.8,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-ac2603a812c1176e9",
+    "branch": "world-menu-streamed",
+    "commit": "6ee657b7",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo \"@@step lint/fmt $ocw_x $(($(date +%s) - ocw_s))\"; [ $ocw_x = 0 ] || ocw_rc=1; ocw_s=$(date +%s); ( cargo clippy --worksp...",
+    "exit": 1,
+    "log": "183503-macos-1808523.log",
+    "sync_s": 2.5,
+    "cargo_s": 1421.4,
+    "cargo_builds": 7,
+    "compiled": 356,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T18:45:48+01:00",
+    "seconds": 1161.4,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-ab791a938f4fc2981",
+    "branch": "merge/build-drivers",
+    "commit": "2223c80d",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo \"@@step lint/fmt $ocw_x $(($(date +%s) - ocw_s))\"; [ $ocw_x = 0 ] || ocw_rc=1; ocw_s=$(date +%s); ( cargo clippy --worksp...",
+    "exit": 1,
+    "log": "184548-macos-1830251.log",
+    "sync_s": 2.4,
+    "cargo_s": 489.6,
+    "cargo_builds": 7,
+    "compiled": 62,
+    "wait_s": 567
+   },
+   {
+    "start": "2026-12-17T19:11:29+01:00",
+    "seconds": 1.6,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-ac2603a812c1176e9",
+    "branch": "world-menu-streamed",
+    "commit": "b8382df7",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( if command -v clang++-21 >/dev/null 2>&1; then CC=clang-21 CXX=clang++-21 cargo clippy --workspace --all-targets --features ocw-desktop/voice -- -D warnings; elif [ \"...",
+    "exit": 1,
+    "log": "191129-leela-1927014.log",
+    "sync_s": 0.9,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T19:00:01+01:00",
+    "seconds": 760.4,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-aaab3d118050bc098",
+    "branch": "merge/options-coverage-check",
+    "commit": "faeb79cd",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo \"@@step lint/fmt $ocw_x $(($(date +%s) - ocw_s))\"; [ $ocw_x = 0 ] || ocw_rc=1; ocw_s=$(date +%s); ( cargo clippy --worksp...",
+    "exit": 1,
+    "log": "190001-macos-1854832.log",
+    "sync_s": 1.5,
+    "cargo_s": 385.0,
+    "cargo_builds": 7,
+    "compiled": 68,
+    "wait_s": 252
+   },
+   {
+    "start": "2026-12-17T19:11:24+01:00",
+    "seconds": 163.9,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-ac2603a812c1176e9",
+    "branch": "world-menu-streamed",
+    "commit": "b8382df7",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo \"@@step lint/fmt $ocw_x $(($(date +%s) - ocw_s))\"; [ $ocw_x = 0 ] || ocw_rc=1; ocw_s=$(date +%s); ( cargo clippy --worksp...",
+    "exit": 1,
+    "log": "191124-macos-1926710.log",
+    "sync_s": 1.4,
+    "cargo_s": 69.7,
+    "cargo_builds": 8,
+    "compiled": 36,
+    "wait_s": 78
+   },
+   {
+    "start": "2026-12-17T20:16:59+01:00",
+    "seconds": 1.5,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-a6127d19b42e84f4d",
+    "branch": "worktree-agent-a6127d19b42e84f4d",
+    "commit": "6f104956-dirty",
+    "command": "sh scripts/zz-join.sh",
+    "exit": 127,
+    "log": "201659-leela-2081892.log",
+    "sync_s": 0.9,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T20:40:16+01:00",
+    "seconds": 687.2,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a8e27f7f6e4c5b289",
+    "branch": "merge/one-world-e1",
+    "commit": "dab087c7",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then cargo nextest run --no-fail-fast -p ocw-desktop -p ocw-render -p ocw-portrait -p ocw-spike -p world-builder -p ocw-wo...",
+    "exit": 1,
+    "log": "204016-marge-2121617.log",
+    "sync_s": 0.8,
+    "cargo_s": 152.4,
+    "cargo_builds": 3,
+    "compiled": 25,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T22:09:16+01:00",
+    "seconds": 1676.9,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-a6411f8e468e5ec81",
+    "branch": "port-443",
+    "commit": "ec0d039d",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then cargo nextest run --no-fail-fast -p ocw-web -p ocw-workshop -p ocw-studio -p ocw-ui -p ocw-client -p ocw-server -p oc...",
+    "exit": 1,
+    "log": "220916-leela-2351350.log",
+    "sync_s": 5.3,
+    "cargo_s": 1559.0,
+    "cargo_builds": 2,
+    "compiled": 711,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T22:36:54+01:00",
+    "seconds": 227.2,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-a6411f8e468e5ec81",
+    "branch": "port-443",
+    "commit": "17372c50",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then cargo nextest run --no-fail-fast -p ocw-web -p ocw-workshop -p ocw-studio -p ocw-ui -p ocw-client -p ocw-server -p oc...",
+    "exit": 1,
+    "log": "223654-leela-2610693.log",
+    "sync_s": 1.1,
+    "cargo_s": 139.8,
+    "cargo_builds": 3,
+    "compiled": 18,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T19:31:14+01:00",
+    "seconds": 11375.9,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "OCW",
+    "branch": "main",
+    "commit": "e5408e8e",
+    "command": "OCW_TP_NAME=bf-north-allroads-20261217 OCW_TP_DATA=$HOME/src/OCW/data/blackforest scripts/two-pass/step.sh scripts/two-pass/blackforest-north.conf roads",
+    "exit": 4,
+    "log": "193114-marge-1960317.log",
+    "sync_s": 1.1,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 209
+   },
+   {
+    "start": "2026-12-17T22:09:16+01:00",
+    "seconds": 4097.1,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a6411f8e468e5ec81",
+    "branch": "port-443",
+    "commit": "ec0d039d",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then cargo nextest run --no-fail-fast -p ocw-desktop -p ocw-render -p ocw-portrait -p ocw-spike -p world-builder -p ocw-wo...",
+    "exit": 1,
+    "log": "220916-marge-2351349.log",
+    "sync_s": 3.7,
+    "cargo_s": 979.0,
+    "cargo_builds": 2,
+    "compiled": 1428,
+    "wait_s": 1907
+   },
+   {
+    "start": "2026-12-17T23:33:37+01:00",
+    "seconds": 20.2,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-ace8dea746114d433",
+    "branch": "merge/globe-ride-from-here",
+    "commit": "2bd42dd7",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo \"@@step lint/fmt $ocw_x $(($(date +%s) - ocw_s))\"; [ $ocw_x = 0 ] || ocw_rc=1; ocw_s=$(date +%s); ( cargo clippy --worksp...",
+    "exit": 255,
+    "log": "233337-macos-2970699.log",
+    "sync_s": null,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T22:52:16+01:00",
+    "seconds": 2741.9,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-ac04958fc75171336",
+    "branch": "worktree-agent-ac04958fc75171336",
+    "commit": "371e01a3",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then cargo nextest run --no-fail-fast -p ocw-web -p ocw-workshop -p ocw-studio -p ocw-ui -p ocw-client -p ocw-server -p oc...",
+    "exit": 1,
+    "log": "225216-leela-2829557.log",
+    "sync_s": 4.1,
+    "cargo_s": 2680.0,
+    "cargo_builds": 3,
+    "compiled": 711,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T22:52:16+01:00",
+    "seconds": 5312.7,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-ac04958fc75171336",
+    "branch": "worktree-agent-ac04958fc75171336",
+    "commit": "371e01a3",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then cargo nextest run --no-fail-fast -p ocw-desktop -p ocw-render -p ocw-portrait -p ocw-spike -p world-builder -p ocw-wo...",
+    "exit": 1,
+    "log": "225216-marge-2829556.log",
+    "sync_s": 1.0,
+    "cargo_s": 2450.0,
+    "cargo_builds": 3,
+    "compiled": 1428,
+    "wait_s": 2714
+   },
+   {
+    "start": "2026-12-17T22:50:26+01:00",
+    "seconds": 5495.3,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-a0820db328abb6393",
+    "branch": "paths-rideable",
+    "commit": "9c2c421d",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo \"@@step lint/fmt $ocw_x $(($(date +%s) - ocw_s))\"; [ $ocw_x = 0 ] || ocw_rc=1; ocw_s=$(date +%s); ( cargo clippy --worksp...",
+    "exit": 1,
+    "log": "225026-macos-2820555.log",
+    "sync_s": 2.4,
+    "cargo_s": 2169.1,
+    "cargo_builds": 7,
+    "compiled": 901,
+    "wait_s": 2216
+   },
+   {
+    "start": "2026-12-17T22:52:16+01:00",
+    "seconds": 5388.0,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-ac04958fc75171336",
+    "branch": "worktree-agent-ac04958fc75171336",
+    "commit": "371e01a3",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo \"@@step lint/fmt $ocw_x $(($(date +%s) - ocw_s))\"; [ $ocw_x = 0 ] || ocw_rc=1; ocw_s=$(date +%s); ( cargo clippy --worksp...",
+    "exit": 1,
+    "log": "225216-macos-2829551.log",
+    "sync_s": 8.8,
+    "cargo_s": 1556.8,
+    "cargo_builds": 4,
+    "compiled": 1278,
+    "wait_s": 2455
+   }
+  ],
+  "machines": {
+   "leela": {
+    "runs": 115,
+    "seconds": 71289.1,
+    "failed": 6,
+    "cargo_s": 31494.5,
+    "compiled": 6905,
+    "wait_s": 14362.0
+   },
+   "marge": {
+    "runs": 111,
+    "seconds": 189644.20000000007,
+    "failed": 13,
+    "cargo_s": 47845.20000000001,
+    "compiled": 23092,
+    "wait_s": 51654.0
+   },
+   "macos": {
+    "runs": 68,
+    "seconds": 96781.4,
+    "failed": 13,
+    "cargo_s": 42379.100000000006,
+    "compiled": 16561,
+    "wait_s": 38225.0
+   },
+   "Win11Builder": {
+    "runs": 1,
+    "seconds": 9426.2,
+    "failed": 0,
+    "cargo_s": 8392.0,
+    "compiled": 46,
+    "wait_s": 0.0
+   }
+  },
+  "online": {
+   "leela": 0.4318497913769124,
+   "marge": 1.0,
+   "Weela": 0.0,
+   "Win11Builder": 0.9860917941585535,
+   "macos": 0.9694019471488178
+  },
+  "samples": 1438
+ },
+ "prompts": [
+  {
+   "time": "00:02:23",
+   "iso": "2026-12-17T00:02:23+01:00",
+   "text": "in ocw-studio when i try to open the streaming map i get the error that https://ocw-test.newk.it/worlds/grid/blackforest-north-2pass/root.json#32N is not a known download site"
+  },
+  {
+   "time": "00:03:08",
+   "iso": "2026-12-17T00:03:08+01:00",
+   "text": "./ocw-studio --world 'https://ocw-test.newk.it:44433/worlds/grid/blackforest-north-2pass/root.json#32N'\nhttps://ocw-test.newk.it:44433/worlds/grid/blackforest-north-2pass/root.json#32N: https://ocw-test.newk.it:44433/worlds/grid/blackforest-north-2pass/root.json#32N: ocw-test.newk.it:44433 is not a known download site (worlds.extra_hosts adds one)"
+  },
+  {
+   "time": "00:16:59",
+   "iso": "2026-12-17T00:16:59+01:00",
+   "text": "move all tasks from leela to other machines"
+  },
+  {
+   "time": "12:04:50",
+   "iso": "2026-12-17T12:04:50+01:00",
+   "text": "what are next unblocked features?"
+  },
+  {
+   "time": "12:53:59",
+   "iso": "2026-12-17T12:53:59+01:00",
+   "text": "World build: i see some kerbs still grabled, how was the workflow for the last built worlds?"
+  },
+  {
+   "time": "14:06:36",
+   "iso": "2026-12-17T14:06:36+01:00",
+   "text": "https://www.openstreetmap.org/way/1227667242#map=18/48.908947/8.424144 that this piece that I just sent an OpenStreetMap, that it's not complete in the Black Forest map in the latest one we've built. Can you investigate why this piece is missing? I mean, it's a through road. The entire road is called L613, and it stops all of a sudden around that section that I send you. Investigate that."
+  },
+  {
+   "time": "14:26:21",
+   "iso": "2026-12-17T14:26:21+01:00",
+   "text": "Rule: Include all the roads into the map. the ones with bicycle=no get a sign post indicating that but are still rideable."
+  },
+  {
+   "time": "14:28:34",
+   "iso": "2026-12-17T14:28:34+01:00",
+   "text": "what is dismount flag for?"
+  },
+  {
+   "time": "14:29:13",
+   "iso": "2026-12-17T14:29:13+01:00",
+   "text": "yes, all roads should end up as ridable in ocw"
+  },
+  {
+   "time": "14:32:00",
+   "iso": "2026-12-17T14:32:00+01:00",
+   "text": "planning: we need to rework how the world is build. whats the current order for terrein/roads/road heights/ kerbs/ plants?"
+  },
+  {
+   "time": "14:36:11",
+   "iso": "2026-12-17T14:36:11+01:00",
+   "text": "lets work on w2d"
+  },
+  {
+   "time": "14:59:20",
+   "iso": "2026-12-17T14:59:20+01:00",
+   "text": "so you say rendering the curbs currently only happens on the client?"
+  },
+  {
+   "time": "15:05:37",
+   "iso": "2026-12-17T15:05:37+01:00",
+   "text": "let's disable kerbs entirely for now, do not display them in game and do not do any preparations for them when building the world. everything kerb related is postponed for now and put under w2d."
+  },
+  {
+   "time": "15:24:10",
+   "iso": "2026-12-17T15:24:10+01:00",
+   "text": "what is the junction fix status?"
+  },
+  {
+   "time": "15:26:28",
+   "iso": "2026-12-17T15:26:28+01:00",
+   "text": "what are the ktx files and why are they all exactly 1.4MB?"
+  },
+  {
+   "time": "15:51:14",
+   "iso": "2026-12-17T15:51:14+01:00",
+   "text": "female bodies: the chest should be about 10-15 cm higher. do some research and comparison with real female bodies."
+  },
+  {
+   "time": "15:53:03",
+   "iso": "2026-12-17T15:53:03+01:00",
+   "text": "planning: do a nice cyclist cap and replace the square cap from today."
+  },
+  {
+   "time": "15:54:06",
+   "iso": "2026-12-17T15:54:06+01:00",
+   "text": "planning: make a check that all objects that can be selected or changed for both the bikes and the body that all stuff we have build is linked on the model and selectable in the list."
+  },
+  {
+   "time": "15:57:26",
+   "iso": "2026-12-17T15:57:26+01:00",
+   "text": "menu change world: remove \"No world package found\". get streaming worlds from the server and display the regions and make them selectable"
+  },
+  {
+   "time": "15:58:59",
+   "iso": "2026-12-17T15:58:59+01:00",
+   "text": "is everything we decided in the specfile?"
+  },
+  {
+   "time": "16:01:00",
+   "iso": "2026-12-17T16:01:00+01:00",
+   "text": "yes, gaps will fail the test. but also make sure that every category where the parts go (on the bike/torso) has a blue selectable button. when the buttons are overlaying eachother, move them a little further apart, still so that they are marking what the change."
+  },
+  {
+   "time": "16:02:07",
+   "iso": "2026-12-17T16:02:07+01:00",
+   "text": "whats g5 and g7?"
+  },
+  {
+   "time": "16:03:18",
+   "iso": "2026-12-17T16:03:18+01:00",
+   "text": "write the one world plan to spec"
+  },
+  {
+   "time": "16:05:49",
+   "iso": "2026-12-17T16:05:49+01:00",
+   "text": "How do E1-E7 depend on the world build, e.g. the all roads fix and no kerbs thats currently worked on?"
+  },
+  {
+   "time": "16:09:12",
+   "iso": "2026-12-17T16:09:12+01:00",
+   "text": "in the menu change world, make the globe click and zoomable, so that we can select a starting point to ride from there."
+  },
+  {
+   "time": "16:10:37",
+   "iso": "2026-12-17T16:10:37+01:00",
+   "text": "what are the build drivers you mentioned?"
+  },
+  {
+   "time": "16:12:08",
+   "iso": "2026-12-17T16:12:08+01:00",
+   "text": "are those scripts generic or are they region specific?"
+  },
+  {
+   "time": "16:14:44",
+   "iso": "2026-12-17T16:14:44+01:00",
+   "text": "yes"
+  },
+  {
+   "time": "16:16:15",
+   "iso": "2026-12-17T16:16:15+01:00",
+   "text": "then start working on E1-E7"
+  },
+  {
+   "time": "16:21:16",
+   "iso": "2026-12-17T16:21:16+01:00",
+   "text": "yes"
+  },
+  {
+   "time": "16:22:08",
+   "iso": "2026-12-17T16:22:08+01:00",
+   "text": "4.7.5 Q1: b"
+  },
+  {
+   "time": "16:43:11",
+   "iso": "2026-12-17T16:43:11+01:00",
+   "text": "you can move a couple of the queued tasks from marge to leela"
+  },
+  {
+   "time": "17:24:42",
+   "iso": "2026-12-17T17:24:42+01:00",
+   "text": "so what i learned - its not the kerbs that look garbled, its the outlines of the sidewalks"
+  },
+  {
+   "time": "20:09:42",
+   "iso": "2026-12-17T20:09:42+01:00",
+   "text": "So I did some research about the chest height, and for all body types, we should raise it. So the center of the chest should be roughly at the center of the upper arm. So in your images, I think that would be at least 5 centimeters above. But use the center of the upper arm for the center of the chest as an estimate."
+  },
+  {
+   "time": "20:12:12",
+   "iso": "2026-12-17T20:12:12+01:00",
+   "text": "regarding the sidewalks. So yes, we treat the curbs and the sidewalks together now. Move it to W2D. And important is that we have a clear and smooth outline of the road when we place the sidewalk / curb."
+  },
+  {
+   "time": "20:13:43",
+   "iso": "2026-12-17T20:13:43+01:00",
+   "text": "regarding your question, if footways, paths, driveways, parking aisles, if that counts as a road, what would be the impact of that decision?"
+  },
+  {
+   "time": "20:49:02",
+   "iso": "2026-12-17T20:49:02+01:00",
+   "text": "whats highway=path and bridleway?"
+  },
+  {
+   "time": "20:53:27",
+   "iso": "2026-12-17T20:53:27+01:00",
+   "text": "yes, take highway=path and bridleway, footpath, as well as hiking paths. do not signpost them as no bikes allowed, even if they carry such a flag. do not include the sidewalks or driveways. elaborate if putting carparks in would require to take in the driveways too."
+  },
+  {
+   "time": "20:56:56",
+   "iso": "2026-12-17T20:56:56+01:00",
+   "text": "do not add car parks for now. routing: closed roads should be never chosen by default, only if the user deliberately goes there in free mode"
+  },
+  {
+   "time": "20:57:44",
+   "iso": "2026-12-17T20:57:44+01:00",
+   "text": "desktop-bf-perf-oom  and other jobs see to be stuck since days on marge, can you check?"
+  },
+  {
+   "time": "21:00:33",
+   "iso": "2026-12-17T21:00:33+01:00",
+   "text": "whats the github action runner doing? i get often mails of its run failed?"
+  },
+  {
+   "time": "21:01:16",
+   "iso": "2026-12-17T21:01:16+01:00",
+   "text": "this job seems to be stuck, too: other running (no marker)\t5d 11h\t0 %\t42.7 MiB\nworld-builder"
+  },
+  {
+   "time": "21:22:21",
+   "iso": "2026-12-17T21:22:21+01:00",
+   "text": "whats the sidewalk agent doing?"
+  },
+  {
+   "time": "21:57:25",
+   "iso": "2026-12-17T21:57:25+01:00",
+   "text": "which are body A,C?"
+  },
+  {
+   "time": "21:58:27",
+   "iso": "2026-12-17T21:58:27+01:00",
+   "text": "merge the changes you made to B, do not change A or C."
+  },
+  {
+   "time": "22:01:18",
+   "iso": "2026-12-17T22:01:18+01:00",
+   "text": "which jobs are running?"
+  },
+  {
+   "time": "22:02:15",
+   "iso": "2026-12-17T22:02:15+01:00",
+   "text": "which map regions have we build for streaming? can you give me the url where they are?"
+  },
+  {
+   "time": "22:04:19",
+   "iso": "2026-12-17T22:04:19+01:00",
+   "text": "you can get rid of the quirky port 44433 in all of your docs and code now, since everything is reachable via standard https port 443 now."
+  },
+  {
+   "time": "22:10:55",
+   "iso": "2026-12-17T22:10:55+01:00",
+   "text": "i'll add the new link to the google dev console. help me with that"
+  },
+  {
+   "time": "22:27:15",
+   "iso": "2026-12-17T22:27:15+01:00",
+   "text": "i've added the URLs without 44433 to the google console"
+  },
+  {
+   "time": "22:53:51",
+   "iso": "2026-12-17T22:53:51+01:00",
+   "text": "you need to update your concept of thinking about worlds - we will use streaming only, so we always will have to fetch road and city names from that map. at a certain zoom level start showing city names, the more you zoom in show also street names (of the bigger ones first). but never let the view get cluttered or too full. if that requires E4 than coordinated for now only."
+  }
+ ],
+ "tokens": {
+  "total": {
+   "input": 7896,
+   "cache_write": 26591894,
+   "cache_read": 622283721,
+   "output": 1858758,
+   "total": 650742269,
+   "messages": 3587
+  },
+  "features": {
+   "Build, release & infra": {
+    "input": 1514,
+    "cache_write": 4077630,
+    "cache_read": 134801619,
+    "output": 479255,
+    "total": 139360018,
+    "messages": 714
+   },
+   "Worlds & terrain": {
+    "input": 442,
+    "cache_write": 870938,
+    "cache_read": 23600698,
+    "output": 97608,
+    "total": 24569686,
+    "messages": 198
+   },
+   "Other": {
+    "input": 4570,
+    "cache_write": 15468239,
+    "cache_read": 345541018,
+    "output": 972683,
+    "total": 361986510,
+    "messages": 2049
+   },
+   "Planning & spec": {
+    "input": 136,
+    "cache_write": 533244,
+    "cache_read": 5686885,
+    "output": 22591,
+    "total": 6242856,
+    "messages": 55
+   },
+   "Riders & bikes": {
+    "input": 520,
+    "cache_write": 1538167,
+    "cache_read": 46342412,
+    "output": 136663,
+    "total": 48017762,
+    "messages": 243
+   },
+   "UI & menus": {
+    "input": 704,
+    "cache_write": 4099345,
+    "cache_read": 65630880,
+    "output": 146750,
+    "total": 69877679,
+    "messages": 324
+   },
+   "Materials & look": {
+    "input": 10,
+    "cache_write": 4331,
+    "cache_read": 680209,
+    "output": 3208,
+    "total": 687758,
+    "messages": 4
+   }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 10.7818,
+     "central": 42.7781,
+     "high": 207.2347
+    },
+    "kg": {
+     "low": 2.812,
+     "central": 16.2743,
+     "high": 93.139
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 8.4505,
+     "central": 38.9651,
+     "high": 201.4056
+    },
+    "kg": {
+     "low": 2.1126,
+     "central": 14.9626,
+     "high": 90.6325
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 7.6808,
+       "central": 35.9652,
+       "high": 187.0325
+      },
+      "kg": {
+       "low": 1.9202,
+       "central": 13.8106,
+       "high": 84.1646
+      }
+     },
+     "user-sonnet-5-5": {
+      "factor": 0.6,
+      "kwh": {
+       "low": 0.7697,
+       "central": 2.9999,
+       "high": 14.3731
+      },
+      "kg": {
+       "low": 0.1924,
+       "central": 1.152,
+       "high": 6.4679
+      }
+     }
+    },
+    "model_factor": 0.9512,
+    "features": {
+     "Build, release & infra": {
+      "low": 0.387,
+      "central": 2.9955,
+      "high": 18.7594
+     },
+     "Worlds & terrain": {
+      "low": 0.0793,
+      "central": 0.5623,
+      "high": 3.4068
+     },
+     "Other": {
+      "low": 1.2087,
+      "central": 8.3914,
+      "high": 50.4199
+     },
+     "Planning & spec": {
+      "low": 0.0365,
+      "central": 0.1926,
+      "high": 1.0067
+     },
+     "Riders & bikes": {
+      "low": 0.1343,
+      "central": 1.0341,
+      "high": 6.4646
+     },
+     "UI & menus": {
+      "low": 0.2844,
+      "central": 1.774,
+      "high": 10.1649
+     },
+     "Materials & look": {
+      "low": 0.0012,
+      "central": 0.0128,
+      "high": 0.087
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 2.3313,
+     "central": 3.813,
+     "high": 5.8291
+    },
+    "kg": {
+     "low": 0.6994,
+     "central": 1.3117,
+     "high": 2.5065
+    },
+    "per_machine": {
+     "Win11Builder": {
+      "hours": 2.618,
+      "all_day": false,
+      "kwh": {
+       "low": 0.2095,
+       "central": 0.3404,
+       "high": 0.5237
+      },
+      "kg": {
+       "low": 0.0628,
+       "central": 0.1171,
+       "high": 0.2252
+      }
+     },
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "leela": {
+      "hours": 6.651,
+      "all_day": false,
+      "kwh": {
+       "low": 0.2993,
+       "central": 0.4988,
+       "high": 0.7981
+      },
+      "kg": {
+       "low": 0.0898,
+       "central": 0.1716,
+       "high": 0.3432
+      }
+     },
+     "macos": {
+      "hours": 10.842,
+      "all_day": false,
+      "kwh": {
+       "low": 0.2168,
+       "central": 0.3253,
+       "high": 0.4229
+      },
+      "kg": {
+       "low": 0.0651,
+       "central": 0.1119,
+       "high": 0.1818
+      }
+     },
+     "marge": {
+      "hours": 13.657,
+      "all_day": false,
+      "kwh": {
+       "low": 1.3657,
+       "central": 2.0485,
+       "high": 3.0044
+      },
+      "kg": {
+       "low": 0.4097,
+       "central": 0.7047,
+       "high": 1.2919
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "shower",
+    "value": 49.32,
+    "text": "about as much as 49 hot five-minute showers"
+   }
+  }
+ },
+ "incidents": {
+  "auto": [
+   {
+    "time": "00:00:49",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Weela",
+    "text": "Weela unreachable (no route to host)"
+   },
+   {
+    "time": "00:00:49",
+    "kind": "disk-full",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "disk home on macos at 92 %"
+   },
+   {
+    "time": "00:09:22",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor alert  (0.0 GB)"
+   },
+   {
+    "time": "00:14:49",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (timeout)"
+   },
+   {
+    "time": "00:15:49",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela back online"
+   },
+   {
+    "time": "00:16:49",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (timeout)"
+   },
+   {
+    "time": "00:17:49",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela back online"
+   },
+   {
+    "time": "00:24:44",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-fix-bib-through-jersey/ (0.0 GB)"
+   },
+   {
+    "time": "00:24:44",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-merge-batch-2026-11-16/ (0.0 GB)"
+   },
+   {
+    "time": "00:24:44",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-merge-batch2-2026-11-16/ (0.0 GB)"
+   },
+   {
+    "time": "00:24:44",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a51b5465a38a8c407/ (0.0 GB)"
+   },
+   {
+    "time": "00:24:44",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a54266deef98aa31a/ (0.0 GB)"
+   },
+   {
+    "time": "00:24:44",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a8437896318bedf9a/ (0.0 GB)"
+   },
+   {
+    "time": "00:24:44",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-aa613100d7cced9b0/ (0.0 GB)"
+   },
+   {
+    "time": "00:24:44",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-ab5c245364ad2c44d/ (0.0 GB)"
+   },
+   {
+    "time": "00:24:44",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-ae4dcf440ddfecd15/ (0.0 GB)"
+   },
+   {
+    "time": "00:32:50",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (timeout)"
+   },
+   {
+    "time": "00:47:57",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-web-webgl2-stutter/target (49.3 GB)"
+   },
+   {
+    "time": "00:47:59",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-web-webgl2-stutter/target (25.3 GB)"
+   },
+   {
+    "time": "01:10:06",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor alert  (0.0 GB)"
+   },
+   {
+    "time": "02:05:59",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-fix-web-pointer-firefox/target (57.5 GB)"
+   },
+   {
+    "time": "02:06:00",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-fix-web-pointer-firefox/target (27.9 GB)"
+   },
+   {
+    "time": "02:10:08",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor alert  (0.0 GB)"
+   },
+   {
+    "time": "02:10:08",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a0abe70272d7e0e1f/ (0.0 GB)"
+   },
+   {
+    "time": "02:10:08",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-ad1e25db3ea4d58a1/ (0.0 GB)"
+   },
+   {
+    "time": "02:10:08",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-ae162327472ee5da2/ (0.0 GB)"
+   },
+   {
+    "time": "02:42:18",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-gpx-import-web/target (1.9 GB)"
+   },
+   {
+    "time": "02:42:25",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-gpx-import-web/target (95.0 GB)"
+   },
+   {
+    "time": "02:42:28",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-merge-gpx-import-web/target (31.7 GB)"
+   },
+   {
+    "time": "03:05:14",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-vr-wivrn-linux/target (44.2 GB)"
+   },
+   {
+    "time": "03:10:26",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor alert  (0.0 GB)"
+   },
+   {
+    "time": "03:10:27",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-agent-vr-x1/ (0.0 GB)"
+   },
+   {
+    "time": "03:26:59",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "03:29:59",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "03:38:03",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "03:48:03",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "03:57:07",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-fix-fog-legacy-default/ (0.0 GB)"
+   },
+   {
+    "time": "03:58:03",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "04:02:43",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-vr-runtime-setting/target (62.5 GB)"
+   },
+   {
+    "time": "04:02:43",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-vr-runtime-setting/target (20.3 GB)"
+   },
+   {
+    "time": "04:08:03",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "04:10:33",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-merge-calendar-select/ (0.0 GB)"
+   },
+   {
+    "time": "04:30:02",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "04:31:02",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "04:35:29",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "04:45:29",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "04:47:09",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a0abe70272d7e0e1f/ (0.0 GB)"
+   },
+   {
+    "time": "04:47:09",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-ad1e25db3ea4d58a1/ (0.0 GB)"
+   },
+   {
+    "time": "04:47:09",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-ae162327472ee5da2/ (0.0 GB)"
+   },
+   {
+    "time": "05:25:39",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-merge-batch3-2026-11-17/ (0.0 GB)"
+   },
+   {
+    "time": "05:47:05",
+    "kind": "disk-full",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "disk C: on Win11Builder at 91 %"
+   },
+   {
+    "time": "06:11:00",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-char-editor-step2/ (0.0 GB)"
+   },
+   {
+    "time": "07:23:04",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-char-editor-step2/ (0.0 GB)"
+   },
+   {
+    "time": "10:28:45",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a351b5f9f0911b5f0/ (0.0 GB)"
+   },
+   {
+    "time": "14:08:26",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela back online"
+   },
+   {
+    "time": "14:13:18",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor alert  (0.0 GB)"
+   },
+   {
+    "time": "14:27:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-merge-char2/ (0.0 GB)"
+   },
+   {
+    "time": "15:13:47",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor alert  (0.0 GB)"
+   },
+   {
+    "time": "15:13:48",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-ad3dd03bd5c95f9f0/target (3.4 GB)"
+   },
+   {
+    "time": "15:30:45",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-char-editor-hands/ (0.0 GB)"
+   },
+   {
+    "time": "15:52:47",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW/target (1.1 GB)"
+   },
+   {
+    "time": "16:13:43",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor alert  (0.0 GB)"
+   },
+   {
+    "time": "16:13:49",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a7fb2fcbf933aacae/ (0.0 GB)"
+   },
+   {
+    "time": "16:13:49",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-ad3d60b8ee2a5929c/ (0.0 GB)"
+   },
+   {
+    "time": "16:13:49",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-af256cea618fd5981/target (3.5 GB)"
+   },
+   {
+    "time": "16:25:31",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "16:26:10",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a7fb2fcbf933aacae/ (0.0 GB)"
+   },
+   {
+    "time": "16:26:31",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "16:43:32",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "16:45:32",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "16:46:32",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (ssh error)"
+   },
+   {
+    "time": "16:48:32",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "16:49:32",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "16:50:32",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "16:52:32",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "16:53:26",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW/target (0.5 GB)"
+   },
+   {
+    "time": "16:53:32",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "17:09:33",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos unreachable (no route to host)"
+   },
+   {
+    "time": "17:14:23",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-desktop-bf-perf-oom/target (65.6 GB)"
+   },
+   {
+    "time": "17:24:33",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos back online"
+   },
+   {
+    "time": "17:34:55",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor alert  (0.0 GB)"
+   },
+   {
+    "time": "17:35:00",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-desktop-bf-perf-oom/target (13.7 GB)"
+   },
+   {
+    "time": "17:55:58",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW/target (0.0 GB)"
+   },
+   {
+    "time": "17:56:07",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-kerbs-off/target (69.2 GB)"
+   },
+   {
+    "time": "18:26:23",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a5f445cdd9033599f/ (0.0 GB)"
+   },
+   {
+    "time": "18:35:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor alert  (0.0 GB)"
+   },
+   {
+    "time": "18:35:29",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a5f445cdd9033599f/ (0.0 GB)"
+   },
+   {
+    "time": "18:35:29",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-abdf48a5a2e3204d2/target (9.2 GB)"
+   },
+   {
+    "time": "18:35:29",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-ac2603a812c1176e9/target (7.4 GB)"
+   },
+   {
+    "time": "18:45:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-wild-route-offroad/target (58.3 GB)"
+   },
+   {
+    "time": "18:55:57",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-bicycle-no-roads-kept/target (46.5 GB)"
+   },
+   {
+    "time": "18:55:59",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-bicycle-no-roads-kept/target (57.0 GB)"
+   },
+   {
+    "time": "18:56:09",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-bicycle-no-roads-kept/target (39.0 GB)"
+   },
+   {
+    "time": "19:29:22",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-build-drivers/target (53.3 GB)"
+   },
+   {
+    "time": "19:29:23",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-build-drivers/target (25.9 GB)"
+   },
+   {
+    "time": "19:31:17",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-fix-thumb-framing/ (0.0 GB)"
+   },
+   {
+    "time": "19:31:17",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a5378106956080801/ (0.0 GB)"
+   },
+   {
+    "time": "20:12:16",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-options-coverage-check/target (48.8 GB)"
+   },
+   {
+    "time": "20:12:18",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-options-coverage-check/target (31.7 GB)"
+   },
+   {
+    "time": "20:12:20",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-options-coverage-check/target (16.7 GB)"
+   },
+   {
+    "time": "20:26:41",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "20:26:52",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-fix-drivetrain-thumbs/ (0.0 GB)"
+   },
+   {
+    "time": "20:27:41",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "20:42:39",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-world-menu-streamed/target (55.5 GB)"
+   },
+   {
+    "time": "20:42:41",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-world-menu-streamed/target (23.1 GB)"
+   },
+   {
+    "time": "21:01:42",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "21:09:12",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "21:09:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-merge-winicon/ (0.0 GB)"
+   },
+   {
+    "time": "21:09:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a0f193dd6af94f239/ (0.0 GB)"
+   },
+   {
+    "time": "21:09:43",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "21:16:43",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos unreachable (no route to host)"
+   },
+   {
+    "time": "21:30:44",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos back online"
+   },
+   {
+    "time": "21:35:10",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "21:45:10",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "21:49:45",
+    "kind": "disk-full",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "disk home on macos at 90 %"
+   },
+   {
+    "time": "21:51:14",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a24df0177fc9a4e22/ (0.0 GB)"
+   },
+   {
+    "time": "21:55:10",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "22:02:34",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete tmp/ocw-chromium-0ithkebw (0.7 GB)"
+   },
+   {
+    "time": "22:02:34",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete tmp/ocw-chromium-5r0n9kx0 (0.7 GB)"
+   },
+   {
+    "time": "22:02:34",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete tmp/ocw-chromium-c6wcx9c3 (0.7 GB)"
+   },
+   {
+    "time": "22:05:10",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "22:26:20",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-ad1da90d7521d908e/ (0.0 GB)"
+   },
+   {
+    "time": "22:51:27",
+    "kind": "disk-full",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "disk home on leela at 90 %"
+   },
+   {
+    "time": "22:52:16",
+    "kind": "runs-failed",
+    "source": "remote.sh",
+    "machine": "leela, macos, marge",
+    "text": "32 failed remote.sh runs (leela 6, macos 13, marge 13)"
+   },
+   {
+    "time": "22:52:20",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor alert  (0.0 GB)"
+   },
+   {
+    "time": "22:52:27",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-ac9650d56b3c15aea/target (20.0 GB)"
+   },
+   {
+    "time": "23:03:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete tmp/ocw-chromium-_caoyvcm (0.7 GB)"
+   },
+   {
+    "time": "23:03:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete tmp/ocw-chromium-psw6jcbp (0.7 GB)"
+   },
+   {
+    "time": "23:03:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete tmp/ocw-chromium-z32kmp7m (0.7 GB)"
+   },
+   {
+    "time": "23:03:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-streamed-worlds-li-ad-tf/target (5.9 GB)"
+   },
+   {
+    "time": "23:03:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-wpf-old/target (3.5 GB)"
+   },
+   {
+    "time": "23:31:38",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "Win11Builder",
+    "text": "janitor delete OCW-worktree-agent-a64cacd30a467fa11/ (0.0 GB)"
+   },
+   {
+    "time": "23:34:30",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos unreachable (no route to host)"
+   },
+   {
+    "time": "23:49:31",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos back online"
+   },
+   {
+    "time": "23:52:38",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor alert  (0.0 GB)"
+   },
+   {
+    "time": "23:52:43",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a03e9957572339d7f/ (0.0 GB)"
+   },
+   {
+    "time": "23:52:43",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a6127d19b42e84f4d/target (20.0 GB)"
+   }
+  ],
+  "notes": "",
+  "noted": []
+ },
+ "features": [
+  {
+   "version": "10.19",
+   "title": "Fixed: in the browser the mouse lands where the menu is drawn at a capped pixel ratio, an…",
+   "commit": "101da30b",
+   "sha": "101da30b671e70e2f8ef2f0ee246ec20186650dc",
+   "time": "2026-12-17T02:28:45+01:00",
+   "merge": true,
+   "subject": "Merge main into merge/vr-wivrn-linux: renumber the WiVRn rows to 10.20 / 10.21 (spec 10.20)",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "10.20",
+   "title": "Import a GPX in the browser",
+   "commit": "9e5fc6b8",
+   "sha": "9e5fc6b87ea1ba12bfcd615721c71867cbda419b",
+   "time": "2026-12-17T02:53:16+01:00",
+   "merge": true,
+   "subject": "Merge main into merge/vr-wivrn-linux: renumber the WiVRn rows to 10.21 / 10.22 (spec 10.21)",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "10.21",
+   "title": "PC VR from Linux to a Meta Quest through WiVRn on marge and leela",
+   "commit": "9e5fc6b8",
+   "sha": "9e5fc6b87ea1ba12bfcd615721c71867cbda419b",
+   "time": "2026-12-17T02:53:16+01:00",
+   "merge": true,
+   "subject": "Merge main into merge/vr-wivrn-linux: renumber the WiVRn rows to 10.21 / 10.22 (spec 10.21)",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "10.22",
+   "title": "VR runtime chosen by a setting",
+   "commit": "9e5fc6b8",
+   "sha": "9e5fc6b87ea1ba12bfcd615721c71867cbda419b",
+   "time": "2026-12-17T02:53:16+01:00",
+   "merge": true,
+   "subject": "Merge main into merge/vr-wivrn-linux: renumber the WiVRn rows to 10.21 / 10.22 (spec 10.21)",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "10.23",
+   "title": "Built: vr.runtime picks the OpenXR runtime",
+   "commit": "5ca6e209",
+   "sha": "5ca6e209765df8f58a926fc386f9a80f47eedbe7",
+   "time": "2026-12-17T04:02:21+01:00",
+   "merge": true,
+   "subject": "Merge vr-runtime-setting: VR runtime chosen by vr.runtime / --vr-runtime, a plain --vr finds WiVRn (spec 10.23)",
+   "branch": null,
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-17T15:10:43+01:00",
+    "exit": 0,
+    "branch": "worktree-agent-af256cea618fd5981",
+    "command": "cargo test -p ocw-world -p ocw-render -p ocw-worldgen -p ocw-sim -p world-builder --no-fail-fast 2>&1 | grep -E \"^test .",
+    "log": "151043-marge-1220950.log",
+    "how": "commit",
+    "suites": 28,
+    "passed": 2324,
+    "failed": 9,
+    "failed_suites": 3
+   }
+  },
+  {
+   "version": "10.24",
+   "title": "One world",
+   "commit": "deef7a1a",
+   "sha": "deef7a1a1b1df2c9f52ecdada99c831803e7ac73",
+   "time": "2026-12-17T16:06:03+01:00",
+   "merge": false,
+   "subject": "One world: the globe as one streamed world built region by region, uniform 8 km road blocks, W1 - W8 decided; stages E1 - E7 planned (spec 4.7.5, version 10.24)"
+  },
+  {
+   "version": "10.25",
+   "title": "The old road blocks go with the first E1 publish",
+   "commit": "ddcf3816",
+   "sha": "ddcf38162df1dfb34d692d080645ce416ee07c43",
+   "time": "2026-12-17T16:22:46+01:00",
+   "merge": false,
+   "subject": "Old road blocks go with the first E1 publish: old apps get \"please update\" at once (4.7.5 Q1 (b), spec 10.25)"
+  },
+  {
+   "version": "10.26",
+   "title": "The desktop's streamed ride runs smoothly again and its memory stays bounded",
+   "commit": "5a532b1e",
+   "sha": "5a532b1e6f526a5395b1370a6a3da19bd2e06336",
+   "time": "2026-12-17T16:28:11+01:00",
+   "merge": true,
+   "subject": "Merge desktop-bf-perf-oom: steady frames and bounded memory on the Black Forest north streamed ride (spec 10.26)",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "10.27",
+   "title": "Kerbs are off",
+   "commit": "3ab6777d",
+   "sha": "3ab6777d04c969118025af9edc46c05272625fc8",
+   "time": "2026-12-17T17:20:08+01:00",
+   "merge": true,
+   "subject": "Merge kerbs-off: kerbs are off – the game draws none and the world builder prepares none; kerb work moves to W2d (spec 10.27)",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "10.28",
+   "title": "All roads are in the world and rideable",
+   "commit": "fa2bd3fe",
+   "sha": "fa2bd3fe21e6f4f996e32741137a1d96e40b80f5",
+   "time": "2026-12-17T18:35:34+01:00",
+   "merge": true,
+   "subject": "Merge bicycle-no-roads-kept: all roads in the world and rideable, 'no bicycles' and 'dismount' sign posts (spec 10.28)",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "10.29",
+   "title": "One build driver for every region",
+   "commit": "1a8d3952",
+   "sha": "1a8d395225b0e849d3dc175438b876a6440a5509",
+   "time": "2026-12-17T19:56:59+01:00",
+   "merge": true,
+   "subject": "Merge origin/main into merge/world-menu-streamed (row renumbered to 10.30)",
+   "branch": "worktree-agent-ac9650d56b3c15aea",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-17T19:20:48+01:00",
+    "exit": 0,
+    "branch": "worktree-agent-ac9650d56b3c15aea",
+    "command": "cargo clippy -p ocw-worldgen -p world-builder --all-targets --message-format short -- -D warnings 2>&1 | grep -E '^(crat",
+    "log": "192048-marge-1939678.log",
+    "how": "branch",
+    "suites": 1,
+    "passed": 30,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "10.30",
+   "title": "Every bike and rider option built is on the model and in the lists",
+   "commit": "bc66b0f6",
+   "sha": "bc66b0f661205b53e42c7571856b418208eb01c0",
+   "time": "2026-12-17T20:28:26+01:00",
+   "merge": true,
+   "subject": "Merge origin/main into merge/world-menu-streamed (row renumbered to 10.31)",
+   "branch": "worktree-agent-a23b6561445fdc057",
+   "check": null
+  },
+  {
+   "version": "10.31",
+   "title": "The World menu lists the streamed worlds from the server with their regions, each selecta…",
+   "commit": "bc66b0f6",
+   "sha": "bc66b0f661205b53e42c7571856b418208eb01c0",
+   "time": "2026-12-17T20:28:26+01:00",
+   "merge": true,
+   "subject": "Merge origin/main into merge/world-menu-streamed (row renumbered to 10.31)",
+   "branch": "worktree-agent-a23b6561445fdc057",
+   "check": null
+  },
+  {
+   "version": "10.32",
+   "title": "E1 built",
+   "commit": "fda00735",
+   "sha": "fda007356d2a9ddf0d024e5ef86275138ad94301",
+   "time": "2026-12-17T21:50:21+01:00",
+   "merge": true,
+   "subject": "Merge origin/main into merge/slot-lock-daemons (row renumbered to 10.33)",
+   "branch": "worktree-agent-a6411f8e468e5ec81",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-17T21:17:33+01:00",
+    "exit": 0,
+    "branch": "merge/one-world-e1",
+    "command": "cargo test -p ocw-desktop --bin ocw-desktop a_sign_in_code_replaces 2>&1 | tail -4",
+    "log": "211733-marge-2204819.log",
+    "how": "commit",
+    "suites": 1,
+    "passed": 1,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "10.33",
+   "title": "A build slot is released when the job ends, even if it leaves daemons behind",
+   "commit": "fda00735",
+   "sha": "fda007356d2a9ddf0d024e5ef86275138ad94301",
+   "time": "2026-12-17T21:50:21+01:00",
+   "merge": true,
+   "subject": "Merge origin/main into merge/slot-lock-daemons (row renumbered to 10.33)",
+   "branch": "worktree-agent-a6411f8e468e5ec81",
+   "check": {
+    "machine": "marge",
+    "time": "2026-12-17T21:17:33+01:00",
+    "exit": 0,
+    "branch": "merge/one-world-e1",
+    "command": "cargo test -p ocw-desktop --bin ocw-desktop a_sign_in_code_replaces 2>&1 | tail -4",
+    "log": "211733-marge-2204819.log",
+    "how": "commit",
+    "suites": 1,
+    "passed": 1,
+    "failed": 0,
+    "failed_suites": 0
+   }
+  },
+  {
+   "version": "10.34",
+   "title": "Sidewalks are off together with the kerbs",
+   "commit": "a0f02683",
+   "sha": "a0f02683c782eb90aacd3a5a79b433519f8970bb",
+   "time": "2026-12-17T22:52:26+01:00",
+   "merge": true,
+   "subject": "Merge sidewalks-off: sidewalks off together with the kerbs until W2d, which places both only on a clear and smooth road outline (spec 10.34)",
+   "branch": null,
+   "check": null
+  }
+ ],
+ "deploys": [],
+ "releases": [],
+ "agent_jobs": [
+  {
+   "agent": "aad7258d",
+   "task": "day-video-2026-12-16",
+   "branch": "main",
+   "start": "2026-12-17T00:00:30+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "day-vide",
+   "task": "day-video-2026-12-16",
+   "branch": "main",
+   "start": "2026-12-17T00:00:40+01:00",
+   "end": "2026-12-17T01:26:06+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a8aefe11",
+   "task": "merge-web-webgl2-stutter",
+   "branch": "merge/web-webgl2-stutter",
+   "start": "2026-12-17T00:50:56+01:00",
+   "end": "2026-12-17T01:00:08+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a409beb2",
+   "task": "fix-web-pointer-firefox",
+   "branch": "fix-web-pointer-firefox",
+   "start": "2026-12-17T01:24:52+01:00",
+   "end": "2026-12-17T01:25:54+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a111c2be",
+   "task": "merge-fix-web-pointer-firefox",
+   "branch": "merge/fix-web-pointer-firefox",
+   "start": "2026-12-17T01:25:58+01:00",
+   "end": "2026-12-17T02:06:09+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a246428e",
+   "task": "merge-gpx-import-web",
+   "branch": "merge/gpx-import-web",
+   "start": "2026-12-17T02:42:38+01:00",
+   "end": "2026-12-17T02:43:26+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a7e4e479",
+   "task": "merge-vr-wivrn-linux",
+   "branch": "merge/vr-wivrn-linux",
+   "start": "2026-12-17T03:05:24+01:00",
+   "end": "2026-12-17T03:05:41+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a783039e",
+   "task": "vr-runtime-setting",
+   "branch": "vr-runtime-setting",
+   "start": "2026-12-17T03:06:10+01:00",
+   "end": "2026-12-17T04:02:45+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "agent-a7",
+   "task": "vr-runtime-setting",
+   "branch": "vr-runtime-setting",
+   "start": "2026-12-17T03:06:11+01:00",
+   "end": "2026-12-17T04:01:37+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "af798187",
+   "task": "investigate missing L613 segment",
+   "branch": "none",
+   "start": "2026-12-17T14:07:10+01:00",
+   "end": "2026-12-17T14:13:11+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a76090e1",
+   "task": "bicycle=no roads kept with signs",
+   "branch": "bicycle-no-roads-kept",
+   "start": "2026-12-17T14:26:55+01:00",
+   "end": "2026-12-17T18:35:06+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "af256cea",
+   "task": "kerbs off in game and build",
+   "branch": "kerbs-off",
+   "start": "2026-12-17T15:06:10+01:00",
+   "end": "2026-12-17T17:19:47+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a6127d19",
+   "task": "female chest height",
+   "branch": "female-chest-height",
+   "start": "2026-12-17T15:51:37+01:00",
+   "end": "2026-12-17T21:37:25+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 3
+  },
+  {
+   "agent": "ac2603a8",
+   "task": "world menu streamed worlds",
+   "branch": "world-menu-streamed",
+   "start": "2026-12-17T15:57:55+01:00",
+   "end": "2026-12-17T19:21:03+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "abdf48a5",
+   "task": "options coverage check + workshop buttons",
+   "branch": "options-coverage-check",
+   "start": "2026-12-17T16:01:27+01:00",
+   "end": "2026-12-17T18:59:29+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "ad9ff251",
+   "task": "one world plan into spec",
+   "branch": "spec-one-world",
+   "start": "2026-12-17T16:03:39+01:00",
+   "end": "2026-12-17T16:18:51+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "ab4cd737",
+   "task": "one generic build driver",
+   "branch": "build-drivers",
+   "start": "2026-12-17T16:15:08+01:00",
+   "end": "2026-12-17T18:45:30+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "ac9650d5",
+   "task": "one world E1 block-local road graph",
+   "branch": "one-world-e1",
+   "start": "2026-12-17T16:16:46+01:00",
+   "end": "2026-12-17T20:39:41+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "agent-a4",
+   "task": "desktop-bf-perf-oom",
+   "branch": "desktop-bf-perf-oom",
+   "start": "2026-12-17T16:27:04+01:00",
+   "end": "2026-12-17T16:27:04+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a4f78068",
+   "task": "desktop BF perf + OOM",
+   "branch": "desktop-bf-perf-oom",
+   "start": "2026-12-17T16:27:59+01:00",
+   "end": "2026-12-17T16:27:59+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a44b10ee",
+   "task": "merge desktop-bf-perf-oom",
+   "branch": "merge/desktop-bf-perf-oom",
+   "start": "2026-12-17T16:28:02+01:00",
+   "end": "2026-12-17T17:14:46+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a8b59734",
+   "task": "merge kerbs-off",
+   "branch": "merge/kerbs-off",
+   "start": "2026-12-17T17:19:51+01:00",
+   "end": "2026-12-17T17:56:24+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "ac3ee142",
+   "task": "merge bicycle-no-roads-kept",
+   "branch": "merge/bicycle-no-roads-kept",
+   "start": "2026-12-17T18:35:10+01:00",
+   "end": "2026-12-17T18:56:26+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "ab791a93",
+   "task": "merge build-drivers",
+   "branch": "merge/build-drivers",
+   "start": "2026-12-17T18:45:34+01:00",
+   "end": "2026-12-17T19:30:18+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "aaab3d11",
+   "task": "merge options-coverage-check",
+   "branch": "merge/options-coverage-check",
+   "start": "2026-12-17T18:59:34+01:00",
+   "end": "2026-12-17T20:12:48+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a06b9b30",
+   "task": "merge world-menu-streamed",
+   "branch": "merge/world-menu-streamed",
+   "start": "2026-12-17T19:21:08+01:00",
+   "end": "2026-12-17T20:43:16+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a23b6561",
+   "task": "sidewalks off until W2d",
+   "branch": "sidewalks-off",
+   "start": "2026-12-17T20:12:37+01:00",
+   "end": "2026-12-17T22:51:54+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a8e27f7f",
+   "task": "merge one-world-e1",
+   "branch": "merge/one-world-e1",
+   "start": "2026-12-17T20:39:45+01:00",
+   "end": "2026-12-17T21:31:46+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a9e3d32f",
+   "task": "globe: ride from here",
+   "branch": "globe-ride-from-here",
+   "start": "2026-12-17T20:43:19+01:00",
+   "end": "2026-12-17T22:48:04+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a0820db3",
+   "task": "paths, bridleways, footways rideable",
+   "branch": "paths-rideable",
+   "start": "2026-12-17T20:53:57+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "af11a379",
+   "task": "slot lock held by daemons",
+   "branch": "slot-lock-daemons",
+   "start": "2026-12-17T21:00:41+01:00",
+   "end": "2026-12-17T21:04:42+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "pending",
+   "task": "fix GitHub CI braids model",
+   "branch": "ci-braids-fix",
+   "start": "2026-12-17T21:02:42+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a807b1f1",
+   "task": "fix GitHub CI braids model",
+   "branch": "ci-braids-fix",
+   "start": "2026-12-17T21:02:47+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "ae2f9a42",
+   "task": "merge slot-lock-daemons",
+   "branch": "merge/slot-lock-daemons",
+   "start": "2026-12-17T21:04:47+01:00",
+   "end": "2026-12-17T22:49:33+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "ad4f6403",
+   "task": "E1 part 2: OCWBLK03, first build whole, dirty blocks",
+   "branch": "one-world-e1-part2",
+   "start": "2026-12-17T21:32:12+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "aef3d146",
+   "task": "merge female-chest-height",
+   "branch": "merge/female-chest-height",
+   "start": "2026-12-17T21:58:41+01:00",
+   "end": "2026-12-17T23:23:29+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a6411f8e",
+   "task": "drop port 44433",
+   "branch": "port-443",
+   "start": "2026-12-17T22:06:57+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a7e55fe2",
+   "task": "OCW-ART: drop port 44433",
+   "branch": "OCW-ART/main",
+   "start": "2026-12-17T22:07:13+01:00",
+   "end": "2026-12-17T22:21:01+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "ac04958f",
+   "task": "janitor: old /tmp scratch dirs",
+   "branch": "janitor-tmp",
+   "start": "2026-12-17T22:42:08+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "ace8dea7",
+   "task": "merge globe-ride-from-here",
+   "branch": "merge/globe-ride-from-here",
+   "start": "2026-12-17T22:48:08+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a6af7976",
+   "task": "merge sidewalks-off",
+   "branch": "merge/sidewalks-off",
+   "start": "2026-12-17T22:51:59+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  }
+ ]
+}
