@@ -315,6 +315,14 @@
    "removed": 1
   },
   {
+   "sha": "832231fc",
+   "time": "21:03:30",
+   "merge": false,
+   "subject": "ocw-assets: a stale model's test names how many vertices are off, the worst one and by how much",
+   "added": 17,
+   "removed": 3
+  },
+  {
    "sha": "7c04f0f7",
    "time": "21:04:05",
    "merge": false,
@@ -347,6 +355,14 @@
    "removed": 0
   },
   {
+   "sha": "8c7c709c",
+   "time": "21:37:56",
+   "merge": false,
+   "subject": "Paths, bridleways, footways and hiking paths are rideable roads without sign posts; closed roads are never chosen by default (spec 10.32)",
+   "added": 1219,
+   "removed": 53
+  },
+  {
    "sha": "c17f0e96",
    "time": "21:43:27",
    "merge": false,
@@ -371,12 +387,44 @@
    "removed": 0
   },
   {
+   "sha": "ec0d039d",
+   "time": "22:09:16",
+   "merge": false,
+   "subject": "Everything public is on the standard HTTPS port 443: the apps, links and docs drop :44433 (old URLs still accepted; accounts issuer unchanged)",
+   "added": 292,
+   "removed": 202
+  },
+  {
+   "sha": "17372c50",
+   "time": "22:36:53",
+   "merge": false,
+   "subject": "Accounts issuer moves to https://ocw-test/id; saved old issuers are migrated on start",
+   "added": 227,
+   "removed": 48
+  },
+  {
    "sha": "dccd5d0a",
    "time": "22:48:21",
    "merge": true,
    "subject": "Merge globe-ride-from-here: pick a start point on the globe in Change world and ride from there (spec 10.33)",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "4452ae3a",
+   "time": "22:50:10",
+   "merge": false,
+   "subject": "paths_km --spots (places where a new path leaves a road); grid-world-shots.sh rides one piece's package too",
+   "added": 61,
+   "removed": 14
+  },
+  {
+   "sha": "9c2c421d",
+   "time": "22:50:20",
+   "merge": false,
+   "subject": "Spec 10.32: the measured km and the proof box's roads pass before / after",
+   "added": 1,
+   "removed": 1
   },
   {
    "sha": "3240b061",
@@ -395,6 +443,14 @@
    "removed": 1
   },
   {
+   "sha": "371e01a3",
+   "time": "22:52:12",
+   "merge": false,
+   "subject": "The janitor also clears old scratch folders from the build machines' RAM-backed /tmp",
+   "added": 282,
+   "removed": 25
+  },
+  {
    "sha": "a0f02683",
    "time": "22:52:26",
    "merge": true,
@@ -411,17 +467,33 @@
    "removed": 8
   },
   {
+   "sha": "f86f3490",
+   "time": "23:28:04",
+   "merge": false,
+   "subject": "Fix the 443 tests (other ports), accept old return links, spec: the issuer's order",
+   "added": 13,
+   "removed": 8
+  },
+  {
    "sha": "2bd42dd7",
    "time": "23:33:34",
    "merge": true,
    "subject": "Merge origin/main into merge/globe-ride-from-here (rows renumbered to 10.35 / 10.36)",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "da3f7995",
+   "time": "23:47:18",
+   "merge": false,
+   "subject": "One world E1 part 2: first build and rebuild, dirty blocks, OCWBLK03 by vertex key",
+   "added": 3336,
+   "removed": 398
   }
  ],
  "merges": 27,
- "lines_added": 13236,
- "lines_removed": 598,
+ "lines_added": 18684,
+ "lines_removed": 1350,
  "spec_versions": [
   "10.17",
   "10.19",
@@ -453,12 +525,14 @@
   "10.32",
   "4.8",
   "10.32",
+  "10.32",
   "10.33",
   "10.33",
+  "10.32",
   "10.34",
   "10.34"
  ],
- "tests": null,
+ "tests": 443,
  "media": [
   {
    "file": "002044-web-pointer-firefox-before-firefox-1.25-medium-camera-before.png",
@@ -2060,11 +2134,11 @@
  "videos": 0,
  "sounds": 0,
  "builds": {
-  "runs": 295,
-  "seconds": 367140.9,
-  "cargo_s": 130110.8,
-  "compiled": 46604,
-  "wait_s": 104241.0,
+  "runs": 297,
+  "seconds": 394292.5,
+  "cargo_s": 135415.1,
+  "compiled": 47758,
+  "wait_s": 105562.0,
   "failed": [
    {
     "start": "2026-12-17T03:12:07+01:00",
@@ -2609,24 +2683,58 @@
     "cargo_builds": 4,
     "compiled": 1278,
     "wait_s": 2455
+   },
+   {
+    "start": "2026-12-17T23:53:46+01:00",
+    "seconds": 5893.7,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-ad4f640302983e742",
+    "branch": "worktree-agent-ad4f640302983e742",
+    "commit": "da3f7995-dirty",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo \"@@step lint/fmt $ocw_x $(($(date +%s) - ocw_s))\"; [ $ocw_x = 0 ] || ocw_rc=1; ocw_s=$(date +%s); ( cargo clippy --worksp...",
+    "exit": 1,
+    "log": "235346-leela-3001582.log",
+    "sync_s": 0.8,
+    "cargo_s": 5304.3,
+    "cargo_builds": 13,
+    "compiled": 1154,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-17T22:41:49+01:00",
+    "seconds": 21257.9,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "OCW",
+    "branch": "main",
+    "commit": "258ce1ed",
+    "command": "OCW_TP_NAME=bf-north-allroads-20261217 OCW_TP_DATA=$HOME/src/OCW/data/blackforest scripts/two-pass/step.sh scripts/two-pass/blackforest-north.conf roads",
+    "exit": 143,
+    "log": "224149-marge-2619085.log",
+    "sync_s": 1.1,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 1321
    }
   ],
   "machines": {
    "leela": {
-    "runs": 115,
-    "seconds": 71289.1,
-    "failed": 6,
-    "cargo_s": 31494.5,
-    "compiled": 6905,
+    "runs": 116,
+    "seconds": 77182.8,
+    "failed": 7,
+    "cargo_s": 36798.8,
+    "compiled": 8059,
     "wait_s": 14362.0
    },
    "marge": {
-    "runs": 111,
-    "seconds": 189644.20000000007,
-    "failed": 13,
+    "runs": 112,
+    "seconds": 210902.10000000006,
+    "failed": 14,
     "cargo_s": 47845.20000000001,
     "compiled": 23092,
-    "wait_s": 51654.0
+    "wait_s": 52975.0
    },
    "macos": {
     "runs": 68,
@@ -2983,14 +3091,14 @@
    "unit": "kg CO2e",
    "total": {
     "kwh": {
-     "low": 10.7818,
-     "central": 42.7781,
-     "high": 207.2347
+     "low": 11.2585,
+     "central": 43.5054,
+     "high": 208.3178
     },
     "kg": {
-     "low": 2.812,
-     "central": 16.2743,
-     "high": 93.139
+     "low": 2.955,
+     "central": 16.5245,
+     "high": 93.6048
     }
    },
    "tokens": {
@@ -3073,14 +3181,14 @@
    },
    "machines": {
     "kwh": {
-     "low": 2.3313,
-     "central": 3.813,
-     "high": 5.8291
+     "low": 2.808,
+     "central": 4.5403,
+     "high": 6.9122
     },
     "kg": {
-     "low": 0.6994,
-     "central": 1.3117,
-     "high": 2.5065
+     "low": 0.8424,
+     "central": 1.5619,
+     "high": 2.9723
     },
     "per_machine": {
      "Win11Builder": {
@@ -3112,17 +3220,17 @@
       }
      },
      "leela": {
-      "hours": 6.651,
+      "hours": 8.288,
       "all_day": false,
       "kwh": {
-       "low": 0.2993,
-       "central": 0.4988,
-       "high": 0.7981
+       "low": 0.373,
+       "central": 0.6216,
+       "high": 0.9946
       },
       "kg": {
-       "low": 0.0898,
-       "central": 0.1716,
-       "high": 0.3432
+       "low": 0.1119,
+       "central": 0.2138,
+       "high": 0.4277
       }
      },
      "macos": {
@@ -3140,25 +3248,25 @@
       }
      },
      "marge": {
-      "hours": 13.657,
+      "hours": 17.687,
       "all_day": false,
       "kwh": {
-       "low": 1.3657,
-       "central": 2.0485,
-       "high": 3.0044
+       "low": 1.7687,
+       "central": 2.6531,
+       "high": 3.8912
       },
       "kg": {
-       "low": 0.4097,
-       "central": 0.7047,
-       "high": 1.2919
+       "low": 0.5306,
+       "central": 0.9127,
+       "high": 1.6732
       }
      }
     }
    },
    "comparison": {
     "key": "shower",
-    "value": 49.32,
-    "text": "about as much as 49 hot five-minute showers"
+    "value": 50.07,
+    "text": "about as much as 50 hot five-minute showers"
    }
   }
  },
@@ -4019,18 +4127,18 @@
     "text": "janitor delete OCW-worktree-agent-ad1da90d7521d908e/ (0.0 GB)"
    },
    {
+    "time": "22:41:49",
+    "kind": "runs-failed",
+    "source": "remote.sh",
+    "machine": "leela, macos, marge",
+    "text": "34 failed remote.sh runs (leela 7, macos 13, marge 14)"
+   },
+   {
     "time": "22:51:27",
     "kind": "disk-full",
     "source": "dashboard",
     "machine": "leela",
     "text": "disk home on leela at 90 %"
-   },
-   {
-    "time": "22:52:16",
-    "kind": "runs-failed",
-    "source": "remote.sh",
-    "machine": "leela, macos, marge",
-    "text": "32 failed remote.sh runs (leela 6, macos 13, marge 13)"
    },
    {
     "time": "22:52:20",
@@ -4254,20 +4362,8 @@
    "time": "2026-12-17T19:56:59+01:00",
    "merge": true,
    "subject": "Merge origin/main into merge/world-menu-streamed (row renumbered to 10.30)",
-   "branch": "worktree-agent-ac9650d56b3c15aea",
-   "check": {
-    "machine": "marge",
-    "time": "2026-12-17T19:20:48+01:00",
-    "exit": 0,
-    "branch": "worktree-agent-ac9650d56b3c15aea",
-    "command": "cargo clippy -p ocw-worldgen -p world-builder --all-targets --message-format short -- -D warnings 2>&1 | grep -E '^(crat",
-    "log": "192048-marge-1939678.log",
-    "how": "branch",
-    "suites": 1,
-    "passed": 30,
-    "failed": 0,
-    "failed_suites": 0
-   }
+   "branch": null,
+   "check": null
   },
   {
    "version": "10.30",

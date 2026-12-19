@@ -1,0 +1,157 @@
+# OCW Build Diary - day 38 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-18/.
+# Privacy check: every picture is the app's own render or page with made-up data (no desktop
+# captures, no user names, addresses or home paths). Files whose names carry a build machine
+# (*leela-*), text-only logs (*.txt, *.md, *.json) and the world builds' run logs are not used and
+# are skipped in the time-lapse.
+# Withheld: see withheld.txt (collector sweep) and the report.
+
+title = "One world, block by block"
+tagline = "In which the globe grows into one world with a seam, an edge and a GPX gap, bots ride real road networks, the see-through holes in road walls close, the far terrain stops flashing, the server follows the newest world and builds publish piece by piece."
+hero = "160308-far-terrain-gap-compare-frame75-before-after.jpg"
+bpm = 128
+key = "A"
+style = "electro"                  # day 34 dub, 35 synthwave, 36 acid, 37 trance: electro, a punchy machine-funk kit with a vocoder-like lead (last heard on day 31)
+mode = "minor"
+outro = "Blocks line up, holes close, and the server follows the newest world."
+teaser = "NEXT TIME: more of the one world, and the south of the Black Forest."
+timelapse_skip = ["*compare*", "*before-after*", "*-before-*", "*.txt", "*.md", "*.json", "*.log", "*chosen*", "*preview*", "*leela*", "*rescued*", "*bf-two-pass*", "*terrain-grid*", "*investigation*"]
+
+[[chapter]]
+time = "00:39"
+title = "Roads in blocks, solved whole"
+caption = "One world, stage E1: roads are solved uncut and cut at the 8 km lines afterwards, so heights run on across block lines."
+shots = [
+  { file = "003958-e1-part2-before-line-a.jpg", seconds = 3.4, note = "before" },
+  { file = "003958-e1-part2-after-line-a.jpg", seconds = 3.4, note = "after" },
+  { file = "003958-e1-part2-compare-line-ride.jpg", seconds = 4.0, note = "before | after on the ride" },
+]
+
+[[chapter]]
+time = "01:35"
+title = "The zone seam"
+caption = "E3: the ride frame rebases at the seam between two zones, and the picture does not jump."
+shots = [
+  { file = "015520-e3-seam-e3-before.jpg", seconds = 3.4, note = "approaching" },
+  { file = "020314-e3-seam-e3-seam.jpg", seconds = 3.4, note = "at the seam" },
+  { file = "021631-e3-seam-e3-rebase.jpg", seconds = 3.4, note = "rebase" },
+  { file = "021334-e3-seam-e3-crossing.mp4", seconds = 5.0, note = "crossing" },
+]
+
+[[chapter]]
+time = "07:09"
+title = "Where to ride"
+caption = "E6: search, featured places and About this place; the HUD names the zone where the rider is."
+shots = [
+  { file = "070903-where-to-ride-where-search.jpg", seconds = 3.4, note = "search" },
+  { file = "071019-where-to-ride-about-baden-baden.jpg", seconds = 3.6, note = "about a place" },
+  { file = "071128-where-to-ride-hud-zone-portugal.jpg", seconds = 3.4, note = "the zone in the HUD" },
+  { file = "222201-one-world-e6-part2-after-one-world-featured.jpg", seconds = 3.6, note = "featured places" },
+]
+
+[[chapter]]
+time = "07:39"
+title = "The edge of the built world"
+caption = "E5: a U-turn at the end of what is built, exits leading out are dimmed, and a GPX track is cut at the edge with a gap."
+shots = [
+  { file = "073928-e5-e5-01-edge-warning.jpg", seconds = 3.4, note = "edge warning" },
+  { file = "074051-e5-e5-03-edge-uturn.jpg", seconds = 3.4, note = "U-turn" },
+  { file = "113328-e5d-e5-03-junction-2-8.jpg", seconds = 3.4, note = "dimmed exit" },
+  { file = "082652-e5b-e5-04-gpx-gap-preview.jpg", seconds = 3.6, note = "GPX gap" },
+]
+
+[[chapter]]
+time = "08:20"
+title = "Roads of every world on the globe"
+caption = "The globe shows the roads of every built world, by zoom level."
+shots = [
+  { file = "075135-globe-roads-before-roads-20km.jpg", seconds = 3.4, note = "before" },
+  { file = "085015-globe-roads-after-roads-20km.jpg", seconds = 3.4, note = "after" },
+  { file = "105034-globe-roads-compare-roads-8km.jpg", seconds = 4.0, note = "before | after" },
+]
+
+[[chapter]]
+time = "09:38"
+title = "Wild mode on a route"
+caption = "A route ride can leave the road into the terrain and come back onto it."
+shots = [
+  { file = "114251-wild-route-offroad-2-before-wild-route-meadow.jpg", seconds = 3.4, note = "before" },
+  { file = "093817-wild-route-offroad-2-after-wild-route-meadow.jpg", seconds = 3.6, note = "after" },
+  { file = "094025-wild-route-offroad-2-after-wild-route-far.mp4", seconds = 5.0, note = "off the road" },
+]
+
+[[chapter]]
+time = "12:28"
+title = "Grass between the ruts"
+caption = "On tracks, grass between the ruts follows the track over junction surfaces."
+shots = [
+  { file = "122842-track-grass-before-through.jpg", seconds = 3.4, note = "before" },
+  { file = "132939-track-grass-after-through.jpg", seconds = 3.6, note = "after" },
+  { file = "133011-track-grass-compare-through.jpg", seconds = 4.0, note = "before | after" },
+]
+
+[[chapter]]
+time = "16:02"
+title = "No gap at the far swap"
+caption = "At a far-terrain swap one frame showed a gap; now the swap is seamless."
+shots = [
+  { file = "160224-far-terrain-gap-before.jpg", seconds = 3.4, note = "before" },
+  { file = "160230-far-terrain-gap-before.mp4", seconds = 4.0, note = "before, frames 74-75" },
+  { file = "160306-far-terrain-gap-after.mp4", seconds = 4.0, note = "after" },
+  { file = "160308-far-terrain-gap-compare-frame75-before-after.jpg", seconds = 4.2, note = "before | after" },
+]
+
+[[chapter]]
+time = "17:14"
+title = "Holes in the road walls"
+caption = "See-through holes in road walls and verges came from triangles that mixed vertex codes; the dead-end fade cut them. Fixed."
+shots = [
+  { file = "183958-side-dress-holes-main-s1-l30.jpg", seconds = 3.4, note = "before" },
+  { file = "184110-side-dress-holes-fix-s1-l30.jpg", seconds = 3.6, note = "after" },
+  { file = "184146-side-dress-holes-compare-s1-chase.jpg", seconds = 4.0, note = "chase view, before | after" },
+  { file = "200158-side-dress-profile-compare-s1-l30.jpg", seconds = 4.0, note = "road profile" },
+  { file = "221118-side-dress-profile-5m-compare-bw-high.jpg", seconds = 4.0, note = "5 m terrain" },
+]
+
+[[chapter]]
+time = "18:38"
+title = "Bots on real road networks"
+caption = "ocw-bot now joins free-ride servers on streamed worlds, so the spike test runs with real network clients; the first 40-bot run is in the spec."
+shots = [
+  { card = true, seconds = 8.0, text = "18:38 - Bots ride road networks: network clients join free-ride servers on streamed worlds, choose exits at junctions, and the verdict compares the world.", emoji = [["⚡", 960, 230, 170]] },
+]
+
+[[chapter]]
+time = "20:43"
+title = "Asking the host at a GPX gap"
+caption = "When a GPX ride reaches a gap in the built world, the host is asked: ride on, end, or start part two."
+shots = [
+  { file = "204300-gpx-gap-ask-host-gap-01-ask-ride-on.jpg", seconds = 3.4, note = "ride on?" },
+  { file = "204318-gpx-gap-ask-host-gap-02-ask-end.jpg", seconds = 3.4, note = "end" },
+  { file = "213156-gpx-gap-ask-host-gap-04-ride-end-at-gap.jpg", seconds = 3.4, note = "ride ends at the gap" },
+  { file = "213220-gpx-gap-ask-host-gap-05-ride-part-2-start.jpg", seconds = 3.4, note = "part 2 starts" },
+]
+
+[[chapter]]
+time = "22:18"
+title = "The server follows the newest world"
+caption = "New rooms open on the newest world version and running rooms switch live."
+shots = [
+  { card = true, seconds = 8.0, text = "22:18 - The game server follows the newest world version: new rooms open on it, running rooms switch live.", emoji = [["🏁", 960, 230, 170]] },
+]
+
+[[chapter]]
+time = "22:19"
+title = "Builds publish piece by piece"
+caption = "World builds publish the far view first, then each finished piece to the test server."
+shots = [
+  { card = true, seconds = 8.0, text = "22:19 - World builds publish piece by piece: the far view first, then each finished piece goes to the test server as it is done.", emoji = [["🚀", 960, 230, 170]] },
+]
+
+[[chapter]]
+time = "23:50"
+title = "Browser memory on iOS"
+caption = "Work on the browser app's memory use on iOS: logs and measurements only."
+shots = [
+  { card = true, seconds = 7.0, text = "iOS browser memory: the browser app's memory use is measured and trimmed for iPhones; logs and numbers only, no pictures yet.", emoji = [["💡", 960, 230, 170]] },
+]

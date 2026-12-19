@@ -1,6 +1,6 @@
 # OCW build diary – day 37, 2026-12-17
 
-52 commits (27 merges), +13236 / −598 lines, 319 images, 0 videos, 0 sounds.
+61 commits (27 merges), +18684 / −1350 lines, 319 images, 0 videos, 0 sounds, 443 tests.
 
 ## Commits
 
@@ -45,31 +45,40 @@
 | 20:28 | `bc66b0f6` (merge) | Merge origin/main into merge/world-menu-streamed (row renumbered to 10.31) |
 | 20:40 | `50db0328` (merge) | Merge one-world-e1: road heights solved per 8 km block with border contracts (E1 part 1, spec 10.31) |
 | 20:40 | `dab087c7` | Spec: E1 reference renumbered to 10.31 |
+| 21:03 | `832231fc` | ocw-assets: a stale model's test names how many vertices are off, the worst one and by how much |
 | 21:04 | `7c04f0f7` | A build slot is released when the job ends even if it leaves daemons: the job runs with the lock fd closed; the dashboard marks stale slot holders (spec 11.2, 10.32) |
 | 21:04 | `d7f6546c` (merge) | Merge slot-lock-daemons: a build slot is freed when its job ends, even if the job leaves daemons running (spec 10.32) |
 | 21:07 | `47bab45f` | Sidewalks are off together with the kerbs: the game draws none, the world builder prepares none; both move to W2d, which places them only on a clear and smooth road outline (spec 4.8.10 W2d, v10.31) |
 | 21:10 | `258ce1ed` (merge) | Merge origin/main into merge/one-world-e1 (row renumbered to 10.32) |
+| 21:37 | `8c7c709c` | Paths, bridleways, footways and hiking paths are rideable roads without sign posts; closed roads are never chosen by default (spec 10.32) |
 | 21:43 | `c17f0e96` | World → Change world shows the globe beside the list: turn and zoom it down to about 2 km of ground, click a point and ride from there (spec 10.32, 3.2.1 Start point on the globe) |
 | 21:50 | `fda00735` (merge) | Merge origin/main into merge/slot-lock-daemons (row renumbered to 10.33) |
 | 21:58 | `c70656e0` (merge) | Merge female-chest-height: the chest centre at the middle of the upper arm on bodies B, B-athletic and B-curvy; A and C unchanged (spec 10.33) |
+| 22:09 | `ec0d039d` | Everything public is on the standard HTTPS port 443: the apps, links and docs drop :44433 (old URLs still accepted; accounts issuer unchanged) |
+| 22:36 | `17372c50` | Accounts issuer moves to https://ocw-test/id; saved old issuers are migrated on start |
 | 22:48 | `dccd5d0a` (merge) | Merge globe-ride-from-here: pick a start point on the globe in Change world and ride from there (spec 10.33) |
+| 22:50 | `4452ae3a` | paths_km --spots (places where a new path leaves a road); grid-world-shots.sh rides one piece's package too |
+| 22:50 | `9c2c421d` | Spec 10.32: the measured km and the proof box's roads pass before / after |
 | 22:51 | `3240b061` (merge) | Merge origin/main into merge/female-chest-height (row renumbered to 10.34) |
 | 22:51 | `0e8480c1` | Spec: remove leftover conflict marker line |
+| 22:52 | `371e01a3` | The janitor also clears old scratch folders from the build machines' RAM-backed /tmp |
 | 22:52 | `a0f02683` (merge) | Merge sidewalks-off: sidewalks off together with the kerbs until W2d, which places both only on a clear and smooth road outline (spec 10.34) |
 | 22:54 | `8ffa6d82` | Spec 10.34: names on the globe always come from the streamed map; name index added to E4 (3.2.1 Q1 decided) |
+| 23:28 | `f86f3490` | Fix the 443 tests (other ports), accept old return links, spec: the issuer's order |
 | 23:33 | `2bd42dd7` (merge) | Merge origin/main into merge/globe-ride-from-here (rows renumbered to 10.35 / 10.36) |
+| 23:47 | `da3f7995` | One world E1 part 2: first build and rebuild, dirty blocks, OCWBLK03 by vertex key |
 
 ## Builds and build servers
 
-295 build/test runs on the build machines, 102.0 h in total, 32 failed; 1438 server samples; cargo compiled 46604 crates in 36.1 h, 29.0 h waiting for build slots.
+297 build/test runs on the build machines, 109.5 h in total, 34 failed; 1438 server samples; cargo compiled 47758 crates in 37.6 h, 29.3 h waiting for build slots.
 
 | Machine | Runs | Hours | Cargo h | Crates | Waited h | Failed | Online |
 |---|---|---|---|---|---|---|---|
 | Weela | 0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 0% |
 | Win11Builder | 1 | 2.6 | 2.3 | 46 | 0.0 | 0 | 99% |
-| leela | 115 | 19.8 | 8.7 | 6905 | 4.0 | 6 | 43% |
+| leela | 116 | 21.4 | 10.2 | 8059 | 4.0 | 7 | 43% |
 | macos | 68 | 26.9 | 11.8 | 16561 | 10.6 | 13 | 97% |
-| marge | 111 | 52.7 | 13.3 | 23092 | 14.3 | 13 | 100% |
+| marge | 112 | 58.6 | 13.3 | 23092 | 14.7 | 14 | 100% |
 
 Failed runs:
 
@@ -105,14 +114,16 @@ Failed runs:
 - 22:52 marge: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/225216-marge-2829556.log`)
 - 22:50 macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/225026-macos-2820555.log`)
 - 22:52 macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/225216-macos-2829551.log`)
+- 23:53 leela: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/235346-leela-3001582.log`)
+- 22:41 marge: `OCW_TP_NAME=bf-north-allroads-20261217 OCW_TP_DATA=$HOME/src/OCW/data/blackfores` (exit 143, log `build-log/224149-marge-2619085.log`)
 
 Longest runs:
 
+- 354 min on marge: `OCW_TP_NAME=bf-north-allroads-20261217 OCW_TP_DATA=$HOME/src/OCW/data/blackfores`
 - 190 min on marge: `OCW_TP_NAME=bf-north-allroads-20261217 OCW_TP_DATA=$HOME/src/OCW/data/blackfores`
 - 157 min on Win11Builder: `cargo test --workspace`
 - 101 min on macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s`
-- 98 min on marge: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then `
-- 92 min on macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s`
+- 98 min on leela: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s`
 
 ## Token usage
 
@@ -173,21 +184,21 @@ Longest runs:
 
 ## CO2 footprint (estimate)
 
-**≈ 16 kg CO2e (2.8–93)** – about as much as 49 hot five-minute showers. 43 kWh (11–207). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+**≈ 17 kg CO2e (3.0–94)** – about as much as 50 hot five-minute showers. 44 kWh (11–208). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
 
 | Part | kWh | kg CO2e | Range (kg) |
 |---|---|---|---|
 | Model work (tokens) | 39 | 15 | 2.1–91 |
-| Build machines and coordinator | 3.8 | 1.3 | 0.70–2.5 |
-| **Total** | 43 | 16 | 2.8–93 |
+| Build machines and coordinator | 4.5 | 1.6 | 0.84–3.0 |
+| **Total** | 44 | 17 | 3.0–94 |
 
 | Machine | Hours | kWh | kg CO2e |
 |---|---|---|---|
 | Win11Builder | 2.6 busy | 0.34 | 0.12 |
 | deb | 24.0 (all day) | 0.60 | 0.21 |
-| leela | 6.7 busy | 0.50 | 0.17 |
+| leela | 8.3 busy | 0.62 | 0.21 |
 | macos | 10.8 busy | 0.33 | 0.11 |
-| marge | 13.7 busy | 2.0 | 0.70 |
+| marge | 17.7 busy | 2.7 | 0.91 |
 
 | Feature | kg CO2e (model work) |
 |---|---|
@@ -273,7 +284,7 @@ Longest runs:
 | 10.26 | The desktop's streamed ride runs smoothly again and its memory stays bounded | 16:28 `5a532b1e` (merge) | – |
 | 10.27 | Kerbs are off | 17:20 `3ab6777d` (merge) | – |
 | 10.28 | All roads are in the world and rideable | 18:35 `fa2bd3fe` (merge) | – |
-| 10.29 | One build driver for every region | 19:56 `1a8d3952` (merge) | ok at 19:20, 1 suites, 30 passed, 0 failed (branch) |
+| 10.29 | One build driver for every region | 19:56 `1a8d3952` (merge) | – |
 | 10.30 | Every bike and rider option built is on the model and in the lists | 20:28 `bc66b0f6` (merge) | – |
 | 10.31 | The World menu lists the streamed worlds from the server with their regions, each selecta… | 20:28 `bc66b0f6` (merge) | – |
 | 10.32 | E1 built | 21:50 `fda00735` (merge) | ok at 21:17, 1 suites, 1 passed, 0 failed (commit) |
