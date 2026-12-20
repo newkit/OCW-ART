@@ -15,14 +15,14 @@ day becomes a short video (title, a time-lapse of the whole day, the story in
 chapters, today's features, the numbers), and the days are joined into one
 growing diary video.
 
-<p align="center"><a href="https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it/days/2026-12-18/w/160308-far-terrain-gap-compare-frame75-before-after.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
+<p align="center"><a href="https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it/days/2026-12-19/w/185552-workshop-swipe-compare-phone-helmet-before-after.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
 
 **[The OCW Build Diary's site](https://ocw-art.newk.it/)** (the diary video, a page per day with its video, pictures and journal) ·
 **▶ [Watch the whole diary](https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4)** ·
 [All files](https://ocw-files.newk.it/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**39 build days** · **2809** commits · **26478** pictures · **705** videos · **40.44 billion** tokens · **≈ 888 kg CO2e (121–5,573) – about as much as 5,420 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
+**40 build days** · **2901** commits · **27011** pictures · **707** videos · **41.15 billion** tokens · **≈ 910 kg CO2e (126–5,682) – about as much as 5,550 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
 
 ## How the game grew
 
@@ -40,23 +40,35 @@ growing diary video.
 
 ## The build days
 
-### Day 39 · 2026-12-19 — (the day's story is written at the end of the day)
+### Day 40 · 2026-12-20 — (the day's story is written at the end of the day)
 
 day zip and video: at the end of the day
 
-**0** commits · **0** merges · **3** pictures · **0** videos · **26 million** tokens · **≈ 0.85 kg CO2e (0.19–4.2)** (estimate) · music: chiptune
+**13** commits · **10** merges · spec 10.90 → 10.94 · **50** pictures · **2** videos · **101 million** tokens · **≈ 2.9 kg CO2e (0.71–14)** (estimate) · music: house
+
+### Day 39 · 2026-12-19 — Small screens, tight memory
+
+*In which the browser app is trimmed for iPhones: other riders, the ride and the workshop use less memory, text fields type in place, workshop tiles swipe, and finished checkouts clear themselves after an hour.*
+
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-39-2026-12-19.mp4"><img src="https://ocw-art.newk.it/days/2026-12-19/t/185552-workshop-swipe-compare-phone-helmet-before-after.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-39-2026-12-19.mp4">day video</a> (46.5 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-19/#6"><img src="https://ocw-art.newk.it/days/2026-12-19/t/012852-web-riders-mem-riders45-before-end.png.jpg" width="200" alt="web riders mem riders45 before end"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-19/#324"><img src="https://ocw-art.newk.it/days/2026-12-19/t/163507-346b5df2-shot-wayland-socks-ride-back-a-standard.jpg.jpg" width="200" alt="346b5df2 shot wayland socks ride back a standard"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-19/#484"><img src="https://ocw-art.newk.it/days/2026-12-19/t/235447-riders-memory-riders-memory-webkit-20.jpg.jpg" width="200" alt="riders memory riders memory webkit 20"></a></td></tr></table>
+
+[Gallery](https://ocw-art.newk.it/days/2026-12-19/) · [▶ Day video](https://ocw-files.newk.it/art/videos/ocw-diary-day-39-2026-12-19.mp4) · [⇩ Day zip](https://ocw-files.newk.it/art/days/ocw-build-history-2026-12-19.zip) (458.7 MB)
+
+Data: [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-19/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-19.zip) (101.4 MB)
+
+**68** commits · **28** merges · spec 10.70 → 10.89 · **485** pictures · **0** videos · **639 million** tokens · **≈ 20 kg CO2e (4.3–99)** (estimate) · music: house
 
 ### Day 38 · 2026-12-18 — One world, block by block
 
 *In which the globe grows into one world with a seam, an edge and a GPX gap, bots ride real road networks, the see-through holes in road walls close, the far terrain stops flashing, the server follows the newest world and builds publish piece by piece.*
 
-<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-38-2026-12-18.mp4"><img src="https://ocw-art.newk.it/days/2026-12-18/t/160308-far-terrain-gap-compare-frame75-before-after.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-38-2026-12-18.mp4">day video</a> (73.5 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-18/#4"><img src="https://ocw-art.newk.it/days/2026-12-18/t/003958-e1-part2-before-line-a.jpg.jpg" width="200" alt="e1 part2 before line a"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-18/#65"><img src="https://ocw-art.newk.it/days/2026-12-18/t/075135-globe-roads-before-roads-20km.jpg.jpg" width="200" alt="globe roads before roads 20km"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-18/#476"><img src="https://ocw-art.newk.it/days/2026-12-18/t/204300-gpx-gap-ask-host-gap-01-ask-ride-on.jpg.jpg" width="200" alt="gpx gap ask host gap 01 ask ride on"></a></td></tr></table>
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-38-2026-12-18.mp4"><img src="https://ocw-art.newk.it/days/2026-12-18/t/160308-far-terrain-gap-compare-frame75-before-after.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-38-2026-12-18.mp4">day video</a> (73.5 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-18/#4"><img src="https://ocw-art.newk.it/days/2026-12-18/t/003958-e1-part2-before-line-a.jpg.jpg" width="200" alt="e1 part2 before line a"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-18/#65"><img src="https://ocw-art.newk.it/days/2026-12-18/t/075135-globe-roads-before-roads-20km.jpg.jpg" width="200" alt="globe roads before roads 20km"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-18/#477"><img src="https://ocw-art.newk.it/days/2026-12-18/t/204300-gpx-gap-ask-host-gap-01-ask-ride-on.jpg.jpg" width="200" alt="gpx gap ask host gap 01 ask ride on"></a></td></tr></table>
 
 [Gallery](https://ocw-art.newk.it/days/2026-12-18/) · [▶ Day video](https://ocw-files.newk.it/art/videos/ocw-diary-day-38-2026-12-18.mp4) · [⇩ Day zip](https://ocw-files.newk.it/art/days/ocw-build-history-2026-12-18.zip) (691.8 MB)
 
-Data: [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-18/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-18.zip) (58.4 MB)
+Data: [day script](days/2026-12-18.toml) · [journal](build-history/2026-12-18/journal.md) · [journal (JSON)](build-history/2026-12-18/journal.json) · [tokens](build-history/2026-12-18/tokens.json) · [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-18/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-18.zip) (58.6 MB)
 
-**141** commits · **72** merges · spec 10.35 → 10.69 · **495** pictures · **22** videos · **1.15 billion** tokens · **≈ 32 kg CO2e (5.8–174)** (estimate) · music: electro
+**152** commits · **73** merges · spec 10.35 → 10.69 · **496** pictures · **22** videos · **1.15 billion** tokens · **≈ 32 kg CO2e (5.9–174)** (estimate) · music: electro
 
 ### Day 37 · 2026-12-17 — Every road is rideable
 

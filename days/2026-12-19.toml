@@ -1,0 +1,126 @@
+# OCW Build Diary - day 39 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-19/.
+# Privacy check: every picture is the app's own render or page with made-up data (no desktop
+# captures, no user names, addresses or home paths). Files whose names carry a build machine
+# (*leela-*, *marge-OCW-*, *macos-*), the log-panel pages, text-only logs (*.txt, *.md, *.json,
+# *.log) are not used and are skipped in the time-lapse. Nothing was withheld.
+
+title = "Small screens, tight memory"
+tagline = "In which the browser app is trimmed for iPhones: other riders, the ride and the workshop use less memory, text fields type in place, workshop tiles swipe, and finished checkouts clear themselves after an hour."
+hero = "185552-workshop-swipe-compare-phone-helmet-before-after.jpg"
+bpm = 124
+key = "F"
+style = "house"                    # day 36 acid, 37 trance, 38 electro: house, a four-on-the-floor kit with warm chord stabs (last heard on day 17)
+mode = "minor"
+outro = "Phones get lighter, fields type in place, and the old checkouts tidy up."
+teaser = "NEXT TIME: the road heights solved in a checkerboard of blocks, and more of the one world."
+timelapse_skip = ["*compare*", "*before-after*", "*-before-*", "*.txt", "*.md", "*.json", "*.log", "*leela*", "*marge-OCW-*", "*macos-*", "*log-panel*", "*web-log*", "*bisect*", "*-1min*", "*-2min*", "*-3min*", "*-4min*", "*-5min*", "*-6min*", "*-7min*"]
+
+[[chapter]]
+time = "01:07"
+title = "Many riders on an iPhone"
+caption = "Other riders share meshes and materials and a few are built a frame; the iPhone ride with 45 riders now needs 219 MB of wasm instead of 381 MB."
+shots = [
+  { file = "012852-web-riders-mem-riders45-before-end.png", seconds = 3.4, note = "before" },
+  { file = "010748-web-riders-mem-riders45-after-end.png", seconds = 3.4, note = "after" },
+  { file = "030719-web-riders-mem-compare-before-after-end.jpg", seconds = 5.0, note = "before | after, page log" },
+]
+
+[[chapter]]
+time = "04:09"
+title = "The workshop fits a phone"
+caption = "The workshop app was cut from 313 MB to 43 MB of GPU memory in WebKit as an iPhone; the dressing room and the picker look the same."
+shots = [
+  { file = "040931-workshop-memory-workshop-memory-iphone-before-dressing-room.jpg", seconds = 3.4, note = "before" },
+  { file = "041730-workshop-memory-workshop-memory-iphone-after-dressing-room.jpg", seconds = 3.4, note = "after" },
+  { file = "041730-workshop-memory-workshop-memory-iphone-after-picker.jpg", seconds = 3.4, note = "picker" },
+  { file = "041730-workshop-memory-workshop-memory-iphone-after-workshop.jpg", seconds = 3.4, note = "workshop" },
+]
+
+[[chapter]]
+time = "06:31"
+title = "A ride that does not run out of memory"
+caption = "The renderer gets only the tiles in the keep radius and phones stream a short road ahead: memory grows half as fast with the distance."
+shots = [
+  { file = "063105-ios-ride-memory-before-saver-end.png", seconds = 3.4, note = "before, after 6 minutes" },
+  { file = "064221-ios-ride-memory-after-saver-end.png", seconds = 3.4, note = "after, after 6 minutes" },
+  { file = "112941-ios-ride-memory-memory-over-distance.png", seconds = 5.0, note = "memory over 4 km" },
+]
+
+[[chapter]]
+time = "15:03"
+title = "The workshop stops flickering on iOS"
+caption = "The workshop app draws no shadow maps on iOS WebKit with WebGL 2, and the flicker is gone."
+shots = [
+  { file = "150714-ios-workshop-flicker-workshop-workshop-before.jpg", seconds = 3.4, note = "before" },
+  { file = "150714-ios-workshop-flicker-workshop-workshop-after.jpg", seconds = 3.4, note = "after" },
+  { file = "150714-ios-workshop-flicker-workshop-stand-before-after.jpg", seconds = 4.0, note = "before | after" },
+]
+
+[[chapter]]
+time = "16:24"
+title = "A kiosk on the Mac"
+caption = "The Mac gets a kiosk of its own: the app bundle is built there and kept running in the build account, awake and muted."
+shots = [
+  { card = true, seconds = 8.0, text = "16:24 - A kiosk on the Mac: deploy builds the app there and keeps it running, muted and awake, on the public server.", emoji = [["🚀", 960, 230, 170]] },
+]
+
+[[chapter]]
+time = "16:35"
+title = "Socks on the pedals"
+caption = "Socks are checked from behind, left and right on tall and standard riders and on several bikes."
+shots = [
+  { file = "163507-346b5df2-shot-wayland-socks-ride-back-a-standard.jpg", seconds = 3.4, note = "from behind" },
+  { file = "164744-346b5df2-shot-wayland-socks-ride-left-a-standard.jpg", seconds = 3.6, note = "left" },
+  { file = "172306-346b5df2-shot-wayland-socks-ride-left-b-tall.jpg", seconds = 3.4, note = "tall rider" },
+  { file = "172509-346b5df2-shot-wayland-socks-dressing-back-b-aero.jpg", seconds = 3.4, note = "dressing room, aero" },
+]
+
+[[chapter]]
+time = "18:28"
+title = "An oak floor for less memory"
+caption = "The workshop gets an oak floor that costs less texture memory than before."
+shots = [
+  { file = "183530-oak-floor-memory-before-workshop-memory-desktop-before-picker.jpg", seconds = 3.4, note = "before" },
+  { file = "184422-oak-floor-memory-after-workshop-memory-desktop-after-picker.jpg", seconds = 3.6, note = "after" },
+  { file = "182850-3c9f1dc3-dirty-shot-wayland-workshop-oak-stand.jpg", seconds = 3.4, note = "oak stand" },
+  { file = "191444-oak-floor-memory-final-workshop-memory-iphone-final-stand.jpg", seconds = 3.4, note = "on the iPhone" },
+]
+
+[[chapter]]
+time = "18:55"
+title = "Swipe the tiles"
+caption = "Workshop item tiles on phones sit in one horizontal row that follows the finger and snaps to whole tiles; a tap still chooses."
+shots = [
+  { file = "185536-workshop-swipe-desktop-before-hair.jpg", seconds = 3.4, note = "before" },
+  { file = "185536-workshop-swipe-desktop-after-hair.jpg", seconds = 3.4, note = "after" },
+  { file = "185552-workshop-swipe-compare-phone-helmet-before-after.jpg", seconds = 5.0, note = "phone: before, after, swiped" },
+]
+
+[[chapter]]
+time = "21:17"
+title = "Text fields that never stick"
+caption = "On phones the keyboard opens on the first tap; with a pad, up and down choose the letter, right confirms, left goes back - typed in place, no letter grid."
+shots = [
+  { file = "160757-web-text-entry-web-text-entry-webkit-search-keyboard.png", seconds = 3.4, note = "phone keyboard" },
+  { file = "181251-web-text-entry-web-text-entry-webkit-letter-grid.png", seconds = 3.4, note = "letter grid, first version" },
+  { file = "211759-text-entry-inplace-desktop-inplace-half-typed.jpg", seconds = 3.4, note = "typed in place" },
+  { file = "221326-web-text-entry-web-text-entry-webkit-inplace-half-typed.png", seconds = 3.6, note = "on the phone" },
+]
+
+[[chapter]]
+time = "23:19"
+title = "The janitor tidies after one hour"
+caption = "Finished checkouts lose their target folder after one hour idle, and above 90 percent disk the least recently used go first."
+shots = [
+  { card = true, seconds = 8.0, text = "23:19 - The janitor clears finished checkouts' build folders after one hour idle, and above 90 % disk the least recently used go first, down to 85 %.", emoji = [["🧹", 960, 230, 170]] },
+]
+
+[[chapter]]
+time = "23:56"
+title = "Forty riders in a pocket"
+caption = "The group ride with 41 riders runs on the iPhone view at 10, 20 and 40 other riders."
+shots = [
+  { file = "235447-riders-memory-riders-memory-webkit-20.jpg", seconds = 3.4, note = "20 riders" },
+  { file = "235447-riders-memory-riders-memory-webkit-40.jpg", seconds = 3.6, note = "40 riders" },
+]

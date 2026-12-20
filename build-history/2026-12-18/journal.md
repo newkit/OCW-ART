@@ -1,6 +1,6 @@
 # OCW build diary – day 38, 2026-12-18
 
-141 commits (72 merges), +26298 / −2735 lines, 495 images, 22 videos, 0 sounds.
+152 commits (73 merges), +30494 / −3771 lines, 496 images, 22 videos, 0 sounds.
 
 ## Commits
 
@@ -135,132 +135,45 @@
 | 19:15 | `351da085` | Ground grid: 5 m instead of 10 m in every streamed world (decision 2026-12-18) |
 | 19:18 | `c845c201` | Dashboard: merge slot per machine (busy branch, waiting merge checks in order), v1.24.0 |
 | 19:25 | `11804fc7` (merge) | Merge fix-side-dress-holes: see-through holes in road walls and verges (spec row 10.65) |
+| 19:44 | `88d69312` | Road walls and slopes: one continuous profile and cut back at other roads (decision 2026-12-18) |
 | 20:19 | `e50d6ae0` (merge) | Batch merge: bot-road-network (spec row 10.65) |
 | 20:34 | `ac1e001a` (merge) | Merge remote-tracking branch 'origin/main' into merge/dashboard-merge-slot |
 | 20:38 | `f5bf1a82` (merge) | Merge terrain-grid-5m: ground grid 5 m in every streamed world (spec row 10.66; was 10.55) |
+| 20:39 | `bbe73b0f` | Where to ride lists places, not worlds; Download for offline: a rectangle on the globe snapped to 8 km blocks (4.7.5 E6 part 2, O1 (b), O2 (a), O4 (a)) |
 | 21:02 | `12f2d66e` (merge) | Merge origin/main into merge/bot-road-network |
+| 21:32 | `9696cd50` | GPX that leaves the built world and comes back: the host is asked – ride on, end at the gap or one part (spec 4.7.5 Q5 (c), row 10.65) |
 | 21:42 | `fbba98ad` (merge) | Merge origin/main into merge/terrain-grid-5m |
 | 21:59 | `00a9e466` (merge) | Merge origin/main into merge/bot-road-network |
+| 22:00 | `f52d73cd` | Road verges: the drop is smoothed along the edge (no saw teeth on the 5 m grid) |
+| 22:00 | `846a158b` (merge) | Merge remote-tracking branch 'origin/main' into side-dress-profile |
+| 22:14 | `5bd76c84` | Revert "Road verges: the drop is smoothed along the edge (no saw teeth on the 5 m grid)" |
 | 22:15 | `38f3e60f` (merge) | Merge origin/main into merge/terrain-grid-5m (spec row 10.67) |
 | 22:18 | `7605ed0f` | The game server follows the newest world version: new rooms open on it, running rooms switch live (decision 2026-12-18; spec 10.67, stage 1) |
 | 22:19 | `f6fb0b65` | World builds publish piece by piece: the far view first, then each finished piece to the test server (spec 10.67) |
+| 22:22 | `3753ee6a` | Merge checks take the first free merge slot instead of choosing a machine at the start (spec row 10.67) |
+| 22:42 | `9495f262` | Download for offline: the globe's hint speaks of blocks, not of starting a ride; About this place says the map's data; scenes for the one-world pages (4.7.5 E6 part 2) |
 | 23:23 | `eebccdf6` (merge) | Merge two-pass-publish-pieces: world builds publish piece by piece (spec row 10.68) |
 | 23:31 | `f69b7887` (merge) | Merge origin/main into merge/terrain-grid-5m (spec row 10.68) |
+| 23:38 | `af76555d` | Fixed: the VR runtime test compares paths without the separator, so it passes on Windows (daily Windows catch-up) |
+| 23:42 | `e8bd26c8` | GPX gap question: the preview's notes in one line while it asks, the parts in the row's value (the page keeps its height); the grid import keeps the answer in the route file |
+| 23:43 | `7dafe118` | Workshop app: return= from the account page (shared return check), Back goes there |
 | 23:55 | `7f05b753` (merge) | Merge origin/main into merge/terrain-grid-5m (spec row 10.69) |
 
 ## Builds and build servers
 
-616 build/test runs on the build machines, 287.2 h in total, 91 failed; 1434 server samples; cargo compiled 147482 crates in 92.7 h, 85.8 h waiting for build slots.
+1 build/test runs on the build machines, 2.3 h in total, 0 failed; 1434 server samples; cargo compiled 33 crates in 0.0 h, 2.3 h waiting for build slots.
 
 | Machine | Runs | Hours | Cargo h | Crates | Waited h | Failed | Online |
 |---|---|---|---|---|---|---|---|
 | Weela | 0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 0% |
-| Win11Builder | 2 | 3.6 | 3.5 | 292 | 0.0 | 1 | 97% |
-| leela | 269 | 92.7 | 28.8 | 53804 | 14.4 | 50 | 100% |
-| macos | 113 | 23.5 | 12.5 | 27454 | 5.6 | 20 | 97% |
-| marge | 232 | 167.5 | 47.9 | 65932 | 65.8 | 20 | 100% |
-
-Failed runs:
-
-- 01:20 leela: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/012059-leela-3290480.log`)
-- 01:22 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/012232-leela-3305037.log`)
-- 01:22 macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/012232-macos-3305035.log`)
-- 01:22 marge: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/012232-marge-3305038.log`)
-- 01:20 marge: `ocw_rc=0; ocw_s=$(date +%s); ( make test-wasm ); ocw_x=$?; echo "@@step wasm/tes` (exit 1, log `build-log/012059-marge-3290481.log`)
-- 02:21 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/022155-leela-3520127.log`)
-- 02:21 marge: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/022155-marge-3520128.log`)
-- 02:21 macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/022155-macos-3520125.log`)
-- 01:36 marge: `ocw_rc=0; ocw_s=$(date +%s); ( make test-wasm ); ocw_x=$?; echo "@@step wasm/tes` (exit 1, log `build-log/013646-marge-3396540.log`)
-- 02:38 marge: `make web-preview && make web-preview-xr && make workshop-web-preview && make web` (exit 2, log `build-log/023851-marge-3548359.log`)
-- 04:08 leela: `ocw_rc=0; ocw_s=$(date +%s); ( make test-wasm ); ocw_x=$?; echo "@@step wasm/tes` (exit 1, log `build-log/040819-leela-3758453.log`)
-- 04:08 marge: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/040819-marge-3758452.log`)
-- 04:10 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/041012-leela-3769663.log`)
-- 04:26 leela: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/042635-leela-3800246.log`)
-- 04:13 leela: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/041324-leela-3777361.log`)
-- 04:33 leela: `df -h . | tail -1; cargo test -p ocw-world --lib grid:: 2>&1 | grep -E "test res` (exit 1, log `build-log/043341-leela-3865262.log`)
-- 04:19 marge: `set -e; bad=$(grep -rlI '^version https://git-lfs' ./artwork/3dmodels | head -5)` (exit 101, log `build-log/041925-marge-3787893.log`)
-- 04:10 leela: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/041014-leela-3770198.log`)
-- 04:10 marge: `ocw_rc=0; ocw_s=$(date +%s); ( make test-wasm ); ocw_x=$?; echo "@@step wasm/tes` (exit 1, log `build-log/041014-marge-3770199.log`)
-- 04:40 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/044016-leela-3875597.log`)
-- 04:55 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/045553-leela-3898234.log`)
-- 05:06 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/050647-leela-3914239.log`)
-- 05:38 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/053806-leela-4017910.log`)
-- 04:34 marge: `set -e . ~/.cargo/env export OCW_AUDIO=off cargo build -q --release -p ocw-deskt` (exit 101, log `build-log/043411-marge-3866279.log`)
-- 06:03 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/060325-leela-4055579.log`)
-- 04:26 marge: `ocw_rc=0; ocw_s=$(date +%s); ( make test-wasm ); ocw_x=$?; echo "@@step wasm/tes` (exit 1, log `build-log/042635-marge-3800247.log`)
-- 05:52 leela: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/055239-leela-4039977.log`)
-- 06:17 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/061703-leela-4132819.log`)
-- 06:48 leela: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/064855-leela-4190901.log`)
-- 06:53 leela: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/065340-leela-7415.log`)
-- 07:01 leela: `cargo check -p ocw-desktop --tests && cargo check -p ocw-web --target wasm32-unk` (exit 101, log `build-log/070107-leela-19676.log`)
-- 06:52 marge: `set -e . ~/.cargo/env export OCW_AUDIO=off cargo build -q --release -p ocw-deskt` (exit 1, log `build-log/065239-marge-5348.log`)
-- 07:01 macos: `cargo fmt --all && cargo test -p ocw-world --lib -- a_blocks_road_graph_reads_al` (exit 1, log `build-log/070102-macos-19457.log`)
-- 07:14 leela: `cargo check -p ocw-desktop --tests && cargo check -p ocw-web --target wasm32-unk` (exit 101, log `build-log/071459-leela-44976.log`)
-- 07:33 leela: `cargo test -p ocw-client --lib globe::roads && cargo test -p ocw-ui --lib globe_` (exit 101, log `build-log/073300-leela-144081.log`)
-- 07:44 leela: `cargo clippy -p ocw-world -p ocw-worldstore -p ocw-client -p ocw-ui -p ocw-deskt` (exit 101, log `build-log/074410-leela-176746.log`)
-- 07:00 macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/070035-macos-18630.log`)
-- 07:46 leela: `cargo clippy -p ocw-world -p ocw-worldstore -p ocw-client -p ocw-ui -p ocw-deskt` (exit 101, log `build-log/074630-leela-181222.log`)
-- 07:34 leela: `ocw_rc=0; ocw_s=$(date +%s); ( make test-wasm ); ocw_x=$?; echo "@@step wasm/tes` (exit 1, log `build-log/073444-leela-147403.log`)
-- 07:42 leela: `ocw_rc=0; ocw_s=$(date +%s); ( make test-wasm ); ocw_x=$?; echo "@@step wasm/tes` (exit 1, log `build-log/074249-leela-174382.log`)
-- 07:49 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/074923-leela-244102.log`)
-- 07:50 leela: `cargo test -q -p ocw-worldgen --lib -- road_blocks 2>&1 | tail -30` (exit 1, log `build-log/075032-leela-248347.log`)
-- 07:51 leela: `cargo test -p ocw-ui --lib globe_` (exit 1, log `build-log/075129-leela-250107.log`)
-- 08:01 leela: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/080137-leela-267553.log`)
-- 08:05 leela: `OCW_AUDIO=off scripts/render-scenes.sh --scenes scripts/wild-route-offroad-scene` (exit 1, log `build-log/080551-leela-276664.log`)
-- 08:05 leela: `OCW_AUDIO=off scripts/render-scenes.sh --scenes scripts/wild-route-offroad-scene` (exit 1, log `build-log/080551-leela-276687.log`)
-- 07:00 marge: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/070035-marge-18631.log`)
-- 08:03 macos: `cargo fmt --all --check && cargo test -p ocw-world -p ocw-sim -p ocw-client 2>&1` (exit 1, log `build-log/080337-macos-273122.log`)
-- 07:42 marge: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/074249-marge-174381.log`)
-- 08:01 marge: `ocw_rc=0; ocw_s=$(date +%s); ( make test-wasm ); ocw_x=$?; echo "@@step wasm/tes` (exit 1, log `build-log/080137-marge-267554.log`)
-- 07:52 marge: `OCW_SHOTS_OUT=test-output/track-grass/before scripts/grid-world-shots.sh ocw-two` (exit 1, log `build-log/075231-marge-252354.log`)
-- 09:17 macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/091726-macos-510121.log`)
-- 09:14 macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/091433-macos-448942.log`)
-- 09:28 macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/092843-macos-526891.log`)
-- 09:35 macos: `cargo fmt --all -- --check 2>&1 | head -40; cargo clippy -q -p ocw-worldgen -p w` (exit 255, log `build-log/093550-macos-537942.log`)
-- 09:30 macos: `cargo test -p ocw-worldstore lean_ride && cargo test -p ocw-world && cargo test ` (exit 101, log `build-log/093033-macos-529829.log`)
-- 09:59 macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/095930-macos-601933.log`)
-- 10:12 macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/101240-macos-678423.log`)
-- 09:30 leela: `cargo test -p ocw-desktop a_long_lean_ride` (exit 101, log `build-log/093036-leela-530041.log`)
-- 09:55 leela: `cargo test -p ocw-server --test block_feed && cargo test -p ocw-server rooms && ` (exit 101, log `build-log/095527-leela-568963.log`)
-- 10:37 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/103702-leela-712671.log`)
-- 10:37 macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/103702-macos-712669.log`)
-- 10:51 macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/105119-macos-739838.log`)
-- 10:42 macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/104248-macos-724563.log`)
-- 09:35 marge: `scripts/two-pass/road-rebuild-test.sh scripts/two-pass/bf-proof.conf bf-proof-e1` (exit 2, log `build-log/093533-marge-537274.log`)
-- 12:24 leela: `cargo test -p ocw-desktop -- ride::tests::hosts_a_ride_on_a_streamed_grid_world ` (exit 101, log `build-log/122443-leela-992487.log`)
-- 12:36 macos: `cargo fmt --all --check && cargo clippy -p ocw-worldgen -p world-builder --all-t` (exit 1, log `build-log/123628-macos-1019947.log`)
-- 11:26 leela: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/112613-leela-847298.log`)
-- 12:50 leela: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/125011-leela-1044751.log`)
-- 13:03 leela: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/130350-leela-1069026.log`)
-- 14:40 leela: `set -e; D=~/src/OCW/data/pilot; O=~/ocw-bank-investigation; mkdir -p $O; cargo b` (exit 101, log `build-log/144053-leela-1340522.log`)
-- 14:47 leela: `D=~/src/OCW/data/pilot; O=~/ocw-bank-investigation; target/release/world-builder` (exit 101, log `build-log/144734-leela-1356998.log`)
-- 14:42 macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/144225-macos-1349754.log`)
-- 14:47 leela: `set -e; cargo build -q --release -p world-builder --bins --example bank-probe; T` (exit 101, log `build-log/144755-leela-1357565.log`)
-- 15:57 leela: `ocw_rc=0; { command -v python3 >/dev/null 2>&1 && python3 scripts/sweep_target.p` (exit 1, log `build-log/155745-leela-1526728.log`)
-- 18:15 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/181536-leela-1998191.log`)
-- 19:03 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/190316-leela-2082335.log`)
-- 19:18 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/191856-leela-2163632.log`)
-- 20:23 macos: `ocw_rc=0; { command -v python3 >/dev/null 2>&1 && python3 scripts/sweep_target.p` (exit 1, log `build-log/202333-macos-2603514.log`)
-- 20:57 leela: `cargo clippy --workspace --all-targets --features ocw-desktop/voice -- -D warnin` (exit 101, log `build-log/205704-leela-2644502.log`)
-- 22:00 marge: `set -e; T=$(cargo metadata --format-version 1 --no-deps | python3 -c "import jso` (exit 1, log `build-log/220050-marge-2772548.log`)
-- 21:32 macos: `ocw_rc=0; ocw_s=$(date +%s); ( cargo fmt --all -- --check ); ocw_x=$?; echo "@@s` (exit 1, log `build-log/213247-macos-2742184.log`)
-- 21:32 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/213247-leela-2742185.log`)
-- 22:13 marge: `cargo clippy -p ocw-server --all-targets -- -D warnings && cargo test -p ocw-ser` (exit 101, log `build-log/221353-marge-2793326.log`)
-- 22:17 marge: `cargo test -p ocw-server --lib -- latest rooms_open_on_the_newest` (exit 101, log `build-log/221759-marge-2816462.log`)
-- 20:04 Win11Builder: `cargo test --workspace` (exit 101, log `build-log/200418-Win11Builder-2521453.log`)
-- 22:14 marge: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/221451-marge-2795004.log`)
-- 23:23 macos: `ocw_rc=0; { command -v python3 >/dev/null 2>&1 && python3 scripts/sweep_target.p` (exit 1, log `build-log/232354-macos-3027905.log`)
-- 23:19 leela: `python3 scripts/diag-wasm-sections.py target/web/ocw_web_webgl2_bg.wasm target/w` (exit 126, log `build-log/231909-leela-3019139.log`)
-- 23:50 leela: `if command -v clang++-21 >/dev/null 2>&1; then CC=clang-21 CXX=clang++-21 cargo ` (exit 1, log `build-log/235035-leela-3128575.log`)
-- 22:42 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/224227-leela-2892504.log`)
+| Win11Builder | 0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 97% |
+| leela | 1 | 2.3 | 0.0 | 33 | 2.3 | 0 | 100% |
+| macos | 0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 97% |
+| marge | 0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 100% |
 
 Longest runs:
 
-- 215 min on marge: `ocw_rc=0; ocw_s=$(date +%s); ( make test-wasm ); ocw_x=$?; echo "@@step wasm/tes`
-- 210 min on marge: `ocw_rc=0; ocw_s=$(date +%s); ( make test-wasm ); ocw_x=$?; echo "@@step wasm/tes`
-- 204 min on marge: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then `
-- 203 min on marge: `ocw_rc=0; ocw_s=$(date +%s); ( make test-wasm ); ocw_x=$?; echo "@@step wasm/tes`
-- 187 min on Win11Builder: `cargo test --workspace`
+- 140 min on leela: `make test-workshop-web 2>&1 | tail -40`
 
 ## Token usage
 
@@ -323,21 +236,21 @@ Longest runs:
 
 ## CO2 footprint (estimate)
 
-**≈ 32 kg CO2e (5.8–174)** – about as much as an astronaut breathing for 30 days. 83 kWh (22–387). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+**≈ 32 kg CO2e (5.9–174)** – about as much as an astronaut breathing for 30 days. 83 kWh (23–388). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
 
 | Part | kWh | kg CO2e | Range (kg) |
 |---|---|---|---|
 | Model work (tokens) | 76 | 29 | 4.6–170 |
-| Build machines and coordinator | 6.7 | 2.3 | 1.2–4.4 |
-| **Total** | 83 | 32 | 5.8–174 |
+| Build machines and coordinator | 7.0 | 2.4 | 1.3–4.6 |
+| **Total** | 83 | 32 | 5.9–174 |
 
 | Machine | Hours | kWh | kg CO2e |
 |---|---|---|---|
 | Win11Builder | 3.6 busy | 0.46 | 0.16 |
 | deb | 24.0 (all day) | 0.60 | 0.21 |
-| leela | 21.8 busy | 1.6 | 0.56 |
+| leela | 24.1 busy | 1.8 | 0.62 |
 | macos | 14.0 busy | 0.42 | 0.14 |
-| marge | 23.8 busy | 3.6 | 1.2 |
+| marge | 24.6 busy | 3.7 | 1.3 |
 
 | Feature | kg CO2e (model work) |
 |---|---|
@@ -1126,6 +1039,7 @@ Longest runs:
 | 20:34:05 | [203405-one-world-e6-part2-before-one-world-featured.jpg](203405-one-world-e6-part2-before-one-world-featured.jpg) |
 | 20:34:05 | [203405-one-world-e6-part2-before-one-world-where-to-ride-2.jpg](203405-one-world-e6-part2-before-one-world-where-to-ride-2.jpg) |
 | 20:34:05 | [203405-one-world-e6-part2-before-one-world-where-to-ride.jpg](203405-one-world-e6-part2-before-one-world-where-to-ride.jpg) |
+| 20:34:28 | [203428-leela-OCW-worktree-agent-scenes-one-world-where-to-ride-2.jpg](203428-leela-OCW-worktree-agent-scenes-one-world-where-to-ride-2.jpg) |
 | 20:34:28 | [203428-scenes-one-world-where-to-ride-2.jpg](203428-scenes-one-world-where-to-ride-2.jpg) |
 | 20:43:00 | [204300-gpx-gap-ask-host-gap-01-ask-ride-on.jpg](204300-gpx-gap-ask-host-gap-01-ask-ride-on.jpg) |
 | 20:43:18 | [204318-gpx-gap-ask-host-gap-02-ask-end.jpg](204318-gpx-gap-ask-host-gap-02-ask-end.jpg) |
