@@ -64,7 +64,7 @@ class UrlTest(unittest.TestCase):
             self.assertEqual(files.target(), "server")
             self.assertEqual(files.files_url(), "https://ocw-files.newk.it/art/")
             self.assertEqual(files.site_url(), "https://ocw-art.newk.it/")
-            self.assertEqual(files.machine(), "ocw")
+            self.assertEqual(files.machine(), "ocw-web")
 
     def test_the_example_config_names_every_setting(self):
         text = (HERE.parent / "ocw-art.example.toml").read_text()

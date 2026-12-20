@@ -38,7 +38,7 @@ from .core import ART, AUDIO, IMAGE, log, sha, VIDEO
 TARGETS = ("server", "github")
 DEFAULT_FILES_URL = "https://ocw-files.newk.it/art/"
 DEFAULT_SITE_URL = "https://ocw-art.newk.it/"
-DEFAULT_MACHINE = "ocw"
+DEFAULT_MACHINE = "ocw-web"  # the deploy server's name in config/machines.toml (was "ocw" until 2026-12)
 AREAS = ("days", "videos", "gallery", "media")
 MEDIA = IMAGE | VIDEO | AUDIO
 MANIFEST_NAME = "MANIFEST.tsv"
