@@ -1,0 +1,7112 @@
+{
+ "day": "2026-12-20",
+ "number": 40,
+ "commits": [
+  {
+   "sha": "e42b5be8",
+   "time": "00:14:56",
+   "merge": true,
+   "subject": "Merge origin/main into merge/text-entry-inplace (spec row 10.90)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "a6fad1eb",
+   "time": "00:21:14",
+   "merge": false,
+   "subject": "Voice launcher tests: retry the fake start with fresh ports when a port was taken meanwhile",
+   "added": 60,
+   "removed": 11
+  },
+  {
+   "sha": "2ad2270f",
+   "time": "01:01:16",
+   "merge": false,
+   "subject": "Other riders on phones: a figure costs its changed meshes, not a whole rider model; 4/2 full on phones, one a frame; guard cuts far plants earlier (spec 10.90)",
+   "added": 572,
+   "removed": 50
+  },
+  {
+   "sha": "298cc7be",
+   "time": "01:01:36",
+   "merge": true,
+   "subject": "Merge origin/main into iphone-many-riders",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "e9e5e858",
+   "time": "01:10:50",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/fix/voice-launcher-port-race' into merge/voice-launcher-port-race",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "b25ab80d",
+   "time": "01:24:07",
+   "merge": false,
+   "subject": "Console button in the ride's button row and an Open console box on the start page",
+   "added": 695,
+   "removed": 15
+  },
+  {
+   "sha": "75566505",
+   "time": "01:37:23",
+   "merge": true,
+   "subject": "Merge origin/main into merge/portrait-idle-cpu",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "4072747b",
+   "time": "01:49:38",
+   "merge": true,
+   "subject": "Merge origin/iphone-many-riders (spec row renumbered to 10.91)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "2dbfff9f",
+   "time": "02:31:10",
+   "merge": true,
+   "subject": "Merge origin/main into merge/portrait-idle-cpu",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "532695f9",
+   "time": "02:36:52",
+   "merge": false,
+   "subject": "Road height solve: checkerboard block order of four colours, each colour's blocks at once within a memory budget (spec row 10.91)",
+   "added": 504,
+   "removed": 46
+  },
+  {
+   "sha": "aa835b74",
+   "time": "03:12:53",
+   "merge": true,
+   "subject": "Merge origin/main (spec row renumbered to 10.92)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "0425c028",
+   "time": "03:52:20",
+   "merge": true,
+   "subject": "Merge origin/main into merge/portrait-idle-cpu",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "18ee4ede",
+   "time": "04:40:28",
+   "merge": true,
+   "subject": "Merge origin/main into merge/portrait-idle-cpu",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "7180e494",
+   "time": "04:54:23",
+   "merge": true,
+   "subject": "Merge origin/workshop-oak-floor (spec row renumbered to 10.94)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "37fe76fb",
+   "time": "06:22:10",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into merge/merge-queue-1",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "a1b9580e",
+   "time": "07:09:19",
+   "merge": false,
+   "subject": "One merge lane: every merge check uses marge's merge slot (leela only without marge), so one merge checks at a time (spec 11.2 *One merge lane*)",
+   "added": 42,
+   "removed": 3
+  },
+  {
+   "sha": "a2ac6c09",
+   "time": "07:09:28",
+   "merge": true,
+   "subject": "Merge origin/main into merge-one-lane",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "89afc936",
+   "time": "07:21:10",
+   "merge": false,
+   "subject": "Build dashboard: show each job by what it is (task labels, better fallback summary)",
+   "added": 124,
+   "removed": 14
+  },
+  {
+   "sha": "faf6bb6d",
+   "time": "07:22:44",
+   "merge": false,
+   "subject": "Merge lane: Claims takes the lane function (tests use the former two-machine choice without remote.sh)",
+   "added": 15,
+   "removed": 13
+  },
+  {
+   "sha": "982c62ea",
+   "time": "07:27:04",
+   "merge": false,
+   "subject": "Task label field: keep the checkout label apart",
+   "added": 7,
+   "removed": 6
+  },
+  {
+   "sha": "77820d5f",
+   "time": "08:07:23",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (10.96)",
+   "added": 3,
+   "removed": 3
+  },
+  {
+   "sha": "f31fb11a",
+   "time": "08:08:16",
+   "merge": true,
+   "subject": "Merge origin/main into merge-one-lane",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "7e2e53ee",
+   "time": "09:06:51",
+   "merge": false,
+   "subject": "A tile crossing on a phone adds little and is admitted against the memory guard's budget before it is built (spec row next, 14 Phase 10 B7)",
+   "added": 826,
+   "removed": 31
+  },
+  {
+   "sha": "ad434073",
+   "time": "09:37:14",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (10.97)",
+   "added": 3,
+   "removed": 3
+  },
+  {
+   "sha": "3f3a8419",
+   "time": "10:11:19",
+   "merge": false,
+   "subject": "Silent riders leave the room: drop a rider whose connection sent no message for 30 s",
+   "added": 777,
+   "removed": 37
+  },
+  {
+   "sha": "7094a7c6",
+   "time": "10:34:08",
+   "merge": false,
+   "subject": "Merge queue stage 2: batched merges run by the build dashboard (11.2 *Batched merges*)",
+   "added": 1688,
+   "removed": 6
+  },
+  {
+   "sha": "d02d4ddf",
+   "time": "10:35:08",
+   "merge": false,
+   "subject": "Merge queue: steps after the push never send landed branches back (warnings instead)",
+   "added": 30,
+   "removed": 4
+  },
+  {
+   "sha": "7f1ad387",
+   "time": "10:46:26",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/ghost-riders' into merge/ghost-riders",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "0651391b",
+   "time": "10:46:30",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (10.98)",
+   "added": 3,
+   "removed": 3
+  },
+  {
+   "sha": "19a21efb",
+   "time": "11:13:57",
+   "merge": true,
+   "subject": "Merge branch 'merge-queue-2' into merge/merge-queue-2",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "4fadf68d",
+   "time": "11:29:15",
+   "merge": false,
+   "subject": "Studio grid tests: no race with the east graph block",
+   "added": 22,
+   "removed": 4
+  },
+  {
+   "sha": "956db9d9",
+   "time": "11:34:44",
+   "merge": false,
+   "subject": "OCW Studio records videos: --capture and studio glide",
+   "added": 827,
+   "removed": 230
+  },
+  {
+   "sha": "f54f37c3",
+   "time": "12:08:20",
+   "merge": false,
+   "subject": "GPX host test: count frames, not frames per wall time",
+   "added": 4,
+   "removed": 5
+  },
+  {
+   "sha": "f0d50116",
+   "time": "13:24:47",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (10.99)",
+   "added": 4,
+   "removed": 4
+  },
+  {
+   "sha": "411f011c",
+   "time": "13:25:18",
+   "merge": false,
+   "subject": "Spec row: next (no number on a branch)",
+   "added": 3,
+   "removed": 3
+  },
+  {
+   "sha": "5ea4a77a",
+   "time": "13:25:33",
+   "merge": true,
+   "subject": "Merge origin/main into workshop-item-names",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "3f975a72",
+   "time": "13:25:39",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into workshop-item-names",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "fd2b3e53",
+   "time": "13:28:59",
+   "merge": true,
+   "subject": "Merge iphone-tile-crossing (merge queue, batch 1)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "b477b676",
+   "time": "13:29:01",
+   "merge": true,
+   "subject": "Merge console-button (merge queue, batch 1)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "f990e0b4",
+   "time": "13:29:04",
+   "merge": true,
+   "subject": "Merge fix-studio-grid-race (merge queue, batch 1)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "3993f71e",
+   "time": "13:29:04",
+   "merge": false,
+   "subject": "Spec: next rows in queue order (merge queue, batch 1)",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "2861da03",
+   "time": "13:29:39",
+   "merge": false,
+   "subject": "Spec: wheel contact row is a next row (numbered at landing)",
+   "added": 2,
+   "removed": 2
+  },
+  {
+   "sha": "663f494f",
+   "time": "13:30:03",
+   "merge": true,
+   "subject": "Merge origin/main into fix-quest-webgpu-pipeline (spec row as next)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "10f821c1",
+   "time": "13:30:08",
+   "merge": true,
+   "subject": "Merge origin/main into ocwbuild-machine",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "934fe691",
+   "time": "13:31:23",
+   "merge": true,
+   "subject": "Merge origin/main into always-profile",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "9e2cfca6",
+   "time": "14:33:52",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.00)",
+   "added": 3,
+   "removed": 3
+  },
+  {
+   "sha": "7b61c84f",
+   "time": "15:01:48",
+   "merge": false,
+   "subject": "Spec: socks fix row as | next | (number at landing); dressing scenes look from behind",
+   "added": 6,
+   "removed": 6
+  },
+  {
+   "sha": "24b1cae5",
+   "time": "15:02:10",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into sock-mesh-fix",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "719c30ad",
+   "time": "15:19:59",
+   "merge": true,
+   "subject": "Merge wheel-contact-fast (merge queue, batch 2)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "db042789",
+   "time": "15:20:00",
+   "merge": true,
+   "subject": "Merge fix-quest-webgpu-pipeline (merge queue, batch 2)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "8a10e0e9",
+   "time": "15:20:01",
+   "merge": true,
+   "subject": "Merge ocwbuild-machine (merge queue, batch 2)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "61ac8f2b",
+   "time": "15:20:01",
+   "merge": true,
+   "subject": "Merge always-profile (merge queue, batch 2)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "91cbb0df",
+   "time": "15:20:02",
+   "merge": true,
+   "subject": "Merge studio-capture-glide (merge queue, batch 2)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "6449c6d8",
+   "time": "15:20:02",
+   "merge": true,
+   "subject": "Merge workshop-item-names (merge queue, batch 2)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "095ecb32",
+   "time": "15:20:03",
+   "merge": false,
+   "subject": "Spec: next rows in queue order (merge queue, batch 2)",
+   "added": 6,
+   "removed": 6
+  },
+  {
+   "sha": "2abfa584",
+   "time": "16:02:57",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.06, 11.05, 11.04, 11.03, 11.02, 11.01)",
+   "added": 13,
+   "removed": 13
+  },
+  {
+   "sha": "c0f6980c",
+   "time": "16:33:30",
+   "merge": true,
+   "subject": "Merge sock-mesh-fix (merge queue, batch 3)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "65776b45",
+   "time": "16:33:30",
+   "merge": false,
+   "subject": "Spec: next rows in queue order (merge queue, batch 3)",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "8b79472a",
+   "time": "17:05:46",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.07)",
+   "added": 3,
+   "removed": 3
+  },
+  {
+   "sha": "1d1ac481",
+   "time": "17:32:45",
+   "merge": false,
+   "subject": "Release 0.2.14",
+   "added": 35,
+   "removed": 35
+  },
+  {
+   "sha": "7eb86094",
+   "time": "18:14:36",
+   "merge": false,
+   "subject": "VR: the sticks control every VR page, the globe on the right stick and the triggers, the left menu button opens the menu (stage 1 of the decision of 2026-12-20; the laser pointer is stage 2)",
+   "added": 746,
+   "removed": 47
+  },
+  {
+   "sha": "96ecd91e",
+   "time": "18:36:48",
+   "merge": false,
+   "subject": "Paths and tracks follow their terrain with no grade limit; every other road class may climb up to 30 %",
+   "added": 427,
+   "removed": 101
+  },
+  {
+   "sha": "bc8e4630",
+   "time": "18:54:30",
+   "merge": true,
+   "subject": "Merge vr-stick-control (merge queue, batch 4)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "c822fa33",
+   "time": "18:54:31",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.08)",
+   "added": 4,
+   "removed": 4
+  },
+  {
+   "sha": "5b758a4a",
+   "time": "19:12:30",
+   "merge": true,
+   "subject": "Merge paths-no-grade-limit (merge queue, batch 5)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "25797c3e",
+   "time": "19:12:31",
+   "merge": false,
+   "subject": "Spec: next rows in queue order (merge queue, batch 5)",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "f3027494",
+   "time": "19:25:09",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.09)",
+   "added": 5,
+   "removed": 5
+  },
+  {
+   "sha": "1814c2d8",
+   "time": "19:34:58",
+   "merge": false,
+   "subject": "README: the latest release is v0.2.14",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "9d0604f5",
+   "time": "19:51:25",
+   "merge": false,
+   "subject": "VR: a laser pointer from the right controller selects in the whole menu and turns and picks on the globe (stage 2 of the decision of 2026-12-20)",
+   "added": 2437,
+   "removed": 62
+  },
+  {
+   "sha": "4a1c537b",
+   "time": "20:43:20",
+   "merge": true,
+   "subject": "Merge vr-laser-pointer (merge queue, batch 6)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "94850d9f",
+   "time": "20:43:21",
+   "merge": false,
+   "subject": "Spec: next rows in queue order (merge queue, batch 6)",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "07389f48",
+   "time": "20:49:20",
+   "merge": false,
+   "subject": "A room's ride shows its picture: the waiting card hands the screen back once the room is open",
+   "added": 440,
+   "removed": 10
+  },
+  {
+   "sha": "7518dd9b",
+   "time": "21:01:24",
+   "merge": false,
+   "subject": "No wall, railing or pillar on a road surface: bridge railings stop at junctions; a build check follows",
+   "added": 1328,
+   "removed": 64
+  },
+  {
+   "sha": "41004740",
+   "time": "21:04:56",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.10)",
+   "added": 6,
+   "removed": 6
+  },
+  {
+   "sha": "dabfd9aa",
+   "time": "21:10:53",
+   "merge": false,
+   "subject": "Bridge railings: the edge continuing the road past the abutment is not in the way",
+   "added": 53,
+   "removed": 40
+  },
+  {
+   "sha": "467dbb50",
+   "time": "22:38:22",
+   "merge": true,
+   "subject": "Merge bridge-rails-junctions (merge queue, batch 7)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "cc309478",
+   "time": "22:38:23",
+   "merge": false,
+   "subject": "Spec: next rows in queue order (merge queue, batch 7)",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "5e9c1f90",
+   "time": "23:39:36",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.11)",
+   "added": 3,
+   "removed": 3
+  },
+  {
+   "sha": "64b30d54",
+   "time": "23:40:22",
+   "merge": true,
+   "subject": "Merge web-room-image-test (merge queue, batch 8)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "59520bab",
+   "time": "23:40:23",
+   "merge": false,
+   "subject": "Spec: next rows in queue order (merge queue, batch 8)",
+   "added": 1,
+   "removed": 1
+  }
+ ],
+ "merges": 36,
+ "lines_added": 11733,
+ "lines_removed": 908,
+ "spec_versions": [
+  "10.90",
+  "11.2"
+ ],
+ "tests": null,
+ "media": [
+  {
+   "file": "002322-web-console-web-console-desktop-panel.png",
+   "time": "00:23:22",
+   "kind": "image"
+  },
+  {
+   "file": "002322-web-console-web-console-desktop-row.png",
+   "time": "00:23:22",
+   "kind": "image"
+  },
+  {
+   "file": "002322-web-console-web-console-desktop-start.png",
+   "time": "00:23:22",
+   "kind": "image"
+  },
+  {
+   "file": "002322-web-console-web-console-phone-panel.png",
+   "time": "00:23:22",
+   "kind": "image"
+  },
+  {
+   "file": "002322-web-console-web-console-phone-row.png",
+   "time": "00:23:22",
+   "kind": "image"
+  },
+  {
+   "file": "002322-web-console-web-console-phone-start.png",
+   "time": "00:23:22",
+   "kind": "image"
+  },
+  {
+   "file": "004736-riders-memory-riders-memory-webkit-10.jpg",
+   "time": "00:47:36",
+   "kind": "image"
+  },
+  {
+   "file": "004736-riders-memory-riders-memory-webkit-20.jpg",
+   "time": "00:47:36",
+   "kind": "image"
+  },
+  {
+   "file": "004736-riders-memory-riders-memory-webkit-40.jpg",
+   "time": "00:47:36",
+   "kind": "image"
+  },
+  {
+   "file": "005042-riders-memory-riders-memory-webkit-10.jpg",
+   "time": "00:50:42",
+   "kind": "image"
+  },
+  {
+   "file": "005042-riders-memory-riders-memory-webkit-20.jpg",
+   "time": "00:50:42",
+   "kind": "image"
+  },
+  {
+   "file": "005042-riders-memory-riders-memory-webkit-40.jpg",
+   "time": "00:50:42",
+   "kind": "image"
+  },
+  {
+   "file": "005359-riders-memory-riders-memory-chromium-10.jpg",
+   "time": "00:53:59",
+   "kind": "image"
+  },
+  {
+   "file": "005359-riders-memory-riders-memory-chromium-20.jpg",
+   "time": "00:53:59",
+   "kind": "image"
+  },
+  {
+   "file": "005359-riders-memory-riders-memory-chromium-40.jpg",
+   "time": "00:53:59",
+   "kind": "image"
+  },
+  {
+   "file": "010030-riders-pictures-riders-memory-webkit-1-40.jpg",
+   "time": "01:00:30",
+   "kind": "image"
+  },
+  {
+   "file": "043054-2026-12-20-bf-proof-checkerboard-bp-herrenalb.jpg",
+   "time": "04:30:54",
+   "kind": "image"
+  },
+  {
+   "file": "043108-2026-12-20-bf-proof-checkerboard-bp-dobel.jpg",
+   "time": "04:31:08",
+   "kind": "image"
+  },
+  {
+   "file": "043121-2026-12-20-bf-proof-checkerboard-bp-hairpin-dobel.jpg",
+   "time": "04:31:21",
+   "kind": "image"
+  },
+  {
+   "file": "043135-2026-12-20-bf-proof-checkerboard-bp-hairpin-east.jpg",
+   "time": "04:31:35",
+   "kind": "image"
+  },
+  {
+   "file": "043149-2026-12-20-bf-proof-checkerboard-bp-hairpin-west.jpg",
+   "time": "04:31:49",
+   "kind": "image"
+  },
+  {
+   "file": "043203-2026-12-20-bf-proof-checkerboard-bp-cut-lat48.80-lon8.46.jpg",
+   "time": "04:32:03",
+   "kind": "image"
+  },
+  {
+   "file": "043216-2026-12-20-bf-proof-checkerboard-bp-junction-near-cut.jpg",
+   "time": "04:32:16",
+   "kind": "image"
+  },
+  {
+   "file": "043230-2026-12-20-bf-proof-checkerboard-bp-blockline-x4000.jpg",
+   "time": "04:32:30",
+   "kind": "image"
+  },
+  {
+   "file": "043243-2026-12-20-bf-proof-checkerboard-bp-blockline-x-4000.jpg",
+   "time": "04:32:43",
+   "kind": "image"
+  },
+  {
+   "file": "043257-2026-12-20-bf-proof-checkerboard-bp-blockline-z5000.jpg",
+   "time": "04:32:57",
+   "kind": "image"
+  },
+  {
+   "file": "043311-2026-12-20-bf-proof-checkerboard-bp-blockline-z-3000.jpg",
+   "time": "04:33:11",
+   "kind": "image"
+  },
+  {
+   "file": "043346-2026-12-20-bf-proof-checkerboard-bp-ride-over-cut.jpg",
+   "time": "04:33:46",
+   "kind": "image"
+  },
+  {
+   "file": "043406-2026-12-20-bf-proof-checkerboard-bp-ride-over-cut.mp4",
+   "time": "04:34:06",
+   "kind": "video"
+  },
+  {
+   "file": "043457-2026-12-20-bf-proof-checkerboard-noon-bp-herrenalb.jpg",
+   "time": "04:34:57",
+   "kind": "image"
+  },
+  {
+   "file": "043511-2026-12-20-bf-proof-checkerboard-noon-bp-dobel.jpg",
+   "time": "04:35:11",
+   "kind": "image"
+  },
+  {
+   "file": "043525-2026-12-20-bf-proof-checkerboard-noon-bp-hairpin-dobel.jpg",
+   "time": "04:35:25",
+   "kind": "image"
+  },
+  {
+   "file": "043539-2026-12-20-bf-proof-checkerboard-noon-bp-hairpin-east.jpg",
+   "time": "04:35:39",
+   "kind": "image"
+  },
+  {
+   "file": "043553-2026-12-20-bf-proof-checkerboard-noon-bp-hairpin-west.jpg",
+   "time": "04:35:53",
+   "kind": "image"
+  },
+  {
+   "file": "043607-2026-12-20-bf-proof-checkerboard-noon-bp-cut-lat48.80-lon8.46.jpg",
+   "time": "04:36:07",
+   "kind": "image"
+  },
+  {
+   "file": "043621-2026-12-20-bf-proof-checkerboard-noon-bp-junction-near-cut.jpg",
+   "time": "04:36:21",
+   "kind": "image"
+  },
+  {
+   "file": "043634-2026-12-20-bf-proof-checkerboard-noon-bp-blockline-x4000.jpg",
+   "time": "04:36:34",
+   "kind": "image"
+  },
+  {
+   "file": "043647-2026-12-20-bf-proof-checkerboard-noon-bp-blockline-x-4000.jpg",
+   "time": "04:36:47",
+   "kind": "image"
+  },
+  {
+   "file": "043701-2026-12-20-bf-proof-checkerboard-noon-bp-blockline-z5000.jpg",
+   "time": "04:37:01",
+   "kind": "image"
+  },
+  {
+   "file": "043714-2026-12-20-bf-proof-checkerboard-noon-bp-blockline-z-3000.jpg",
+   "time": "04:37:14",
+   "kind": "image"
+  },
+  {
+   "file": "043748-2026-12-20-bf-proof-checkerboard-noon-bp-ride-over-cut.jpg",
+   "time": "04:37:48",
+   "kind": "image"
+  },
+  {
+   "file": "043809-2026-12-20-bf-proof-checkerboard-noon-bp-ride-over-cut.mp4",
+   "time": "04:38:09",
+   "kind": "video"
+  },
+  {
+   "file": "044917-981398d2-shot-wayland-workshop-oak-stand.jpg",
+   "time": "04:49:17",
+   "kind": "image"
+  },
+  {
+   "file": "044929-981398d2-shot-wayland-workshop-oak-overview.jpg",
+   "time": "04:49:29",
+   "kind": "image"
+  },
+  {
+   "file": "044944-981398d2-shot-wayland-workshop-oak-dressing.jpg",
+   "time": "04:49:44",
+   "kind": "image"
+  },
+  {
+   "file": "045023-oak-floor-compare-desktop-dressing-before-after.jpg",
+   "time": "04:50:23",
+   "kind": "image"
+  },
+  {
+   "file": "045023-oak-floor-compare-desktop-overview-before-after.jpg",
+   "time": "04:50:23",
+   "kind": "image"
+  },
+  {
+   "file": "045023-oak-floor-compare-desktop-stand-before-after.jpg",
+   "time": "04:50:23",
+   "kind": "image"
+  },
+  {
+   "file": "045023-oak-floor-compare-phone390-webgpu-dressing-room-before-after.jpg",
+   "time": "04:50:23",
+   "kind": "image"
+  },
+  {
+   "file": "045023-oak-floor-compare-phone390-webgpu-workshop-before-after.jpg",
+   "time": "04:50:23",
+   "kind": "image"
+  },
+  {
+   "file": "045024-oak-floor-compare-phone390-webgl2-dressing-room-before-after.jpg",
+   "time": "04:50:24",
+   "kind": "image"
+  },
+  {
+   "file": "045024-oak-floor-compare-phone390-webgl2-workshop-before-after.jpg",
+   "time": "04:50:24",
+   "kind": "image"
+  },
+  {
+   "file": "080425-marge-OCW-iphone-tile-crossing-tile-crossing-before-1min.png",
+   "time": "08:04:25",
+   "kind": "image"
+  },
+  {
+   "file": "080425-marge-OCW-iphone-tile-crossing-tile-crossing-before-2min.png",
+   "time": "08:04:25",
+   "kind": "image"
+  },
+  {
+   "file": "080425-marge-OCW-iphone-tile-crossing-tile-crossing-before-3min.png",
+   "time": "08:04:25",
+   "kind": "image"
+  },
+  {
+   "file": "080425-marge-OCW-iphone-tile-crossing-tile-crossing-before-4min.png",
+   "time": "08:04:25",
+   "kind": "image"
+  },
+  {
+   "file": "080425-marge-OCW-iphone-tile-crossing-tile-crossing-before-5min.png",
+   "time": "08:04:25",
+   "kind": "image"
+  },
+  {
+   "file": "080425-marge-OCW-iphone-tile-crossing-tile-crossing-before-end.png",
+   "time": "08:04:25",
+   "kind": "image"
+  },
+  {
+   "file": "080425-marge-OCW-iphone-tile-crossing-tile-crossing-before-start.png",
+   "time": "08:04:25",
+   "kind": "image"
+  },
+  {
+   "file": "082209-marge-OCW-iphone-tile-crossing-tile-crossing-before-1min.png",
+   "time": "08:22:09",
+   "kind": "image"
+  },
+  {
+   "file": "082209-marge-OCW-iphone-tile-crossing-tile-crossing-before-2min.png",
+   "time": "08:22:09",
+   "kind": "image"
+  },
+  {
+   "file": "082209-marge-OCW-iphone-tile-crossing-tile-crossing-before-3min.png",
+   "time": "08:22:09",
+   "kind": "image"
+  },
+  {
+   "file": "082209-marge-OCW-iphone-tile-crossing-tile-crossing-before-4min.png",
+   "time": "08:22:09",
+   "kind": "image"
+  },
+  {
+   "file": "082209-marge-OCW-iphone-tile-crossing-tile-crossing-before-5min.png",
+   "time": "08:22:09",
+   "kind": "image"
+  },
+  {
+   "file": "082209-marge-iphone-tile-crossing-before-crossing1.png",
+   "time": "08:22:09",
+   "kind": "image"
+  },
+  {
+   "file": "082209-marge-iphone-tile-crossing-before-crossing2.png",
+   "time": "08:22:09",
+   "kind": "image"
+  },
+  {
+   "file": "082209-marge-iphone-tile-crossing-before-crossing3.png",
+   "time": "08:22:09",
+   "kind": "image"
+  },
+  {
+   "file": "082209-marge-iphone-tile-crossing-before-end.png",
+   "time": "08:22:09",
+   "kind": "image"
+  },
+  {
+   "file": "082209-marge-iphone-tile-crossing-before-start.png",
+   "time": "08:22:09",
+   "kind": "image"
+  },
+  {
+   "file": "083422-marge-OCW-iphone-tile-crossing-tile-crossing-after-1min.png",
+   "time": "08:34:22",
+   "kind": "image"
+  },
+  {
+   "file": "083422-marge-OCW-iphone-tile-crossing-tile-crossing-after-2min.png",
+   "time": "08:34:22",
+   "kind": "image"
+  },
+  {
+   "file": "083422-marge-OCW-iphone-tile-crossing-tile-crossing-after-3min.png",
+   "time": "08:34:22",
+   "kind": "image"
+  },
+  {
+   "file": "083422-marge-OCW-iphone-tile-crossing-tile-crossing-after-4min.png",
+   "time": "08:34:22",
+   "kind": "image"
+  },
+  {
+   "file": "083422-marge-OCW-iphone-tile-crossing-tile-crossing-after-5min.png",
+   "time": "08:34:22",
+   "kind": "image"
+  },
+  {
+   "file": "083422-marge-OCW-iphone-tile-crossing-tile-crossing-after-crossing1.png",
+   "time": "08:34:22",
+   "kind": "image"
+  },
+  {
+   "file": "083422-marge-OCW-iphone-tile-crossing-tile-crossing-after-crossing2.png",
+   "time": "08:34:22",
+   "kind": "image"
+  },
+  {
+   "file": "083422-marge-OCW-iphone-tile-crossing-tile-crossing-after-crossing3.png",
+   "time": "08:34:22",
+   "kind": "image"
+  },
+  {
+   "file": "083422-marge-OCW-iphone-tile-crossing-tile-crossing-after-end.png",
+   "time": "08:34:22",
+   "kind": "image"
+  },
+  {
+   "file": "083422-marge-OCW-iphone-tile-crossing-tile-crossing-after-start.png",
+   "time": "08:34:22",
+   "kind": "image"
+  },
+  {
+   "file": "084732-marge-OCW-iphone-tile-crossing-tile-crossing-after2-1min.png",
+   "time": "08:47:32",
+   "kind": "image"
+  },
+  {
+   "file": "084732-marge-OCW-iphone-tile-crossing-tile-crossing-after2-2min.png",
+   "time": "08:47:32",
+   "kind": "image"
+  },
+  {
+   "file": "084732-marge-OCW-iphone-tile-crossing-tile-crossing-after2-3min.png",
+   "time": "08:47:32",
+   "kind": "image"
+  },
+  {
+   "file": "084732-marge-OCW-iphone-tile-crossing-tile-crossing-after2-4min.png",
+   "time": "08:47:32",
+   "kind": "image"
+  },
+  {
+   "file": "084732-marge-OCW-iphone-tile-crossing-tile-crossing-after2-5min.png",
+   "time": "08:47:32",
+   "kind": "image"
+  },
+  {
+   "file": "084732-marge-OCW-iphone-tile-crossing-tile-crossing-after2-crossing1.png",
+   "time": "08:47:32",
+   "kind": "image"
+  },
+  {
+   "file": "084732-marge-OCW-iphone-tile-crossing-tile-crossing-after2-crossing2.png",
+   "time": "08:47:32",
+   "kind": "image"
+  },
+  {
+   "file": "084732-marge-OCW-iphone-tile-crossing-tile-crossing-after2-end.png",
+   "time": "08:47:32",
+   "kind": "image"
+  },
+  {
+   "file": "084732-marge-OCW-iphone-tile-crossing-tile-crossing-after2-start.png",
+   "time": "08:47:32",
+   "kind": "image"
+  },
+  {
+   "file": "090010-marge-OCW-iphone-tile-crossing-tile-crossing-after3-1min.png",
+   "time": "09:00:10",
+   "kind": "image"
+  },
+  {
+   "file": "090010-marge-OCW-iphone-tile-crossing-tile-crossing-after3-2min.png",
+   "time": "09:00:10",
+   "kind": "image"
+  },
+  {
+   "file": "090010-marge-OCW-iphone-tile-crossing-tile-crossing-after3-3min.png",
+   "time": "09:00:10",
+   "kind": "image"
+  },
+  {
+   "file": "090010-marge-OCW-iphone-tile-crossing-tile-crossing-after3-4min.png",
+   "time": "09:00:10",
+   "kind": "image"
+  },
+  {
+   "file": "090010-marge-iphone-tile-crossing-after3-crossing1.png",
+   "time": "09:00:10",
+   "kind": "image"
+  },
+  {
+   "file": "090010-marge-iphone-tile-crossing-after3-crossing2.png",
+   "time": "09:00:10",
+   "kind": "image"
+  },
+  {
+   "file": "090010-marge-iphone-tile-crossing-after3-crossing3.png",
+   "time": "09:00:10",
+   "kind": "image"
+  },
+  {
+   "file": "090010-marge-iphone-tile-crossing-after3-end.png",
+   "time": "09:00:10",
+   "kind": "image"
+  },
+  {
+   "file": "090010-marge-iphone-tile-crossing-after3-start.png",
+   "time": "09:00:10",
+   "kind": "image"
+  },
+  {
+   "file": "090558-marge-iphone-tile-crossing-crossing1-before-after.png",
+   "time": "09:05:58",
+   "kind": "image"
+  },
+  {
+   "file": "132815-studio-glide-check.jpg",
+   "time": "13:28:15",
+   "kind": "image"
+  },
+  {
+   "file": "132815-studio-glide-studio-glide-bf-north-1280.mp4",
+   "time": "13:28:15",
+   "kind": "video"
+  },
+  {
+   "file": "132815-studio-glide-studio-glide-bf-north.jpg",
+   "time": "13:28:15",
+   "kind": "image"
+  },
+  {
+   "file": "132815-studio-glide-studio-glide-bf-north.mp4",
+   "time": "13:28:15",
+   "kind": "video"
+  },
+  {
+   "file": "132914-346b5df2-dirty-shot-wayland-socks-dressing-back-a-tall.jpg",
+   "time": "13:29:14",
+   "kind": "image"
+  },
+  {
+   "file": "132942-346b5df2-dirty-shot-wayland-socks-dressing-back-b-standard.jpg",
+   "time": "13:29:42",
+   "kind": "image"
+  },
+  {
+   "file": "133011-346b5df2-dirty-shot-wayland-socks-dressing-back-b-aero.jpg",
+   "time": "13:30:11",
+   "kind": "image"
+  },
+  {
+   "file": "144327-3f975a72-shot-wayland-names-hair-phone.jpg",
+   "time": "14:43:27",
+   "kind": "image"
+  },
+  {
+   "file": "144338-3f975a72-shot-wayland-names-body-phone.jpg",
+   "time": "14:43:38",
+   "kind": "image"
+  },
+  {
+   "file": "144349-3f975a72-shot-wayland-names-skin-phone.jpg",
+   "time": "14:43:49",
+   "kind": "image"
+  },
+  {
+   "file": "144400-3f975a72-shot-wayland-names-shoes-phone.jpg",
+   "time": "14:44:00",
+   "kind": "image"
+  },
+  {
+   "file": "144413-3f975a72-shot-wayland-names-paint-phone.jpg",
+   "time": "14:44:13",
+   "kind": "image"
+  },
+  {
+   "file": "144424-3f975a72-shot-wayland-names-hair-desktop.jpg",
+   "time": "14:44:24",
+   "kind": "image"
+  },
+  {
+   "file": "144435-3f975a72-shot-wayland-names-body-desktop.jpg",
+   "time": "14:44:35",
+   "kind": "image"
+  },
+  {
+   "file": "144446-3f975a72-shot-wayland-names-skin-desktop.jpg",
+   "time": "14:44:46",
+   "kind": "image"
+  },
+  {
+   "file": "144457-3f975a72-shot-wayland-names-shoes-desktop.jpg",
+   "time": "14:44:57",
+   "kind": "image"
+  },
+  {
+   "file": "144511-3f975a72-shot-wayland-names-paint-desktop.jpg",
+   "time": "14:45:11",
+   "kind": "image"
+  },
+  {
+   "file": "145832-3f975a72-shot-wayland-names-hair-phone.jpg",
+   "time": "14:58:32",
+   "kind": "image"
+  },
+  {
+   "file": "145843-3f975a72-shot-wayland-names-body-phone.jpg",
+   "time": "14:58:43",
+   "kind": "image"
+  },
+  {
+   "file": "145854-3f975a72-shot-wayland-names-skin-phone.jpg",
+   "time": "14:58:54",
+   "kind": "image"
+  },
+  {
+   "file": "145905-3f975a72-shot-wayland-names-shoes-phone.jpg",
+   "time": "14:59:05",
+   "kind": "image"
+  },
+  {
+   "file": "145916-3f975a72-shot-wayland-names-hair-desktop.jpg",
+   "time": "14:59:16",
+   "kind": "image"
+  },
+  {
+   "file": "145927-3f975a72-shot-wayland-names-body-desktop.jpg",
+   "time": "14:59:27",
+   "kind": "image"
+  },
+  {
+   "file": "145937-3f975a72-shot-wayland-names-skin-desktop.jpg",
+   "time": "14:59:37",
+   "kind": "image"
+  },
+  {
+   "file": "145948-3f975a72-shot-wayland-names-shoes-desktop.jpg",
+   "time": "14:59:48",
+   "kind": "image"
+  },
+  {
+   "file": "150231-socks-compare-2026-12-20-after-socks-ride-back-a-aero.jpg",
+   "time": "15:02:31",
+   "kind": "image"
+  },
+  {
+   "file": "150231-socks-compare-2026-12-20-after-socks-ride-back-a-standard.jpg",
+   "time": "15:02:31",
+   "kind": "image"
+  },
+  {
+   "file": "150231-socks-compare-2026-12-20-after-socks-ride-back-a-tall.jpg",
+   "time": "15:02:31",
+   "kind": "image"
+  },
+  {
+   "file": "150231-socks-compare-2026-12-20-before-socks-ride-back-a-aero.jpg",
+   "time": "15:02:31",
+   "kind": "image"
+  },
+  {
+   "file": "150231-socks-compare-2026-12-20-before-socks-ride-back-a-standard.jpg",
+   "time": "15:02:31",
+   "kind": "image"
+  },
+  {
+   "file": "150231-socks-compare-2026-12-20-before-socks-ride-back-a-tall.jpg",
+   "time": "15:02:31",
+   "kind": "image"
+  },
+  {
+   "file": "150231-socks-compare-2026-12-20-before-socks-ride-back-b-standard.jpg",
+   "time": "15:02:31",
+   "kind": "image"
+  },
+  {
+   "file": "150232-socks-compare-2026-12-20-after-socks-ride-back-b-aero.jpg",
+   "time": "15:02:32",
+   "kind": "image"
+  },
+  {
+   "file": "150232-socks-compare-2026-12-20-after-socks-ride-back-b-standard.jpg",
+   "time": "15:02:32",
+   "kind": "image"
+  },
+  {
+   "file": "150232-socks-compare-2026-12-20-after-socks-ride-back-b-tall.jpg",
+   "time": "15:02:32",
+   "kind": "image"
+  },
+  {
+   "file": "150232-socks-compare-2026-12-20-after-socks-ride-left-a-standard.jpg",
+   "time": "15:02:32",
+   "kind": "image"
+  },
+  {
+   "file": "150232-socks-compare-2026-12-20-after-socks-ride-left-b-tall.jpg",
+   "time": "15:02:32",
+   "kind": "image"
+  },
+  {
+   "file": "150232-socks-compare-2026-12-20-after-socks-ride-right-a-standard.jpg",
+   "time": "15:02:32",
+   "kind": "image"
+  },
+  {
+   "file": "150232-socks-compare-2026-12-20-before-socks-ride-back-b-aero.jpg",
+   "time": "15:02:32",
+   "kind": "image"
+  },
+  {
+   "file": "150232-socks-compare-2026-12-20-before-socks-ride-back-b-tall.jpg",
+   "time": "15:02:32",
+   "kind": "image"
+  },
+  {
+   "file": "150232-socks-compare-2026-12-20-before-socks-ride-left-a-standard.jpg",
+   "time": "15:02:32",
+   "kind": "image"
+  },
+  {
+   "file": "150232-socks-compare-2026-12-20-before-socks-ride-left-b-tall.jpg",
+   "time": "15:02:32",
+   "kind": "image"
+  },
+  {
+   "file": "150232-socks-compare-2026-12-20-before-socks-ride-right-a-standard.jpg",
+   "time": "15:02:32",
+   "kind": "image"
+  },
+  {
+   "file": "150233-socks-compare-2026-12-20-after-socks-ride-right-b-tall.jpg",
+   "time": "15:02:33",
+   "kind": "image"
+  },
+  {
+   "file": "150233-socks-compare-2026-12-20-before-socks-dressing-back-a-tall.jpg",
+   "time": "15:02:33",
+   "kind": "image"
+  },
+  {
+   "file": "150233-socks-compare-2026-12-20-before-socks-dressing-back-b-aero.jpg",
+   "time": "15:02:33",
+   "kind": "image"
+  },
+  {
+   "file": "150233-socks-compare-2026-12-20-before-socks-dressing-back-b-standard.jpg",
+   "time": "15:02:33",
+   "kind": "image"
+  },
+  {
+   "file": "150233-socks-compare-2026-12-20-before-socks-ride-right-b-tall.jpg",
+   "time": "15:02:33",
+   "kind": "image"
+  },
+  {
+   "file": "150233-socks-compare-2026-12-20-socks-dressing-back-a-tall-before-after.jpg",
+   "time": "15:02:33",
+   "kind": "image"
+  },
+  {
+   "file": "150233-socks-compare-2026-12-20-socks-dressing-back-b-aero-before-after.jpg",
+   "time": "15:02:33",
+   "kind": "image"
+  },
+  {
+   "file": "150233-socks-compare-2026-12-20-socks-dressing-back-b-standard-before-after.jpg",
+   "time": "15:02:33",
+   "kind": "image"
+  },
+  {
+   "file": "150234-socks-compare-2026-12-20-socks-ride-back-a-aero-before-after.jpg",
+   "time": "15:02:34",
+   "kind": "image"
+  },
+  {
+   "file": "150234-socks-compare-2026-12-20-socks-ride-back-a-standard-before-after.jpg",
+   "time": "15:02:34",
+   "kind": "image"
+  },
+  {
+   "file": "150234-socks-compare-2026-12-20-socks-ride-back-a-tall-before-after.jpg",
+   "time": "15:02:34",
+   "kind": "image"
+  },
+  {
+   "file": "150234-socks-compare-2026-12-20-socks-ride-back-b-aero-before-after.jpg",
+   "time": "15:02:34",
+   "kind": "image"
+  },
+  {
+   "file": "150234-socks-compare-2026-12-20-socks-ride-back-b-standard-before-after.jpg",
+   "time": "15:02:34",
+   "kind": "image"
+  },
+  {
+   "file": "150234-socks-compare-2026-12-20-socks-ride-back-b-tall-before-after.jpg",
+   "time": "15:02:34",
+   "kind": "image"
+  },
+  {
+   "file": "150234-socks-compare-2026-12-20-socks-ride-left-a-standard-before-after.jpg",
+   "time": "15:02:34",
+   "kind": "image"
+  },
+  {
+   "file": "150234-socks-compare-2026-12-20-socks-ride-left-b-tall-before-after.jpg",
+   "time": "15:02:34",
+   "kind": "image"
+  },
+  {
+   "file": "150235-socks-compare-2026-12-20-socks-ride-right-a-standard-before-after.jpg",
+   "time": "15:02:35",
+   "kind": "image"
+  },
+  {
+   "file": "150235-socks-compare-2026-12-20-socks-ride-right-b-tall-before-after.jpg",
+   "time": "15:02:35",
+   "kind": "image"
+  },
+  {
+   "file": "173609-2026-12-20-liechtenstein-cb-li-vaduz-malbun.jpg",
+   "time": "17:36:09",
+   "kind": "image"
+  },
+  {
+   "file": "173624-2026-12-20-liechtenstein-cb-li-free-ride.jpg",
+   "time": "17:36:24",
+   "kind": "image"
+  },
+  {
+   "file": "173642-2026-12-20-liechtenstein-cb-li-vaduz-malbun-ride.jpg",
+   "time": "17:36:42",
+   "kind": "image"
+  },
+  {
+   "file": "173650-2026-12-20-liechtenstein-cb-li-vaduz-malbun-ride.mp4",
+   "time": "17:36:50",
+   "kind": "video"
+  },
+  {
+   "file": "173732-2026-12-20-liechtenstein-cb-moved74-path-47.16370-9.55659-n.jpg",
+   "time": "17:37:32",
+   "kind": "image"
+  },
+  {
+   "file": "173813-2026-12-20-liechtenstein-cb-moved52-path-47.11464-9.62464-n.jpg",
+   "time": "17:38:13",
+   "kind": "image"
+  },
+  {
+   "file": "173854-2026-12-20-liechtenstein-cb-moved48-track-malbun-bridge-47.11205-9.58341-n.jpg",
+   "time": "17:38:54",
+   "kind": "image"
+  },
+  {
+   "file": "173936-2026-12-20-liechtenstein-cb-moved48-track-malbun-bridge-47.11205-9.58341-e.jpg",
+   "time": "17:39:36",
+   "kind": "image"
+  },
+  {
+   "file": "174017-2026-12-20-liechtenstein-cb-moved45-path-saegaweiherweg-47.19353-9.55074-n.jpg",
+   "time": "17:40:17",
+   "kind": "image"
+  },
+  {
+   "file": "174058-2026-12-20-liechtenstein-cb-moved33-path-47.05557-9.58909-n.jpg",
+   "time": "17:40:58",
+   "kind": "image"
+  },
+  {
+   "file": "174139-2026-12-20-liechtenstein-cb-moved28-path-paulahuette-47.20054-9.56428-n.jpg",
+   "time": "17:41:39",
+   "kind": "image"
+  },
+  {
+   "file": "174220-2026-12-20-liechtenstein-cb-moved24-track-akmein-47.17793-9.54506-n.jpg",
+   "time": "17:42:20",
+   "kind": "image"
+  },
+  {
+   "file": "174301-2026-12-20-liechtenstein-cb-moved20-track-47.18423-9.55985-n.jpg",
+   "time": "17:43:01",
+   "kind": "image"
+  },
+  {
+   "file": "174451-2026-12-20-liechtenstein-cb-day-moved74-path-47.16370-9.55659-n.jpg",
+   "time": "17:44:51",
+   "kind": "image"
+  },
+  {
+   "file": "174532-2026-12-20-liechtenstein-cb-day-moved52-path-47.11464-9.62464-n.jpg",
+   "time": "17:45:32",
+   "kind": "image"
+  },
+  {
+   "file": "174613-2026-12-20-liechtenstein-cb-day-moved48-track-malbun-bridge-47.11205-9.58341-n.jpg",
+   "time": "17:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "174654-2026-12-20-liechtenstein-cb-day-moved48-track-malbun-bridge-47.11205-9.58341-e.jpg",
+   "time": "17:46:54",
+   "kind": "image"
+  },
+  {
+   "file": "174735-2026-12-20-liechtenstein-cb-day-moved45-path-saegaweiherweg-47.19353-9.55074-n.jpg",
+   "time": "17:47:35",
+   "kind": "image"
+  },
+  {
+   "file": "174816-2026-12-20-liechtenstein-cb-day-moved33-path-47.05557-9.58909-n.jpg",
+   "time": "17:48:16",
+   "kind": "image"
+  },
+  {
+   "file": "174858-2026-12-20-liechtenstein-cb-day-moved28-path-paulahuette-47.20054-9.56428-n.jpg",
+   "time": "17:48:58",
+   "kind": "image"
+  },
+  {
+   "file": "174939-2026-12-20-liechtenstein-cb-day-moved24-track-akmein-47.17793-9.54506-n.jpg",
+   "time": "17:49:39",
+   "kind": "image"
+  },
+  {
+   "file": "175020-2026-12-20-liechtenstein-cb-day-moved20-track-47.18423-9.55985-n.jpg",
+   "time": "17:50:20",
+   "kind": "image"
+  },
+  {
+   "file": "175101-2026-12-20-liechtenstein-cb-day-moved74-path-47.16370-9.55659-high-e.jpg",
+   "time": "17:51:01",
+   "kind": "image"
+  },
+  {
+   "file": "183204-2026-12-20-andorra-cb-ad-envalira.jpg",
+   "time": "18:32:04",
+   "kind": "image"
+  },
+  {
+   "file": "183239-2026-12-20-andorra-cb-ad-arcalis.jpg",
+   "time": "18:32:39",
+   "kind": "image"
+  },
+  {
+   "file": "183310-2026-12-20-andorra-cb-ad-gallina.jpg",
+   "time": "18:33:10",
+   "kind": "image"
+  },
+  {
+   "file": "183346-2026-12-20-andorra-cb-ad-coll-ordino-ride.jpg",
+   "time": "18:33:46",
+   "kind": "image"
+  },
+  {
+   "file": "183425-2026-12-20-andorra-cb-ad-coll-ordino-ride.mp4",
+   "time": "18:34:25",
+   "kind": "video"
+  },
+  {
+   "file": "185345-2026-12-20-andorra-cb-moved109-path-42.57252-1.50551-n.jpg",
+   "time": "18:53:45",
+   "kind": "image"
+  },
+  {
+   "file": "185426-2026-12-20-andorra-cb-moved109-path-42.57252-1.50551-e.jpg",
+   "time": "18:54:26",
+   "kind": "image"
+  },
+  {
+   "file": "185507-2026-12-20-andorra-cb-moved27-residential-junction-of-path109-42.57222-1.51833-n.jpg",
+   "time": "18:55:07",
+   "kind": "image"
+  },
+  {
+   "file": "185550-2026-12-20-andorra-cb-moved27-residential-junction-of-path109-42.57222-1.51833-w.jpg",
+   "time": "18:55:50",
+   "kind": "image"
+  },
+  {
+   "file": "185631-2026-12-20-andorra-cb-moved94-path-42.50694-1.49458-n.jpg",
+   "time": "18:56:31",
+   "kind": "image"
+  },
+  {
+   "file": "185715-2026-12-20-andorra-cb-moved91-path-42.58818-1.49670-n.jpg",
+   "time": "18:57:15",
+   "kind": "image"
+  },
+  {
+   "file": "185759-2026-12-20-andorra-cb-moved42-footway-42.49080-1.49676-n.jpg",
+   "time": "18:57:59",
+   "kind": "image"
+  },
+  {
+   "file": "185840-2026-12-20-andorra-cb-moved33-residential-nagol-42.47451-1.50506-n.jpg",
+   "time": "18:58:40",
+   "kind": "image"
+  },
+  {
+   "file": "185921-2026-12-20-andorra-cb-moved33-residential-nagol-42.47451-1.50506-e.jpg",
+   "time": "18:59:21",
+   "kind": "image"
+  },
+  {
+   "file": "190002-2026-12-20-andorra-cb-moved19-residential-gavernera-42.51351-1.54253-n.jpg",
+   "time": "19:00:02",
+   "kind": "image"
+  },
+  {
+   "file": "190043-2026-12-20-andorra-cb-moved22-residential-encamp-42.53194-1.58195-n.jpg",
+   "time": "19:00:43",
+   "kind": "image"
+  },
+  {
+   "file": "190124-2026-12-20-andorra-cb-moved21-residential-serradal-42.53083-1.56603-n.jpg",
+   "time": "19:01:24",
+   "kind": "image"
+  },
+  {
+   "file": "190252-2026-12-20-liechtenstein-no-grade-limit-after-track-akmein-47.17793-9.54506-n.jpg",
+   "time": "19:02:52",
+   "kind": "image"
+  },
+  {
+   "file": "190348-2026-12-20-liechtenstein-no-grade-limit-after-path-47.16370-9.55659-n.jpg",
+   "time": "19:03:48",
+   "kind": "image"
+  },
+  {
+   "file": "190429-2026-12-20-liechtenstein-no-grade-limit-after-track-malbun-bridge-47.11205-9.58341-n.jpg",
+   "time": "19:04:29",
+   "kind": "image"
+  },
+  {
+   "file": "190451-2026-12-20-liechtenstein-no-grade-limit-compare-path-47.16370-9.55659-n.jpg",
+   "time": "19:04:51",
+   "kind": "image"
+  },
+  {
+   "file": "190452-2026-12-20-liechtenstein-no-grade-limit-compare-track-akmein-47.17793-9.54506-n.jpg",
+   "time": "19:04:52",
+   "kind": "image"
+  },
+  {
+   "file": "190452-2026-12-20-liechtenstein-no-grade-limit-compare-track-malbun-bridge-47.11205-9.58341-n.jpg",
+   "time": "19:04:52",
+   "kind": "image"
+  },
+  {
+   "file": "195144-vr-laser-2026-12-20-vr-laser-menu-row.jpg",
+   "time": "19:51:44",
+   "kind": "image"
+  },
+  {
+   "file": "195230-vr-laser-2026-12-20-vr-laser-globe.jpg",
+   "time": "19:52:30",
+   "kind": "image"
+  },
+  {
+   "file": "200013-2026-12-20-invisible-paths-after-path-47.16370-9.55659-45m-n.jpg",
+   "time": "20:00:13",
+   "kind": "image"
+  },
+  {
+   "file": "200014-2026-12-20-invisible-paths-after-path-47.16370-9.55659-user-45m-n.jpg",
+   "time": "20:00:14",
+   "kind": "image"
+  },
+  {
+   "file": "200054-2026-12-20-invisible-paths-after-path-47.16370-9.55659-45m-down.jpg",
+   "time": "20:00:54",
+   "kind": "image"
+  },
+  {
+   "file": "200056-2026-12-20-invisible-paths-after-path-47.16370-9.55659-top-45m.jpg",
+   "time": "20:00:56",
+   "kind": "image"
+  },
+  {
+   "file": "200135-2026-12-20-invisible-paths-after-path-47.16370-9.55659-5m-close.jpg",
+   "time": "20:01:35",
+   "kind": "image"
+  },
+  {
+   "file": "200137-2026-12-20-invisible-paths-after-path-47.16370-9.55659-first-2m-along.jpg",
+   "time": "20:01:37",
+   "kind": "image"
+  },
+  {
+   "file": "200217-2026-12-20-invisible-paths-after-track-47.11205-9.58341-45m-n.jpg",
+   "time": "20:02:17",
+   "kind": "image"
+  },
+  {
+   "file": "200218-2026-12-20-invisible-paths-after-path-47.16370-9.55659-45m-look-n.jpg",
+   "time": "20:02:18",
+   "kind": "image"
+  },
+  {
+   "file": "200300-2026-12-20-invisible-paths-after-track-47.11205-9.58341-45m-down.jpg",
+   "time": "20:03:00",
+   "kind": "image"
+  },
+  {
+   "file": "200302-2026-12-20-invisible-paths-after-path-47.16370-9.55659-45m-look-e.jpg",
+   "time": "20:03:02",
+   "kind": "image"
+  },
+  {
+   "file": "200329-2026-12-20-ocwtest-grids-li-ocwtest.jpg",
+   "time": "20:03:29",
+   "kind": "image"
+  },
+  {
+   "file": "200330-2026-12-20-ocwtest-grids-ad-ocwtest.jpg",
+   "time": "20:03:30",
+   "kind": "image"
+  },
+  {
+   "file": "200344-2026-12-20-invisible-paths-after-track-47.11205-9.58341-5m-close.jpg",
+   "time": "20:03:44",
+   "kind": "image"
+  },
+  {
+   "file": "200346-2026-12-20-invisible-paths-after-path-47.16370-9.55659-45m-look-s.jpg",
+   "time": "20:03:46",
+   "kind": "image"
+  },
+  {
+   "file": "200434-2026-12-20-invisible-paths-before-path-47.16370-9.55659-user-45m-n.jpg",
+   "time": "20:04:34",
+   "kind": "image"
+  },
+  {
+   "file": "200517-2026-12-20-invisible-paths-before-path-47.16370-9.55659-top-45m.jpg",
+   "time": "20:05:17",
+   "kind": "image"
+  },
+  {
+   "file": "200600-2026-12-20-invisible-paths-before-path-47.16370-9.55659-first-2m-along.jpg",
+   "time": "20:06:00",
+   "kind": "image"
+  },
+  {
+   "file": "200643-2026-12-20-invisible-paths-before-track-47.11205-9.58341-user-45m-n.jpg",
+   "time": "20:06:43",
+   "kind": "image"
+  },
+  {
+   "file": "200725-2026-12-20-invisible-paths-before-track-47.11205-9.58341-top-45m.jpg",
+   "time": "20:07:25",
+   "kind": "image"
+  },
+  {
+   "file": "200807-2026-12-20-invisible-paths-before-track-47.11205-9.58341-first-2m-along.jpg",
+   "time": "20:08:07",
+   "kind": "image"
+  },
+  {
+   "file": "201657-2026-12-20-andorra-walls-before-rb-user-view-42.57222-1.51833-n.jpg",
+   "time": "20:16:57",
+   "kind": "image"
+  },
+  {
+   "file": "201712-2026-12-20-invisible-paths-after-path-47.16370-9.55659-45m-look-w.jpg",
+   "time": "20:17:12",
+   "kind": "image"
+  },
+  {
+   "file": "201739-2026-12-20-andorra-walls-before-rb-cg3-42.57300-1.51850-n.jpg",
+   "time": "20:17:39",
+   "kind": "image"
+  },
+  {
+   "file": "201754-2026-12-20-invisible-paths-after-track-47.11205-9.58341-user-45m-n.jpg",
+   "time": "20:17:54",
+   "kind": "image"
+  },
+  {
+   "file": "201820-2026-12-20-andorra-walls-before-rb-small-42.57150-1.51880-n.jpg",
+   "time": "20:18:20",
+   "kind": "image"
+  },
+  {
+   "file": "201835-2026-12-20-invisible-paths-after-track-47.11205-9.58341-top-45m.jpg",
+   "time": "20:18:35",
+   "kind": "image"
+  },
+  {
+   "file": "201901-2026-12-20-andorra-walls-before-footway-santjulia-42.49080-1.49676-n-low.jpg",
+   "time": "20:19:01",
+   "kind": "image"
+  },
+  {
+   "file": "201916-2026-12-20-invisible-paths-after-track-47.11205-9.58341-first-2m-along.jpg",
+   "time": "20:19:16",
+   "kind": "image"
+  },
+  {
+   "file": "201942-2026-12-20-andorra-walls-before-footway-santjulia-42.49080-1.49676-n-high.jpg",
+   "time": "20:19:42",
+   "kind": "image"
+  },
+  {
+   "file": "201957-2026-12-20-invisible-paths-after-track-47.11205-9.58341-45m-look-n.jpg",
+   "time": "20:19:57",
+   "kind": "image"
+  },
+  {
+   "file": "202023-2026-12-20-andorra-walls-before-gavernera-42.51351-1.54253-n.jpg",
+   "time": "20:20:23",
+   "kind": "image"
+  },
+  {
+   "file": "202038-2026-12-20-invisible-paths-after-track-47.11205-9.58341-45m-look-e.jpg",
+   "time": "20:20:38",
+   "kind": "image"
+  },
+  {
+   "file": "202120-2026-12-20-invisible-paths-after-track-47.11205-9.58341-45m-look-s.jpg",
+   "time": "20:21:20",
+   "kind": "image"
+  },
+  {
+   "file": "202124-2026-12-20-andorra-walls-after-rb-user-view-42.57222-1.51833-n.jpg",
+   "time": "20:21:24",
+   "kind": "image"
+  },
+  {
+   "file": "202201-2026-12-20-invisible-paths-after-track-47.11205-9.58341-45m-look-w.jpg",
+   "time": "20:22:01",
+   "kind": "image"
+  },
+  {
+   "file": "202206-2026-12-20-andorra-walls-after-rb-cg3-42.57300-1.51850-n.jpg",
+   "time": "20:22:06",
+   "kind": "image"
+  },
+  {
+   "file": "202247-2026-12-20-andorra-walls-after-rb-small-42.57150-1.51880-n.jpg",
+   "time": "20:22:47",
+   "kind": "image"
+  },
+  {
+   "file": "202328-2026-12-20-andorra-walls-after-footway-santjulia-42.49080-1.49676-n-low.jpg",
+   "time": "20:23:28",
+   "kind": "image"
+  },
+  {
+   "file": "202410-2026-12-20-andorra-walls-after-footway-santjulia-42.49080-1.49676-n-high.jpg",
+   "time": "20:24:10",
+   "kind": "image"
+  },
+  {
+   "file": "202451-2026-12-20-andorra-walls-after-gavernera-42.51351-1.54253-n.jpg",
+   "time": "20:24:51",
+   "kind": "image"
+  },
+  {
+   "file": "202532-2026-12-20-andorra-walls-after-rem-tagged-bridge-roundabout-42.51835-1.55563-n.jpg",
+   "time": "20:25:32",
+   "kind": "image"
+  },
+  {
+   "file": "202613-2026-12-20-andorra-walls-after-rem-dress-walls-cg3-cycleways-42.59098-1.52449-n.jpg",
+   "time": "20:26:13",
+   "kind": "image"
+  },
+  {
+   "file": "202655-2026-12-20-andorra-walls-after-rem-dress-walls-santantoni-42.54131-1.51862-n.jpg",
+   "time": "20:26:55",
+   "kind": "image"
+  },
+  {
+   "file": "202756-2026-12-20-andorra-walls-compare-rb-cg3-42.57300-1.51850-n-before-after.jpg",
+   "time": "20:27:56",
+   "kind": "image"
+  },
+  {
+   "file": "202757-2026-12-20-andorra-walls-compare-footway-santjulia-42.49080-1.49676-n-high-before-after.jpg",
+   "time": "20:27:57",
+   "kind": "image"
+  },
+  {
+   "file": "202757-2026-12-20-andorra-walls-compare-footway-santjulia-42.49080-1.49676-n-low-before-after.jpg",
+   "time": "20:27:57",
+   "kind": "image"
+  },
+  {
+   "file": "202757-2026-12-20-andorra-walls-compare-gavernera-42.51351-1.54253-n-before-after.jpg",
+   "time": "20:27:57",
+   "kind": "image"
+  },
+  {
+   "file": "202757-2026-12-20-andorra-walls-compare-rb-user-view-42.57222-1.51833-n-before-after.jpg",
+   "time": "20:27:57",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-andorra-10s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-andorra-10s.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-andorra-20s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-andorra-40s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-andorra-5s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-andorra-60s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-andorra-60s.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-bf-north-new-10s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-bf-north-new-20s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-bf-north-new-40s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-bf-north-new-5s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-bf-north-new-60s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-liechtenstein-10s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-liechtenstein-20s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-liechtenstein-40s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-liechtenstein-5s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-liechtenstein-60s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-main-10s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-main-10s.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-main-20s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-main-20s.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-main-40s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-main-40s.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-main-5s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-main-5s.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-main-60s-canvas.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "202949-web-room-image-webkit-main-60s.png",
+   "time": "20:29:49",
+   "kind": "image"
+  },
+  {
+   "file": "203334-2026-12-20-ocwtest-grids-nogl-ad-andorra-nogl.jpg",
+   "time": "20:33:34",
+   "kind": "image"
+  },
+  {
+   "file": "203334-2026-12-20-ocwtest-grids-nogl-li-vaduz-nogl.jpg",
+   "time": "20:33:34",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgl2-andorra-10s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgl2-andorra-10s.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgl2-andorra-20s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgl2-andorra-40s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgl2-bf-north-new-10s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgl2-bf-north-new-20s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgl2-bf-north-new-40s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgl2-liechtenstein-10s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgl2-liechtenstein-20s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgl2-liechtenstein-40s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgl2-main-10s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgl2-main-10s.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgl2-main-20s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgl2-main-20s.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgl2-main-40s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgl2-main-40s.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgpu-andorra-10s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgpu-andorra-20s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgpu-andorra-40s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgpu-bf-north-new-10s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgpu-bf-north-new-20s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgpu-bf-north-new-40s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgpu-liechtenstein-10s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgpu-liechtenstein-20s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgpu-liechtenstein-40s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgpu-main-10s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgpu-main-10s.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgpu-main-20s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgpu-main-20s.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgpu-main-40s-canvas.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203715-web-room-image-chromium-webgpu-main-40s.png",
+   "time": "20:37:15",
+   "kind": "image"
+  },
+  {
+   "file": "203800-2026-12-20-invisible-paths-after-path-along-off12-p60.jpg",
+   "time": "20:38:00",
+   "kind": "image"
+  },
+  {
+   "file": "203841-2026-12-20-invisible-paths-after-path-along-off18-p70.jpg",
+   "time": "20:38:41",
+   "kind": "image"
+  },
+  {
+   "file": "203922-2026-12-20-invisible-paths-after-track-along-off12-p60.jpg",
+   "time": "20:39:22",
+   "kind": "image"
+  },
+  {
+   "file": "204003-2026-12-20-invisible-paths-after-track-along-off18-p70.jpg",
+   "time": "20:40:03",
+   "kind": "image"
+  },
+  {
+   "file": "204045-2026-12-20-invisible-paths-before-path-along-off12-p60.jpg",
+   "time": "20:40:45",
+   "kind": "image"
+  },
+  {
+   "file": "204126-2026-12-20-invisible-paths-before-path-along-off18-p70.jpg",
+   "time": "20:41:26",
+   "kind": "image"
+  },
+  {
+   "file": "204208-2026-12-20-invisible-paths-before-track-along-off12-p60.jpg",
+   "time": "20:42:08",
+   "kind": "image"
+  },
+  {
+   "file": "204249-2026-12-20-invisible-paths-before-track-along-off18-p70.jpg",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204249-web-room-image-webkit-solo-blackforest-north-2pass-32N-17615-27881-10s-canvas.png",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204249-web-room-image-webkit-solo-blackforest-north-2pass-32N-17615-27881-10s.png",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204249-web-room-image-webkit-solo-blackforest-north-2pass-32N-17615-27881-20s-canvas.png",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204249-web-room-image-webkit-solo-blackforest-north-2pass-32N-17615-27881-20s.png",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204249-web-room-image-webkit-solo-blackforest-north-2pass-32N-17615-27881-40s-canvas.png",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204249-web-room-image-webkit-solo-blackforest-north-2pass-32N-17615-27881-40s.png",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204249-web-room-image-webkit-solo-blackforest-north-2pass-32N-17615-27881-60s-canvas.png",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204249-web-room-image-webkit-solo-blackforest-north-2pass-32N-17615-27881-60s.png",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204249-web-room-image-webkit-solo-liechtenstein-cb-20261220-32N-837-4844-10s-canvas.png",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204249-web-room-image-webkit-solo-liechtenstein-cb-20261220-32N-837-4844-10s.png",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204249-web-room-image-webkit-solo-liechtenstein-cb-20261220-32N-837-4844-20s-canvas.png",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204249-web-room-image-webkit-solo-liechtenstein-cb-20261220-32N-837-4844-20s.png",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204249-web-room-image-webkit-solo-liechtenstein-cb-20261220-32N-837-4844-40s-canvas.png",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204249-web-room-image-webkit-solo-liechtenstein-cb-20261220-32N-837-4844-40s.png",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204249-web-room-image-webkit-solo-liechtenstein-cb-20261220-32N-837-4844-60s-canvas.png",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204249-web-room-image-webkit-solo-liechtenstein-cb-20261220-32N-837-4844-60s.png",
+   "time": "20:42:49",
+   "kind": "image"
+  },
+  {
+   "file": "204419-2026-12-20-invisible-paths-before-path-along-off18-p70-h60.jpg",
+   "time": "20:44:19",
+   "kind": "image"
+  },
+  {
+   "file": "204500-2026-12-20-invisible-paths-before-path-along-off18-p70-h90.jpg",
+   "time": "20:45:00",
+   "kind": "image"
+  },
+  {
+   "file": "204541-2026-12-20-invisible-paths-before-track-along-off18-p70-h60.jpg",
+   "time": "20:45:41",
+   "kind": "image"
+  },
+  {
+   "file": "204547-web-room-wait-room-wait-webgl2-live.jpg",
+   "time": "20:45:47",
+   "kind": "image"
+  },
+  {
+   "file": "204547-web-room-wait-room-wait-webgl2-opens-countdown.jpg",
+   "time": "20:45:47",
+   "kind": "image"
+  },
+  {
+   "file": "204547-web-room-wait-room-wait-webgl2-opens.jpg",
+   "time": "20:45:47",
+   "kind": "image"
+  },
+  {
+   "file": "204547-web-room-wait-room-wait-webgpu-opens-countdown.jpg",
+   "time": "20:45:47",
+   "kind": "image"
+  },
+  {
+   "file": "204547-web-room-wait-room-wait-webgpu-opens.jpg",
+   "time": "20:45:47",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-liechtenstein-10s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-liechtenstein-20s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-liechtenstein-40s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-liechtenstein-60s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-liechtenstein-60s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-main-10s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-main-10s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-main-20s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-main-20s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-main-40s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-main-40s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-main-60s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-main-60s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-solo-andorra-cb-20261220-31N-10767-12-10s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-solo-andorra-cb-20261220-31N-10767-12-10s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-solo-andorra-cb-20261220-31N-10767-12-20s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-solo-andorra-cb-20261220-31N-10767-12-20s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-solo-andorra-cb-20261220-31N-10767-12-40s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-solo-andorra-cb-20261220-31N-10767-12-40s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-solo-andorra-cb-20261220-31N-10767-12-60s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-chromium-webgl2-solo-andorra-cb-20261220-31N-10767-12-60s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-liechtenstein-10s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-liechtenstein-20s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-liechtenstein-40s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-liechtenstein-60s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-main-10s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-main-10s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-main-20s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-main-20s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-main-40s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-main-40s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-main-60s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-main-60s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-solo-andorra-cb-20261220-31N-10767-12-10s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-solo-andorra-cb-20261220-31N-10767-12-10s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-solo-andorra-cb-20261220-31N-10767-12-20s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-solo-andorra-cb-20261220-31N-10767-12-20s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-solo-andorra-cb-20261220-31N-10767-12-40s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-solo-andorra-cb-20261220-31N-10767-12-40s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-solo-andorra-cb-20261220-31N-10767-12-60s-canvas.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204613-web-room-image-webkit-solo-andorra-cb-20261220-31N-10767-12-60s.png",
+   "time": "20:46:13",
+   "kind": "image"
+  },
+  {
+   "file": "204624-2026-12-20-invisible-paths-before-track-along-off18-p70-h90.jpg",
+   "time": "20:46:24",
+   "kind": "image"
+  },
+  {
+   "file": "204644-web-room-wait-room-wait-webgl2-opens.jpg",
+   "time": "20:46:44",
+   "kind": "image"
+  },
+  {
+   "file": "204644-web-room-wait-room-wait-webgpu-opens.jpg",
+   "time": "20:46:44",
+   "kind": "image"
+  },
+  {
+   "file": "204655-2026-12-20-invisible-paths-compare-path-along.jpg",
+   "time": "20:46:55",
+   "kind": "image"
+  },
+  {
+   "file": "204655-2026-12-20-invisible-paths-compare-track-along.jpg",
+   "time": "20:46:55",
+   "kind": "image"
+  },
+  {
+   "file": "204701-web-room-wait-room-wait-webgl2-opens-countdown.jpg",
+   "time": "20:47:01",
+   "kind": "image"
+  },
+  {
+   "file": "204701-web-room-wait-room-wait-webgl2-opens.jpg",
+   "time": "20:47:01",
+   "kind": "image"
+  },
+  {
+   "file": "204701-web-room-wait-room-wait-webgpu-opens.jpg",
+   "time": "20:47:01",
+   "kind": "image"
+  },
+  {
+   "file": "204749-web-room-wait-room-wait-webgl2-cancelled.jpg",
+   "time": "20:47:49",
+   "kind": "image"
+  },
+  {
+   "file": "204749-web-room-wait-room-wait-webgl2-ended.jpg",
+   "time": "20:47:49",
+   "kind": "image"
+  },
+  {
+   "file": "204749-web-room-wait-room-wait-webgl2-failed.jpg",
+   "time": "20:47:49",
+   "kind": "image"
+  },
+  {
+   "file": "204749-web-room-wait-room-wait-webgl2-far.jpg",
+   "time": "20:47:49",
+   "kind": "image"
+  },
+  {
+   "file": "204749-web-room-wait-room-wait-webgl2-legacy.jpg",
+   "time": "20:47:49",
+   "kind": "image"
+  },
+  {
+   "file": "204749-web-room-wait-room-wait-webgl2-live.jpg",
+   "time": "20:47:49",
+   "kind": "image"
+  },
+  {
+   "file": "204749-web-room-wait-room-wait-webgl2-opens-countdown.jpg",
+   "time": "20:47:49",
+   "kind": "image"
+  },
+  {
+   "file": "204749-web-room-wait-room-wait-webgl2-opens.jpg",
+   "time": "20:47:49",
+   "kind": "image"
+  },
+  {
+   "file": "204749-web-room-wait-room-wait-webgl2-unknown.jpg",
+   "time": "20:47:49",
+   "kind": "image"
+  },
+  {
+   "file": "204749-web-room-wait-room-wait-webgl2-unreachable.jpg",
+   "time": "20:47:49",
+   "kind": "image"
+  },
+  {
+   "file": "204749-web-room-wait-room-wait-webgpu-live.jpg",
+   "time": "20:47:49",
+   "kind": "image"
+  },
+  {
+   "file": "204749-web-room-wait-room-wait-webgpu-opens.jpg",
+   "time": "20:47:49",
+   "kind": "image"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-moved26-residential-guanches-28.41469-16.49403-n.jpg",
+   "time": "21:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-moved29-service-secondary-28.36273-16.65037-n.jpg",
+   "time": "21:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-moved32-residential-guimar-28.33968-16.42605-n.jpg",
+   "time": "21:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-moved33-path-teide-2360m-28.24719-16.67798-n.jpg",
+   "time": "21:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-moved36-track-fuente-vieja-28.36878-16.54668-n.jpg",
+   "time": "21:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-moved37-path-anaga-fajana-28.57105-16.27503-n.jpg",
+   "time": "21:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-moved38-path-almaciga-28.56962-16.19633-n.jpg",
+   "time": "21:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-moved41-residential-chasna-28.37808-16.52783-n.jpg",
+   "time": "21:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-moved41-residential-chasna-28.37808-16.52783-w.jpg",
+   "time": "21:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-moved45-track-margenes-28.39221-16.38827-e.jpg",
+   "time": "21:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-moved45-track-margenes-28.39221-16.38827-n.jpg",
+   "time": "21:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-tf-anaga.jpg",
+   "time": "21:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-tf-canadas-portillo-ride.jpg",
+   "time": "21:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-tf-canadas-portillo-ride.mp4",
+   "time": "21:08:33",
+   "kind": "video"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-tf-canadas.jpg",
+   "time": "21:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-tf-masca.jpg",
+   "time": "21:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "210833-2026-12-20-tenerife-cb-tf-puerto-teide.jpg",
+   "time": "21:08:33",
+   "kind": "image"
+  },
+  {
+   "file": "211053-2026-12-20-tenerife-cb-moved32-residential-guimar-28.33968-16.42605-w-high.jpg",
+   "time": "21:10:53",
+   "kind": "image"
+  },
+  {
+   "file": "211053-2026-12-20-tenerife-cb-moved33-path-teide-2360m-28.24719-16.67798-n-high.jpg",
+   "time": "21:10:53",
+   "kind": "image"
+  },
+  {
+   "file": "212928-2026-12-20-bridge-rails-before-escaldes-ring-40m-before.jpg",
+   "time": "21:29:28",
+   "kind": "image"
+  },
+  {
+   "file": "213010-2026-12-20-bridge-rails-before-escaldes-ring-top-before.jpg",
+   "time": "21:30:10",
+   "kind": "image"
+  },
+  {
+   "file": "213054-2026-12-20-bridge-rails-after-escaldes-ring-40m-after.jpg",
+   "time": "21:30:54",
+   "kind": "image"
+  },
+  {
+   "file": "213137-2026-12-20-bridge-rails-after-escaldes-ring-top-after.jpg",
+   "time": "21:31:37",
+   "kind": "image"
+  },
+  {
+   "file": "213205-2026-12-20-bridge-rails-compare-escaldes-ring-40m-before-after.jpg",
+   "time": "21:32:05",
+   "kind": "image"
+  },
+  {
+   "file": "213205-2026-12-20-bridge-rails-compare-escaldes-ring-top-before-after.jpg",
+   "time": "21:32:05",
+   "kind": "image"
+  },
+  {
+   "file": "214048-web-web-update-notice.jpg",
+   "time": "21:40:48",
+   "kind": "image"
+  },
+  {
+   "file": "215024-e4a-desktop-update.jpg",
+   "time": "21:50:24",
+   "kind": "image"
+  },
+  {
+   "file": "220633-6b0ccfa1-shot-wayland-freeride-junction-picker.jpg",
+   "time": "22:06:33",
+   "kind": "image"
+  },
+  {
+   "file": "220650-6b0ccfa1-shot-wayland-freeride-junction-picker-phone.jpg",
+   "time": "22:06:50",
+   "kind": "image"
+  },
+  {
+   "file": "220710-junction-picker-before-desktop.jpg",
+   "time": "22:07:10",
+   "kind": "image"
+  },
+  {
+   "file": "220710-junction-picker-before-phone.jpg",
+   "time": "22:07:10",
+   "kind": "image"
+  },
+  {
+   "file": "220720-junction-picker-compare-desktop-fan.jpg",
+   "time": "22:07:20",
+   "kind": "image"
+  },
+  {
+   "file": "220720-junction-picker-compare-phone.jpg",
+   "time": "22:07:20",
+   "kind": "image"
+  },
+  {
+   "file": "222931-e4a-desktop-update.jpg",
+   "time": "22:29:31",
+   "kind": "image"
+  },
+  {
+   "file": "223550-2026-12-20-tenerife-cb-nogl-moved11-pedestrian-santa-cruz-port-28.46984-16.24709-n.jpg",
+   "time": "22:35:50",
+   "kind": "image"
+  },
+  {
+   "file": "223550-2026-12-20-tenerife-cb-nogl-moved135-tunnel-ditch-path-teno-28.27273-16.84389-n.jpg",
+   "time": "22:35:50",
+   "kind": "image"
+  },
+  {
+   "file": "223550-2026-12-20-tenerife-cb-nogl-moved26-residential-guanches-28.41469-16.49403-n.jpg",
+   "time": "22:35:50",
+   "kind": "image"
+  },
+  {
+   "file": "223550-2026-12-20-tenerife-cb-nogl-moved29-service-secondary-28.36273-16.65037-n.jpg",
+   "time": "22:35:50",
+   "kind": "image"
+  },
+  {
+   "file": "223550-2026-12-20-tenerife-cb-nogl-moved32-residential-guimar-28.33968-16.42605-w-high.jpg",
+   "time": "22:35:50",
+   "kind": "image"
+  },
+  {
+   "file": "223550-2026-12-20-tenerife-cb-nogl-moved33-path-teide-2360m-28.24719-16.67798-n-high.jpg",
+   "time": "22:35:50",
+   "kind": "image"
+  },
+  {
+   "file": "223550-2026-12-20-tenerife-cb-nogl-moved36-track-fuente-vieja-28.36878-16.54668-n.jpg",
+   "time": "22:35:50",
+   "kind": "image"
+  },
+  {
+   "file": "223550-2026-12-20-tenerife-cb-nogl-moved37-path-anaga-fajana-28.57105-16.27503-n.jpg",
+   "time": "22:35:50",
+   "kind": "image"
+  },
+  {
+   "file": "223550-2026-12-20-tenerife-cb-nogl-moved38-path-almaciga-28.56962-16.19633-n.jpg",
+   "time": "22:35:50",
+   "kind": "image"
+  },
+  {
+   "file": "223550-2026-12-20-tenerife-cb-nogl-moved41-residential-chasna-28.37808-16.52783-n.jpg",
+   "time": "22:35:50",
+   "kind": "image"
+  },
+  {
+   "file": "223550-2026-12-20-tenerife-cb-nogl-moved41-residential-chasna-28.37808-16.52783-w.jpg",
+   "time": "22:35:50",
+   "kind": "image"
+  },
+  {
+   "file": "223550-2026-12-20-tenerife-cb-nogl-moved45-track-margenes-28.39221-16.38827-e.jpg",
+   "time": "22:35:50",
+   "kind": "image"
+  },
+  {
+   "file": "223550-2026-12-20-tenerife-cb-nogl-moved45-track-margenes-28.39221-16.38827-n.jpg",
+   "time": "22:35:50",
+   "kind": "image"
+  },
+  {
+   "file": "223550-2026-12-20-tenerife-cb-nogl-moved52-path-between-tunnels-arafo-28.30074-16.45368-n.jpg",
+   "time": "22:35:50",
+   "kind": "image"
+  },
+  {
+   "file": "223550-2026-12-20-tenerife-cb-nogl-moved57-path-batan-28.54804-16.29715-n.jpg",
+   "time": "22:35:50",
+   "kind": "image"
+  },
+  {
+   "file": "223550-2026-12-20-tenerife-cb-nogl-moved57-path-batan-28.54804-16.29715-w.jpg",
+   "time": "22:35:50",
+   "kind": "image"
+  },
+  {
+   "file": "232322-2026-12-20-paths-follow-dem-before-batan-down.jpg",
+   "time": "23:23:22",
+   "kind": "image"
+  },
+  {
+   "file": "232417-2026-12-20-paths-follow-dem-before-batan-down-oblique.jpg",
+   "time": "23:24:17",
+   "kind": "image"
+  },
+  {
+   "file": "232739-2026-12-20-paths-follow-dem-before-arafo-down.jpg",
+   "time": "23:27:39",
+   "kind": "image"
+  },
+  {
+   "file": "232834-2026-12-20-paths-follow-dem-before-arafo-down-oblique.jpg",
+   "time": "23:28:34",
+   "kind": "image"
+  },
+  {
+   "file": "233035-2026-12-20-paths-follow-dem-before-arafo-down.jpg",
+   "time": "23:30:35",
+   "kind": "image"
+  },
+  {
+   "file": "234055-9cae1dc7-shot-wayland-freeride-junction-picker.jpg",
+   "time": "23:40:55",
+   "kind": "image"
+  },
+  {
+   "file": "234113-9cae1dc7-shot-wayland-freeride-junction-picker-phone.jpg",
+   "time": "23:41:13",
+   "kind": "image"
+  },
+  {
+   "file": "234124-junction-picker-compare-desktop-fan.jpg",
+   "time": "23:41:24",
+   "kind": "image"
+  },
+  {
+   "file": "234125-junction-picker-compare-phone.jpg",
+   "time": "23:41:25",
+   "kind": "image"
+  }
+ ],
+ "images": 460,
+ "videos": 7,
+ "sounds": 0,
+ "builds": {
+  "runs": 412,
+  "seconds": 501966.8,
+  "cargo_s": 190704.6,
+  "compiled": 147123,
+  "wait_s": 56045.0,
+  "failed": [
+   {
+    "start": "2026-12-20T00:13:59+01:00",
+    "seconds": 17.5,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-ab09abe4998188ba6",
+    "branch": "fix/voice-launcher-port-race",
+    "commit": "01222e05-dirty",
+    "command": "for i in $(seq 40); do cargo test -p ocw-server --lib voice::launcher::tests::a_port_taken 2>&1 | grep -B2 -A8 \"panicked\" ; done",
+    "exit": 1,
+    "log": "001359-leela-3718866.log",
+    "sync_s": 1.2,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T00:14:21+01:00",
+    "seconds": 85.4,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-ab09abe4998188ba6",
+    "branch": "fix/voice-launcher-port-race",
+    "commit": "01222e05-dirty",
+    "command": "for i in $(seq 60); do cargo test -p ocw-server --lib voice::launcher 2>&1 | grep -A6 \"panicked\" ; done",
+    "exit": 1,
+    "log": "001421-leela-3719655.log",
+    "sync_s": 1.0,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T00:16:20+01:00",
+    "seconds": 1100.7,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "OCW",
+    "branch": "main",
+    "commit": "01222e05",
+    "command": "cc=$(scripts/find-clang.sh) || exit 1; echo \"find-clang: $cc\"; env $cc cargo clippy --workspace --all-targets --features ocw-desktop/voice -- -D warnings",
+    "exit": 101,
+    "log": "001620-macos-3724003.log",
+    "sync_s": 3.5,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 130,
+    "wait_s": 1046
+   },
+   {
+    "start": "2026-12-20T00:34:55+01:00",
+    "seconds": 260.9,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "OCW",
+    "branch": "main",
+    "commit": "01222e05",
+    "command": "/bin/sh -c 'cc=$(scripts/find-clang.sh) || exit 1; echo \"find-clang: $cc\"; env $cc cargo clippy --workspace --all-targets --features ocw-desktop/voice -- -D warnings'",
+    "exit": 101,
+    "log": "003455-macos-3763552.log",
+    "sync_s": 1.6,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 557,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T00:24:41+01:00",
+    "seconds": 3319.2,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-a8bf62487867ba679",
+    "branch": "console-button",
+    "commit": "16b3afab-dirty",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then cargo nextest run --no-fail-fast --no-tests=warn -p ocw-desktop -p ocw-render -p ocw-portrait -p ocw-spike -p world-b...",
+    "exit": 1,
+    "log": "002441-leela-3739893.log",
+    "sync_s": 6.4,
+    "cargo_s": 2424.0,
+    "cargo_builds": 5,
+    "compiled": 975,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T03:47:42+01:00",
+    "seconds": 2.2,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a881f07841b3eb88e",
+    "branch": "worktree-agent-a881f07841b3eb88e",
+    "commit": "532695f9",
+    "command": "OCW_TP_NAME=bf-proof-2pass OCW_TP_DATA=$HOME/src/OCW/data/blackforest scripts/two-pass/step.sh scripts/two-pass/bf-proof.conf lod",
+    "exit": 2,
+    "log": "034742-marge-289917.log",
+    "sync_s": 0.9,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T07:01:21+01:00",
+    "seconds": 4.7,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "OCW-one-lane",
+    "branch": "merge-one-lane",
+    "commit": "7180e494-dirty",
+    "command": "/bin/sh -c \"python3 -m unittest scripts/test_merge_check.py 2>&1 | tail -30\"",
+    "exit": 255,
+    "log": "070121-macos-1147372.log",
+    "sync_s": null,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T07:57:16+01:00",
+    "seconds": 199.1,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-a5091afb436d4b953",
+    "branch": "iphone-tile-crossing",
+    "commit": "37fe76fb-dirty",
+    "command": "cargo clippy -p ocw-render -p ocw-web --all-targets -- -D warnings && cargo test -p ocw-render --lib -- a_tile_crossing tiles_are_admitted without_room the_cap far_plants_are_built lazy_plants && c...",
+    "exit": 101,
+    "log": "075716-macos-1370439.log",
+    "sync_s": 11.2,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 540,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T07:51:35+01:00",
+    "seconds": 1373.0,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a5091afb436d4b953",
+    "branch": "iphone-tile-crossing",
+    "commit": "37fe76fb-dirty",
+    "command": "mkdir -p test-output/tile-crossing && WEB_GPU=webgl2 scripts/build-web.sh > test-output/tile-crossing/build-before.log 2>&1 || { tail -40 test-output/tile-crossing/build-before.log; exit 1; }; OCW_...",
+    "exit": 1,
+    "log": "075135-marge-1359263.log",
+    "sync_s": 1.5,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T08:28:38+01:00",
+    "seconds": 664.8,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a5091afb436d4b953",
+    "branch": "iphone-tile-crossing",
+    "commit": "56156141",
+    "command": "mkdir -p test-output/tile-crossing && WEB_GPU=webgl2 scripts/build-web.sh > test-output/tile-crossing/build-after.log 2>&1 || { tail -40 test-output/tile-crossing/build-after.log; exit 1; }; OCW_AU...",
+    "exit": 1,
+    "log": "082838-marge-1496547.log",
+    "sync_s": 1.0,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T08:41:33+01:00",
+    "seconds": 690.4,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a5091afb436d4b953",
+    "branch": "iphone-tile-crossing",
+    "commit": "91c7da43",
+    "command": "mkdir -p test-output/tile-crossing && WEB_GPU=webgl2 scripts/build-web.sh > test-output/tile-crossing/build-after2.log 2>&1 || { tail -40 test-output/tile-crossing/build-after2.log; exit 1; }; OCW_...",
+    "exit": 1,
+    "log": "084133-marge-1518575.log",
+    "sync_s": 0.8,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T08:54:49+01:00",
+    "seconds": 11.7,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a5091afb436d4b953",
+    "branch": "iphone-tile-crossing",
+    "commit": "91c7da43-dirty",
+    "command": "mkdir -p test-output/tile-crossing && WEB_GPU=webgl2 scripts/build-web.sh > test-output/tile-crossing/build-after3.log 2>&1 || { tail -40 test-output/tile-crossing/build-after3.log; exit 1; }; OCW_...",
+    "exit": 1,
+    "log": "085449-marge-1538742.log",
+    "sync_s": 0.9,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 2,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T08:54:56+01:00",
+    "seconds": 7.7,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-a5091afb436d4b953",
+    "branch": "iphone-tile-crossing",
+    "commit": "eb42a448",
+    "command": "cargo clippy -p ocw-render -p ocw-web --all-targets -- -D warnings && cargo test -p ocw-render --lib -- a_tile_crossing tiles_are_admitted without_room the_cap far_plants lazy && cargo test -p ocw-...",
+    "exit": 101,
+    "log": "085456-macos-1539088.log",
+    "sync_s": 1.4,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 2,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T08:55:34+01:00",
+    "seconds": 593.4,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a5091afb436d4b953",
+    "branch": "iphone-tile-crossing",
+    "commit": "d52b65aa",
+    "command": "mkdir -p test-output/tile-crossing && WEB_GPU=webgl2 scripts/build-web.sh > test-output/tile-crossing/build-after3.log 2>&1 || { tail -40 test-output/tile-crossing/build-after3.log; exit 1; }; OCW_...",
+    "exit": 1,
+    "log": "085534-marge-1540329.log",
+    "sync_s": 0.7,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T10:33:35+01:00",
+    "seconds": 5.2,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-a35b1cf0260e063d1",
+    "branch": "merge-queue-2",
+    "commit": "ad434073-dirty",
+    "command": "set -e; python3 scripts/test_merge_queue.py 2>&1 | tail -3; python3 tools/build-dashboard/test_merge_queue_runner.py 2>&1 | tail -3; python3 tools/build-dashboard/test_dashboard.py 2>&1 | tail -3; ...",
+    "exit": 1,
+    "log": "103335-leela-1843298.log",
+    "sync_s": 1.5,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T11:16:03+01:00",
+    "seconds": 141.5,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-a02cf4d329d9a3e18",
+    "branch": "worktree-agent-a02cf4d329d9a3e18",
+    "commit": "0651391b-dirty",
+    "command": "cargo clippy -p ocw-studio -p ocw-render -p ocw-desktop --all-targets -- -D warnings && cargo test -p ocw-studio -- glide capture && cargo test -p ocw-render capture && cargo test -p ocw-desktop ca...",
+    "exit": 101,
+    "log": "111603-leela-2041403.log",
+    "sync_s": 5.4,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 641,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T11:18:35+01:00",
+    "seconds": 324.1,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-a02cf4d329d9a3e18",
+    "branch": "worktree-agent-a02cf4d329d9a3e18",
+    "commit": "0651391b-dirty",
+    "command": "cargo clippy -p ocw-studio -p ocw-render -p ocw-desktop --all-targets -- -D warnings && cargo test -p ocw-studio -- glide capture && cargo test -p ocw-render capture && cargo test -p ocw-desktop ca...",
+    "exit": 101,
+    "log": "111835-leela-2045610.log",
+    "sync_s": 0.9,
+    "cargo_s": 321.6,
+    "cargo_builds": 2,
+    "compiled": 491,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T11:06:59+01:00",
+    "seconds": 3138.3,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "OCW-merge-profile",
+    "branch": "merge/always-profile",
+    "commit": "a732d3fc-dirty",
+    "command": "ocw_rc=0; { command -v python3 >/dev/null 2>&1 && python3 scripts/sweep_target.py stamp target; } || true; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then cargo nextest run --...",
+    "exit": 1,
+    "log": "110659-marge-1965328.log",
+    "sync_s": 1.0,
+    "cargo_s": 2262.1,
+    "cargo_builds": 14,
+    "compiled": 2386,
+    "wait_s": null,
+    "timings": {
+     "reports": 7,
+     "units": 2218,
+     "sum_s": 5942.8,
+     "span_s": 1587.0,
+     "top": [
+      {
+       "crate": "ocw-world",
+       "v": "0.2.13",
+       "kind": "lib",
+       "profile": "test",
+       "s": 136.16,
+       "frontend_s": 136.12,
+       "codegen_s": 0.04
+      },
+      {
+       "crate": "ocw-render",
+       "v": "0.2.13",
+       "kind": "lib",
+       "profile": "test",
+       "s": 135.17,
+       "frontend_s": 135.16,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "ocw-render",
+       "v": "0.2.13",
+       "kind": "ocw_render \"lib\" (test)",
+       "profile": "test",
+       "s": 124.64
+      },
+      {
+       "crate": "tikv-jemalloc-sys",
+       "v": "0.5.4+5.3.0-patched",
+       "kind": "build-script (run)",
+       "profile": "test",
+       "s": 104.84
+      },
+      {
+       "crate": "ocw-render",
+       "v": "0.2.13",
+       "kind": "lib",
+       "profile": "test",
+       "s": 102.07,
+       "frontend_s": 102.07,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_ecs",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "test",
+       "s": 88.79,
+       "frontend_s": 88.78,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "bevy_pbr",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "test",
+       "s": 76.7,
+       "frontend_s": 76.7,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "ocw-worldgen",
+       "v": "0.2.13",
+       "kind": "lib",
+       "profile": "test",
+       "s": 76.04,
+       "frontend_s": 76.04,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "ocw-worldgen",
+       "v": "0.2.13",
+       "kind": "ocw_worldgen \"lib\" (test)",
+       "profile": "test",
+       "s": 75.03
+      },
+      {
+       "crate": "bevy_render",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "test",
+       "s": 73.94,
+       "frontend_s": 73.91,
+       "codegen_s": 0.03
+      },
+      {
+       "crate": "ocw-assets",
+       "v": "0.2.13",
+       "kind": "lib",
+       "profile": "test",
+       "s": 73.92,
+       "frontend_s": 73.83,
+       "codegen_s": 0.09
+      },
+      {
+       "crate": "bevy_pbr",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "test",
+       "s": 70.55,
+       "frontend_s": 70.54,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "ocw-world",
+       "v": "0.2.13",
+       "kind": "ocw_world \"lib\" (test)",
+       "profile": "test",
+       "s": 69.53
+      },
+      {
+       "crate": "ocw-assets",
+       "v": "0.2.13",
+       "kind": "ocw_assets \"lib\" (test)",
+       "profile": "test",
+       "s": 67.64
+      },
+      {
+       "crate": "ocw-render",
+       "v": "0.2.13",
+       "kind": "lib",
+       "profile": "test",
+       "s": 67.31,
+       "frontend_s": 67.3,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "ocw-desktop",
+       "v": "0.2.13",
+       "kind": "ocw-desktop \"bin\" (test)",
+       "profile": "test",
+       "s": 64.86
+      },
+      {
+       "crate": "naga",
+       "v": "30.0.1",
+       "kind": "lib",
+       "profile": "test",
+       "s": 64.57,
+       "frontend_s": 64.52,
+       "codegen_s": 0.05
+      },
+      {
+       "crate": "ocw-ui",
+       "v": "0.2.13",
+       "kind": "ocw_ui \"lib\" (test)",
+       "profile": "test",
+       "s": 64.54
+      },
+      {
+       "crate": "ocw-render",
+       "v": "0.2.13",
+       "kind": "lib",
+       "profile": "test",
+       "s": 59.91,
+       "frontend_s": 59.91,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "glam",
+       "v": "0.33.12",
+       "kind": "lib",
+       "profile": "test",
+       "s": 59.55,
+       "frontend_s": 59.53,
+       "codegen_s": 0.02
+      }
+     ]
+    },
+    "tests": {
+     "count": 6228,
+     "total_s": 4472.5,
+     "slow": [
+      {
+       "test": "ocw-render wheel_contact::tyres_touch_the_junction_surfaces",
+       "s": 513.31
+      },
+      {
+       "test": "ocw-render wheel_contact::tyres_touch_the_road_over_crests_and_dips",
+       "s": 200.735
+      },
+      {
+       "test": "ocw-sim traffic::tests_around::ten_thousand_overtakes_keep_the_legal_distance",
+       "s": 112.736
+      },
+      {
+       "test": "ocw-assets helmet::tests::the_straps_run_over_every_beard",
+       "s": 91.672
+      },
+      {
+       "test": "ocw-render junction_mesh::tests::junction_surfaces_meet_the_strips_without_steps_or_overlaps",
+       "s": 76.152
+      },
+      {
+       "test": "ocw-sim traffic::tests::no_vehicle_against_a_oneway_or_on_a_closed_edge_in_a_day",
+       "s": 74.464
+      },
+      {
+       "test": "ocw-assets clothing::tests::the_bib_stays_under_the_jersey_in_every_pose",
+       "s": 70.47
+      },
+      {
+       "test": "ocw-assets neck::tests::no_gap_between_the_jersey_and_the_neck",
+       "s": 66.131
+      },
+      {
+       "test": "ocw-assets helmet::tests::helmets_clear_hair_glasses_caps_and_the_head",
+       "s": 59.52
+      },
+      {
+       "test": "ocw-worldgen road_blocks::tests::the_block_by_block_solve_of_a_network_is_the_whole_solve",
+       "s": 55.039
+      },
+      {
+       "test": "ocw-assets hips::tests::the_legs_meet_the_body_in_every_pose",
+       "s": 54.523
+      },
+      {
+       "test": "ocw-sim session::collisions::tests::fifty_autodrive_bots_ride_thirty_minutes_without_a_contact",
+       "s": 51.786
+      },
+      {
+       "test": "ocw-assets helmet::tests::helmets_clear_the_back_and_the_tt_tail_follows_it",
+       "s": 51.494
+      },
+      {
+       "test": "ocw-worldgen surface_solve::blocks::tests::threads_give_the_same_bits_as_the_fixed_order",
+       "s": 50.636
+      },
+      {
+       "test": "ocw-assets hair::tests::the_pieces_are_deterministic",
+       "s": 49.596
+      },
+      {
+       "test": "ocw-assets hips::tests::the_check_finds_the_open_thigh_and_the_wide_hips",
+       "s": 49.411
+      },
+      {
+       "test": "ocw-assets helmet::tests::the_buckle_sits_under_the_chin",
+       "s": 48.518
+      },
+      {
+       "test": "ocw-sim build::kind_cap_tests::no_part_better_in_every_way_shows_a_loss",
+       "s": 46.553
+      },
+      {
+       "test": "ocw-assets helmet::tests::shells_are_symmetric_and_carry_the_pattern",
+       "s": 46.176
+      },
+      {
+       "test": "ocw-assets helmet::tests::the_glasses_clear_the_face",
+       "s": 45.464
+      }
+     ]
+    }
+   },
+   {
+    "start": "2026-12-20T13:25:46+01:00",
+    "seconds": 186.6,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-adfea43b3ac456f36",
+    "branch": "workshop-item-names",
+    "commit": "3f975a72",
+    "command": "scripts/render-scenes.sh --out test-output/scenes/2026-12-20-132546 --scenes ../../../../../tmp/names-scenes.toml",
+    "exit": 1,
+    "log": "132546-marge-2320795.log",
+    "sync_s": 1.0,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 152
+   },
+   {
+    "start": "2026-12-20T14:43:43+01:00",
+    "seconds": 490.6,
+    "machine": "ocw-ibg-build",
+    "os": "linux",
+    "checkout": "agent-a5d312f9691886ced",
+    "branch": "worktree-agent-a5d312f9691886ced",
+    "commit": "aa835b74",
+    "command": "OCW_TP_NAME=blackforest-north-cb-20261220 OCW_TP_DATA=$HOME/ocw-two-pass/data/blackforest scripts/two-pass/step.sh scripts/two-pass/blackforest-north-ibg.conf piece r0c0",
+    "exit": 1,
+    "log": "144343-ocw-ibg-build-2478776.log",
+    "sync_s": 3.0,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T14:45:45+01:00",
+    "seconds": 473.9,
+    "machine": "ocw-ibg-build",
+    "os": "linux",
+    "checkout": "agent-a5d312f9691886ced",
+    "branch": "worktree-agent-a5d312f9691886ced",
+    "commit": "aa835b74",
+    "command": "OCW_TP_NAME=blackforest-north-cb-20261220 OCW_TP_DATA=$HOME/ocw-two-pass/data/blackforest scripts/two-pass/step.sh scripts/two-pass/blackforest-north-ibg.conf piece r0c2",
+    "exit": 1,
+    "log": "144545-ocw-ibg-build-2481156.log",
+    "sync_s": 1.6,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T14:52:17+01:00",
+    "seconds": 457.0,
+    "machine": "ocw-ibg-build",
+    "os": "linux",
+    "checkout": "agent-a5d312f9691886ced",
+    "branch": "worktree-agent-a5d312f9691886ced",
+    "commit": "aa835b74",
+    "command": "OCW_TP_NAME=blackforest-north-cb-20261220 OCW_TP_DATA=$HOME/ocw-two-pass/data/blackforest scripts/two-pass/step.sh scripts/two-pass/blackforest-north-ibg.conf piece r1c0",
+    "exit": 1,
+    "log": "145217-ocw-ibg-build-2488574.log",
+    "sync_s": 2.5,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T14:43:44+01:00",
+    "seconds": 1096.0,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a5d312f9691886ced",
+    "branch": "worktree-agent-a5d312f9691886ced",
+    "commit": "aa835b74",
+    "command": "OCW_TP_NAME=blackforest-north-cb-20261220 OCW_TP_DATA=$HOME/ocw-two-pass/data/blackforest scripts/two-pass/step.sh scripts/two-pass/blackforest-north-ibg.conf piece r0c1",
+    "exit": 1,
+    "log": "144344-marge-2478927.log",
+    "sync_s": 1.1,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 437
+   },
+   {
+    "start": "2026-12-20T14:54:17+01:00",
+    "seconds": 494.5,
+    "machine": "ocw-ibg-build",
+    "os": "linux",
+    "checkout": "agent-a5d312f9691886ced",
+    "branch": "worktree-agent-a5d312f9691886ced",
+    "commit": "aa835b74",
+    "command": "OCW_TP_NAME=blackforest-north-cb-20261220 OCW_TP_DATA=$HOME/ocw-two-pass/data/blackforest scripts/two-pass/step.sh scripts/two-pass/blackforest-north-ibg.conf piece r1c1",
+    "exit": 1,
+    "log": "145417-ocw-ibg-build-2492481.log",
+    "sync_s": 2.0,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T15:00:19+01:00",
+    "seconds": 530.7,
+    "machine": "ocw-ibg-build",
+    "os": "linux",
+    "checkout": "agent-a5d312f9691886ced",
+    "branch": "worktree-agent-a5d312f9691886ced",
+    "commit": "aa835b74",
+    "command": "OCW_TP_NAME=blackforest-north-cb-20261220 OCW_TP_DATA=$HOME/ocw-two-pass/data/blackforest scripts/two-pass/step.sh scripts/two-pass/blackforest-north-ibg.conf piece r1c2",
+    "exit": 1,
+    "log": "150019-ocw-ibg-build-2503944.log",
+    "sync_s": 2.9,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T15:02:50+01:00",
+    "seconds": 460.5,
+    "machine": "ocw-ibg-build",
+    "os": "linux",
+    "checkout": "agent-a5d312f9691886ced",
+    "branch": "worktree-agent-a5d312f9691886ced",
+    "commit": "aa835b74",
+    "command": "OCW_TP_NAME=blackforest-north-cb-20261220 OCW_TP_DATA=$HOME/ocw-two-pass/data/blackforest scripts/two-pass/step.sh scripts/two-pass/blackforest-north-ibg.conf piece r2c0",
+    "exit": 1,
+    "log": "150250-ocw-ibg-build-2566656.log",
+    "sync_s": 2.2,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T18:53:58+01:00",
+    "seconds": 471.8,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-ae47a3982018b72d9",
+    "branch": "paths-no-grade-limit",
+    "commit": "96ecd91e",
+    "command": "OCW_SHOTS_OUT=$HOME/ocw-two-pass/liechtenstein-nogl-20261220/shots scripts/grid-world-shots.sh ocw-two-pass/liechtenstein-nogl-20261220/site 47893 --list scripts/two-pass/shots/liechtenstein-nogl-l...",
+    "exit": 1,
+    "log": "185358-leela-3370081.log",
+    "sync_s": 0.8,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null,
+    "timings": {
+     "reports": 1,
+     "units": 435,
+     "sum_s": 1118.3,
+     "span_s": 387.2,
+     "top": [
+      {
+       "crate": "ocw-render",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "release",
+       "s": 71.48,
+       "frontend_s": 71.47,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "bevy_pbr",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 62.4,
+       "frontend_s": 62.39,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "ocw-world",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "release",
+       "s": 41.08,
+       "frontend_s": 41.07,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "avian3d",
+       "v": "0.8.0",
+       "kind": "lib",
+       "profile": "release",
+       "s": 37.77,
+       "frontend_s": 37.76,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "wesl",
+       "v": "0.6.0",
+       "kind": "lib",
+       "profile": "release",
+       "s": 34.46,
+       "frontend_s": 34.46,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_render",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 28.55,
+       "frontend_s": 28.55,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_sprite_render",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 24.92,
+       "frontend_s": 24.91,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "ocw-desktop",
+       "v": "0.2.14",
+       "kind": "ocw-desktop \"bin\"",
+       "profile": "release",
+       "s": 23.38
+      },
+      {
+       "crate": "bevy_ui",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 22.64,
+       "frontend_s": 22.64,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "ocw-ui",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "release",
+       "s": 21.0,
+       "frontend_s": 21.0,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "wgsl-parse",
+       "v": "0.6.0",
+       "kind": "lib",
+       "profile": "release",
+       "s": 20.95,
+       "frontend_s": 20.95,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_ui_widgets",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 18.62,
+       "frontend_s": 18.62,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "ocw-assets",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "release",
+       "s": 18.16,
+       "frontend_s": 18.16,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_ecs",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 17.97,
+       "frontend_s": 17.96,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "ocw-server",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "release",
+       "s": 17.02,
+       "frontend_s": 17.02,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_post_process",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 16.69,
+       "frontend_s": 16.68,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "gltf-json",
+       "v": "1.4.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 16.44,
+       "frontend_s": 16.44,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_ui_render",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 15.95,
+       "frontend_s": 15.95,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_core_pipeline",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 15.71,
+       "frontend_s": 15.7,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "naga",
+       "v": "30.0.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 13.75,
+       "frontend_s": 13.75,
+       "codegen_s": 0.0
+      }
+     ]
+    },
+    "tests": null
+   },
+   {
+    "start": "2026-12-20T18:36:58+01:00",
+    "seconds": 1761.9,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-ae47a3982018b72d9",
+    "branch": "paths-no-grade-limit",
+    "commit": "96ecd91e",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then cargo nextest run --no-fail-fast --no-tests=warn -p ocw-desktop -p ocw-render -p ocw-portrait -p ocw-spike -p world-b...",
+    "exit": 1,
+    "log": "183658-marge-3351272.log",
+    "sync_s": 1.1,
+    "cargo_s": 1557.4,
+    "cargo_builds": 6,
+    "compiled": 1629,
+    "wait_s": null,
+    "timings": {
+     "reports": 6,
+     "units": 2180,
+     "sum_s": 5046.7,
+     "span_s": 1560.7,
+     "top": [
+      {
+       "crate": "ocw-render",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 115.36,
+       "frontend_s": 39.14,
+       "codegen_s": 76.22
+      },
+      {
+       "crate": "ocw-render",
+       "v": "0.2.14",
+       "kind": "ocw_render \"lib\" (test)",
+       "profile": "test",
+       "s": 114.32
+      },
+      {
+       "crate": "ocw-render",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 69.99,
+       "frontend_s": 22.84,
+       "codegen_s": 47.15
+      },
+      {
+       "crate": "ocw-render",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 69.93,
+       "frontend_s": 22.36,
+       "codegen_s": 47.57
+      },
+      {
+       "crate": "webrtc-sys",
+       "v": "0.3.53",
+       "kind": "build-script (run)",
+       "profile": "dev",
+       "s": 63.48
+      },
+      {
+       "crate": "bevy_pbr",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "test",
+       "s": 60.23,
+       "frontend_s": 60.22,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "bevy_pbr",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "test",
+       "s": 60.18,
+       "frontend_s": 60.18,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "ocw-render",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 58.65,
+       "frontend_s": 22.43,
+       "codegen_s": 36.22
+      },
+      {
+       "crate": "ocw-ui",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 49.3,
+       "frontend_s": 20.08,
+       "codegen_s": 29.22
+      },
+      {
+       "crate": "bevy_pbr",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "test",
+       "s": 47.66,
+       "frontend_s": 47.66,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "ocw-world",
+       "v": "0.2.14",
+       "kind": "ocw_world \"lib\" (test)",
+       "profile": "test",
+       "s": 47.14
+      },
+      {
+       "crate": "bevy_pbr",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "test",
+       "s": 44.31,
+       "frontend_s": 44.3,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "ocw-world",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 42.99,
+       "frontend_s": 14.26,
+       "codegen_s": 28.73
+      },
+      {
+       "crate": "ocw-world",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 42.62,
+       "frontend_s": 15.32,
+       "codegen_s": 27.3
+      },
+      {
+       "crate": "wesl",
+       "v": "0.6.0",
+       "kind": "lib",
+       "profile": "test",
+       "s": 40.46,
+       "frontend_s": 40.46,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "ocw-world",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 38.86,
+       "frontend_s": 13.81,
+       "codegen_s": 25.05
+      },
+      {
+       "crate": "ocw-worldgen",
+       "v": "0.2.14",
+       "kind": "ocw_worldgen \"lib\" (test)",
+       "profile": "test",
+       "s": 38.81
+      },
+      {
+       "crate": "ocw-worldgen",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 37.76,
+       "frontend_s": 16.59,
+       "codegen_s": 21.17
+      },
+      {
+       "crate": "ocw-worldgen",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 37.28,
+       "frontend_s": 16.05,
+       "codegen_s": 21.23
+      },
+      {
+       "crate": "ocw-desktop",
+       "v": "0.2.14",
+       "kind": "ocw-desktop \"bin\" (test)",
+       "profile": "test",
+       "s": 36.47
+      }
+     ]
+    },
+    "tests": {
+     "count": 6276,
+     "total_s": 1667.6,
+     "slow": [
+      {
+       "test": "ocw-sim traffic::tests_around::ten_thousand_overtakes_keep_the_legal_distance",
+       "s": 64.732
+      },
+      {
+       "test": "ocw-assets helmet::tests::the_straps_run_over_every_beard",
+       "s": 38.197
+      },
+      {
+       "test": "ocw-sim traffic::tests::no_vehicle_against_a_oneway_or_on_a_closed_edge_in_a_day",
+       "s": 37.186
+      },
+      {
+       "test": "ocw-bot::road_network network_bots_ride_a_streamed_worlds_road_network",
+       "s": 35.966
+      },
+      {
+       "test": "ocw-assets helmet::tests::helmets_clear_hair_glasses_caps_and_the_head",
+       "s": 30.878
+      },
+      {
+       "test": "ocw-sim session::collisions::tests::fifty_autodrive_bots_ride_thirty_minutes_without_a_contact",
+       "s": 27.128
+      },
+      {
+       "test": "ocw-render junction_mesh::tests::junction_surfaces_meet_the_strips_without_steps_or_overlaps",
+       "s": 27.067
+      },
+      {
+       "test": "ocw-sim build::kind_cap_tests::no_part_better_in_every_way_shows_a_loss",
+       "s": 26.772
+      },
+      {
+       "test": "ocw-assets clothing::tests::the_bib_stays_under_the_jersey_in_every_pose",
+       "s": 26.117
+      },
+      {
+       "test": "ocw-assets neck::tests::no_gap_between_the_jersey_and_the_neck",
+       "s": 25.931
+      },
+      {
+       "test": "ocw-assets hips::tests::the_legs_meet_the_body_in_every_pose",
+       "s": 25.14
+      },
+      {
+       "test": "ocw-worldgen road_blocks::tests::the_block_by_block_solve_of_a_network_is_the_whole_solve",
+       "s": 24.304
+      },
+      {
+       "test": "ocw-assets hips::tests::the_check_finds_the_open_thigh_and_the_wide_hips",
+       "s": 23.664
+      },
+      {
+       "test": "ocw-assets helmet::tests::the_glasses_clear_the_face",
+       "s": 21.864
+      },
+      {
+       "test": "ocw-worldgen road_blocks::tests::a_first_build_is_the_whole_solve_and_writes_its_contracts",
+       "s": 20.698
+      },
+      {
+       "test": "ocw-server::traffic_loopback two_clients_over_quic_see_the_same_vehicles",
+       "s": 20.421
+      },
+      {
+       "test": "ocw-assets helmet::tests::shells_are_symmetric_and_carry_the_pattern",
+       "s": 19.696
+      },
+      {
+       "test": "ocw-assets helmet::tests::the_visor_covers_the_glasses",
+       "s": 18.85
+      },
+      {
+       "test": "ocw-assets helmet::tests::helmets_clear_the_back_and_the_tt_tail_follows_it",
+       "s": 18.826
+      },
+      {
+       "test": "ocw-assets helmet::tests::helmets_stay_in_their_triangle_budgets",
+       "s": 18.656
+      }
+     ]
+    }
+   },
+   {
+    "start": "2026-12-20T19:25:21+01:00",
+    "seconds": 751.8,
+    "machine": "leela",
+    "os": "linux",
+    "checkout": "agent-a1005800f05a40ab4",
+    "branch": "andorra-nogl-rebuild",
+    "commit": "96ecd91e",
+    "command": "cargo run --release -q -p ocw-render --example walls-on-roads -- $HOME/ocw-two-pass/andorra-cb-20261220/pieces/r0c0.ocwpkg --list 40 --at 42.5728,1.5185,130",
+    "exit": 101,
+    "log": "192521-leela-3484813.log",
+    "sync_s": 0.9,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 81,
+    "timings": {
+     "reports": 2,
+     "units": 756,
+     "sum_s": 2670.5,
+     "span_s": 1166.7,
+     "top": [
+      {
+       "crate": "ocw-render",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "release",
+       "s": 221.32,
+       "frontend_s": 221.31,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "ocw-render",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "release",
+       "s": 98.14,
+       "frontend_s": 98.14,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_pbr",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 77.98,
+       "frontend_s": 77.96,
+       "codegen_s": 0.02
+      },
+      {
+       "crate": "tikv-jemalloc-sys",
+       "v": "0.5.4+5.3.0-patched",
+       "kind": "build-script (run)",
+       "profile": "release",
+       "s": 71.19
+      },
+      {
+       "crate": "ocw-world",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "release",
+       "s": 59.06,
+       "frontend_s": 59.06,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_pbr",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 55.19,
+       "frontend_s": 55.18,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "wesl",
+       "v": "0.6.0",
+       "kind": "lib",
+       "profile": "release",
+       "s": 50.81,
+       "frontend_s": 50.8,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "avian3d",
+       "v": "0.8.0",
+       "kind": "lib",
+       "profile": "release",
+       "s": 50.71,
+       "frontend_s": 50.7,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "wesl",
+       "v": "0.6.0",
+       "kind": "lib",
+       "profile": "release",
+       "s": 49.94,
+       "frontend_s": 49.94,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_render",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 49.54,
+       "frontend_s": 49.54,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "ocw-world",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "release",
+       "s": 48.17,
+       "frontend_s": 48.16,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "wgsl-parse",
+       "v": "0.6.0",
+       "kind": "lib",
+       "profile": "release",
+       "s": 41.38,
+       "frontend_s": 41.38,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_render",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 40.74,
+       "frontend_s": 40.74,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_ui",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 38.89,
+       "frontend_s": 38.88,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "ocw-worldgen",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "release",
+       "s": 38.27,
+       "frontend_s": 38.27,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "avian3d",
+       "v": "0.8.0",
+       "kind": "lib",
+       "profile": "release",
+       "s": 34.7,
+       "frontend_s": 34.69,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "bevy_ui",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 31.3,
+       "frontend_s": 31.3,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_core_pipeline",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "release",
+       "s": 29.3,
+       "frontend_s": 29.28,
+       "codegen_s": 0.02
+      },
+      {
+       "crate": "x11rb-protocol",
+       "v": "0.13.2",
+       "kind": "lib",
+       "profile": "release",
+       "s": 28.43,
+       "frontend_s": 28.43,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "ocw-assets",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "release",
+       "s": 28.25,
+       "frontend_s": 28.24,
+       "codegen_s": 0.01
+      }
+     ]
+    },
+    "tests": null
+   },
+   {
+    "start": "2026-12-20T17:07:38+01:00",
+    "seconds": 9422.6,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a5d312f9691886ced",
+    "branch": "worktree-agent-a5d312f9691886ced",
+    "commit": "aa835b74",
+    "command": "OCW_TP_NAME=blackforest-north-cb-20261220 OCW_TP_VERSION=bf-north-20261220-p01 OCW_TP_PIECES='r0c0' OCW_TP_PARTIAL=1 OCW_TP_DATA=$HOME/ocw-two-pass/data/blackforest scripts/two-pass/step.sh scripts...",
+    "exit": 143,
+    "log": "170738-marge-3062291.log",
+    "sync_s": 0.9,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null
+   },
+   {
+    "start": "2026-12-20T20:30:50+01:00",
+    "seconds": 5.2,
+    "machine": "macos",
+    "os": "macos",
+    "checkout": "agent-a6fbcaaf9ddb134c0",
+    "branch": "worktree-agent-a6fbcaaf9ddb134c0",
+    "commit": "1814c2d8-dirty",
+    "command": "cargo fmt --all -- --check; cargo test -p ocw-world --lib grid 2>&1 | tail -40; cargo test -p ocw-world --lib lod 2>&1 | tail -5",
+    "exit": 255,
+    "log": "203050-macos-3644987.log",
+    "sync_s": null,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null,
+    "timings": null,
+    "tests": null
+   },
+   {
+    "start": "2026-12-20T20:29:46+01:00",
+    "seconds": 247.2,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a01887a000099150e",
+    "branch": "worktree-agent-a01887a000099150e",
+    "commit": "1814c2d8",
+    "command": "OCW_AUDIO=off python3 scripts/test-web-room-image.py --url https://ocw-test.newk.it/ride/ --engines webkit --shots 5,10,20,40,60",
+    "exit": 1,
+    "log": "202946-marge-3643059.log",
+    "sync_s": 1.4,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null,
+    "timings": null,
+    "tests": null
+   },
+   {
+    "start": "2026-12-20T20:35:10+01:00",
+    "seconds": 123.3,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a01887a000099150e",
+    "branch": "worktree-agent-a01887a000099150e",
+    "commit": "1814c2d8",
+    "command": "python3 scripts/test-web-room-image.py --url https://ocw-test.newk.it/ride/ --engines webkit --shots 10,20,40,60 --rooms solo:blackforest-north-2pass:32N:17615/27881,solo:liechtenstein-cb-20261220:...",
+    "exit": 1,
+    "log": "203510-marge-3655044.log",
+    "sync_s": 0.7,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null,
+    "timings": null,
+    "tests": null
+   },
+   {
+    "start": "2026-12-20T20:35:15+01:00",
+    "seconds": 450.7,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a01887a000099150e",
+    "branch": "worktree-agent-a01887a000099150e",
+    "commit": "1814c2d8",
+    "command": "python3 scripts/test-web-room-image.py --url https://ocw-test.newk.it/ride/ --engines chromium-webgl2,chromium-webgpu --shots 10,20,40",
+    "exit": 1,
+    "log": "203515-marge-3655240.log",
+    "sync_s": 0.7,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 118,
+    "timings": null,
+    "tests": null
+   },
+   {
+    "start": "2026-12-20T20:37:23+01:00",
+    "seconds": 451.6,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a01887a000099150e",
+    "branch": "worktree-agent-a01887a000099150e",
+    "commit": "1814c2d8",
+    "command": "python3 scripts/test-web-room-image.py --url https://ocw-test.newk.it/ride/ --engines webkit --shots 10,20,40,60 --rooms solo:blackforest-north-2pass:32N:17615/27881,solo:liechtenstein-cb-20261220:...",
+    "exit": 1,
+    "log": "203723-marge-3660115.log",
+    "sync_s": 1.7,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 323,
+    "timings": null,
+    "tests": null
+   },
+   {
+    "start": "2026-12-20T20:45:42+01:00",
+    "seconds": 29.2,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a01887a000099150e",
+    "branch": "worktree-agent-a01887a000099150e",
+    "commit": "1814c2d8-dirty",
+    "command": "python3 -m unittest -q scripts/test_web_scripts.py 2>&1 | tail -3; cd scripts && python3 -m unittest -q test_web_scripts.NoSound 2>&1 | tail -3; cd ..; python3 scripts/test-web-room-wait.py --out t...",
+    "exit": 1,
+    "log": "204542-marge-3674360.log",
+    "sync_s": 1.0,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null,
+    "timings": null,
+    "tests": null
+   },
+   {
+    "start": "2026-12-20T20:46:42+01:00",
+    "seconds": 38.7,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a01887a000099150e",
+    "branch": "web-room-image-test",
+    "commit": "1814c2d8-dirty",
+    "command": "python3 scripts/test-web-room-wait.py --out test-output/web-room-wait --only opens --page oldpage/apps/web/web; echo \"== after\"; python3 scripts/test-web-room-wait.py --out test-output/web-room-wai...",
+    "exit": 1,
+    "log": "204642-marge-3676347.log",
+    "sync_s": 1.1,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": null,
+    "timings": null,
+    "tests": null
+   },
+   {
+    "start": "2026-12-20T20:45:45+01:00",
+    "seconds": 397.7,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-a01887a000099150e",
+    "branch": "worktree-agent-a01887a000099150e",
+    "commit": "1814c2d8-dirty",
+    "command": "python3 scripts/test-web-room-image.py --url https://ocw-test.newk.it/ride/ --engines chromium-webgl2,webkit --rooms main,liechtenstein,solo:andorra-cb-20261220:31N:10767/12 --shots 10,20,40,60",
+    "exit": 1,
+    "log": "204545-marge-3674621.log",
+    "sync_s": 0.9,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 26,
+    "timings": null,
+    "tests": null
+   },
+   {
+    "start": "2026-12-20T21:47:20+01:00",
+    "seconds": 4471.4,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-ac720a2b747eeb09e",
+    "branch": "worktree-agent-ac720a2b747eeb09e",
+    "commit": "6b0ccfa1",
+    "command": "ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then cargo nextest run --no-fail-fast --no-tests=warn -p ocw-desktop -p ocw-render -p ocw-portrait -p ocw-spike -p world-b...",
+    "exit": 1,
+    "log": "214720-marge-3814397.log",
+    "sync_s": 1.0,
+    "cargo_s": 3213.0,
+    "cargo_builds": 6,
+    "compiled": 1172,
+    "wait_s": 1163,
+    "timings": {
+     "reports": 6,
+     "units": 1558,
+     "sum_s": 10098.6,
+     "span_s": 3214.9,
+     "top": [
+      {
+       "crate": "ocw-render",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 203.92,
+       "frontend_s": 29.52,
+       "codegen_s": 174.4
+      },
+      {
+       "crate": "ocw-render",
+       "v": "0.2.14",
+       "kind": "ocw_render \"lib\" (test)",
+       "profile": "test",
+       "s": 195.32
+      },
+      {
+       "crate": "ocw-render",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 187.59,
+       "frontend_s": 49.35,
+       "codegen_s": 138.24
+      },
+      {
+       "crate": "bevy_pbr",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "test",
+       "s": 144.85,
+       "frontend_s": 144.85,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "webrtc-sys",
+       "v": "0.3.53",
+       "kind": "build-script (run)",
+       "profile": "dev",
+       "s": 144.29
+      },
+      {
+       "crate": "bevy_pbr",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "test",
+       "s": 141.4,
+       "frontend_s": 141.39,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "ocw-render",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 124.67,
+       "frontend_s": 43.77,
+       "codegen_s": 80.9
+      },
+      {
+       "crate": "ocw-ui",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 120.97,
+       "frontend_s": 52.38,
+       "codegen_s": 68.59
+      },
+      {
+       "crate": "ocw-render",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 113.39,
+       "frontend_s": 35.15,
+       "codegen_s": 78.24
+      },
+      {
+       "crate": "wesl",
+       "v": "0.6.0",
+       "kind": "lib",
+       "profile": "test",
+       "s": 112.42,
+       "frontend_s": 112.42,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_pbr",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "test",
+       "s": 102.33,
+       "frontend_s": 102.33,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_render",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "test",
+       "s": 102.29,
+       "frontend_s": 60.64,
+       "codegen_s": 41.65
+      },
+      {
+       "crate": "wesl",
+       "v": "0.6.0",
+       "kind": "lib",
+       "profile": "test",
+       "s": 101.7,
+       "frontend_s": 101.68,
+       "codegen_s": 0.02
+      },
+      {
+       "crate": "ocw-world",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 96.23,
+       "frontend_s": 52.39,
+       "codegen_s": 43.84
+      },
+      {
+       "crate": "bevy_pbr",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "test",
+       "s": 90.72,
+       "frontend_s": 90.72,
+       "codegen_s": 0.0
+      },
+      {
+       "crate": "bevy_ui",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "test",
+       "s": 87.51,
+       "frontend_s": 87.5,
+       "codegen_s": 0.01
+      },
+      {
+       "crate": "ocw-ui",
+       "v": "0.2.14",
+       "kind": "lib",
+       "profile": "test",
+       "s": 86.14,
+       "frontend_s": 44.16,
+       "codegen_s": 41.98
+      },
+      {
+       "crate": "ocw-worldgen",
+       "v": "0.2.14",
+       "kind": "ocw_worldgen \"lib\" (test)",
+       "profile": "test",
+       "s": 83.6
+      },
+      {
+       "crate": "bevy_render",
+       "v": "0.20.1",
+       "kind": "lib",
+       "profile": "test",
+       "s": 83.25,
+       "frontend_s": 35.85,
+       "codegen_s": 47.4
+      },
+      {
+       "crate": "ocw-client",
+       "v": "0.2.14",
+       "kind": "ocw_client \"lib\" (test)",
+       "profile": "test",
+       "s": 79.7
+      }
+     ]
+    },
+    "tests": {
+     "count": 2976,
+     "total_s": 677.3,
+     "slow": [
+      {
+       "test": "ocw-render junction_mesh::tests::junction_surfaces_meet_the_strips_without_steps_or_overlaps",
+       "s": 22.376
+      },
+      {
+       "test": "ocw-server::traffic_loopback two_clients_over_quic_see_the_same_vehicles",
+       "s": 20.617
+      },
+      {
+       "test": "ocw-server::accept_loopback new_riders_keep_being_accepted_after_joins_refusals_and_aborted_handshakes",
+       "s": 15.303
+      },
+      {
+       "test": "ocw-client client::tests::smooth_tests::rides_under_impairment_are_no_worse_than_the_baseline",
+       "s": 12.333
+      },
+      {
+       "test": "ocw-web input_effect::rejoin_by_key",
+       "s": 12.045
+      },
+      {
+       "test": "ocw-client client::tests::smooth_tests::the_own_rider_never_snaps_under_any_profile",
+       "s": 11.485
+      },
+      {
+       "test": "ocw-desktop::bin/ocw-desktop devices::tests::ant_torque_meter_and_speed_cadence_sensor_ride_calibrate_and_fit",
+       "s": 11.314
+      },
+      {
+       "test": "ocw-client client::tests::traffic_tests::about_a_hundred_vehicles_near_a_rider_cost_under_2_kb_a_second",
+       "s": 11.089
+      },
+      {
+       "test": "ocw-web input_effect::autodrive_from_wild_mode_rejoins_the_road",
+       "s": 10.167
+      },
+      {
+       "test": "ocw-desktop::bin/ocw-desktop reconnect::tests::rejoins_a_restarted_server_and_rides_on",
+       "s": 10.008
+      },
+      {
+       "test": "ocw-server::rejoin_loopback a_drop_of_five_seconds_keeps_the_connection",
+       "s": 9.617
+      },
+      {
+       "test": "ocw-client client::tests::traffic_tests::buses_and_parked_cars_are_the_same_on_the_client_and_the_server",
+       "s": 8.528
+      },
+      {
+       "test": "ocw-web ui::tests::the_strava_key_records_into_the_activities_folder",
+       "s": 7.634
+      },
+      {
+       "test": "ocw-client client::tests::stamped_snapshots_make_the_others_smoother",
+       "s": 7.547
+      },
+      {
+       "test": "ocw-web input_effect::rejoin_by_pad",
+       "s": 7.488
+      },
+      {
+       "test": "ocw-client client::tests::smooth_tests::the_same_ride_measures_the_same_at_any_frame_rate",
+       "s": 7.057
+      },
+      {
+       "test": "ocw-web input_effect::down_below_zero_reverses_on_the_server",
+       "s": 6.796
+      },
+      {
+       "test": "ocw-render wheel_contact::tyres_touch_the_road_over_crests_and_dips_ribbon_crest",
+       "s": 6.531
+      },
+      {
+       "test": "ocw-render wheel_contact::tyres_touch_the_road_over_crests_and_dips_strips_dip",
+       "s": 6.507
+      },
+      {
+       "test": "ocw-render wheel_contact::tyres_touch_the_road_over_crests_and_dips_strips_crest",
+       "s": 6.425
+      }
+     ]
+    }
+   }
+  ],
+  "machines": {
+   "leela": {
+    "runs": 151,
+    "seconds": 108110.40000000001,
+    "failed": 8,
+    "cargo_s": 48482.39999999999,
+    "compiled": 45458,
+    "wait_s": 5394.0
+   },
+   "marge": {
+    "runs": 176,
+    "seconds": 217049.2000000001,
+    "failed": 19,
+    "cargo_s": 110415.29999999999,
+    "compiled": 86411,
+    "wait_s": 38598.0
+   },
+   "macos": {
+    "runs": 52,
+    "seconds": 36559.9,
+    "failed": 6,
+    "cargo_s": 13736.800000000001,
+    "compiled": 10107,
+    "wait_s": 12053.0
+   },
+   "ocw-ibg-build": {
+    "runs": 31,
+    "seconds": 131864.1,
+    "failed": 6,
+    "cargo_s": 10374.1,
+    "compiled": 5073,
+    "wait_s": 0.0
+   },
+   "Win11Builder": {
+    "runs": 2,
+    "seconds": 8383.2,
+    "failed": 0,
+    "cargo_s": 7696.0,
+    "compiled": 74,
+    "wait_s": 0.0
+   }
+  },
+  "online": {
+   "leela": 0.7891440501043842,
+   "marge": 1.0,
+   "ocw-ibg-build": 1.0,
+   "Weela": 0.05915100904662491,
+   "Win11Builder": 0.9784272790535838,
+   "macos": 0.9046624913013221
+  },
+  "samples": 1437
+ },
+ "prompts": [
+  {
+   "time": "00:05:26",
+   "iso": "2026-12-20T00:05:26+01:00",
+   "text": "[{'text': 'whats the hostname of the mac and which command should i run to move the old c++ headers?', 'type': 'text'}]"
+  },
+  {
+   "time": "06:20:58",
+   "iso": "2026-12-20T06:20:58+01:00",
+   "text": "[{'text': 'can u show me the build and merge times table again?', 'type': 'text'}]"
+  },
+  {
+   "time": "06:51:07",
+   "iso": "2026-12-20T06:51:07+01:00",
+   "text": "[{'text': 'what would the merge queue 1 change now and do we still need it?', 'type': 'text'}]"
+  },
+  {
+   "time": "07:16:49",
+   "iso": "2026-12-20T07:16:49+01:00",
+   "text": "[{'text': 'about our conversation earlier, firther optimizing the region building, ist the more potential?', 'type': 'text'}]"
+  },
+  {
+   "time": "11:09:29",
+   "iso": "2026-12-20T11:09:29+01:00",
+   "text": "[{'text': 'can you recird the video of the studio flying east to west?', 'type': 'text'}]"
+  },
+  {
+   "time": "13:17:26",
+   "iso": "2026-12-20T13:17:26+01:00",
+   "text": "What's the status of the Black Forest map build?"
+  },
+  {
+   "time": "13:21:14",
+   "iso": "2026-12-20T13:21:14+01:00",
+   "text": "create pictures of the paths that are 19 or 20 meters away from the on height profile."
+  },
+  {
+   "time": "17:04:33",
+   "iso": "2026-12-20T17:04:33+01:00",
+   "text": "[{'text': \"Now when all three are done and we have also photos for that places and pictures, and also investigate the biggest deviations. Once that's done, you can turn Lila back to normal operation. Was ist die Art\", 'type': 'text'}]"
+  },
+  {
+   "time": "20:26:41",
+   "iso": "2026-12-20T20:26:41+01:00",
+   "text": "[{'type': 'text', 'text': '<pasted_content id=\"1119\">\\ndocument:\\n[pasted page log left out]"
+  },
+  {
+   "time": "20:29:18",
+   "iso": "2026-12-20T20:29:18+01:00",
+   "text": "[{'text': 'i dont see the paths. you have to take the image from an angle so that the camera points to the path from above and it euns theough most part of the picture.', 'type': 'text'}]"
+  }
+ ],
+ "tokens": {
+  "total": {
+   "input": 8210,
+   "cache_write": 35775637,
+   "cache_read": 594468656,
+   "output": 1839363,
+   "total": 632091866,
+   "messages": 3612
+  },
+  "features": {
+   "Other": {
+    "input": 4814,
+    "cache_write": 21102688,
+    "cache_read": 347554579,
+    "output": 1001415,
+    "total": 369663496,
+    "messages": 2098
+   },
+   "Build, release & infra": {
+    "input": 1084,
+    "cache_write": 3459905,
+    "cache_read": 72518415,
+    "output": 204279,
+    "total": 76183683,
+    "messages": 450
+   },
+   "Worlds & terrain": {
+    "input": 932,
+    "cache_write": 5035863,
+    "cache_read": 73737432,
+    "output": 265157,
+    "total": 79039384,
+    "messages": 433
+   },
+   "Art project": {
+    "input": 128,
+    "cache_write": 271882,
+    "cache_read": 5962742,
+    "output": 25281,
+    "total": 6260033,
+    "messages": 51
+   },
+   "Riders & bikes": {
+    "input": 416,
+    "cache_write": 2005860,
+    "cache_read": 29858423,
+    "output": 100316,
+    "total": 31965015,
+    "messages": 193
+   },
+   "UI & menus": {
+    "input": 128,
+    "cache_write": 438460,
+    "cache_read": 5598735,
+    "output": 23963,
+    "total": 6061286,
+    "messages": 58
+   },
+   "Audio & voice": {
+    "input": 62,
+    "cache_write": 264216,
+    "cache_read": 1488907,
+    "output": 9899,
+    "total": 1763084,
+    "messages": 28
+   },
+   "Planning & spec": {
+    "input": 524,
+    "cache_write": 2287988,
+    "cache_read": 53519005,
+    "output": 196484,
+    "total": 56004001,
+    "messages": 249
+   },
+   "Materials & look": {
+    "input": 122,
+    "cache_write": 908775,
+    "cache_read": 4230418,
+    "output": 12569,
+    "total": 5151884,
+    "messages": 52
+   }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 14.3141,
+     "central": 48.6524,
+     "high": 213.834
+    },
+    "kg": {
+     "low": 3.8062,
+     "central": 18.3585,
+     "high": 95.9571
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 9.7609,
+     "central": 40.5532,
+     "high": 200.4239
+    },
+    "kg": {
+     "low": 2.4402,
+     "central": 15.5724,
+     "high": 90.1907
+    },
+    "models": {
+     "user-opus-5-5": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 7.9079,
+       "central": 34.8908,
+       "high": 177.1006
+      },
+      "kg": {
+       "low": 1.977,
+       "central": 13.3981,
+       "high": 79.6953
+      }
+     },
+     "user-sonnet-5-5": {
+      "factor": 0.6,
+      "kwh": {
+       "low": 1.8531,
+       "central": 5.6625,
+       "high": 23.3233
+      },
+      "kg": {
+       "low": 0.4633,
+       "central": 2.1744,
+       "high": 10.4955
+      }
+     }
+    },
+    "model_factor": 0.9148,
+    "features": {
+     "Other": {
+      "low": 1.4645,
+      "central": 9.0856,
+      "high": 51.9245
+     },
+     "Build, release & infra": {
+      "low": 0.2552,
+      "central": 1.7306,
+      "high": 10.297
+     },
+     "Worlds & terrain": {
+      "low": 0.3511,
+      "central": 2.0597,
+      "high": 11.4435
+     },
+     "Art project": {
+      "low": 0.0221,
+      "central": 0.146,
+      "high": 0.8582
+     },
+     "Riders & bikes": {
+      "low": 0.1389,
+      "central": 0.8235,
+      "high": 4.5998
+     },
+     "UI & menus": {
+      "low": 0.0304,
+      "central": 0.1687,
+      "high": 0.9086
+     },
+     "Audio & voice": {
+      "low": 0.0166,
+      "central": 0.0726,
+      "high": 0.3318
+     },
+     "Planning & spec": {
+      "low": 0.1841,
+      "central": 1.263,
+      "high": 7.5507
+     },
+     "Materials & look": {
+      "low": 0.052,
+      "central": 0.2228,
+      "high": 0.9971
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 4.5532,
+     "central": 8.0992,
+     "high": 13.4101
+    },
+    "kg": {
+     "low": 1.366,
+     "central": 2.7861,
+     "high": 5.7664
+    },
+    "per_machine": {
+     "Win11Builder": {
+      "hours": 1.932,
+      "all_day": false,
+      "kwh": {
+       "low": 0.1546,
+       "central": 0.2512,
+       "high": 0.3864
+      },
+      "kg": {
+       "low": 0.0464,
+       "central": 0.0864,
+       "high": 0.1662
+      }
+     },
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     },
+     "leela": {
+      "hours": 17.57,
+      "all_day": false,
+      "kwh": {
+       "low": 0.7907,
+       "central": 1.3178,
+       "high": 2.1085
+      },
+      "kg": {
+       "low": 0.2372,
+       "central": 0.4533,
+       "high": 0.9066
+      }
+     },
+     "macos": {
+      "hours": 6.688,
+      "all_day": false,
+      "kwh": {
+       "low": 0.1338,
+       "central": 0.2006,
+       "high": 0.2608
+      },
+      "kg": {
+       "low": 0.0401,
+       "central": 0.069,
+       "high": 0.1122
+      }
+     },
+     "marge": {
+      "hours": 23.559,
+      "all_day": false,
+      "kwh": {
+       "low": 2.3559,
+       "central": 3.5339,
+       "high": 5.183
+      },
+      "kg": {
+       "low": 0.7068,
+       "central": 1.2156,
+       "high": 2.2287
+      }
+     },
+     "ocw-ibg-build": {
+      "hours": 21.957,
+      "all_day": false,
+      "kwh": {
+       "low": 0.8783,
+       "central": 2.1957,
+       "high": 4.3915
+      },
+      "kg": {
+       "low": 0.2635,
+       "central": 0.7553,
+       "high": 1.8883
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "tree",
+    "value": 3.06,
+    "text": "about as much as what a young tree takes up in 3.1 years"
+   }
+  }
+ },
+ "incidents": {
+  "auto": [
+   {
+    "time": "00:00:50",
+    "kind": "disk-full",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "disk home on leela at 94 %"
+   },
+   {
+    "time": "00:00:50",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Weela",
+    "text": "Weela unreachable (no route to host)"
+   },
+   {
+    "time": "00:08:53",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-fix-ios-ride-memory/target (4.8 GB)"
+   },
+   {
+    "time": "00:29:07",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor alert  (0.0 GB)"
+   },
+   {
+    "time": "00:29:36",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-iosmem-before/target (4.8 GB)"
+   },
+   {
+    "time": "00:29:36",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-worktree-agent-a935b7ea6b2571a43/target (6.1 GB)"
+   },
+   {
+    "time": "00:29:36",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-sock-mesh-fix/target (80.8 GB)"
+   },
+   {
+    "time": "00:29:36",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-workshop-item-names/target (67.6 GB)"
+   },
+   {
+    "time": "00:41:51",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (ssh error)"
+   },
+   {
+    "time": "00:42:51",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "01:09:52",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-janitor-one-hour/target (36.8 GB)"
+   },
+   {
+    "time": "01:09:52",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-text-entry-inplace/target (36.5 GB)"
+   },
+   {
+    "time": "01:11:53",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "01:14:53",
+    "kind": "disk-full",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "disk home on leela at 90 %"
+   },
+   {
+    "time": "01:14:53",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "01:17:53",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos unreachable (no route to host)"
+   },
+   {
+    "time": "01:24:51",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor copy OCW-text-entry-inplace (0.0 GB)"
+   },
+   {
+    "time": "01:29:44",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-janitor-one-hour/target (3.4 GB)"
+   },
+   {
+    "time": "01:29:44",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-text-entry-inplace/target (49.0 GB)"
+   },
+   {
+    "time": "01:29:44",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-fix-quest-webgpu-pipeline/target (53.1 GB)"
+   },
+   {
+    "time": "01:31:54",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos back online"
+   },
+   {
+    "time": "01:32:23",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-text-entry-inplace (0.1 GB)"
+   },
+   {
+    "time": "01:32:23",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-text-entry-inplace (0.1 GB)"
+   },
+   {
+    "time": "01:34:54",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos unreachable (no route to host)"
+   },
+   {
+    "time": "01:49:55",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos back online"
+   },
+   {
+    "time": "01:50:52",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor failed OCW-text-entry-inplace/target (23.0 GB)"
+   },
+   {
+    "time": "01:50:54",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW/target (2.9 GB)"
+   },
+   {
+    "time": "01:53:28",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-fix-voice-launcher-port-race (47.4 GB)"
+   },
+   {
+    "time": "01:53:31",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-fix-voice-launcher-port-race (23.2 GB)"
+   },
+   {
+    "time": "01:53:32",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-fix-voice-launcher-port-race (0.8 GB)"
+   },
+   {
+    "time": "01:53:55",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos unreachable (timeout)"
+   },
+   {
+    "time": "02:09:18",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW/target (3.9 GB)"
+   },
+   {
+    "time": "02:09:56",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos back online"
+   },
+   {
+    "time": "02:44:57",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos unreachable (no route to host)"
+   },
+   {
+    "time": "02:58:53",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "ocw-ibg-build",
+    "text": "janitor delete OCW-checkerboard-solve (3.3 GB)"
+   },
+   {
+    "time": "02:59:58",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos back online"
+   },
+   {
+    "time": "03:09:49",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW/target (0.9 GB)"
+   },
+   {
+    "time": "03:26:59",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "03:32:12",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "03:35:00",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "03:42:12",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "03:52:12",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "03:57:15",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-text-entry-inplace/target.ocw-gc.7455 (0.0 GB)"
+   },
+   {
+    "time": "04:02:12",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "04:24:03",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor copy OCW-iphone-many-riders (0.0 GB)"
+   },
+   {
+    "time": "04:33:35",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "04:57:45",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-checkerboard-solve/target (5.5 GB)"
+   },
+   {
+    "time": "04:57:45",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor failed OCW-iphone-many-riders/target (16.8 GB)"
+   },
+   {
+    "time": "05:02:03",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-iphone-many-riders (48.8 GB)"
+   },
+   {
+    "time": "05:02:06",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-iphone-many-riders (26.8 GB)"
+   },
+   {
+    "time": "05:02:07",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-iphone-many-riders (0.1 GB)"
+   },
+   {
+    "time": "05:10:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-checkerboard-solve/target (3.4 GB)"
+   },
+   {
+    "time": "05:18:53",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-merge-portrait-idle-cpu (3.5 GB)"
+   },
+   {
+    "time": "05:29:46",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-checkerboard-solve/target (39.5 GB)"
+   },
+   {
+    "time": "06:10:22",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-workshop-oak-floor/target (57.9 GB)"
+   },
+   {
+    "time": "06:10:23",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW/target (0.0 GB)"
+   },
+   {
+    "time": "06:30:34",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-workshop-oak-floor/target (29.0 GB)"
+   },
+   {
+    "time": "06:31:27",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor copy OCW-workshop-oak-floor (0.0 GB)"
+   },
+   {
+    "time": "06:31:27",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor copy OCW-workshop-oak-floor (0.0 GB)"
+   },
+   {
+    "time": "06:47:17",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos unreachable (no route to host)"
+   },
+   {
+    "time": "06:50:03",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-workshop-oak-floor (0.2 GB)"
+   },
+   {
+    "time": "06:50:03",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-workshop-oak-floor (0.1 GB)"
+   },
+   {
+    "time": "07:00:00",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "07:04:18",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos back online"
+   },
+   {
+    "time": "07:08:49",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-merge-merge-queue-1 (0.1 GB)"
+   },
+   {
+    "time": "08:11:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-merge-merge-queue-1/target (23.3 GB)"
+   },
+   {
+    "time": "08:30:12",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-merge-merge-queue-1/target (48.8 GB)"
+   },
+   {
+    "time": "08:31:06",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos unreachable (no route to host)"
+   },
+   {
+    "time": "08:46:07",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos back online"
+   },
+   {
+    "time": "10:04:08",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-workshop-oak-floor/target (12.8 GB)"
+   },
+   {
+    "time": "10:14:53",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-dashboard-task-labels/target (23.3 GB)"
+   },
+   {
+    "time": "10:15:11",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos unreachable (no route to host)"
+   },
+   {
+    "time": "10:30:12",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos back online"
+   },
+   {
+    "time": "10:31:00",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-dashboard-task-labels/target (48.8 GB)"
+   },
+   {
+    "time": "11:04:13",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos unreachable (no route to host)"
+   },
+   {
+    "time": "11:19:14",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos back online"
+   },
+   {
+    "time": "11:26:14",
+    "kind": "disk-full",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "disk home on leela at 90 %"
+   },
+   {
+    "time": "11:31:17",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-worktree-agent-a47e89019f8837c3a/target (11.1 GB)"
+   },
+   {
+    "time": "11:31:17",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-oakbefore/target (9.4 GB)"
+   },
+   {
+    "time": "11:31:17",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-always-profile/target (51.1 GB)"
+   },
+   {
+    "time": "11:59:16",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (no route to host)"
+   },
+   {
+    "time": "12:00:16",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela back online"
+   },
+   {
+    "time": "12:01:16",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (no route to host)"
+   },
+   {
+    "time": "12:02:16",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Weela",
+    "text": "Weela back online"
+   },
+   {
+    "time": "12:15:15",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-ghost-riders/target (23.3 GB)"
+   },
+   {
+    "time": "12:15:15",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete ~/ocw-release-0.2.11 (0.9 GB)"
+   },
+   {
+    "time": "13:25:54",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-merge-queue-2 (23.3 GB)"
+   },
+   {
+    "time": "13:25:55",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-merge-queue-2 (0.1 GB)"
+   },
+   {
+    "time": "13:27:55",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Weela",
+    "text": "Weela unreachable (no route to host)"
+   },
+   {
+    "time": "14:51:35",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor copy OCW-iphone-tile-crossing (0.1 GB)"
+   },
+   {
+    "time": "14:58:59",
+    "kind": "disk-full",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "disk home on marge at 90 %"
+   },
+   {
+    "time": "15:02:18",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-iphone-tile-crossing (26.3 GB)"
+   },
+   {
+    "time": "15:02:22",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-iphone-tile-crossing (16.5 GB)"
+   },
+   {
+    "time": "15:02:38",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor copy OCW-console-button (0.0 GB)"
+   },
+   {
+    "time": "15:16:31",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-console-button/target (58.5 GB)"
+   },
+   {
+    "time": "15:16:31",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-fix-studio-grid-race/target (15.0 GB)"
+   },
+   {
+    "time": "15:19:33",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-console-button (0.1 GB)"
+   },
+   {
+    "time": "15:19:42",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-fix-studio-grid-race (0.1 GB)"
+   },
+   {
+    "time": "16:03:25",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "ocw-ibg-build",
+    "text": "janitor delete OCW-wheel-contact-fast (5.2 GB)"
+   },
+   {
+    "time": "16:03:30",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-wheel-contact-fast (20.0 GB)"
+   },
+   {
+    "time": "16:03:49",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-fix-quest-webgpu-pipeline (26.8 GB)"
+   },
+   {
+    "time": "16:04:18",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "ocw-ibg-build",
+    "text": "janitor delete OCW-ocwbuild-machine (53.7 GB)"
+   },
+   {
+    "time": "16:04:19",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-ocwbuild-machine (1.7 GB)"
+   },
+   {
+    "time": "16:04:35",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-always-profile (23.2 GB)"
+   },
+   {
+    "time": "16:04:37",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor failed OCW-always-profile (0.0 GB)"
+   },
+   {
+    "time": "16:04:50",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor copy OCW-studio-capture-glide (0.1 GB)"
+   },
+   {
+    "time": "16:16:33",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-studio-capture-glide/target (74.2 GB)"
+   },
+   {
+    "time": "16:16:33",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-workshop-item-names/target (104.0 GB)"
+   },
+   {
+    "time": "16:23:56",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-studio-capture-glide (0.1 GB)"
+   },
+   {
+    "time": "16:24:07",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor copy OCW-workshop-item-names (0.0 GB)"
+   },
+   {
+    "time": "16:32:44",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-workshop-item-names (0.2 GB)"
+   },
+   {
+    "time": "16:32:49",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor failed OCW-workshop-item-names (0.0 GB)"
+   },
+   {
+    "time": "16:42:03",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "16:44:03",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "16:45:04",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "16:49:04",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "16:51:04",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (ssh error)"
+   },
+   {
+    "time": "16:53:07",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "16:55:04",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "17:04:04",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela back online"
+   },
+   {
+    "time": "17:04:23",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-worktree-agent-a02cf4d329d9a3e18/target (27.2 GB)"
+   },
+   {
+    "time": "17:04:24",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-console-button/target (54.5 GB)"
+   },
+   {
+    "time": "17:04:24",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-fix-studio-grid-race/target (8.5 GB)"
+   },
+   {
+    "time": "17:04:24",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-ghost-riders/target (49.0 GB)"
+   },
+   {
+    "time": "17:04:24",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-iphone-tile-crossing/target (48.4 GB)"
+   },
+   {
+    "time": "17:04:24",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-merge-queue-2/target (49.6 GB)"
+   },
+   {
+    "time": "17:04:24",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-ocwbuild-machine/target (20.1 GB)"
+   },
+   {
+    "time": "17:04:24",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-wheel-contact-fast/target (54.1 GB)"
+   },
+   {
+    "time": "17:06:16",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor copy OCW-sock-mesh-fix (0.0 GB)"
+   },
+   {
+    "time": "17:06:16",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor copy OCW-sock-mesh-fix (0.0 GB)"
+   },
+   {
+    "time": "17:20:23",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "leela",
+    "text": "janitor delete OCW-sock-mesh-fix (0.2 GB)"
+   },
+   {
+    "time": "17:20:27",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-sock-mesh-fix (96.0 GB)"
+   },
+   {
+    "time": "17:20:29",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-sock-mesh-fix (2.2 GB)"
+   },
+   {
+    "time": "17:54:30",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "18:09:47",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "ocw-ibg-build",
+    "text": "janitor delete tmp/appimage_extracted_fc41551e8543821636b0b0d5a8d2cdd1 (0.0 GB)"
+   },
+   {
+    "time": "19:01:09",
+    "kind": "disk-full",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "disk B: on Win11Builder at 90 %"
+   },
+   {
+    "time": "19:19:10",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "19:20:10",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "19:55:27",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-vr-stick-control/target (23.3 GB)"
+   },
+   {
+    "time": "19:55:27",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-ad880002790610510/target (33.3 GB)"
+   },
+   {
+    "time": "19:55:29",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW/target (1.5 GB)"
+   },
+   {
+    "time": "20:20:47",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos unreachable (no route to host)"
+   },
+   {
+    "time": "20:35:48",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos back online"
+   },
+   {
+    "time": "20:55:58",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-paths-no-grade-limit/target (53.1 GB)"
+   },
+   {
+    "time": "21:01:49",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "21:09:24",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "21:09:49",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "21:45:29",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "21:47:20",
+    "kind": "runs-failed",
+    "source": "remote.sh",
+    "machine": "leela, macos, marge, ocw-ibg-build",
+    "text": "39 failed remote.sh runs (leela 8, macos 6, marge 19, ocw-ibg-build 6)"
+   },
+   {
+    "time": "21:55:29",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "21:59:49",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a6fbcaaf9ddb134c0/target (21.5 GB)"
+   },
+   {
+    "time": "22:05:29",
+    "kind": "unit-failed",
+    "source": "journal",
+    "machine": "deb",
+    "text": "ocw-art-gather.service failed (timeout)"
+   },
+   {
+    "time": "22:09:53",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-paths-no-grade-limit/target (22.9 GB)"
+   },
+   {
+    "time": "22:09:53",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a47e89019f8837c3a/target (2.8 GB)"
+   },
+   {
+    "time": "22:09:53",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-ad880002790610510/target (1.8 GB)"
+   },
+   {
+    "time": "22:09:53",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-always-profile.ocw-gc.76307/ (0.0 GB)"
+   },
+   {
+    "time": "22:09:53",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-workshop-item-names.ocw-gc.27892/ (0.0 GB)"
+   },
+   {
+    "time": "23:00:05",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "marge",
+    "text": "janitor delete OCW-worktree-agent-a1f58ef8229f7b0c4/target (54.2 GB)"
+   },
+   {
+    "time": "23:09:43",
+    "kind": "janitor-delete",
+    "source": "janitor",
+    "machine": "macos",
+    "text": "janitor delete OCW-worktree-agent-a1f58ef8229f7b0c4/target (20.8 GB)"
+   }
+  ],
+  "notes": "",
+  "noted": []
+ },
+ "features": [
+  {
+   "version": "10.90",
+   "title": "Text fields are typed in place",
+   "commit": "75566505",
+   "sha": "7556650533f1ddf94534a8583f1b12f52ab2565c",
+   "time": "2026-12-20T01:37:23+01:00",
+   "merge": true,
+   "subject": "Merge origin/main into merge/portrait-idle-cpu",
+   "branch": "worktree-agent-ab09abe4998188ba6",
+   "check": null
+  },
+  {
+   "version": "10.91",
+   "title": "The road height solve runs its 16 km blocks as a checkerboard of four colours, all blocks…",
+   "commit": "0425c028",
+   "sha": "0425c028e66ba870d613dc5a8141cf4c61849436",
+   "time": "2026-12-20T03:52:20+01:00",
+   "merge": true,
+   "subject": "Merge origin/main into merge/portrait-idle-cpu",
+   "branch": "worktree-agent-a881f07841b3eb88e",
+   "check": null
+  },
+  {
+   "version": "10.92",
+   "title": "Other riders on phones",
+   "commit": "18ee4ede",
+   "sha": "18ee4ede503bb29a0e765bf1e66e746bf6acf767",
+   "time": "2026-12-20T04:40:28+01:00",
+   "merge": true,
+   "subject": "Merge origin/main into merge/portrait-idle-cpu",
+   "branch": "worktree-agent-a5d312f9691886ced",
+   "check": null
+  },
+  {
+   "version": "10.93",
+   "title": "ocw-portrait serve no longer renders frames while it has no job",
+   "commit": "18ee4ede",
+   "sha": "18ee4ede503bb29a0e765bf1e66e746bf6acf767",
+   "time": "2026-12-20T04:40:28+01:00",
+   "merge": true,
+   "subject": "Merge origin/main into merge/portrait-idle-cpu",
+   "branch": "worktree-agent-a5d312f9691886ced",
+   "check": null
+  },
+  {
+   "version": "10.94",
+   "title": "The workshop has a wooden oak floor",
+   "commit": "7180e494",
+   "sha": "7180e494b6681bf79809b75ed5f3968f5e98f2d9",
+   "time": "2026-12-20T04:54:23+01:00",
+   "merge": true,
+   "subject": "Merge origin/workshop-oak-floor (spec row renumbered to 10.94)",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "10.95",
+   "title": "The merge queue, stage 1",
+   "commit": "a2ac6c09",
+   "sha": "a2ac6c09a0e2381944ba37acd2d8357e5b45b2fd",
+   "time": "2026-12-20T07:09:28+01:00",
+   "merge": true,
+   "subject": "Merge origin/main into merge-one-lane",
+   "branch": "worktree-agent-a5091afb436d4b953",
+   "check": null
+  },
+  {
+   "version": "10.96",
+   "title": "The build dashboard shows each job by what it is",
+   "commit": "f31fb11a",
+   "sha": "f31fb11ab87aa2b3607d293c49c20ae0293b34ae",
+   "time": "2026-12-20T08:08:16+01:00",
+   "merge": true,
+   "subject": "Merge origin/main into merge-one-lane",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "10.97",
+   "title": "One merge lane",
+   "commit": "ad434073",
+   "sha": "ad4340735ec4702a3986212725e00de3e9527026",
+   "time": "2026-12-20T09:37:14+01:00",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (10.97)"
+  },
+  {
+   "version": "10.98",
+   "title": "Silent riders leave the room",
+   "commit": "0651391b",
+   "sha": "0651391b0f05894c464dbce7fed975236e0cdca3",
+   "time": "2026-12-20T10:46:30+01:00",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (10.98)"
+  },
+  {
+   "version": "10.99",
+   "title": "The merge queue, stage 2",
+   "commit": "f0d50116",
+   "sha": "f0d50116d20e5d2bde09f43d17f6a217d9582da4",
+   "time": "2026-12-20T13:24:47+01:00",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (10.99)"
+  },
+  {
+   "version": "11.00",
+   "title": "A tile crossing on a phone adds little and is admitted against the memory guard's budget…",
+   "commit": "9e2cfca6",
+   "sha": "9e2cfca63022f16d0977168a82c2c4ee3b354387",
+   "time": "2026-12-20T14:33:52+01:00",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.00)"
+  },
+  {
+   "version": "11.01",
+   "title": "Slow tests are profiled and split",
+   "commit": "2abfa584",
+   "sha": "2abfa5840f70dfc4e7f467a115cabb192c2ca71e",
+   "time": "2026-12-20T16:02:57+01:00",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.06, 11.05, 11.04, 11.03, 11.02, 11.01)"
+  },
+  {
+   "version": "11.02",
+   "title": "A WebGPU pipeline that fails in the GPU driver no longer stops the browser ride's picture",
+   "commit": "2abfa584",
+   "sha": "2abfa5840f70dfc4e7f467a115cabb192c2ca71e",
+   "time": "2026-12-20T16:02:57+01:00",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.06, 11.05, 11.04, 11.03, 11.02, 11.01)"
+  },
+  {
+   "version": "11.03",
+   "title": "A third Linux build machine, ocw-ibg-build",
+   "commit": "2abfa584",
+   "sha": "2abfa5840f70dfc4e7f467a115cabb192c2ca71e",
+   "time": "2026-12-20T16:02:57+01:00",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.06, 11.05, 11.04, 11.03, 11.02, 11.01)"
+  },
+  {
+   "version": "11.04",
+   "title": "Every build and test run records its profile",
+   "commit": "2abfa584",
+   "sha": "2abfa5840f70dfc4e7f467a115cabb192c2ca71e",
+   "time": "2026-12-20T16:02:57+01:00",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.06, 11.05, 11.04, 11.03, 11.02, 11.01)"
+  },
+  {
+   "version": "11.05",
+   "title": "OCW Studio records videos",
+   "commit": "2abfa584",
+   "sha": "2abfa5840f70dfc4e7f467a115cabb192c2ca71e",
+   "time": "2026-12-20T16:02:57+01:00",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.06, 11.05, 11.04, 11.03, 11.02, 11.01)"
+  },
+  {
+   "version": "11.06",
+   "title": "Every item of the workshop and the dressing room shows a name on its tile",
+   "commit": "2abfa584",
+   "sha": "2abfa5840f70dfc4e7f467a115cabb192c2ca71e",
+   "time": "2026-12-20T16:02:57+01:00",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.06, 11.05, 11.04, 11.03, 11.02, 11.01)"
+  },
+  {
+   "version": "11.07",
+   "title": "Socks are closed and round all the way up to their top edge",
+   "commit": "8b79472a",
+   "sha": "8b79472acd91ea7ba0e180de06afa157da18bf11",
+   "time": "2026-12-20T17:05:46+01:00",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.07)"
+  },
+  {
+   "version": "11.08",
+   "title": "VR: a laser pointer for the whole menu, the sticks control every VR page, the globe on th…",
+   "commit": "c822fa33",
+   "sha": "c822fa33ededf4fd687ce8a901888806e4c1cae9",
+   "time": "2026-12-20T18:54:31+01:00",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.08)"
+  },
+  {
+   "version": "11.09",
+   "title": "Paths and tracks follow their terrain with no grade limit",
+   "commit": "f3027494",
+   "sha": "f30274947a53031f4575ff67c5140d226f1b4168",
+   "time": "2026-12-20T19:25:09+01:00",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.09)"
+  },
+  {
+   "version": "11.10",
+   "title": "VR: a laser pointer from the right controller selects in the whole menu and turns and pic…",
+   "commit": "41004740",
+   "sha": "4100474004bc6c48408c5e16e0c26da20ee3f384",
+   "time": "2026-12-20T21:04:56+01:00",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.10)"
+  },
+  {
+   "version": "11.11",
+   "title": "No wall, railing or pillar on a road surface",
+   "commit": "5e9c1f90",
+   "sha": "5e9c1f904ffbed73139d48d2d8e6680e4c1db362",
+   "time": "2026-12-20T23:39:36+01:00",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (11.11)"
+  }
+ ],
+ "deploys": [],
+ "releases": [
+  {
+   "tag": "v0.2.14",
+   "name": "Open Cycling World 0.2.14 (development build)",
+   "time": "2026-12-20T19:34:49+01:00",
+   "prerelease": true
+  }
+ ],
+ "agent_jobs": [
+  {
+   "agent": "ab09abe4",
+   "task": "Fix flaky voice launcher port test",
+   "branch": "fix/voice-launcher-port-race",
+   "start": "2026-12-20T00:08:21+01:00",
+   "end": "2026-12-20T01:54:08+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 3
+  },
+  {
+   "agent": "a1eeb70c",
+   "task": "Split and profile the junction test",
+   "branch": "wheel-contact-fast",
+   "start": "2026-12-20T00:32:17+01:00",
+   "end": "2026-12-20T00:32:17+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "ac8d410d",
+   "task": "Merge wheel-contact-fast",
+   "branch": "merge/wheel-contact-fast",
+   "start": "2026-12-20T00:32:21+01:00",
+   "end": "2026-12-20T13:30:11+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a7ef9f7b",
+   "task": "Merge voice-launcher-port-race",
+   "branch": "merge/voice-launcher-port-race",
+   "start": "2026-12-20T01:10:51+01:00",
+   "end": "2026-12-20T01:54:04+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a2711614",
+   "task": "Merge text-entry-inplace",
+   "branch": "merge/text-entry-inplace",
+   "start": "2026-12-20T01:15:38+01:00",
+   "end": "2026-12-20T01:15:38+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a8bf6248",
+   "task": "Console button and open-console option",
+   "branch": "console-button",
+   "start": "2026-12-20T01:39:55+01:00",
+   "end": "2026-12-20T01:39:55+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a4c7049c",
+   "task": "Merge console-button",
+   "branch": "merge/console-button",
+   "start": "2026-12-20T01:39:59+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a546ae08",
+   "task": "iPhone crash with 40 riders",
+   "branch": "iphone-many-riders",
+   "start": "2026-12-20T01:49:20+01:00",
+   "end": "2026-12-20T01:49:20+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a19b98f8",
+   "task": "Merge iphone-many-riders",
+   "branch": "merge/iphone-many-riders",
+   "start": "2026-12-20T01:49:24+01:00",
+   "end": "2026-12-20T05:02:40+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "aa835b74",
+   "events": 2
+  },
+  {
+   "agent": "a1a9f513",
+   "task": "Checkerboard height solve",
+   "branch": "checkerboard-solve",
+   "start": "2026-12-20T02:58:04+01:00",
+   "end": "2026-12-20T02:59:42+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a02eb809",
+   "task": "Merge checkerboard-solve",
+   "branch": "merge/checkerboard-solve",
+   "start": "2026-12-20T02:58:07+01:00",
+   "end": "2026-12-20T02:59:38+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a881f078",
+   "task": "bf-proof trial build with checkerboard solve",
+   "branch": "bf-proof-trial",
+   "start": "2026-12-20T02:59:45+01:00",
+   "end": "2026-12-20T04:39:04+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a5d312f9",
+   "task": "BF north rebuild (step 4)",
+   "branch": "worktree-agent-a5d312f9691886ced",
+   "start": "2026-12-20T04:39:50+01:00",
+   "end": "2026-12-20T20:01:35+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a6d8b6dd",
+   "task": "Day video 2026-12-19",
+   "branch": "none",
+   "start": "2026-12-20T04:40:13+01:00",
+   "end": "2026-12-20T06:52:29+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a8b7f89d",
+   "task": "Oak wood floor in the workshop",
+   "branch": "workshop-oak-floor",
+   "start": "2026-12-20T04:53:06+01:00",
+   "end": "2026-12-20T04:53:06+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a47f23a4",
+   "task": "Merge workshop-oak-floor",
+   "branch": "merge/workshop-oak-floor",
+   "start": "2026-12-20T04:53:40+01:00",
+   "end": "2026-12-20T05:52:18+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "7180e494",
+   "events": 2
+  },
+  {
+   "agent": "ab23411e",
+   "task": "Merge portrait-idle-cpu",
+   "branch": "merge/portrait-idle-cpu",
+   "start": "2026-12-20T05:19:17+01:00",
+   "end": "2026-12-20T05:19:17+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "18ee4ede",
+   "events": 1
+  },
+  {
+   "agent": "afadbcef",
+   "task": "Merge merge-queue-1",
+   "branch": "merge/merge-queue-1",
+   "start": "2026-12-20T07:09:07+01:00",
+   "end": "2026-12-20T07:09:07+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "37fe76fb",
+   "events": 1
+  },
+  {
+   "agent": "ac194b9b",
+   "task": "Dashboard: readable task labels",
+   "branch": "dashboard-task-labels",
+   "start": "2026-12-20T07:15:46+01:00",
+   "end": "2026-12-20T08:07:14+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a5091afb",
+   "task": "iPhone tile-crossing memory spike",
+   "branch": "iphone-tile-crossing",
+   "start": "2026-12-20T07:45:55+01:00",
+   "end": "2026-12-20T09:38:05+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "af8f2636",
+   "task": "Merge dashboard-task-labels",
+   "branch": "merge/dashboard-task-labels",
+   "start": "2026-12-20T08:07:18+01:00",
+   "end": "2026-12-20T08:08:05+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": "77820d5f",
+   "events": 2
+  },
+  {
+   "agent": "coordina",
+   "task": "one merge lane",
+   "branch": "merge-one-lane",
+   "start": "2026-12-20T09:37:45+01:00",
+   "end": "2026-12-20T09:37:45+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a370d1e6",
+   "task": "merge iphone-tile-crossing",
+   "branch": "merge/iphone-tile-crossing",
+   "start": "2026-12-20T09:38:30+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a47e8901",
+   "task": "ghost riders liveness",
+   "branch": "ghost-riders",
+   "start": "2026-12-20T09:50:22+01:00",
+   "end": "2026-12-20T10:46:03+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a35b1cf0",
+   "task": "merge queue stage 2a: batched merges",
+   "branch": "merge-queue-2",
+   "start": "2026-12-20T10:23:48+01:00",
+   "end": "2026-12-20T13:26:51+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a49ac6d6",
+   "task": "merge ghost-riders",
+   "branch": "merge/ghost-riders",
+   "start": "2026-12-20T10:46:20+01:00",
+   "end": "2026-12-20T10:50:18+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a02cf4d3",
+   "task": "Studio video: east-west flight (capture + glide)",
+   "branch": "studio-capture-glide",
+   "start": "2026-12-20T11:10:38+01:00",
+   "end": "2026-12-20T14:59:22+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "aa78b0a0",
+   "task": "Merge fix-quest-webgpu-pipeline",
+   "branch": "fix-quest-webgpu-pipeline",
+   "start": "2026-12-20T13:30:32+01:00",
+   "end": "2026-12-20T13:30:32+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a1278915",
+   "task": "Merge ocwbuild-machine",
+   "branch": "ocwbuild-machine",
+   "start": "2026-12-20T13:31:06+01:00",
+   "end": "2026-12-20T13:31:06+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a933c899",
+   "task": "Merge always-profile",
+   "branch": "always-profile",
+   "start": "2026-12-20T13:31:52+01:00",
+   "end": "2026-12-20T13:31:52+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "adfea43b",
+   "task": "Name every workshop item",
+   "branch": "workshop-item-names",
+   "start": "2026-12-20T15:01:01+01:00",
+   "end": "2026-12-20T15:01:01+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a6f4ac3d",
+   "task": "Fix holes at the sock tops",
+   "branch": "sock-mesh-fix",
+   "start": "2026-12-20T15:50:44+01:00",
+   "end": "2026-12-20T15:50:44+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a6f8542a",
+   "task": "Liechtenstein two-pass test build",
+   "branch": "liechtenstein-test-build",
+   "start": "2026-12-20T17:05:05+01:00",
+   "end": "2026-12-20T17:53:22+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a7e534aa",
+   "task": "Release 0.2.14",
+   "branch": "main",
+   "start": "2026-12-20T17:32:11+01:00",
+   "end": "2026-12-20T19:35:32+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "ad880002",
+   "task": "VR stick control everywhere (stage 1)",
+   "branch": "vr-stick-control",
+   "start": "2026-12-20T17:42:24+01:00",
+   "end": "2026-12-20T19:12:14+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 3
+  },
+  {
+   "agent": "ab465553",
+   "task": "Andorra two-pass test build",
+   "branch": "andorra-test-build",
+   "start": "2026-12-20T17:53:27+01:00",
+   "end": "2026-12-20T19:04:31+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "ae47a398",
+   "task": "Paths: no grade limit in solve",
+   "branch": "paths-no-grade-limit",
+   "start": "2026-12-20T18:07:59+01:00",
+   "end": "2026-12-20T19:49:45+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 3
+  },
+  {
+   "agent": "a2ca5b41",
+   "task": "Tenerife two-pass test build",
+   "branch": "tenerife-test-build",
+   "start": "2026-12-20T19:04:35+01:00",
+   "end": "2026-12-20T22:38:36+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a936a896",
+   "task": "VR laser pointer (stage 2)",
+   "branch": "vr-laser-pointer",
+   "start": "2026-12-20T19:12:42+01:00",
+   "end": "2026-12-20T21:29:09+01:00",
+   "status": "merged",
+   "interruptions": 0,
+   "merged": null,
+   "events": 3
+  },
+  {
+   "agent": "a1005800",
+   "task": "Andorra roundabout walls: investigate",
+   "branch": "no-wall-on-road",
+   "start": "2026-12-20T19:19:47+01:00",
+   "end": "2026-12-20T20:28:39+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a7a7a053",
+   "task": "Invisible paths after the fix",
+   "branch": "fix-invisible-paths",
+   "start": "2026-12-20T19:23:09+01:00",
+   "end": "2026-12-20T20:23:13+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a91e23c7",
+   "task": "Re-sign LI/AD grids for ocw-test",
+   "branch": "none",
+   "start": "2026-12-20T19:49:41+01:00",
+   "end": "2026-12-20T20:03:57+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a6fbcaaf",
+   "task": "E4a: forward-compatible world format",
+   "branch": "e4a-forward-compatible",
+   "start": "2026-12-20T20:21:10+01:00",
+   "end": "2026-12-20T23:58:25+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "ac74a7de",
+   "task": "Sign relaxed LI/AD for ocw-test",
+   "branch": "none",
+   "start": "2026-12-20T20:29:38+01:00",
+   "end": "2026-12-20T20:33:53+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a1f58ef8",
+   "task": "Bridge railings cut back at junctions",
+   "branch": "bridge-rails-junctions",
+   "start": "2026-12-20T20:32:44+01:00",
+   "end": "2026-12-20T22:38:16+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "ac720a2b",
+   "task": "Junction way picker: touch + rotate keys",
+   "branch": "junction-picker-touch",
+   "start": "2026-12-20T20:35:54+01:00",
+   "end": "2026-12-20T23:42:22+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 2
+  },
+  {
+   "agent": "a01887a0",
+   "task": "Rooms on ocw-test: no image",
+   "branch": "web-room-image-test",
+   "start": "2026-12-20T21:50:31+01:00",
+   "end": "2026-12-20T21:50:31+01:00",
+   "status": "reported",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "ab228fb5",
+   "task": "Los Batanes paths lifted 57 m",
+   "branch": "paths-follow-dem",
+   "start": "2026-12-20T22:39:30+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  }
+ ]
+}

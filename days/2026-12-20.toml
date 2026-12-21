@@ -1,0 +1,177 @@
+# OCW Build Diary - day 40 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-20/.
+# Privacy check: every picture is the app's own render or page with made-up data (no desktop
+# captures, no user names, addresses or home paths). Files whose names carry a build machine
+# (*leela-*, *marge-OCW-*, *macos-*), the log-panel pages, text-only logs (*.txt, *.md, *.json,
+# *.log) are not used and are skipped in the time-lapse. Nothing was withheld.
+
+title = "No wall in the way"
+tagline = "In which paths and tracks lose their steepness limit and the walls, dykes and viaducts go with it, the merge queue starts landing batches, VR gets sticks and a laser pointer, and release 0.2.14 goes out."
+hero = "202757-2026-12-20-andorra-walls-compare-rb-user-view-42.57222-1.51833-n-before-after.jpg"
+bpm = 108
+key = "A"
+style = "funk"                     # day 37 trance, 38 electro, 39 house: funk, a filter-wah bass with clavinet stabs (last heard on day 20)
+mode = "dorian"
+outro = "Paths follow the ground, the queue lands its batches, and the sticks reach the menu."
+teaser = "NEXT TIME: more streamed worlds as rooms, and the junction picker in daily use."
+timelapse_skip = ["*compare*", "*before-after*", "*-before-*", "*.txt", "*.md", "*.json", "*.log", "*leela*", "*marge-OCW-*", "*macos-*", "*log-panel*", "*web-log*", "*bisect*", "*-1min*", "*-2min*", "*-3min*", "*-4min*", "*-5min*", "*-6min*", "*-7min*"]
+
+[[chapter]]
+time = "00:23"
+title = "A console button"
+caption = "The ride's button row gets an Open console button and the start page an Open console box, on desktop and phone."
+shots = [
+  { file = "002322-web-console-web-console-desktop-row.png", seconds = 3.4, note = "desktop" },
+  { file = "002322-web-console-web-console-phone-row.png", seconds = 3.4, note = "phone" },
+]
+
+[[chapter]]
+time = "04:30"
+title = "The Black Forest, solved in a checkerboard"
+caption = "The road heights are solved in blocks of four colours, each colour at once within a memory budget; a ride over a block cut shows no seam."
+shots = [
+  { file = "043054-2026-12-20-bf-proof-checkerboard-bp-herrenalb.jpg", seconds = 3.4, note = "Herrenalb" },
+  { file = "043203-2026-12-20-bf-proof-checkerboard-bp-cut-lat48.80-lon8.46.jpg", seconds = 3.4, note = "at a block cut" },
+  { file = "043346-2026-12-20-bf-proof-checkerboard-bp-ride-over-cut.jpg", seconds = 3.4, note = "riding over the cut" },
+  { file = "043406-2026-12-20-bf-proof-checkerboard-bp-ride-over-cut.mp4", seconds = 5.0, note = "the ride" },
+]
+
+[[chapter]]
+time = "13:28"
+title = "OCW Studio records"
+caption = "Studio gets --capture and a glide camera, here over the northern Black Forest."
+shots = [
+  { file = "132815-studio-glide-studio-glide-bf-north.mp4", seconds = 5.0, note = "Studio glide" },
+]
+
+[[chapter]]
+time = "14:58"
+title = "Names in the workshop"
+caption = "Workshop items show their names on the desktop and on the phone."
+shots = [
+  { file = "145832-3f975a72-shot-wayland-names-hair-phone.jpg", seconds = 3.4, note = "hair, phone" },
+]
+
+[[chapter]]
+time = "15:20"
+title = "The merge queue lands batches"
+caption = "Branches queue up and the dashboard merges them in batches behind one merge lane: batch 1 at 13:29, batch 2 with six branches at 15:20."
+shots = [
+  { card = true, seconds = 8.0, text = "15:20 - The merge queue: branches that passed their own check are queued, and the dashboard lands them in batches, one merge check at a time on marge's lane.", emoji = [["🔁", 960, 230, 170]] },
+]
+
+[[chapter]]
+time = "17:32"
+title = "Release 0.2.14"
+caption = "Release 0.2.14 is out and the README links it as the latest release."
+shots = [
+  { card = true, seconds = 8.0, text = "17:32 - Release 0.2.14, the latest release.", emoji = [["🚀", 960, 230, 170]] },
+]
+
+[[chapter]]
+time = "17:36"
+title = "Liechtenstein and Andorra test builds"
+caption = "The test builds of Liechtenstein and Andorra ride Vaduz to Malbun and Coll d'Ordino with the new height solve."
+shots = [
+  { file = "173642-2026-12-20-liechtenstein-cb-li-vaduz-malbun-ride.jpg", seconds = 3.4, note = "Vaduz - Malbun" },
+  { file = "173650-2026-12-20-liechtenstein-cb-li-vaduz-malbun-ride.mp4", seconds = 5.0, note = "the ride" },
+  { file = "183346-2026-12-20-andorra-cb-ad-coll-ordino-ride.jpg", seconds = 3.4, note = "Coll d'Ordino" },
+  { file = "183425-2026-12-20-andorra-cb-ad-coll-ordino-ride.mp4", seconds = 5.0, note = "the ride" },
+]
+
+[[chapter]]
+time = "19:04"
+title = "No steepness limit for paths"
+caption = "Paths and tracks follow their terrain with no grade limit; every other road class may climb up to 30 percent."
+shots = [
+  { file = "190451-2026-12-20-liechtenstein-no-grade-limit-compare-path-47.16370-9.55659-n.jpg", seconds = 4.5, note = "path: before | after" },
+  { file = "190452-2026-12-20-liechtenstein-no-grade-limit-compare-track-akmein-47.17793-9.54506-n.jpg", seconds = 4.5, note = "track at Akmein" },
+  { file = "190452-2026-12-20-liechtenstein-no-grade-limit-compare-track-malbun-bridge-47.11205-9.58341-n.jpg", seconds = 4.5, note = "track at the Malbun bridge" },
+]
+
+[[chapter]]
+time = "19:51"
+title = "VR: sticks and a laser"
+caption = "The sticks control every VR page and the globe, and the right controller's laser pointer selects in the whole menu."
+shots = [
+  { file = "195144-vr-laser-2026-12-20-vr-laser-menu-row.jpg", seconds = 3.6, note = "laser on the menu" },
+  { file = "195230-vr-laser-2026-12-20-vr-laser-globe.jpg", seconds = 3.6, note = "laser on the globe" },
+]
+
+[[chapter]]
+time = "20:01"
+title = "Paths you can see"
+caption = "The paths that were invisible under the old height rule are drawn again, from above and along."
+shots = [
+  { file = "200517-2026-12-20-invisible-paths-before-path-47.16370-9.55659-top-45m.jpg", seconds = 3.4, note = "before" },
+  { file = "200056-2026-12-20-invisible-paths-after-path-47.16370-9.55659-top-45m.jpg", seconds = 3.4, note = "after" },
+  { file = "204655-2026-12-20-invisible-paths-compare-path-along.jpg", seconds = 4.5, note = "along the path" },
+]
+
+[[chapter]]
+time = "20:03"
+title = "The new worlds on the test server"
+caption = "Liechtenstein and Andorra from the new grid builds appear as worlds on the test server."
+shots = [
+  { file = "200329-2026-12-20-ocwtest-grids-li-ocwtest.jpg", seconds = 3.4, note = "Liechtenstein" },
+  { file = "200330-2026-12-20-ocwtest-grids-ad-ocwtest.jpg", seconds = 3.4, note = "Andorra" },
+]
+
+[[chapter]]
+time = "20:17"
+title = "Walls, dykes and viaducts gone"
+caption = "With no grade limit the retaining walls, dykes and viaducts that hid steep roads in Andorra are gone."
+shots = [
+  { file = "202757-2026-12-20-andorra-walls-compare-rb-user-view-42.57222-1.51833-n-before-after.jpg", seconds = 4.5, note = "roundabout" },
+  { file = "202756-2026-12-20-andorra-walls-compare-rb-cg3-42.57300-1.51850-n-before-after.jpg", seconds = 4.5, note = "CG3" },
+  { file = "202757-2026-12-20-andorra-walls-compare-gavernera-42.51351-1.54253-n-before-after.jpg", seconds = 4.5, note = "Gavernera" },
+  { file = "202757-2026-12-20-andorra-walls-compare-footway-santjulia-42.49080-1.49676-n-high-before-after.jpg", seconds = 4.5, note = "footway, Sant Julia" },
+]
+
+[[chapter]]
+time = "20:29"
+title = "Streaming worlds as rooms"
+caption = "Each streamed world is a room on the test server, checked in WebKit and Chromium; the new Black Forest, Liechtenstein and Andorra show after 20 seconds."
+shots = [
+  { file = "202949-web-room-image-webkit-andorra-20s-canvas.png", seconds = 3.4, note = "Andorra, WebKit" },
+  { file = "203715-web-room-image-chromium-webgpu-liechtenstein-20s-canvas.png", seconds = 3.4, note = "Liechtenstein, WebGPU" },
+  { file = "204613-web-room-image-webkit-liechtenstein-20s-canvas.png", seconds = 3.4, note = "Liechtenstein, fixed room card" },
+  { file = "204249-web-room-image-webkit-solo-blackforest-north-2pass-32N-17615-27881-20s-canvas.png", seconds = 3.4, note = "Black Forest, solo" },
+]
+
+[[chapter]]
+time = "20:46"
+title = "The hidden room card"
+caption = "A room's card could stay hidden behind the page; it is shown again, and the room pictures above are the regression check."
+shots = [
+  { card = true, seconds = 8.0, text = "20:46 - A room's card that stayed hidden is fixed, with a test at the layer the rider saw it.", emoji = [["✅", 960, 230, 170]] },
+]
+
+[[chapter]]
+time = "21:29"
+title = "Railings stop at junctions"
+caption = "Bridge railings no longer stand on a road surface at junctions: the Escaldes ring road before and after."
+shots = [
+  { file = "213205-2026-12-20-bridge-rails-compare-escaldes-ring-40m-before-after.jpg", seconds = 4.5, note = "40 m" },
+  { file = "213205-2026-12-20-bridge-rails-compare-escaldes-ring-top-before-after.jpg", seconds = 4.5, note = "from above" },
+]
+
+[[chapter]]
+time = "21:50"
+title = "World files that grow"
+caption = "E4a: world files carry a version, so older apps read newer files; the ride after the update looks the same."
+shots = [
+  { file = "215024-e4a-desktop-update.jpg", seconds = 3.6, note = "after the update" },
+  { file = "222931-e4a-desktop-update.jpg", seconds = 3.6, note = "later check" },
+]
+
+[[chapter]]
+time = "22:07"
+title = "Which way at a junction"
+caption = "The junction way picker shows the exits as a fan on desktop and as a list on the phone."
+shots = [
+  { file = "220720-junction-picker-compare-desktop-fan.jpg", seconds = 4.5, note = "desktop: before | after" },
+  { file = "220720-junction-picker-compare-phone.jpg", seconds = 4.5, note = "phone" },
+  { file = "234124-junction-picker-compare-desktop-fan.jpg", seconds = 4.5, note = "final desktop" },
+  { file = "234125-junction-picker-compare-phone.jpg", seconds = 4.5, note = "final phone" },
+]

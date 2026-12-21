@@ -1,6 +1,6 @@
 # OCW build diary – day 39, 2026-12-19
 
-68 commits (28 merges), +11371 / −1767 lines, 485 images, 0 videos, 0 sounds.
+79 commits (30 merges), +14460 / −2016 lines, 508 images, 0 videos, 0 sounds.
 
 ## Commits
 
@@ -42,6 +42,7 @@
 | 11:30 | `7fad2310` | The browser ride's memory grows half as fast with the distance ridden on phones, and the memory guard never passes its budget silently (spec row 10.81, 14 Phase 10 B7) |
 | 11:52 | `7d4203ec` | Log panel: the size button folds it to the button row (bar only); the full-height state is gone (spec 10.81) |
 | 11:55 | `41bc28cd` (merge) | Merge voice-clippy-deps |
+| 12:26 | `346b5df2` | Socks are closed and round all the way up to their top edge: the calf no longer comes through at the back (spec row 10.82) |
 | 12:27 | `7fa1b82d` (merge) | Merge fix-ios-ride-memory: browser ride memory on phones (spec row 10.82) |
 | 12:44 | `07b77469` | Windows: the VR runtime test compares the searched paths with forward slashes |
 | 13:34 | `fa8c2f20` (merge) | Merge log-panel-bar-only (spec row 10.83) |
@@ -50,8 +51,10 @@
 | 14:38 | `9871841c` | The roads pass keeps no junction meshes and parks the DTM while reading it |
 | 14:39 | `5717f3e5` (merge) | Merge remote-tracking branch 'origin/main' into fix/xr-test-windows-paths |
 | 15:07 | `48306308` | The workshop app draws no shadow maps on iOS WebKit with WebGL 2, as the browser app (spec row 10.81) |
+| 16:06 | `df552145` | Every item of the workshop and the dressing room shows a name on its tile: named paints, base bodies and age tiles, tests over every list (spec row 10.84) |
 | 16:24 | `b3b28c98` | macOS kiosk: keep the Mac awake while the app runs (caffeinate -di, OCW_KIOSK_AWAKE), a shorter status |
 | 16:31 | `cec30824` (merge) | Merge macos-kiosk: a kiosk on the Mac (spec row 10.84) |
+| 16:51 | `2c95ae88` | Browser ride: a WebGPU pipeline that fails in the driver switches to WebGL 2 (spec row 10.84) |
 | 17:20 | `b3933a53` (merge) | Merge fix-ios-workshop-flicker |
 | 17:20 | `7ad9b251` | Spec: workshop flicker reference is v10.85 |
 | 18:40 | `6532b28e` | ocw-portrait serve: no rendering while idle (waits on the job channel at about 4 frames a second instead of 60 Hz; idle CPU 19 % to 1 % of a core on lavapipe; spec row 10.85) |
@@ -61,23 +64,31 @@
 | 18:56 | `c9670a8b` | Workshop item tiles swipe on phones: one horizontal row that follows the finger, snaps to whole tiles, a tap still chooses |
 | 18:56 | `b371e376` (merge) | Merge origin/main into workshop-swipe-tiles |
 | 19:27 | `5f6b00fc` (merge) | Merge portrait-idle-cpu |
+| 19:34 | `d6735ef8` | Build: ocw-ibg-build as a third Linux build machine with its own merge slot (spec 10.86) |
+| 19:50 | `cf54b405` | The merge queue, stage 1: spec version numbers given at landing (spec 11.2 *The merge queue*) |
 | 19:56 | `37da2bf6` | rustfmt |
 | 19:57 | `6620442f` (merge) | Merge menu-text-entry |
 | 20:26 | `af489f48` (merge) | Merge workshop-swipe-tiles (spec row renumbered to 10.87) |
+| 20:53 | `f8133107` (merge) | Merge merge-queue-1: spec rows numbered at landing, spec_version.py, merge driver for SPECIFICATION.md |
+| 20:54 | `d71c2074` | Every run records its profile: per-crate compile times and per-test times in runs.jsonl and the merge-check records, build_trends.py, a Build times card (spec 10.87, dashboard 1.25.0) |
 | 20:57 | `4132c1ef` | Text fields typed in place: up/down choose the cursor letter, right confirms, left goes back - no letter grid (spec 3.2.1) |
 | 21:41 | `16b3afab` (merge) | Merge remote-tracking branch 'origin/main' into merge/workshop-swipe-tiles |
 | 21:52 | `07c47778` | Text fields: the key that ends a field does not act again a frame later (key.tap, forwarded keys); phone test waits for the taps |
 | 21:53 | `88bdeebb` (merge) | Merge origin/main into text-entry-inplace (menu-text-entry landed as 10.87; this is 10.88) |
+| 22:04 | `226c94b0` | remote.sh: the timing shim's PATH line comes before the split shim's (the sound test reads the run line) |
+| 22:09 | `d39f2891` (merge) | Merge remote-tracking branch 'origin/main' into merge/merge-queue-1 |
 | 22:14 | `46fea66a` | Text fields: after a field ends with a key, only the keys are skipped for a frame, taps still count (the phone's Back tap) |
 | 22:18 | `40b273ed` (merge) | Merge origin/main into merge/portrait-idle-cpu |
+| 22:22 | `54f06a95` | Merge check: ocw-ibg-build is a voice clippy host (clang-21 there, the voice clippy passed) |
 | 23:02 | `1e23d20a` (merge) | Merge text-entry-inplace (spec row renumbered to 10.89) |
 | 23:02 | `2c5a036d` | spec: 10.89 reference |
 | 23:19 | `01222e05` | Janitor: finished checkouts lose their target/ after one hour idle (OCW_GC_TARGET_IDLE_H), pressure pass above 90 % down to 85 % |
 | 23:31 | `8053556d` (merge) | Merge origin/main into merge/portrait-idle-cpu |
+| 23:49 | `9f5eabf4` | Slow tests are profiled and split: the wheel contact tests take seconds, not minutes (spec 11.4, v10.89) |
 
 ## Builds and build servers
 
-379 build/test runs on the build machines, 187.1 h in total, 61 failed; 1435 server samples; cargo compiled 166892 crates in 79.1 h, 49.5 h waiting for build slots.
+381 build/test runs on the build machines, 228.4 h in total, 62 failed; 1435 server samples; cargo compiled 166892 crates in 79.1 h, 90.7 h waiting for build slots.
 
 | Machine | Runs | Hours | Cargo h | Crates | Waited h | Failed | Online |
 |---|---|---|---|---|---|---|---|
@@ -85,7 +96,7 @@
 | Win11Builder | 8 | 5.9 | 4.9 | 659 | 0.0 | 2 | 98% |
 | leela | 108 | 56.9 | 21.5 | 46779 | 17.8 | 28 | 93% |
 | macos | 98 | 17.4 | 13.8 | 39423 | 0.9 | 17 | 100% |
-| marge | 154 | 97.4 | 34.8 | 76478 | 30.8 | 13 | 100% |
+| marge | 156 | 138.7 | 34.8 | 76478 | 72.1 | 14 | 100% |
 | ocw-ibg-build | 11 | 9.5 | 4.1 | 3553 | 0.0 | 1 | 91% |
 
 Failed runs:
@@ -151,14 +162,15 @@ Failed runs:
 - 21:34 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/213444-leela-2999352.log`)
 - 23:35 marge: `WEB_GPU=webgl2 scripts/build-web.sh > test-output/riders-memory-build.log 2>&1 &` (exit 1, log `build-log/233510-marge-3576206.log`)
 - 23:35 marge: `mkdir -p test-output/riders-memory && WEB_GPU=webgl2 scripts/build-web.sh > test` (exit 1, log `build-log/233522-marge-3576685.log`)
+- 16:07 marge: `scripts/render-scenes.sh --out test-output/scenes/2026-12-19-160710 --scenes ../` (exit 1, log `build-log/160710-marge-1639027.log`)
 
 Longest runs:
 
+- 1278 min on marge: `scripts/render-scenes.sh --out test-output/scenes/2026-12-19-160710 --scenes ../`
+- 1201 min on marge: `scripts/render-scenes.sh --out test-output/scenes/2026-12-19-172543 --only 'sock`
 - 651 min on leela: `scripts/render-scenes.sh --out test-output/scenes/oak-after --only 'workshop-oak`
 - 306 min on marge: `OCW_TP_NAME=bf-north-20261219 OCW_ROAD_CLEARANCE_M=0.1 OCW_TP_DATA=$HOME/src/OCW`
 - 283 min on marge: `cargo build --release -p ocw-server 2>&1 | tail -2; for v in before:OCW-iosmem-b`
-- 197 min on leela: `mkdir -p ~/ocw-two-pass/prof-roads-20261219; setsid nohup scripts/two-pass/prof-`
-- 183 min on marge: `OCW_TP_NAME=bf-north-20261219 OCW_ROAD_CLEARANCE_M=0.1 OCW_TP_DATA=$HOME/src/OCW`
 
 ## Token usage
 
@@ -741,10 +753,30 @@ Deploys:
 | 12:15:51 | [121551-marge-OCW-log-panel-bar-only-web-log-web-log-iphone-too-old.png](121551-marge-OCW-log-panel-bar-only-web-log-web-log-iphone-too-old.png) |
 | 12:15:51 | [121551-web-log-web-log-iphone-bar-only.png](121551-web-log-web-log-iphone-bar-only.png) |
 | 12:15:51 | [121551-web-log-web-log-iphone-ride.png](121551-web-log-web-log-iphone-ride.png) |
+| 12:22:56 | [122256-scenes-before-socks-dressing-back-a-tall.jpg](122256-scenes-before-socks-dressing-back-a-tall.jpg) |
+| 12:22:56 | [122256-scenes-before-socks-dressing-back-b-aero.jpg](122256-scenes-before-socks-dressing-back-b-aero.jpg) |
+| 12:22:56 | [122256-scenes-before-socks-dressing-back-b-standard.jpg](122256-scenes-before-socks-dressing-back-b-standard.jpg) |
+| 12:22:56 | [122256-scenes-before-socks-ride-back-a-aero.jpg](122256-scenes-before-socks-ride-back-a-aero.jpg) |
+| 12:22:56 | [122256-scenes-before-socks-ride-back-a-standard.jpg](122256-scenes-before-socks-ride-back-a-standard.jpg) |
+| 12:22:56 | [122256-scenes-before-socks-ride-back-a-tall.jpg](122256-scenes-before-socks-ride-back-a-tall.jpg) |
+| 12:22:56 | [122256-scenes-before-socks-ride-back-b-aero.jpg](122256-scenes-before-socks-ride-back-b-aero.jpg) |
+| 12:22:56 | [122256-scenes-before-socks-ride-back-b-standard.jpg](122256-scenes-before-socks-ride-back-b-standard.jpg) |
+| 12:22:56 | [122256-scenes-before-socks-ride-back-b-tall.jpg](122256-scenes-before-socks-ride-back-b-tall.jpg) |
+| 12:22:56 | [122256-scenes-before-socks-ride-left-a-standard.jpg](122256-scenes-before-socks-ride-left-a-standard.jpg) |
+| 12:22:56 | [122256-scenes-before-socks-ride-left-b-tall.jpg](122256-scenes-before-socks-ride-left-b-tall.jpg) |
+| 12:22:56 | [122256-scenes-before-socks-ride-right-a-standard.jpg](122256-scenes-before-socks-ride-right-a-standard.jpg) |
+| 12:22:56 | [122256-scenes-before-socks-ride-right-b-tall.jpg](122256-scenes-before-socks-ride-right-b-tall.jpg) |
+| 12:26:44 | [122644-leela-OCW-sock-mesh-fix-scenes-socks-ride-back-b-tall.jpg](122644-leela-OCW-sock-mesh-fix-scenes-socks-ride-back-b-tall.jpg) |
 | 12:50:22 | [125022-marge-OCW-fix-ios-workshop-flicker-ios-flicker-after-workshop-memory-iphone-after-dressing.jpg](125022-marge-OCW-fix-ios-workshop-flicker-ios-flicker-after-workshop-memory-iphone-after-dressing.jpg) |
 | 12:50:22 | [125022-marge-OCW-fix-ios-workshop-flicker-ios-flicker-after-workshop-memory-iphone-after-picker.jpg](125022-marge-OCW-fix-ios-workshop-flicker-ios-flicker-after-workshop-memory-iphone-after-picker.jpg) |
 | 13:25:40 | [132540-marge-OCW-workshop-swipe-tiles-workshop-swipe-swipe-after-head-helmet-open.jpg](132540-marge-OCW-workshop-swipe-tiles-workshop-swipe-swipe-after-head-helmet-open.jpg) |
 | 13:26:09 | [132609-marge-OCW-workshop-swipe-tiles-workshop-swipe-swipe-after-head-hair-open.jpg](132609-marge-OCW-workshop-swipe-tiles-workshop-swipe-swipe-after-head-hair-open.jpg) |
+| 13:27:27 | [132727-5ed5ac0a-shot-wayland-socks-ride-back-a-standard.jpg](132727-5ed5ac0a-shot-wayland-socks-ride-back-a-standard.jpg) |
+| 13:33:41 | [133341-5ed5ac0a-shot-wayland-socks-ride-left-a-standard.jpg](133341-5ed5ac0a-shot-wayland-socks-ride-left-a-standard.jpg) |
+| 13:35:40 | [133540-5ed5ac0a-shot-wayland-socks-ride-right-a-standard.jpg](133540-5ed5ac0a-shot-wayland-socks-ride-right-a-standard.jpg) |
+| 13:41:29 | [134129-5ed5ac0a-shot-wayland-socks-ride-back-a-tall.jpg](134129-5ed5ac0a-shot-wayland-socks-ride-back-a-tall.jpg) |
+| 13:41:47 | [134147-5ed5ac0a-shot-wayland-socks-ride-back-a-aero.jpg](134147-5ed5ac0a-shot-wayland-socks-ride-back-a-aero.jpg) |
+| 13:42:04 | [134204-5ed5ac0a-shot-wayland-socks-ride-back-b-standard.jpg](134204-5ed5ac0a-shot-wayland-socks-ride-back-b-standard.jpg) |
 | 13:48:00 | [134800-macos-OCW-fix-ios-workshop-flicker-ios-flicker-mac-before-workshop-memory-iphone-before-ma-2.jpg](134800-macos-OCW-fix-ios-workshop-flicker-ios-flicker-mac-before-workshop-memory-iphone-before-ma-2.jpg) |
 | 13:48:00 | [134800-macos-OCW-fix-ios-workshop-flicker-ios-flicker-mac-before-workshop-memory-iphone-before-ma-3.jpg](134800-macos-OCW-fix-ios-workshop-flicker-ios-flicker-mac-before-workshop-memory-iphone-before-ma-3.jpg) |
 | 13:48:00 | [134800-macos-OCW-fix-ios-workshop-flicker-ios-flicker-mac-before-workshop-memory-iphone-before-ma-4.jpg](134800-macos-OCW-fix-ios-workshop-flicker-ios-flicker-mac-before-workshop-memory-iphone-before-ma-4.jpg) |
@@ -816,6 +848,9 @@ Deploys:
 | 17:24:11 | [172411-346b5df2-shot-wayland-socks-dressing-back-a-tall.jpg](172411-346b5df2-shot-wayland-socks-dressing-back-a-tall.jpg) |
 | 17:24:40 | [172440-346b5df2-shot-wayland-socks-dressing-back-b-standard.jpg](172440-346b5df2-shot-wayland-socks-dressing-back-b-standard.jpg) |
 | 17:25:09 | [172509-346b5df2-shot-wayland-socks-dressing-back-b-aero.jpg](172509-346b5df2-shot-wayland-socks-dressing-back-b-aero.jpg) |
+| 17:25:43 | [172543-scenes-before-socks-dressing-back-a-tall.jpg](172543-scenes-before-socks-dressing-back-a-tall.jpg) |
+| 17:25:43 | [172543-scenes-before-socks-dressing-back-b-aero.jpg](172543-scenes-before-socks-dressing-back-b-aero.jpg) |
+| 17:25:43 | [172543-scenes-before-socks-dressing-back-b-standard.jpg](172543-scenes-before-socks-dressing-back-b-standard.jpg) |
 | 17:32:40 | [173240-web-web-gpu-device-webgl2.jpg](173240-web-web-gpu-device-webgl2.jpg) |
 | 17:32:40 | [173240-web-web-gpu-forced-webgpu.jpg](173240-web-web-gpu-forced-webgpu.jpg) |
 | 17:32:40 | [173240-web-web-gpu-iphone-safari.jpg](173240-web-web-gpu-iphone-safari.jpg) |

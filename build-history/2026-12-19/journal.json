@@ -291,6 +291,14 @@
    "removed": 0
   },
   {
+   "sha": "346b5df2",
+   "time": "12:26:38",
+   "merge": false,
+   "subject": "Socks are closed and round all the way up to their top edge: the calf no longer comes through at the back (spec row 10.82)",
+   "added": 358,
+   "removed": 43
+  },
+  {
    "sha": "7fa1b82d",
    "time": "12:27:46",
    "merge": true,
@@ -355,6 +363,14 @@
    "removed": 7
   },
   {
+   "sha": "df552145",
+   "time": "16:06:48",
+   "merge": false,
+   "subject": "Every item of the workshop and the dressing room shows a name on its tile: named paints, base bodies and age tiles, tests over every list (spec row 10.84)",
+   "added": 197,
+   "removed": 14
+  },
+  {
    "sha": "b3b28c98",
    "time": "16:24:00",
    "merge": false,
@@ -369,6 +385,14 @@
    "subject": "Merge macos-kiosk: a kiosk on the Mac (spec row 10.84)",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "2c95ae88",
+   "time": "16:51:09",
+   "merge": false,
+   "subject": "Browser ride: a WebGPU pipeline that fails in the driver switches to WebGL 2 (spec row 10.84)",
+   "added": 401,
+   "removed": 32
   },
   {
    "sha": "b3933a53",
@@ -443,6 +467,22 @@
    "removed": 0
   },
   {
+   "sha": "d6735ef8",
+   "time": "19:34:39",
+   "merge": false,
+   "subject": "Build: ocw-ibg-build as a third Linux build machine with its own merge slot (spec 10.86)",
+   "added": 141,
+   "removed": 23
+  },
+  {
+   "sha": "cf54b405",
+   "time": "19:50:43",
+   "merge": false,
+   "subject": "The merge queue, stage 1: spec version numbers given at landing (spec 11.2 *The merge queue*)",
+   "added": 658,
+   "removed": 3
+  },
+  {
    "sha": "37da2bf6",
    "time": "19:56:50",
    "merge": false,
@@ -465,6 +505,22 @@
    "subject": "Merge workshop-swipe-tiles (spec row renumbered to 10.87)",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "f8133107",
+   "time": "20:53:31",
+   "merge": true,
+   "subject": "Merge merge-queue-1: spec rows numbered at landing, spec_version.py, merge driver for SPECIFICATION.md",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "d71c2074",
+   "time": "20:54:07",
+   "merge": false,
+   "subject": "Every run records its profile: per-crate compile times and per-test times in runs.jsonl and the merge-check records, build_trends.py, a Build times card (spec 10.87, dashboard 1.25.0)",
+   "added": 1027,
+   "removed": 4
   },
   {
    "sha": "4132c1ef",
@@ -499,6 +555,22 @@
    "removed": 0
   },
   {
+   "sha": "226c94b0",
+   "time": "22:04:13",
+   "merge": false,
+   "subject": "remote.sh: the timing shim's PATH line comes before the split shim's (the sound test reads the run line)",
+   "added": 1,
+   "removed": 1
+  },
+  {
+   "sha": "d39f2891",
+   "time": "22:09:57",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into merge/merge-queue-1",
+   "added": 0,
+   "removed": 0
+  },
+  {
    "sha": "46fea66a",
    "time": "22:14:33",
    "merge": false,
@@ -513,6 +585,14 @@
    "subject": "Merge origin/main into merge/portrait-idle-cpu",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "54f06a95",
+   "time": "22:22:21",
+   "merge": false,
+   "subject": "Merge check: ocw-ibg-build is a voice clippy host (clang-21 there, the voice clippy passed)",
+   "added": 16,
+   "removed": 8
   },
   {
    "sha": "1e23d20a",
@@ -545,11 +625,19 @@
    "subject": "Merge origin/main into merge/portrait-idle-cpu",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "9f5eabf4",
+   "time": "23:49:59",
+   "merge": false,
+   "subject": "Slow tests are profiled and split: the wheel contact tests take seconds, not minutes (spec 11.4, v10.89)",
+   "added": 290,
+   "removed": 121
   }
  ],
- "merges": 28,
- "lines_added": 11371,
- "lines_removed": 1767,
+ "merges": 30,
+ "lines_added": 14460,
+ "lines_removed": 2016,
  "spec_versions": [
   "10.71",
   "10.72",
@@ -559,7 +647,11 @@
   "11.4",
   "10.81",
   "3.2",
-  "3.2"
+  "10.86",
+  "11.2",
+  "10.87",
+  "3.2",
+  "11.4"
  ],
  "tests": null,
  "media": [
@@ -1964,6 +2056,76 @@
    "kind": "image"
   },
   {
+   "file": "122256-scenes-before-socks-dressing-back-a-tall.jpg",
+   "time": "12:22:56",
+   "kind": "image"
+  },
+  {
+   "file": "122256-scenes-before-socks-dressing-back-b-aero.jpg",
+   "time": "12:22:56",
+   "kind": "image"
+  },
+  {
+   "file": "122256-scenes-before-socks-dressing-back-b-standard.jpg",
+   "time": "12:22:56",
+   "kind": "image"
+  },
+  {
+   "file": "122256-scenes-before-socks-ride-back-a-aero.jpg",
+   "time": "12:22:56",
+   "kind": "image"
+  },
+  {
+   "file": "122256-scenes-before-socks-ride-back-a-standard.jpg",
+   "time": "12:22:56",
+   "kind": "image"
+  },
+  {
+   "file": "122256-scenes-before-socks-ride-back-a-tall.jpg",
+   "time": "12:22:56",
+   "kind": "image"
+  },
+  {
+   "file": "122256-scenes-before-socks-ride-back-b-aero.jpg",
+   "time": "12:22:56",
+   "kind": "image"
+  },
+  {
+   "file": "122256-scenes-before-socks-ride-back-b-standard.jpg",
+   "time": "12:22:56",
+   "kind": "image"
+  },
+  {
+   "file": "122256-scenes-before-socks-ride-back-b-tall.jpg",
+   "time": "12:22:56",
+   "kind": "image"
+  },
+  {
+   "file": "122256-scenes-before-socks-ride-left-a-standard.jpg",
+   "time": "12:22:56",
+   "kind": "image"
+  },
+  {
+   "file": "122256-scenes-before-socks-ride-left-b-tall.jpg",
+   "time": "12:22:56",
+   "kind": "image"
+  },
+  {
+   "file": "122256-scenes-before-socks-ride-right-a-standard.jpg",
+   "time": "12:22:56",
+   "kind": "image"
+  },
+  {
+   "file": "122256-scenes-before-socks-ride-right-b-tall.jpg",
+   "time": "12:22:56",
+   "kind": "image"
+  },
+  {
+   "file": "122644-leela-OCW-sock-mesh-fix-scenes-socks-ride-back-b-tall.jpg",
+   "time": "12:26:44",
+   "kind": "image"
+  },
+  {
    "file": "125022-marge-OCW-fix-ios-workshop-flicker-ios-flicker-after-workshop-memory-iphone-after-dressing.jpg",
    "time": "12:50:22",
    "kind": "image"
@@ -1981,6 +2143,36 @@
   {
    "file": "132609-marge-OCW-workshop-swipe-tiles-workshop-swipe-swipe-after-head-hair-open.jpg",
    "time": "13:26:09",
+   "kind": "image"
+  },
+  {
+   "file": "132727-5ed5ac0a-shot-wayland-socks-ride-back-a-standard.jpg",
+   "time": "13:27:27",
+   "kind": "image"
+  },
+  {
+   "file": "133341-5ed5ac0a-shot-wayland-socks-ride-left-a-standard.jpg",
+   "time": "13:33:41",
+   "kind": "image"
+  },
+  {
+   "file": "133540-5ed5ac0a-shot-wayland-socks-ride-right-a-standard.jpg",
+   "time": "13:35:40",
+   "kind": "image"
+  },
+  {
+   "file": "134129-5ed5ac0a-shot-wayland-socks-ride-back-a-tall.jpg",
+   "time": "13:41:29",
+   "kind": "image"
+  },
+  {
+   "file": "134147-5ed5ac0a-shot-wayland-socks-ride-back-a-aero.jpg",
+   "time": "13:41:47",
+   "kind": "image"
+  },
+  {
+   "file": "134204-5ed5ac0a-shot-wayland-socks-ride-back-b-standard.jpg",
+   "time": "13:42:04",
    "kind": "image"
   },
   {
@@ -2336,6 +2528,21 @@
   {
    "file": "172509-346b5df2-shot-wayland-socks-dressing-back-b-aero.jpg",
    "time": "17:25:09",
+   "kind": "image"
+  },
+  {
+   "file": "172543-scenes-before-socks-dressing-back-a-tall.jpg",
+   "time": "17:25:43",
+   "kind": "image"
+  },
+  {
+   "file": "172543-scenes-before-socks-dressing-back-b-aero.jpg",
+   "time": "17:25:43",
+   "kind": "image"
+  },
+  {
+   "file": "172543-scenes-before-socks-dressing-back-b-standard.jpg",
+   "time": "17:25:43",
    "kind": "image"
   },
   {
@@ -2989,15 +3196,15 @@
    "kind": "image"
   }
  ],
- "images": 485,
+ "images": 508,
  "videos": 0,
  "sounds": 0,
  "builds": {
-  "runs": 379,
-  "seconds": 673654.5,
+  "runs": 381,
+  "seconds": 822349.4,
   "cargo_s": 284834.6,
   "compiled": 166892,
-  "wait_s": 178039.0,
+  "wait_s": 326639.0,
   "failed": [
    {
     "start": "2026-12-19T00:18:45+01:00",
@@ -4482,6 +4689,23 @@
     "cargo_builds": 0,
     "compiled": 0,
     "wait_s": null
+   },
+   {
+    "start": "2026-12-19T16:07:10+01:00",
+    "seconds": 76660.3,
+    "machine": "marge",
+    "os": "linux",
+    "checkout": "agent-adfea43b3ac456f36",
+    "branch": "workshop-item-names",
+    "commit": "df552145",
+    "command": "scripts/render-scenes.sh --out test-output/scenes/2026-12-19-160710 --scenes ../../../../../tmp/names-scenes.toml",
+    "exit": 1,
+    "log": "160710-marge-1639027.log",
+    "sync_s": 2.2,
+    "cargo_s": null,
+    "cargo_builds": 0,
+    "compiled": 0,
+    "wait_s": 76656
    }
   ],
   "machines": {
@@ -4494,12 +4718,12 @@
     "wait_s": 3118.0
    },
    "marge": {
-    "runs": 154,
-    "seconds": 350496.50000000023,
-    "failed": 13,
+    "runs": 156,
+    "seconds": 499191.40000000026,
+    "failed": 14,
     "cargo_s": 125315.99999999997,
     "compiled": 76478,
-    "wait_s": 110889.0
+    "wait_s": 259489.0
    },
    "leela": {
     "runs": 108,
@@ -4881,14 +5105,14 @@
    "unit": "kg CO2e",
    "total": {
     "kwh": {
-     "low": 16.2516,
-     "central": 51.8049,
-     "high": 220.5879
+     "low": 16.2541,
+     "central": 51.8087,
+     "high": 220.5935
     },
     "kg": {
-     "low": 4.2853,
-     "central": 19.5983,
-     "high": 99.0341
+     "low": 4.286,
+     "central": 19.5996,
+     "high": 99.0365
     }
    },
    "tokens": {
@@ -4994,14 +5218,14 @@
    },
    "machines": {
     "kwh": {
-     "low": 4.4476,
-     "central": 7.3692,
-     "high": 11.5221
+     "low": 4.4501,
+     "central": 7.373,
+     "high": 11.5277
     },
     "kg": {
-     "low": 1.3343,
-     "central": 2.535,
-     "high": 4.9545
+     "low": 1.335,
+     "central": 2.5363,
+     "high": 4.9569
     },
     "per_machine": {
      "Win11Builder": {
@@ -5061,17 +5285,17 @@
       }
      },
      "marge": {
-      "hours": 23.616,
+      "hours": 23.641,
       "all_day": false,
       "kwh": {
-       "low": 2.3616,
-       "central": 3.5424,
-       "high": 5.1955
+       "low": 2.3641,
+       "central": 3.5462,
+       "high": 5.2011
       },
       "kg": {
-       "low": 0.7085,
-       "central": 1.2186,
-       "high": 2.2341
+       "low": 0.7092,
+       "central": 1.2199,
+       "high": 2.2365
       }
      },
      "ocw-ibg-build": {
@@ -5092,7 +5316,7 @@
    },
    "comparison": {
     "key": "ecar",
-    "value": 279.98,
+    "value": 279.99,
     "text": "about as much as 280 km in an electric car"
    }
   }
@@ -6122,6 +6346,13 @@
     "text": "Win11Builder back online"
    },
    {
+    "time": "16:07:10",
+    "kind": "runs-failed",
+    "source": "remote.sh",
+    "machine": "Win11Builder, leela, macos, marge, ocw-ibg-build",
+    "text": "62 failed remote.sh runs (Win11Builder 2, leela 28, macos 17, marge 14, ocw-ibg-build 1)"
+   },
+   {
     "time": "16:11:48",
     "kind": "janitor-delete",
     "source": "janitor",
@@ -6680,13 +6911,6 @@
     "source": "janitor",
     "machine": "leela",
     "text": "janitor delete OCW-site/target (1.4 GB)"
-   },
-   {
-    "time": "23:35:22",
-    "kind": "runs-failed",
-    "source": "remote.sh",
-    "machine": "Win11Builder, leela, macos, marge, ocw-ibg-build",
-    "text": "61 failed remote.sh runs (Win11Builder 2, leela 28, macos 17, marge 13, ocw-ibg-build 1)"
    }
   ],
   "notes": "",
