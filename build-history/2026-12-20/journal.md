@@ -1,6 +1,6 @@
 # OCW build diary – day 40, 2026-12-20
 
-80 commits (36 merges), +11733 / −908 lines, 460 images, 7 videos, 0 sounds.
+85 commits (36 merges), +13885 / −1140 lines, 460 images, 7 videos, 0 sounds.
 
 ## Commits
 
@@ -78,11 +78,16 @@
 | 20:43 | `4a1c537b` (merge) | Merge vr-laser-pointer (merge queue, batch 6) |
 | 20:43 | `94850d9f` | Spec: next rows in queue order (merge queue, batch 6) |
 | 20:49 | `07389f48` | A room's ride shows its picture: the waiting card hands the screen back once the room is open |
+| 20:52 | `2f2034d8` | E4a: forward-compatible world indexes and a minimum app version (min_app) |
 | 21:01 | `7518dd9b` | No wall, railing or pillar on a road surface: bridge railings stop at junctions; a build check follows |
 | 21:04 | `41004740` | Spec: version numbers at landing (11.10) |
 | 21:10 | `dabfd9aa` | Bridge railings: the edge continuing the road past the abutment is not in the way |
+| 21:47 | `6b0ccfa1` | The junction way picker: larger, its arms spread apart for touch; left key / button turns the choice counterclockwise, right clockwise |
+| 22:30 | `9cbd3dc4` | E4a: the desktop's notices go through the ride notices (they were overwritten in the next frame) |
 | 22:38 | `467dbb50` (merge) | Merge bridge-rails-junctions (merge queue, batch 7) |
 | 22:38 | `cc309478` | Spec: next rows in queue order (merge queue, batch 7) |
+| 23:03 | `9cae1dc7` | Junction picker: 300 x 182 with 92 px arms (room for the photo preview), down arms shortened; fix the glue test's straight check |
+| 23:04 | `63928382` | Paths and tracks stay on their terrain in the height solve: no detected gap decks, their own grade and change of grade allowed |
 | 23:39 | `5e9c1f90` | Spec: version numbers at landing (11.11) |
 | 23:40 | `64b30d54` (merge) | Merge web-room-image-test (merge queue, batch 8) |
 | 23:40 | `59520bab` | Spec: next rows in queue order (merge queue, batch 8) |

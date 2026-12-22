@@ -579,6 +579,14 @@
    "removed": 10
   },
   {
+   "sha": "2f2034d8",
+   "time": "20:52:50",
+   "merge": false,
+   "subject": "E4a: forward-compatible world indexes and a minimum app version (min_app)",
+   "added": 1068,
+   "removed": 49
+  },
+  {
    "sha": "7518dd9b",
    "time": "21:01:24",
    "merge": false,
@@ -603,6 +611,22 @@
    "removed": 40
   },
   {
+   "sha": "6b0ccfa1",
+   "time": "21:47:12",
+   "merge": false,
+   "subject": "The junction way picker: larger, its arms spread apart for touch; left key / button turns the choice counterclockwise, right clockwise",
+   "added": 660,
+   "removed": 103
+  },
+  {
+   "sha": "9cbd3dc4",
+   "time": "22:30:35",
+   "merge": false,
+   "subject": "E4a: the desktop's notices go through the ride notices (they were overwritten in the next frame)",
+   "added": 29,
+   "removed": 13
+  },
+  {
    "sha": "467dbb50",
    "time": "22:38:22",
    "merge": true,
@@ -617,6 +641,22 @@
    "subject": "Spec: next rows in queue order (merge queue, batch 7)",
    "added": 1,
    "removed": 1
+  },
+  {
+   "sha": "9cae1dc7",
+   "time": "23:03:29",
+   "merge": false,
+   "subject": "Junction picker: 300 x 182 with 92 px arms (room for the photo preview), down arms shortened; fix the glue test's straight check",
+   "added": 22,
+   "removed": 17
+  },
+  {
+   "sha": "63928382",
+   "time": "23:04:13",
+   "merge": false,
+   "subject": "Paths and tracks stay on their terrain in the height solve: no detected gap decks, their own grade and change of grade allowed",
+   "added": 373,
+   "removed": 50
   },
   {
    "sha": "5e9c1f90",
@@ -644,8 +684,8 @@
   }
  ],
  "merges": 36,
- "lines_added": 11733,
- "lines_removed": 908,
+ "lines_added": 13885,
+ "lines_removed": 1140,
  "spec_versions": [
   "10.90",
   "11.2"

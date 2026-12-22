@@ -1,0 +1,159 @@
+# OCW Build Diary - day 41 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-21/.
+# Privacy check: every picture is the app's own render, a page of the public sites or a
+# frame-time chart, with made-up riders only (no desktop captures, no user names, addresses
+# or home paths). Nothing was withheld. Text-only logs, the loading-screen room checks and
+# files whose names carry a build machine are not used in the time-lapse.
+# Work still on a branch (Where to ride, riders on the drawn road, parked cars, paths under
+# roads) is captioned as such.
+
+title = "Hats off"
+tagline = "In which riders get a red fedora and a Christmas hat, the HUD shrinks to one line, plants stop flashing, the weather turns local and release 0.2.16 starts."
+hero = "192810-hats-iconic-sun-ad-envalira-xmas.jpg"
+bpm = 118
+key = "D"
+style = "melodic-deep-house"       # day 37 trance, 38 electro, 39 house, 40 funk: melodic deep house, warm and wintry for a day of hats and weather
+outro = "Two hats, one status line, and weather that knows where you are."
+teaser = "NEXT TIME: release 0.2.16 rolls out."
+timelapse_skip = ["*compare*", "*before-after*", "*-before*", "*.txt", "*.md", "*.json", "*.log", "*leela*", "*marge*", "*macos-*", "*web-room-image*", "*walls-check-after*", "*workshop-web-workshop*"]
+
+[[chapter]]
+time = "00:21"
+title = "Change your mind at the junction"
+caption = "An exit can be changed until the last moment: 12 m before the junction, or at the braking point for a sharp turn."
+shots = [
+  { file = "011409-f5621dc1-shot-wayland-freeride-junction-late-change.jpg", seconds = 3.6, note = "late change" },
+  { file = "011428-junction-late-lock-compare-fan.jpg", seconds = 4.2, note = "before | after" },
+]
+
+[[chapter]]
+time = "02:21"
+title = "No wall on a road, now a rule"
+caption = "A new check fails the world build if a wall, railing or pillar stands on a road surface."
+shots = [
+  { file = "022126-2026-12-21-walls-check-compare-ad-suspension-towers-before-after.jpg", seconds = 4.5, note = "suspension towers" },
+  { file = "022126-2026-12-21-walls-check-compare-ad-escaldes-ring-before-after.jpg", seconds = 4.5, note = "Escaldes ring" },
+]
+
+[[chapter]]
+time = "09:12"
+title = "18 degrees on a snowy pass"
+caption = "The temperature now comes from place, date, hour and altitude. Snow and concrete leave the road surface too."
+shots = [
+  { file = "094508-2026-12-21-temperature-by-place-compare-vaduz-july.jpg", seconds = 4.2, note = "Vaduz in July" },
+  { file = "101026-road-seams-compare-seam-chase-near.jpg", seconds = 4.5, note = "hairline cracks closed" },
+  { file = "110231-2026-12-21-no-concrete-on-road-compare-ncr-roundabout-oblique.jpg", seconds = 4.5, note = "no concrete on the road" },
+]
+
+[[chapter]]
+time = "11:34"
+title = "One status line"
+caption = "The crowded HUD becomes one line of icons, centred at the top, on desktop and phone."
+shots = [
+  { file = "144805-hud-h1-2026-12-21-route-compare-centred.jpg", seconds = 4.5, note = "before | after" },
+  { file = "144805-hud-h1-2026-12-21-phone-compare-centred.jpg", seconds = 4.5, note = "phone" },
+]
+
+[[chapter]]
+time = "11:40"
+title = "One earth, one root file"
+caption = "Apps and server now ride from a single signed earth root. Bridges also get their clearance."
+shots = [
+  { file = "113948-e4c-earth-2026-12-21-earth-andorra-ride.mp4", seconds = 5.0, note = "riding from the earth root" },
+  { file = "121756-bridge-crossing-oblique-before-after.jpg", seconds = 4.5, note = "two bridges, now clear" },
+]
+
+[[chapter]]
+time = "12:42"
+title = "Hats instead of helmets"
+caption = "A red fedora and a Christmas hat join the helmet selection. Free, and no help with the physics."
+shots = [
+  { file = "132433-red-fedora-rides-tf-canadas-ride.mp4", seconds = 5.0, note = "the fedora" },
+  { file = "134006-christmas-hat-rides-xmas-envalira-ride.mp4", seconds = 5.0, note = "the Christmas hat" },
+  { file = "134757-bb827d96-dirty-shot-wayland-red-fedora-helmet-picker.jpg", seconds = 3.6, note = "in the workshop" },
+  { file = "152928-hats-snow-forest-hats-snow-forest.mp4", seconds = 6.0, note = "two hats in a snowy forest" },
+]
+
+[[chapter]]
+time = "14:14"
+title = "Stop flashing, plants"
+caption = "Plants and riders in a mountain's shadow no longer flash into the sun. Every test video is now checked for it."
+shots = [
+  { file = "141936-plant-flash-2026-12-21-flash-before-f103-104-106.jpg", seconds = 4.2, note = "the flash, frame by frame" },
+  { file = "141841-plant-flash-2026-12-21-andorra-ride-after.mp4", seconds = 5.0, note = "steady" },
+]
+
+[[chapter]]
+time = "15:37"
+title = "Weather where you are"
+caption = "Real and simulated weather now differ per 25 km cell; a preset still holds for the whole room."
+shots = [
+  { file = "154440-regional-weather-2026-12-21-weather-cells-west-dry.jpg", seconds = 3.6, note = "one cell dry" },
+  { file = "235449-regional-weather-2026-12-21-rain-light-compare-weather-blend-5-x24500.jpg", seconds = 4.5, note = "light in the rain" },
+]
+
+[[chapter]]
+time = "16:53"
+title = "How much forest fits?"
+caption = "A forest test up to 24 times as dense. At 1280x720 on one test GPU the dense forest misses 60 fps."
+shots = [
+  { file = "171915-perf-forest-2026-12-21-leela-1280x720-capped-forest-dense-graph.jpg", seconds = 3.6, note = "dense forest" },
+  { file = "181923-perf-forest-2026-12-21-leela-1280x720-uncapped-forest-dense-x24-graph.jpg", seconds = 3.6, note = "24 times the trees" },
+  { file = "184929-perf-forest-2026-12-21-marge-1280x720-capped-forest-dense-frames.png", seconds = 4.5, note = "frame times: FAIL" },
+]
+
+[[chapter]]
+time = "17:29"
+title = "Trees up close"
+caption = "A trial on a branch: fuller tree crowns for the near view, and better conifers."
+shots = [
+  { file = "202140-2026-12-21-plants-close-2-beech-summer-compare.jpg", seconds = 4.5, note = "beech: before / after" },
+  { file = "205745-2026-12-21-plants-close-2-forest-ride-after.mp4", seconds = 5.0, note = "through the forest" },
+  { file = "211001-conifer-crowns-v4-tree-spruce-conical-a-winter.jpg", seconds = 3.4, note = "spruce in winter" },
+]
+
+[[chapter]]
+time = "18:10"
+title = "Where to ride?"
+caption = "Still on a branch: pick a start by mouse or key, with a live map list and the ride starting there."
+shots = [
+  { file = "232512-where-to-ride-web-new-blackforest-mouse-globe.png", seconds = 3.6, note = "a map to point at" },
+  { file = "232726-where-to-ride-web-new-andorra-mouse-ride.png", seconds = 3.6, note = "and off" },
+]
+
+[[chapter]]
+time = "18:32"
+title = "Postcards in hats"
+caption = "The two hats at Envalira, on the Teide and at the Hornisgrinde."
+shots = [
+  { file = "192810-hats-iconic-snow-ad-envalira-fedora.jpg", seconds = 3.6, note = "Envalira" },
+  { file = "192810-hats-iconic-sun-tf-canadas-fedora.jpg", seconds = 3.6, note = "Las Cañadas" },
+  { file = "192810-hats-iconic-snow-bf-hornisgrinde-xmas.jpg", seconds = 3.6, note = "Hornisgrinde" },
+]
+
+[[chapter]]
+time = "21:01"
+title = "Production, current maps"
+caption = "The public ride page runs release 0.2.15 with the current maps: routes from Vaduz to Puerto de la Cruz."
+shots = [
+  { file = "210121-ride-page-production-route-vaduz-malbun.png", seconds = 3.6, note = "Vaduz - Malbun" },
+  { file = "210121-ride-page-production-route-puerto-teide.png", seconds = 3.6, note = "Puerto - Teide" },
+]
+
+[[chapter]]
+time = "22:10"
+title = "Wheels on the road"
+caption = "Still on branches: riders and cars stand on the drawn road, parked cars rest on all wheels."
+shots = [
+  { file = "194638-road-heights-heights-before-after.png", seconds = 4.5, note = "height over the road, cm" },
+  { file = "213618-road-heights-compare-rider-side.mp4", seconds = 5.0, note = "before | after" },
+]
+
+[[chapter]]
+time = "23:43"
+title = "Distilled, then 0.2.16"
+caption = "The spec gets a short current-state summary, and release 0.2.16 starts before midnight."
+shots = [
+  { card = true, seconds = 7.0, text = "23:23 - 322 lines: what the game does today, by topic. The long specification stays the source. Paths under roads are still on their branch.", emoji = [["✅", 960, 230, 170]] },
+  { card = true, seconds = 6.0, text = "23:43 - Release 0.2.16 started.", emoji = [["🚀", 960, 230, 170]] },
+]
