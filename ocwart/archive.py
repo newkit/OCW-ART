@@ -128,6 +128,12 @@ def withheld() -> set[str]:
     return {ln.split("#", 1)[0].strip() for ln in p.read_text().splitlines()} - {""}
 
 
+def is_build_log(f: Path) -> bool:
+    """`build-log/DAY/file` only: a run's own build log further down
+    (`build-log/NAME/DAY/runs.jsonl`) must not replace the day's."""
+    return f.parent.parent.name == "build-log"
+
+
 def gather(day: str):
     held = withheld()
     dest = C.HIST / day
@@ -151,7 +157,7 @@ def gather(day: str):
             d, hms = file_time(f)
             if d != day:
                 continue
-            if "build-log" in f.parts:
+            if is_build_log(f):
                 # The build log (remote.sh runs, dashboard samples) grows
                 # during the day: keep one copy per file, updated in place.
                 target = dest / "logs" / "build-log" / f.name

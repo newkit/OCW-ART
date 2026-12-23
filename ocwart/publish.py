@@ -18,6 +18,11 @@ from .core import ART_GH, log, LOGS, RELEASE, run, sha, TEXT, VIDEO
 ASSET_MAX = 2_000_000_000
 from .mask import _secrets, mask, write_tracked
 
+# Left out of the public day zip: the build machines' samples (1 GB a day,
+# and nothing a reader of the diary needs; the archive keeps it).
+NOT_IN_ZIP = {"servers.jsonl"}
+
+
 def masked_copy(day: str) -> Path:
     """A copy of the day folder for the public zip: text files (logs, build
     log, journal, prompts) masked like the prompts (§2.3: build machines'
@@ -30,7 +35,7 @@ def masked_copy(day: str) -> Path:
     if dest.exists():
         shutil.rmtree(dest)
     for f in sorted(src.rglob("*")):
-        if not f.is_file():
+        if not f.is_file() or f.name in NOT_IN_ZIP:
             continue
         t = dest / f.relative_to(src)
         t.parent.mkdir(parents=True, exist_ok=True)

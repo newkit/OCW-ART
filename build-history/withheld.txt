@@ -746,3 +746,8 @@
 2026-12-16/194202-leela-leftovers-OCW-worktree-agent-test-output-preview-face-8-ike.png
 2026-12-16/194202-leela-leftovers-OCW-worktree-agent-test-output-preview-face-9-jo.png
 2026-12-16/211516-leela-leftovers-OCW-devices-menu-test-output-devices-menu-steer-steer-end.jpg
+2026-12-22/193754-web-web-webgpu-high-ambient.jpg  # loading screen with a server error message
+2026-12-22/194054-web-web-webgl2-low-ambient.jpg  # loading screen with a server error message
+2026-12-22/112140-ride-page-production-0216-chromium-webgpu-main-104.5s.png  # loading screen with a server error message
+2026-12-22/112140-ride-page-production-0216-chromium-webgpu-main-104.5s-canvas.png  # loading screen with a server error message
+2026-12-22/112140-ride-page-production-0216-chromium-webgpu-main-96.5s.png  # loading screen with a server error message

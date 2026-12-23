@@ -45,6 +45,15 @@ def drop_pasted_log(text: str) -> str:
     return PASTED_LOG_RE.sub(PASTED_LOG_NOTE, text)
 
 
+def plain_text(content) -> str:
+    """A prompt as plain text: a string as it is, a list of content blocks
+    (a queued prompt with attachments) as its text blocks."""
+    if isinstance(content, list):
+        return "\n".join(str(b.get("text", "")) for b in content
+                         if isinstance(b, dict) and b.get("type") == "text")
+    return str(content or "")
+
+
 def prompt_text(raw: str) -> str | None:
     """The user's words from a transcript message, or None for anything that
     is not a human prompt (tool output, notifications, agent messages)."""
@@ -80,7 +89,7 @@ def prompts_of(day: str) -> list[dict]:
             elif d.get("type") == "attachment":
                 a = d.get("attachment") or {}
                 if a.get("type") == "queued_command" and (a.get("origin") or {}).get("kind") == "human":
-                    text = prompt_text(str(a.get("prompt", "")))
+                    text = prompt_text(plain_text(a.get("prompt", "")))
             if not text or not ts:
                 continue
             local = dt.datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone()

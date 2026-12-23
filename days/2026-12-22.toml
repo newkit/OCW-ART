@@ -1,0 +1,124 @@
+# OCW Build Diary - day 42 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-22/.
+# Privacy check: every picture is the app's own render, the app in a browser, a chart, or a
+# render edited by hand (published with the user's agreement, no metadata), with made-up riders
+# only (no desktop captures, no user names, addresses or home paths). Withheld: five loading
+# screens that show a server's error message (build-history/withheld.txt).
+# Work still on a branch (the Calle Valois solve, wet roads, parked cars) is captioned as such.
+
+title = "Stand on the road"
+tagline = "In which release 0.2.16 goes live, bumps are ironed out, cars come down to earth and wet roads stop glowing white."
+hero = "142047-c1b-hdr-masca-evening.png"
+bpm = 172
+key = "F"
+style = "liquid-dnb"               # days 37-41 trance, electro, house, funk, deep house: liquid drum and bass, rainy and quick
+outro = "Fewer bumps, darker rain, and cars with all four wheels down."
+teaser = "NEXT TIME: the new build machine gets to work."
+timelapse_skip = ["*compare*", "*before-after*", "*-before*", "*joined*", "*.txt", "*.md", "*.json", "*.log", "*leela*", "*marge*", "*o16-*", "*perf-*", "*-diff-*", "*heat*", "*bf-two-pass*"]
+
+[[chapter]]
+time = "02:05"
+title = "0.2.16 is out"
+caption = "The release went out at night. By evening, production rode on streamed maps only."
+shots = [
+  { file = "112140-ride-page-production-0216-chromium-webgl2-solo-tenerife-main-20261221-28N-39.5s.png", seconds = 4.0, note = "Tenerife, in a browser" },
+  { file = "112140-ride-page-production-0216-chromium-webgl2-solo-bf-north-20261220-p13-32N-43.9s.png", seconds = 4.0, note = "Black Forest, in a browser" },
+]
+
+[[chapter]]
+time = "02:18"
+title = "Five screens on the handlebar"
+caption = "Map, Ride, Climb, Totals, Status: N cycles them. In the evening you could also build your own."
+shots = [
+  { file = "021808-h2-after-navi-h2-climb.jpg", seconds = 3.6, note = "Climb" },
+  { file = "021809-h2-after-navi-h2-totals.jpg", seconds = 3.6, note = "Totals" },
+  { file = "183137-navi-h3-settings-page.jpg", seconds = 3.6, note = "choose your screens" },
+  { file = "183326-navi-h3-settings-fields.jpg", seconds = 3.6, note = "34 values to pick from" },
+]
+
+[[chapter]]
+time = "10:47"
+title = "Four regions, one earth"
+caption = "Black Forest, Tenerife, Andorra and Liechtenstein are one signed map, ready for the test server."
+shots = [
+  { file = "105109-earth-four-regions-earth-bf-far-view.jpg", seconds = 3.6, note = "far view" },
+  { file = "104923-earth-four-regions-earth-ad-envalira.jpg", seconds = 3.4, note = "Andorra" },
+  { file = "105007-earth-four-regions-earth-tf-teide.jpg", seconds = 3.4, note = "Tenerife" },
+  { file = "104712-earth-four-regions-earth-li-malbun.jpg", seconds = 3.4, note = "Liechtenstein" },
+]
+
+[[chapter]]
+time = "11:31"
+title = "No bumps out of nothing"
+caption = "Riders and cars now stand on the road that is drawn. A Calle Valois hump gets a fix, still on a branch."
+shots = [
+  { file = "152759-grid-worlds-valois-compare-valois-side-before-after.jpg", seconds = 4.9, note = "Puerto de la Cruz: before | after" },
+  { file = "125320-grid-worlds-valois-profile-route-start-before-after.png", seconds = 5.0, note = "38 % becomes 27 %" },
+]
+
+[[chapter]]
+time = "13:00"
+title = "Paint me these colours"
+caption = "Renders edited by hand are now the target: the game's look is measured against them."
+shots = [
+  { file = "130025-colour-2026-12-22-baseline-grade-snow-forest-triptych.jpg", seconds = 5.0, note = "right: the hand-edited target" },
+  { file = "130029-colour-2026-12-22-baseline-grade-snowfall-triptych.jpg", seconds = 4.5, note = "snowfall" },
+  { file = "130031-colour-2026-12-22-baseline-grade-village-low-sun-triptych.jpg", seconds = 4.5, note = "low sun in a village" },
+]
+
+[[chapter]]
+time = "15:19"
+title = "Trees up close"
+caption = "Detailed plant models near the camera, and spruces that look like spruces."
+shots = [
+  { file = "152416-2026-12-22-plants-close-trees-forest-ride-after.mp4", seconds = 5.5, note = "through the new wood" },
+  { file = "152706-2026-12-22-plants-close-trees-beech-summer-t2-vs-now-compare.jpg", seconds = 4.5, note = "beech: old and new" },
+  { file = "152707-2026-12-22-plants-close-trees-spruce-summer-t2-vs-now-compare.jpg", seconds = 4.5, note = "spruce: old and new" },
+]
+
+[[chapter]]
+time = "17:33"
+title = "Mind the dip"
+caption = "Where a path crosses a road with no junction, the path now passes underneath."
+shots = [
+  { split = ["013305-grid-worlds-put-andorra-before-dip-oblique.jpg", "031018-grid-worlds-put-andorra-after-dip-oblique.jpg"], seconds = 4.9, note = "before | after" },
+  { file = "173321-grid-worlds-put-compare-bf-track-under-primary.jpg", seconds = 4.5, note = "a track under a main road" },
+]
+
+[[chapter]]
+time = "19:29"
+title = "Where did the trees go?"
+caption = "A change of season made plants vanish for one frame. They now stay until the new ones are drawn."
+shots = [
+  { file = "205600-2026-12-22-plants-one-frame-gap-calm-before-top-after-bottom.jpg", seconds = 4.9, note = "top: blink. bottom: no blink" },
+  { file = "195900-2026-12-22-plants-one-frame-gap-after-season-summer-calm.mp4", seconds = 5.0, note = "calm" },
+]
+
+[[chapter]]
+time = "21:25"
+title = "Wet roads look wet"
+caption = "On the realism branch wet roads stop turning white. No more sun glints through rain clouds, too."
+shots = [
+  { split = ["212524-l10a-wet-roads-kaltenbronn-rain-before.jpg", "212525-l10a-wet-roads-kaltenbronn-rain-after.jpg"], seconds = 4.9, note = "Kaltenbronn: before | after" },
+  { split = ["212521-l10a-wet-roads-low-sun-evening-before.jpg", "212522-l10a-wet-roads-low-sun-evening-after.jpg"], seconds = 4.5, note = "low sun" },
+  { split = ["212517-l10a-wet-roads-cobbles-rain-before.jpg", "212518-l10a-wet-roads-cobbles-rain-after.jpg"], seconds = 4.5, note = "cobbles" },
+]
+
+[[chapter]]
+time = "22:44"
+title = "All four wheels, please"
+caption = "Still on a branch: parked cars settle on the ground, instead of rearing up in mid-air."
+shots = [
+  { file = "224427-parked-cars-stand-before-parked-street1-l.jpg", seconds = 4.5, note = "parking, expert level", emoji = [["😳", 1700, 210, 180]] },
+  { split = ["224427-parked-cars-stand-before-parked-street2-r.jpg", "224427-parked-cars-stand-after-parked-street2-r.jpg"], seconds = 4.5, note = "before | after" },
+  { split = ["224427-parked-cars-stand-before-parked-street1-r.jpg", "224427-parked-cars-stand-after-parked-street1-r.jpg"], seconds = 4.5, note = "down to earth" },
+]
+
+[[chapter]]
+time = "23:08"
+title = "Welcome, paris"
+caption = "A new build machine joins, after a day of full disks."
+shots = [
+  { card = true, seconds = 6.0, text = "One laptop's disk filled three times in a day. The cleaner now finds the folders it had missed.", emoji = [["🧹", 960, 230, 170]] },
+  { card = true, seconds = 5.5, text = "23:44 - \"paris is booting up\"", emoji = [["🚀", 960, 230, 170]] },
+]
