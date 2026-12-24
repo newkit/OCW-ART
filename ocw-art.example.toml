@@ -33,6 +33,10 @@ ocw_repo = "../OCW"
 # the archive (masked as "<brand>", any case, as a word of its own; at least
 # 3 letters). Default: none.
 # mask_brands = ["Examplebrand"]
+# Build machines' names that must not be published, e.g. one no earlier day
+# shows (masked as "<machine>"; machine names are public otherwise; at least 3
+# characters). Default: none.
+# mask_machines = ["box9"]
 
 # Where the diary is published (docs/ART-PROJECT.md §6.4; decided by the user
 # 2026-11-30): "server" (default) – the files to the deploy server's files

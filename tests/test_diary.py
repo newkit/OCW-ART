@@ -235,6 +235,22 @@ class MachinesConfTest(Fixture):
             self.assertEqual(mask.mask("Kitmakers bikitmaker", secrets), "Kitmakers bikitmaker")
             self.assertEqual([k for _, k in mask.private_findings("Kitmaker", secrets)], ["another company's brand"])
 
+    def test_hidden_machine_names_from_the_config(self):
+        """mask_machines of ocw-art.toml: a build machine's name that may not
+        be published is masked although machine names are public by default."""
+        conf = self.tmp / "ocw-art.toml"
+        conf.write_text('mask_machines = ["box9"]\n')
+        machines = self.tmp / "machines.toml"
+        machines.write_text('[[machine]]\nname = "box9"\n')
+
+        def fake_run(argv, **kw):
+            return mock.Mock(stdout={"host": "box9-real.lan"}.get(argv[3], "") + "\n", returncode=0)
+        with mock.patch.object(mask, "machines_conf", return_value=machines), mock.patch.object(mask, "_SECRETS", None), \
+                mock.patch.object(mask, "run", fake_run), mock.patch.object(core, "CONFIG", conf):
+            secrets = mask._secrets()
+            self.assertEqual(mask.mask("a new container box9 (box9-real.lan)", secrets),
+                             "a new container <machine> (<machine>)")
+
     def test_placeholder_machines_are_not_masked(self):
         """Placeholder values of a machine not set up yet (TODO, *.invalid,
         *.example.org) give no mask words; real values are masked even when
