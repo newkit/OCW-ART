@@ -755,6 +755,14 @@
    "removed": 18
   },
   {
+   "sha": "5e7c102c",
+   "time": "15:21:35",
+   "merge": false,
+   "subject": "Detailed close plant models from the TreeGen Studio generator, in our low-poly look (T1)",
+   "added": 1531,
+   "removed": 11
+  },
+  {
    "sha": "5de29026",
    "time": "15:37:05",
    "merge": false,
@@ -851,12 +859,28 @@
    "removed": 0
   },
   {
+   "sha": "3c480e1e",
+   "time": "17:07:24",
+   "merge": false,
+   "subject": "Close plant level in the renderer (T2, WIP)",
+   "added": 1175,
+   "removed": 3
+  },
+  {
    "sha": "23c03c24",
    "time": "17:07:34",
    "merge": false,
    "subject": "Spec: version numbers at landing (11.37, 11.36, 11.35, 11.34)",
    "added": 13,
    "removed": 13
+  },
+  {
+   "sha": "ef57ebab",
+   "time": "17:14:48",
+   "merge": false,
+   "subject": "Close plants: the dither test counts pixels",
+   "added": 7,
+   "removed": 6
   },
   {
    "sha": "59147895",
@@ -875,6 +899,30 @@
    "removed": 1
   },
   {
+   "sha": "c572ae82",
+   "time": "18:09:32",
+   "merge": false,
+   "subject": "WIP: a path crosses a road without a junction by dipping under it",
+   "added": 1057,
+   "removed": 59
+  },
+  {
+   "sha": "50528bf1",
+   "time": "18:15:49",
+   "merge": false,
+   "subject": "A way ending on a road meets it and does not dip; one crossing at a polyline point counts once; spec row",
+   "added": 62,
+   "removed": 42
+  },
+  {
+   "sha": "fee1592d",
+   "time": "18:15:49",
+   "merge": true,
+   "subject": "Merge origin/main into paths-under-roads",
+   "added": 0,
+   "removed": 0
+  },
+  {
    "sha": "325d4353",
    "time": "18:24:57",
    "merge": false,
@@ -883,12 +931,36 @@
    "removed": 4
   },
   {
+   "sha": "2e83ea8e",
+   "time": "18:30:55",
+   "merge": false,
+   "subject": "The price of a short dip is 4,000 per metre: the upper main road stays near its cap",
+   "added": 2,
+   "removed": 2
+  },
+  {
+   "sha": "65dcf374",
+   "time": "19:26:48",
+   "merge": false,
+   "subject": "The price of a short dip is 1,000 per metre: a main road stays within 0.15 m of its cap where the headroom cannot be reached",
+   "added": 10,
+   "removed": 6
+  },
+  {
    "sha": "5d5dd3c9",
    "time": "19:27:20",
    "merge": true,
    "subject": "Merge remote-tracking branch 'origin/main' into regional-weather",
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "b52be404",
+   "time": "20:15:51",
+   "merge": false,
+   "subject": "E4e: four regions on one earth: far view, routes, names and the connected region (work in progress)",
+   "added": 1330,
+   "removed": 128
   },
   {
    "sha": "9cc59a47",
@@ -905,6 +977,118 @@
    "subject": "Spec: version numbers at landing (11.39)",
    "added": 5,
    "removed": 5
+  },
+  {
+   "sha": "10e5f3dc",
+   "time": "20:22:33",
+   "merge": false,
+   "subject": "The detailed close plant models are drawn near the camera on the desktop (T2)",
+   "added": 181,
+   "removed": 24
+  },
+  {
+   "sha": "146c89a8",
+   "time": "20:40:57",
+   "merge": false,
+   "subject": "The \"newk it\" down tube word is whole again far from a world's origin; the bike's hubs entirely green, its spokes black",
+   "added": 555,
+   "removed": 20
+  },
+  {
+   "sha": "41572658",
+   "time": "20:56:29",
+   "merge": false,
+   "subject": "E4e: tests of four regions on one earth",
+   "added": 4,
+   "removed": 4
+  },
+  {
+   "sha": "79fea5c6",
+   "time": "21:00:10",
+   "merge": false,
+   "subject": "Weather: no sun through a closed deck, strikes with one identity in every cell, each client only the cells near its rider",
+   "added": 499,
+   "removed": 50
+  },
+  {
+   "sha": "23dd36ea",
+   "time": "21:00:12",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into regional-weather-2",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "8e411a84",
+   "time": "21:36:55",
+   "merge": false,
+   "subject": "Close Norway spruces get a real conifer crown: tiers of drooping branch whorls on the basic model's cone",
+   "added": 499,
+   "removed": 69
+  },
+  {
+   "sha": "d59b72b9",
+   "time": "21:42:36",
+   "merge": false,
+   "subject": "Regional weather follow-up: older apps in the host's cell keep the room's message, tests read directed snapshots, spec row",
+   "added": 40,
+   "removed": 17
+  },
+  {
+   "sha": "952fe03b",
+   "time": "22:10:19",
+   "merge": false,
+   "subject": "Fixed: riders and cars stand on the road that is drawn",
+   "added": 2033,
+   "removed": 109
+  },
+  {
+   "sha": "33e8b629",
+   "time": "22:22:38",
+   "merge": false,
+   "subject": "WIP note (deb restart): running at the restart – merge-check of d59b72b9 (log ~/tmp/rw2-mergecheck.log) and the after pictures on marge (rain-light-after); left: rerun both, before/after comparison, push, merge-queue add",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "64881b79",
+   "time": "22:22:43",
+   "merge": false,
+   "subject": "Andorra trial config for the paths-under-roads builds (marge's data copy)",
+   "added": 36,
+   "removed": 0
+  },
+  {
+   "sha": "2f3742bc",
+   "time": "22:22:44",
+   "merge": false,
+   "subject": "E4e: state before the deb restart (no code change)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "8ad35e11",
+   "time": "23:15:48",
+   "merge": false,
+   "subject": "A dip its ramps cannot reach (the ways share a vertex a few metres away) gets no rows and is listed short",
+   "added": 85,
+   "removed": 2
+  },
+  {
+   "sha": "6ab13f3f",
+   "time": "23:19:27",
+   "merge": false,
+   "subject": "Fix the fixture of the unreachable dip test (one crossing)",
+   "added": 2,
+   "removed": 2
+  },
+  {
+   "sha": "ccc5cbc7",
+   "time": "23:21:47",
+   "merge": false,
+   "subject": "Close plants: the flash check's ride as a shot list",
+   "added": 7,
+   "removed": 0
   },
   {
    "sha": "8586318a",
@@ -929,11 +1113,19 @@
    "subject": "Release 0.2.16",
    "added": 35,
    "removed": 35
+  },
+  {
+   "sha": "be434e93",
+   "time": "23:51:55",
+   "merge": false,
+   "subject": "Shot list for the Andorra path dip",
+   "added": 5,
+   "removed": 0
   }
  ],
- "merges": 36,
- "lines_added": 23638,
- "lines_removed": 2054,
+ "merges": 38,
+ "lines_added": 32758,
+ "lines_removed": 2608,
  "spec_versions": [
   "2.2",
   "4.7",
@@ -3282,8 +3474,18 @@
    "kind": "image"
   },
   {
+   "file": "170314-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-basic.jpg",
+   "time": "17:03:14",
+   "kind": "image"
+  },
+  {
    "file": "170314-conifer-crowns-v1-tree-spruce-conical-a-basic.jpg",
    "time": "17:03:14",
+   "kind": "image"
+  },
+  {
+   "file": "170330-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-close.jpg",
+   "time": "17:03:30",
    "kind": "image"
   },
   {
@@ -3297,13 +3499,28 @@
    "kind": "image"
   },
   {
+   "file": "170345-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-winter.jpg",
+   "time": "17:03:45",
+   "kind": "image"
+  },
+  {
    "file": "170345-conifer-crowns-v1-tree-spruce-conical-a-winter.jpg",
    "time": "17:03:45",
    "kind": "image"
   },
   {
+   "file": "170401-cf553dfb-dirty-shot-wayland-tree-spruce-conical-b-basic.jpg",
+   "time": "17:04:01",
+   "kind": "image"
+  },
+  {
    "file": "170401-conifer-crowns-v1-tree-spruce-conical-b-basic.jpg",
    "time": "17:04:01",
+   "kind": "image"
+  },
+  {
+   "file": "170416-cf553dfb-dirty-shot-wayland-tree-spruce-conical-b-close.jpg",
+   "time": "17:04:16",
    "kind": "image"
   },
   {
@@ -3317,8 +3534,18 @@
    "kind": "image"
   },
   {
+   "file": "170433-cf553dfb-dirty-shot-wayland-tree-spruce-conical-c-basic.jpg",
+   "time": "17:04:33",
+   "kind": "image"
+  },
+  {
    "file": "170433-conifer-crowns-v1-tree-spruce-conical-c-basic.jpg",
    "time": "17:04:33",
+   "kind": "image"
+  },
+  {
+   "file": "170449-cf553dfb-dirty-shot-wayland-tree-spruce-conical-c-close.jpg",
+   "time": "17:04:49",
    "kind": "image"
   },
   {
@@ -3332,6 +3559,16 @@
    "kind": "image"
   },
   {
+   "file": "170743-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-basic.jpg",
+   "time": "17:07:43",
+   "kind": "image"
+  },
+  {
+   "file": "170759-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-close.jpg",
+   "time": "17:07:59",
+   "kind": "image"
+  },
+  {
    "file": "170759-conifer-crowns-v2-tree-spruce-conical-a-close.jpg",
    "time": "17:07:59",
    "kind": "image"
@@ -3339,6 +3576,11 @@
   {
    "file": "170759-conifer-crowns-v2-tree-spruce-conical-a-pair.jpg",
    "time": "17:07:59",
+   "kind": "image"
+  },
+  {
+   "file": "170815-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-winter.jpg",
+   "time": "17:08:15",
    "kind": "image"
   },
   {
@@ -4012,6 +4254,16 @@
    "kind": "image"
   },
   {
+   "file": "203933-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-basic.jpg",
+   "time": "20:39:33",
+   "kind": "image"
+  },
+  {
+   "file": "203948-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-close.jpg",
+   "time": "20:39:48",
+   "kind": "image"
+  },
+  {
    "file": "203948-conifer-crowns-v3-tree-spruce-conical-a-close.jpg",
    "time": "20:39:48",
    "kind": "image"
@@ -4019,6 +4271,11 @@
   {
    "file": "203948-conifer-crowns-v3-tree-spruce-conical-a-pair.jpg",
    "time": "20:39:48",
+   "kind": "image"
+  },
+  {
+   "file": "204004-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-winter.jpg",
+   "time": "20:40:04",
    "kind": "image"
   },
   {
@@ -4352,8 +4609,18 @@
    "kind": "image"
   },
   {
+   "file": "210841-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-basic.jpg",
+   "time": "21:08:41",
+   "kind": "image"
+  },
+  {
    "file": "210841-conifer-crowns-v4-tree-pine-canary-a-basic.jpg",
    "time": "21:08:41",
+   "kind": "image"
+  },
+  {
+   "file": "210857-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-close.jpg",
+   "time": "21:08:57",
    "kind": "image"
   },
   {
@@ -4367,8 +4634,23 @@
    "kind": "image"
   },
   {
+   "file": "210913-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-winter.jpg",
+   "time": "21:09:13",
+   "kind": "image"
+  },
+  {
    "file": "210913-conifer-crowns-v4-tree-pine-canary-a-winter.jpg",
    "time": "21:09:13",
+   "kind": "image"
+  },
+  {
+   "file": "210929-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-basic.jpg",
+   "time": "21:09:29",
+   "kind": "image"
+  },
+  {
+   "file": "210945-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-close.jpg",
+   "time": "21:09:45",
    "kind": "image"
   },
   {
@@ -4379,6 +4661,11 @@
   {
    "file": "210945-conifer-crowns-v4-tree-spruce-conical-a-pair.jpg",
    "time": "21:09:45",
+   "kind": "image"
+  },
+  {
+   "file": "211001-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-winter.jpg",
+   "time": "21:10:01",
    "kind": "image"
   },
   {
@@ -5057,6 +5344,16 @@
    "kind": "image"
   },
   {
+   "file": "215948-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-basic.jpg",
+   "time": "21:59:48",
+   "kind": "image"
+  },
+  {
+   "file": "220005-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-close.jpg",
+   "time": "22:00:05",
+   "kind": "image"
+  },
+  {
    "file": "220005-conifer-crowns-tree-pine-canary-a-close.jpg",
    "time": "22:00:05",
    "kind": "image"
@@ -5067,13 +5364,28 @@
    "kind": "image"
   },
   {
+   "file": "220022-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-winter.jpg",
+   "time": "22:00:22",
+   "kind": "image"
+  },
+  {
    "file": "220022-conifer-crowns-tree-pine-canary-a-winter.jpg",
    "time": "22:00:22",
    "kind": "image"
   },
   {
+   "file": "220039-cf553dfb-dirty-shot-wayland-tree-pine-canary-b-basic.jpg",
+   "time": "22:00:39",
+   "kind": "image"
+  },
+  {
    "file": "220039-conifer-crowns-tree-pine-canary-b-basic.jpg",
    "time": "22:00:39",
+   "kind": "image"
+  },
+  {
+   "file": "220056-cf553dfb-dirty-shot-wayland-tree-pine-canary-b-close.jpg",
+   "time": "22:00:56",
    "kind": "image"
   },
   {
@@ -5087,8 +5399,18 @@
    "kind": "image"
   },
   {
+   "file": "220112-cf553dfb-dirty-shot-wayland-tree-pine-canary-c-basic.jpg",
+   "time": "22:01:12",
+   "kind": "image"
+  },
+  {
    "file": "220112-conifer-crowns-tree-pine-canary-c-basic.jpg",
    "time": "22:01:12",
+   "kind": "image"
+  },
+  {
+   "file": "220129-cf553dfb-dirty-shot-wayland-tree-pine-canary-c-close.jpg",
+   "time": "22:01:29",
    "kind": "image"
   },
   {
@@ -5102,6 +5424,16 @@
    "kind": "image"
   },
   {
+   "file": "220146-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-basic.jpg",
+   "time": "22:01:46",
+   "kind": "image"
+  },
+  {
+   "file": "220202-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-close.jpg",
+   "time": "22:02:02",
+   "kind": "image"
+  },
+  {
    "file": "220202-conifer-crowns-tree-spruce-conical-a-close.jpg",
    "time": "22:02:02",
    "kind": "image"
@@ -5112,8 +5444,23 @@
    "kind": "image"
   },
   {
+   "file": "220219-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-winter.jpg",
+   "time": "22:02:19",
+   "kind": "image"
+  },
+  {
    "file": "220219-conifer-crowns-tree-spruce-conical-a-winter.jpg",
    "time": "22:02:19",
+   "kind": "image"
+  },
+  {
+   "file": "220235-cf553dfb-dirty-shot-wayland-tree-spruce-conical-b-basic.jpg",
+   "time": "22:02:35",
+   "kind": "image"
+  },
+  {
+   "file": "220251-cf553dfb-dirty-shot-wayland-tree-spruce-conical-b-close.jpg",
+   "time": "22:02:51",
    "kind": "image"
   },
   {
@@ -5127,6 +5474,16 @@
    "kind": "image"
   },
   {
+   "file": "220308-cf553dfb-dirty-shot-wayland-tree-spruce-conical-c-basic.jpg",
+   "time": "22:03:08",
+   "kind": "image"
+  },
+  {
+   "file": "220323-cf553dfb-dirty-shot-wayland-tree-spruce-conical-c-close.jpg",
+   "time": "22:03:23",
+   "kind": "image"
+  },
+  {
    "file": "220324-conifer-crowns-tree-spruce-conical-c-close.jpg",
    "time": "22:03:24",
    "kind": "image"
@@ -5134,6 +5491,16 @@
   {
    "file": "220324-conifer-crowns-tree-spruce-conical-c-pair.jpg",
    "time": "22:03:24",
+   "kind": "image"
+  },
+  {
+   "file": "220806-leela-OCW-road-height-bumps-road-heights-after-after-duo-ada.jpg",
+   "time": "22:08:06",
+   "kind": "image"
+  },
+  {
+   "file": "220806-leela-OCW-road-height-bumps-road-heights-after-after-duo-bea.jpg",
+   "time": "22:08:06",
    "kind": "image"
   },
   {
@@ -5612,7 +5979,7 @@
    "kind": "image"
   }
  ],
- "images": 911,
+ "images": 946,
  "videos": 23,
  "sounds": 0,
  "builds": {

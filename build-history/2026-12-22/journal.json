@@ -67,6 +67,14 @@
    "removed": 390
   },
   {
+   "sha": "1625e19a",
+   "time": "03:07:06",
+   "merge": false,
+   "subject": "Fixed: parked cars stand with all four wheels on the drawn ground, and only where a car would be parked",
+   "added": 11,
+   "removed": 1
+  },
+  {
    "sha": "34cb177f",
    "time": "03:54:03",
    "merge": false,
@@ -539,6 +547,22 @@
    "removed": 0
   },
   {
+   "sha": "5b0f472c",
+   "time": "20:33:54",
+   "merge": false,
+   "subject": "Net: a ride goes on at once after a network drop (spec 6.2)",
+   "added": 803,
+   "removed": 56
+  },
+  {
+   "sha": "5f7b3e30",
+   "time": "20:33:54",
+   "merge": false,
+   "subject": "Tests: no tight wall-clock limits on busy machines",
+   "added": 46,
+   "removed": 21
+  },
+  {
    "sha": "c331ed4e",
    "time": "20:56:02",
    "merge": false,
@@ -611,6 +635,30 @@
    "removed": 6
   },
   {
+   "sha": "d0c563b6",
+   "time": "22:44:27",
+   "merge": false,
+   "subject": "Parked cars: the before / after shot list with places where cars hung",
+   "added": 11,
+   "removed": 4
+  },
+  {
+   "sha": "70bc2d2f",
+   "time": "23:14:43",
+   "merge": false,
+   "subject": "VR pictures without a headset: --vr-sim-eye sets the simulated eyes' pixels, the screenshot is the left eye; vr look-down leans in",
+   "added": 82,
+   "removed": 12
+  },
+  {
+   "sha": "27ba1f45",
+   "time": "23:15:23",
+   "merge": false,
+   "subject": "Grid world pictures: riders on a gravel, a mountain and a time-trial bike; the VR bike computer's before list",
+   "added": 71,
+   "removed": 1
+  },
+  {
    "sha": "43025a59",
    "time": "23:18:54",
    "merge": true,
@@ -625,6 +673,30 @@
    "subject": "paris: a fourth Linux build machine, without a GPU and with 16 GB",
    "added": 42,
    "removed": 13
+  },
+  {
+   "sha": "5ed50dbc",
+   "time": "23:21:49",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into merge-queue-gc-after",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "76ff316e",
+   "time": "23:22:13",
+   "merge": true,
+   "subject": "Merge main (parked cars' stand and the driving cars' road heights kept together)",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "1955b42e",
+   "time": "23:22:18",
+   "merge": false,
+   "subject": "Merge queue: the clean-up after a landing runs detached",
+   "added": 54,
+   "removed": 7
   },
   {
    "sha": "de8f1618",
@@ -649,13 +721,31 @@
    "subject": "Spec: next rows in queue order (merge queue, batch 35)",
    "added": 3,
    "removed": 3
+  },
+  {
+   "sha": "ecc899ea",
+   "time": "23:29:55",
+   "merge": true,
+   "subject": "Merge main (spec 11.55) into parked-cars-stand",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "a87a9a8d",
+   "time": "23:30:45",
+   "merge": true,
+   "subject": "Merge parked-merge (parked cars' stand on main 11.55) into traffic-lean-grid",
+   "added": 0,
+   "removed": 0
   }
  ],
- "merges": 28,
- "lines_added": 9663,
- "lines_removed": 1205,
+ "merges": 32,
+ "lines_added": 10741,
+ "lines_removed": 1307,
  "spec_versions": [
-  "11.50"
+  "11.50",
+  "6.2",
+  "11.55"
  ],
  "tests": null,
  "media": [
@@ -10390,8 +10480,18 @@
    "kind": "image"
   },
   {
+   "file": "223146-c301f651-shot-wayland-town-air-frames.jpg",
+   "time": "22:31:46",
+   "kind": "image"
+  },
+  {
    "file": "223410-o16-o16-after-marge-x-photo-forest-frames.png",
    "time": "22:34:10",
+   "kind": "image"
+  },
+  {
+   "file": "223705-c301f651-shot-wayland-country-air-frames.jpg",
+   "time": "22:37:05",
    "kind": "image"
   },
   {
@@ -10910,6 +11010,36 @@
    "kind": "image"
   },
   {
+   "file": "232218-f9aad4db-dirty-shot-wayland-web-mp-drop-5s-desktop.jpg",
+   "time": "23:22:18",
+   "kind": "image"
+  },
+  {
+   "file": "232218-leela-OCW-net-recover-after-drop-drop-after-web-mp-drop-5s.jpg",
+   "time": "23:22:18",
+   "kind": "image"
+  },
+  {
+   "file": "232451-f9aad4db-dirty-shot-wayland-web-mp-home-wifi-desktop.jpg",
+   "time": "23:24:51",
+   "kind": "image"
+  },
+  {
+   "file": "232451-leela-OCW-net-recover-after-drop-drop-after-web-mp-home-wifi.jpg",
+   "time": "23:24:51",
+   "kind": "image"
+  },
+  {
+   "file": "232723-f9aad4db-dirty-shot-wayland-web-mp-mobile-4g-desktop.jpg",
+   "time": "23:27:23",
+   "kind": "image"
+  },
+  {
+   "file": "232723-leela-OCW-net-recover-after-drop-drop-after-web-mp-mobile-4g.jpg",
+   "time": "23:27:23",
+   "kind": "image"
+  },
+  {
    "file": "232905-xr-before-web-xr-headset-broken-layers.png",
    "time": "23:29:05",
    "kind": "image"
@@ -10957,6 +11087,46 @@
   {
    "file": "232905-xr-before-web-xr-page-quest3-switch.jpg",
    "time": "23:29:05",
+   "kind": "image"
+  },
+  {
+   "file": "232956-f9aad4db-dirty-shot-wayland-web-mp-bad-desktop.jpg",
+   "time": "23:29:56",
+   "kind": "image"
+  },
+  {
+   "file": "232956-leela-OCW-net-recover-after-drop-drop-after-web-mp-bad.jpg",
+   "time": "23:29:56",
+   "kind": "image"
+  },
+  {
+   "file": "233229-f9aad4db-dirty-shot-wayland-web-mp-drop-5s-desktop.jpg",
+   "time": "23:32:29",
+   "kind": "image"
+  },
+  {
+   "file": "233229-leela-OCW-net-recover-after-drop-drop-after-web-mp-drop-5s.jpg",
+   "time": "23:32:29",
+   "kind": "image"
+  },
+  {
+   "file": "233641-f9aad4db-dirty-shot-wayland-web-mp-drop-5s-desktop.jpg",
+   "time": "23:36:41",
+   "kind": "image"
+  },
+  {
+   "file": "233641-leela-OCW-net-recover-after-drop-drop-before-web-mp-drop-5s.jpg",
+   "time": "23:36:41",
+   "kind": "image"
+  },
+  {
+   "file": "233915-f9aad4db-dirty-shot-wayland-web-mp-home-wifi-desktop.jpg",
+   "time": "23:39:15",
+   "kind": "image"
+  },
+  {
+   "file": "233915-leela-OCW-net-recover-after-drop-drop-before-web-mp-home-wifi.jpg",
+   "time": "23:39:15",
    "kind": "image"
   },
   {
@@ -11390,12 +11560,42 @@
    "kind": "image"
   },
   {
+   "file": "234149-f9aad4db-dirty-shot-wayland-web-mp-mobile-4g-desktop.jpg",
+   "time": "23:41:49",
+   "kind": "image"
+  },
+  {
+   "file": "234149-leela-OCW-net-recover-after-drop-drop-before-web-mp-mobile-4g.jpg",
+   "time": "23:41:49",
+   "kind": "image"
+  },
+  {
+   "file": "234426-f9aad4db-dirty-shot-wayland-web-mp-bad-desktop.jpg",
+   "time": "23:44:26",
+   "kind": "image"
+  },
+  {
+   "file": "234426-leela-OCW-net-recover-after-drop-drop-before-web-mp-bad.jpg",
+   "time": "23:44:26",
+   "kind": "image"
+  },
+  {
+   "file": "234705-f9aad4db-dirty-shot-wayland-web-mp-drop-5s-desktop.jpg",
+   "time": "23:47:05",
+   "kind": "image"
+  },
+  {
+   "file": "234705-leela-OCW-net-recover-after-drop-drop-before-web-mp-drop-5s.jpg",
+   "time": "23:47:05",
+   "kind": "image"
+  },
+  {
    "file": "235051-o16-o16-after-marge-x-photo-valley-frames.png",
    "time": "23:50:51",
    "kind": "image"
   }
  ],
- "images": 2039,
+ "images": 2061,
  "videos": 108,
  "sounds": 0,
  "builds": {
@@ -18248,7 +18448,7 @@
   {
    "time": "00:47:03",
    "iso": "2026-12-22T00:47:03+01:00",
-   "text": "stop putting stuff in the home of ocw-build, everything has to go there to /srv:\n\nuser@ocw-build:~$ ls\nocw-height-probe  ocw-two-pass\n\nuser@ocw-build:~$ df -h\nFilesystem                Size  Used Avail Use% Mounted on\n/dev/mapper/ocw--vg-root   32G   27G  4,0G  88% /\n/dev/mapper/ocw--vg-var    29G  1,3G   27G   5% /var"
+   "text": "stop putting stuff in the home of ocw-build, everything has to go there to /srv:\n\nuser@ocw-build:~$ ls\nocw-height-probe  ocw-two-pass\n\nuser@ocw-build:~$ df -h\nFilesystem                Size  Used Avail Use% Mounted on\n/dev/mapper/ocw--vg-user   32G   27G  4,0G  88% /\n/dev/mapper/ocw--vg-var    29G  1,3G   27G   5% /var"
   },
   {
    "time": "00:51:50",
