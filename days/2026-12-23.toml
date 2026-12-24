@@ -6,10 +6,13 @@
 # server's error message (build-history/withheld.txt). Work that was not in the
 # main version at midnight (the Ordino underpass, the realism branch and its stage branches) is
 # captioned as such.
+# Made in the look of ART-PROJECT 3.23: before / after pairs as `split` (a wipe with labels) where
+# the single pictures exist, `subject` set by looking at each picture, menus and boards as `page`.
 
 title = "Blink twice"
 tagline = "In which aircraft learn to blink, phones get their manners, a walled-up road opens and the bridges turn to stone."
 hero = "232533-realism-tx2b-bridges-steel-ride-evening-after.jpg"
+hero_subject = [0.36, 0.5]
 bpm = 126
 key = "E"
 style = "darkchip"                 # days 38-42 electro, house, funk, deep house, liquid drum and bass: darkchip, 8-bit for blinking lights (not heard since day 23)
@@ -22,8 +25,8 @@ time = "09:05"
 title = "Rush hour everywhere"
 caption = "Cars drive and park on every streamed ride now. Yesterday's parked ones have all four wheels down."
 shots = [
-  { file = "054832-lean-traffic-after-lt-orotava-ride-1600.mp4", seconds = 5.0, start = 4.0, note = "Orotava", emoji = [["🛣️", 1700, 230, 170]] },
-  { file = "054920-lean-traffic-after-lt-vaduz-ride-1600.mp4", seconds = 4.5, start = 4.0, note = "Vaduz" },
+  { file = "054832-lean-traffic-after-lt-orotava-ride-1600.mp4", seconds = 5.0, start = 4.0, note = "Orotava", emoji = [["🛣️", 1700, 230, 170]], subject = [0.5, 0.65] },
+  { file = "054920-lean-traffic-after-lt-vaduz-ride-1600.mp4", seconds = 4.5, start = 4.0, note = "Vaduz", subject = [0.5, 0.62] },
 ]
 
 [[chapter]]
@@ -32,18 +35,18 @@ title = "The right roofs"
 caption = "On the realism branch: clay tiles, slate and terraces on the roofs, and truer base colours below."
 prompt = "i like the crackes tarmac better than the newer version"
 shots = [
-  { file = "102905-realism-tx1-right-roofs-li-village-roofs-before-after.jpg", seconds = 4.5, note = "roofs: before | after" },
-  { file = "102906-realism-tx1-right-roofs-worn-road-wheel-before-after.jpg", seconds = 4.2, note = "the cracks stay" },
-  { file = "185047-realism-base-colours-phone-tf-gorge-before-after.jpg", seconds = 4.2, note = "base colours" },
+  { split = ["102904-realism-tx1-right-roofs-li-village-roofs-before.jpg", "102904-realism-tx1-right-roofs-li-village-roofs-after.jpg"], seconds = 4.9, note = "roofs" },
+  { split = ["102905-realism-tx1-right-roofs-worn-road-wheel-before.jpg", "102905-realism-tx1-right-roofs-worn-road-wheel-after.jpg"], seconds = 4.5, note = "the cracks stay", subject = [0.57, 0.65] },
+  { split = ["185047-realism-base-colours-phone-tf-gorge-before.jpg", "185047-realism-base-colours-phone-tf-gorge-after.jpg"], seconds = 4.5, note = "base colours", subject = [0.5, 0.6] },
 ]
 
 [[chapter]]
 time = "14:38"
 title = "Textures in your pocket"
-caption = "Also on the realism branch: a small texture set for phones. Left flat, right textured."
+caption = "Also on the realism branch: a small texture set for phones. First flat, then textured."
 shots = [
-  { file = "120503-2026-12-23-e1-phone-textures-li-street-compare.jpg", seconds = 4.2, note = "a street in Vaduz" },
-  { file = "120504-2026-12-23-e1-phone-textures-bf-village-compare.jpg", seconds = 4.2, note = "a Black Forest village" },
+  { split = ["120502-2026-12-23-e1-phone-textures-li-street-flat-land.jpg", "120502-2026-12-23-e1-phone-textures-li-street-textured-land.jpg"], labels = ["FLAT", "TEXTURED"], seconds = 4.5, note = "a street in Vaduz", subject = [0.5, 0.72] },
+  { split = ["120502-2026-12-23-e1-phone-textures-bf-village-flat-land.jpg", "120502-2026-12-23-e1-phone-textures-bf-village-textured-land.jpg"], labels = ["FLAT", "TEXTURED"], seconds = 4.5, note = "a Black Forest village", subject = [0.4, 0.7] },
 ]
 
 [[chapter]]
@@ -51,8 +54,8 @@ time = "14:40"
 title = "One bike computer"
 caption = "The navi on screen and the computer on the VR handlebar are now one device: same values, names and colours."
 shots = [
-  { file = "104740-navi-same-compare-navi-beside-vr-ride.jpg", seconds = 4.5, note = "screen | VR" },
-  { file = "104740-navi-same-compare-navi-beside-vr-climb.jpg", seconds = 3.6, note = "the climb screen" },
+  { file = "104740-navi-same-compare-navi-beside-vr-ride.jpg", seconds = 4.5, note = "screen | VR", page = true },
+  { file = "104740-navi-same-compare-navi-beside-vr-climb.jpg", seconds = 3.6, note = "the climb screen", page = true },
 ]
 
 [[chapter]]
@@ -60,8 +63,8 @@ time = "17:26"
 title = "Planes that blink"
 caption = "Red beacon and white strobes flash, position lights stay faint, and distance dims them all."
 shots = [
-  { file = "162020-air-lights-air-lights-5-compare-night-500m-high-before-after.mp4", seconds = 6.0, note = "before | after" },
-  { file = "162016-air-lights-air-lights-5-compare-dusk-500m-high-before-after.png", seconds = 4.2, note = "dusk: before | after" },
+  { file = "162020-air-lights-air-lights-5-compare-night-500m-high-before-after.mp4", seconds = 6.0, note = "before | after", subject = [0.5, 0.5] },
+  { file = "162016-air-lights-air-lights-5-compare-dusk-500m-high-before-after.png", seconds = 4.2, note = "dusk: before | after", subject = [0.5, 0.5] },
 ]
 prompt = "planes hafe currently a steady position light, but in the reality its blinking."
 
@@ -70,8 +73,8 @@ time = "18:51"
 title = "Cheaper trees"
 caption = "On its branch: in the forest the graphics card needs 13 to 17 % less time per frame on one test machine."
 shots = [
-  { file = "182801-look-o4a-wood-head-ride-winter.mp4", seconds = 5.0, start = 3.0, note = "winter wood" },
-  { file = "182843-look-o4a-wood-head-ride-beside.mp4", seconds = 4.5, start = 3.0, note = "same picture, less work" },
+  { file = "182801-look-o4a-wood-head-ride-winter.mp4", seconds = 5.0, start = 3.0, note = "winter wood", subject = [0.5, 0.74] },
+  { file = "182843-look-o4a-wood-head-ride-beside.mp4", seconds = 4.5, start = 3.0, note = "same picture, less work", subject = [0.47, 0.55] },
 ]
 
 [[chapter]]
@@ -79,8 +82,8 @@ time = "20:06"
 title = "Light, checked twice"
 caption = "The realism branch also gets a light grid, measured against a slow and careful reference."
 shots = [
-  { split = ["032409-gi1-light-geometry-forest-summer-game.jpg", "032409-gi1-light-geometry-forest-summer-reference.png"], seconds = 4.5, note = "game | reference" },
-  { split = ["032409-gi1-light-geometry-street-sun-game.jpg", "032409-gi1-light-geometry-street-sun-reference.png"], seconds = 4.5, note = "a sunny street" },
+  { split = ["032409-gi1-light-geometry-forest-summer-game.jpg", "032409-gi1-light-geometry-forest-summer-reference.png"], labels = ["GAME", "REFERENCE"], seconds = 4.5, note = "a summer forest", subject = [0.52, 0.65] },
+  { split = ["032409-gi1-light-geometry-street-sun-game.jpg", "032409-gi1-light-geometry-street-sun-reference.png"], labels = ["GAME", "REFERENCE"], seconds = 4.5, note = "a sunny street", subject = [0.48, 0.8] },
 ]
 
 [[chapter]]
@@ -88,9 +91,9 @@ time = "20:21"
 title = "Phones get manners"
 caption = "Nothing cut off, Devices moves into the button row, and a sideways phone has its shadow back."
 shots = [
-  { file = "162052-2026-12-23-phone-screen-joined-390-tip-before-after.png", seconds = 4.2, note = "before | after" },
-  { split = ["172706-2026-12-23-phone-devices-sideways-devices-before.png", "172948-2026-12-23-phone-devices-sideways-devices-after.png"], seconds = 4.9, note = "Devices: before | after" },
-  { split = ["172206-2026-12-23-phone-devices-sideways-shadow-before.png", "172429-2026-12-23-phone-devices-sideways-shadow-after.png"], seconds = 4.9, note = "no hovering bicycles" },
+  { split = ["152348-2026-12-23-phone-screen-single-390-tip-before.png", "161158-2026-12-23-phone-screen-single-390-tip-after.png"], seconds = 4.5, note = "nothing cut off", page = true },
+  { split = ["172706-2026-12-23-phone-devices-sideways-devices-before.png", "172948-2026-12-23-phone-devices-sideways-devices-after.png"], seconds = 4.9, note = "Devices, in the row", page = true },
+  { split = ["172206-2026-12-23-phone-devices-sideways-shadow-before.png", "172429-2026-12-23-phone-devices-sideways-shadow-after.png"], seconds = 4.9, note = "no hovering bicycles", subject = [0.5, 0.68] },
 ]
 
 [[chapter]]
@@ -98,32 +101,34 @@ time = "23:19"
 title = "The road was a wall"
 caption = "An underpass in Ordino was walled shut. Now a rider goes through. Still on its branch at midnight."
 shots = [
-  { file = "221527-open-underpasses-trial-1-before-ride-from-west.mp4", seconds = 4.5, start = 8.0, note = "before: nowhere to go", emoji = [["😬", 1700, 230, 170]] },
-  { file = "231933-open-underpasses-trial-2-after-ride-from-west-1280.mp4", seconds = 8.0, start = 6.0, speed = 2, note = "after: straight through" },
-  { file = "231904-open-underpasses-joined-west-before-after.jpg", seconds = 4.5, note = "before | after" },
+  { file = "221527-open-underpasses-trial-1-before-ride-from-west.mp4", seconds = 4.5, start = 8.0, note = "before: nowhere to go", emoji = [["😬", 1700, 230, 170]], subject = [0.5, 0.65] },
+  { file = "231933-open-underpasses-trial-2-after-ride-from-west-1280.mp4", seconds = 8.0, start = 6.0, speed = 2, note = "after: straight through", subject = [0.5, 0.6] },
+  { file = "231904-open-underpasses-joined-west-before-after.jpg", seconds = 4.5, note = "before | after", page = true },
 ]
 
 [[chapter]]
 time = "23:25"
 title = "Bridges of real stuff"
 caption = "Stone, concrete, timber and steel. On a realism stage branch, not in the released game."
+panel = "top"                      # the bridges fill the lower half of every picture
 shots = [
-  { file = "232532-realism-tx2b-bridges-stone-side-noon-joined.jpg", seconds = 4.2, note = "stone: before | after" },
+  { split = ["232532-realism-tx2b-bridges-stone-side-noon-before.jpg", "232532-realism-tx2b-bridges-stone-side-noon-after.jpg"], seconds = 4.5, note = "stone" },
   { file = "232533-realism-tx2b-bridges-past-stone-after.mp4", seconds = 4.5, note = "past the arches" },
-  { file = "232532-realism-tx2b-bridges-timber-side-noon-joined.jpg", seconds = 4.2, note = "timber: before | after" },
+  { split = ["232532-realism-tx2b-bridges-timber-side-noon-before.jpg", "232532-realism-tx2b-bridges-timber-side-noon-after.jpg"], seconds = 4.5, note = "timber" },
   { file = "232533-realism-tx2b-bridges-past-timber-after.mp4", seconds = 4.5, note = "covered bridge" },
   { file = "232533-realism-tx2b-bridges-ride-concrete-after.mp4", seconds = 4.5, start = 4.0, note = "concrete" },
-  { file = "232533-realism-tx2b-bridges-steel-side-evening-joined.jpg", seconds = 4.2, note = "steel: before | after" },
+  { split = ["232533-realism-tx2b-bridges-steel-side-evening-before.jpg", "232533-realism-tx2b-bridges-steel-side-evening-after.jpg"], seconds = 4.5, note = "steel" },
 ]
 
 [[chapter]]
 time = "23:50"
 title = "Bark, leaves, needles"
 caption = "The first bark on trunks and the first leaf and needle pictures. Still on their branches."
+pace = "script"                    # the boards short, the rides longer
 shots = [
-  { file = "214839-2026-12-23-tx14-all-trunks.png", seconds = 4.5, note = "a line-up of trunks" },
-  { file = "214832-2026-12-23-tx14-crown-leaf.png", seconds = 3.6, note = "leaves" },
-  { file = "214838-2026-12-23-tx14-crown-needle.png", seconds = 3.6, note = "needles" },
-  { file = "233244-2026-12-23-tx4a-second-forest-road.jpg", seconds = 4.2, note = "bark by the road" },
-  { file = "233520-2026-12-23-tx4a-second-forest-road-snow.jpg", seconds = 4.2, note = "and in the snow", emoji = [["👀", 1700, 230, 170]] },
+  { file = "214839-2026-12-23-tx14-all-trunks.png", seconds = 4.5, note = "a line-up of trunks", page = true },
+  { file = "214832-2026-12-23-tx14-crown-leaf.png", seconds = 3.6, note = "leaves", page = true },
+  { file = "214838-2026-12-23-tx14-crown-needle.png", seconds = 3.6, note = "needles", page = true },
+  { file = "233244-2026-12-23-tx4a-second-forest-road.jpg", seconds = 4.2, note = "bark by the road", subject = [0.28, 0.7] },
+  { file = "233520-2026-12-23-tx4a-second-forest-road-snow.jpg", seconds = 4.2, note = "and in the snow", emoji = [["👀", 1700, 230, 170]], subject = [0.2, 0.75] },
 ]

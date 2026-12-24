@@ -223,8 +223,8 @@ class PlacingTest(unittest.TestCase):
                     for box, r in zip(lay["pages"], lay["note_rects"]):
                         self.assertFalse(LK.overlap(box, lay["rect"]), (layout, note))
                         self.assertFalse(LK.overlap(box, r), (layout, note, box, r))
-                        self.assertAlmostEqual(box[2] / box[3], W / H, places=1)
                         self.assertGreaterEqual(box[2], 0.5 * W)
+                        self.assertGreaterEqual(box[3], 0.55 * H)
                         self.assertGreaterEqual(box[0], 0)
                         self.assertLessEqual(box[0] + box[2], W)
                         self.assertGreaterEqual(box[1], 0)

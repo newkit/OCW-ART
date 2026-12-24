@@ -567,8 +567,8 @@ of bars (§3.3):
    slow zoom and the title block – the logo, "OCW BUILD DIARY", **DAY N**, the
    date, the day's title and its tagline – arriving one after the other on the
    beat. The opening sound lands with DAY N.
-2. **The day in N seconds** (≈13–20 s, time-lapse): pictures spread evenly over
-   the day, in time order, one per beat (no review sheets or before/after
+2. **The day in N seconds** (≈13–20 s, time-lapse): pictures spread over
+   the day (half by their number, half by the clock), in time order, one per beat (no review sheets or before/after
    crops). A panel shows the clock of the picture on screen and the counters
    for commits, merges and pictures; a line at the bottom shows the newest
    commit, changing on bar lines; prompts appear as chat bubbles.
@@ -585,7 +585,9 @@ of bars (§3.3):
    - **Before / after** (`split`): the "before" picture whole, labelled
      BEFORE; on a beat a bright seam wipes across from the left in about half
      a second and leaves the "after" picture, labelled AFTER (pink). Both are
-     seen whole and in the same place, so they can be compared. (Until 3.22:
+     seen whole and in the same place, so they can be compared; `labels =
+     ["GAME", "REFERENCE"]` names the two pictures when they are not a before
+     and an after. (Until 3.22:
      the left half of one next to the right half of the other.)
    - **Shots run in capture order** (decided by the user 2026-11-14): within a
      chapter the shots follow their `HHMMSS-` time, so images and videos mix
@@ -652,8 +654,9 @@ One calm style for every text of the video (`ocwart/look.py`; since 3.23):
   from the panel), never the label's corner.
 - **Menus and pages stay readable** (`page = true` on a still or a before /
   after shot): a screenshot of a menu, a settings page or a web page is
-  shown whole and still, scaled into the part of the frame the panel leaves
-  free (over a blurred, darkened copy of itself), and its note goes into
+  shown whole and still, in its own shape (a phone's upright picture, a
+  wide board) as large as it fits into the part of the frame the panel
+  leaves free (over a blurred, darkened copy of itself), and its note goes into
   the panel's band beside the panel – or, if it is too long for that, into
   a column beside the picture. No panel or note covers the page's own text.
 - **A day's look:** one of three **layouts** – where the text block sits:
@@ -814,8 +817,12 @@ t = 0, a bar is four beats of the script's `bpm`.
   row. A still is at least 2 s, and long enough for its note. `pace =
   "script"` (in a script or a chapter) keeps the script's lengths.
 - **The time-lapse** is a whole number of four-bar phrases of about 18 s:
-  one picture per cut unit, spread evenly over the day's pictures, the last
-  picture of each phrase held twice as long. (Until 3.22 every picture was
+  one picture per cut unit, the last picture of each phrase held twice as
+  long. The pictures are spread half by their number and half by the clock
+  (`flow.spread`): a test run that leaves a thousand pictures within a few
+  minutes no longer fills the time-lapse with one minute and near-identical
+  pictures, a quiet night is not skipped, no picture comes twice and picks
+  from one burst are not neighbours. (Until 3.22 every picture was
   shown for two frames – fifteen pictures a second, 80 s on a day with 1,100
   pictures.) The clock and the counters still count through all of the
   day's pictures.
@@ -903,7 +910,9 @@ shots = [
                                                                        # or [x, y] as fractions
   { file = "HHMMSS-menu.png", seconds = 4.2, page = true },            # a menu or page: whole,
                                                                        # beside the texts (§3.1)
-  { split = ["before.png", "after.png"], seconds = 4.9 },              # before, a wipe, after
+  { split = ["before.png", "after.png"], seconds = 4.9 },              # before, a wipe, after;
+                                                                       # labels = ["GAME", "REFERENCE"]
+                                                                       # instead of BEFORE / AFTER
   { card = true, seconds = 2.0 },                                      # plain violet card;
                                                                        # optional text = "…" (centred)
   { card = true, seconds = 4.0, incident = "00:39" },                  # an incident (§2.6);

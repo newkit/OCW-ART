@@ -155,14 +155,14 @@ def detail_map(src: Path, day: str):
         return None
 
 
-def page_fit(src: str, dst: str, box: tuple) -> str:
-    """A filter chain: the picture `src` whole in `box` (x, y, w, h of the
-    frame) over a blurred, darkened copy of itself."""
+def page_fit(bg: str, fg: str, dst: str, box: tuple) -> str:
+    """A filter chain: the picture `fg` (as it is, any shape) whole and as
+    large as it fits in `box` (x, y, w, h of the frame), centred there, over
+    a blurred, darkened `bg` (the frame-sized still)."""
     x, y, w, h = box
-    return (f"{src}split[pa{dst}][pb{dst}];"
-            f"[pa{dst}]scale={W}:{H},boxblur=30:3,eq=brightness=-0.22:saturation=0.9[pbg{dst}];"
-            f"[pb{dst}]scale={w}:{h}[pfg{dst}];"
-            f"[pbg{dst}][pfg{dst}]overlay={x}:{y},setsar=1,format=yuv420p[{dst}]")
+    return (f"{bg}scale={W}:{H},boxblur=30:3,eq=brightness=-0.22:saturation=0.9[pbg{dst}];"
+            f"{fg}scale={w}:{h}:force_original_aspect_ratio=decrease:force_divisible_by=2[pfg{dst}];"
+            f"[pbg{dst}][pfg{dst}]overlay={x}+({w}-w)/2:{y}+({h}-h)/2,setsar=1,format=yuv420p[{dst}]")
 
 
 def page_still(src: Path, seconds: float, out: Path, day: str, box: tuple):
@@ -171,8 +171,9 @@ def page_still(src: Path, seconds: float, out: Path, day: str, box: tuple):
     look.chapter_layout), so that no panel or note covers its own text."""
     still = norm_still(src, day)
     n = max(1, round(seconds * FPS))
-    ffmpeg("-loop", "1", "-framerate", str(FPS), "-t", f"{seconds + 1:.3f}", "-i", still, "-filter_complex",
-           page_fit("[0:v]", "v", box), "-map", "[v]", "-frames:v", str(n), *ENC, out)
+    loop = ["-loop", "1", "-framerate", str(FPS), "-t", f"{seconds + 1:.3f}"]
+    ffmpeg(*loop, "-i", still, *loop, "-i", src, "-filter_complex",
+           page_fit("[0:v]", "[1:v]", "v", box), "-map", "[v]", "-frames:v", str(n), *ENC, out)
 
 
 def kenburns(src: Path, seconds: float, out: Path, day: str, focus=None):
@@ -246,15 +247,18 @@ def before_after(a: Path, b: Path, seconds: float, out: Path, day: str, wipe_at:
     wipe = (f"[a][b]xfade=transition=wiperight:duration={wipe_s:.4f}:offset={wipe_at:.4f}[x];"
             f"[x][2:v]overlay=x='W*(t-{wipe_at:.4f})/{wipe_s:.4f}-5':y=0:eval=frame:"
             f"enable='between(t,{wipe_at:.4f},{wipe_at + wipe_s:.4f})'")
+    extra = []
     if box:  # a page: whole and still in its box (page_still), the seam over the frame
-        graph = (f"[0:v]{pre}[a0];[1:v]{pre}[b0];{page_fit('[a0]', 'a', box)};{page_fit('[b0]', 'b', box)};"
+        extra = [*src, "-i", a, *src, "-i", b]
+        graph = (f"[0:v]{pre}[a0];[1:v]{pre}[b0];[3:v]{pre}[a1];[4:v]{pre}[b1];"
+                 f"{page_fit('[a0]', '[a1]', 'a', box)};{page_fit('[b0]', '[b1]', 'b', box)};"
                  f"{wipe},setsar=1,format=yuv420p[v]")
     else:
         graph = (f"[0:v]{pre}[a];[1:v]{pre}[b];{wipe},"
                  f"scale={W * 3 // 2}:{H * 3 // 2},"
                  f"zoompan=z='1+0.035*on/{n}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=1:s={W}x{H}:fps={FPS},"
                  f"setsar=1,format=yuv420p[v]")
-    ffmpeg(*src, "-i", sa, *src, "-i", sb, "-f", "lavfi", "-i", f"color=c=0x{PINK}:s=10x{H}:r={FPS}",
+    ffmpeg(*src, "-i", sa, *src, "-i", sb, "-f", "lavfi", "-i", f"color=c=0x{PINK}:s=10x{H}:r={FPS}", *extra,
            "-filter_complex", graph, "-map", "[v]", "-frames:v", str(n), *ENC, out)
 
 
@@ -307,6 +311,12 @@ def stills_of(day: str, skip=()) -> list[dict]:
     return out
 
 
+def clock_s(hhmmss: str) -> float:
+    """"HH:MM:SS" (or "HH:MM") as seconds of the day."""
+    parts = [int(x) for x in str(hhmmss).split(":")[:3] if x.isdigit()]
+    return float(sum(v * f for v, f in zip(parts, (3600, 60, 1))))
+
+
 def timelapse(day: str, out: Path, skip=(), grid: FL.Grid | None = None, head: float = 0.0,
               tail: float = 0.0) -> tuple[float, list[tuple[float, float, dict]]]:
     """The day in a few bars: pictures spread evenly over the day, in time
@@ -318,7 +328,7 @@ def timelapse(day: str, out: Path, skip=(), grid: FL.Grid | None = None, head: f
     pictures."""
     pics = stills_of(day, skip)
     grid = grid or FL.Grid(108)
-    plan = FL.timelapse_plan(grid, len(pics))
+    plan = FL.timelapse_plan(grid, len(pics), times=[clock_s(m["time"]) for m in pics])
     lst = out.with_suffix(".txt")
     rows, t, lines = [], 0.0, []
     f0 = FL.frame(-head)
@@ -903,8 +913,9 @@ def chapter_text(ctx: Ctx, p: dict):
             LK.card_text(sub, th, tt + 0.2, t_end, mask(str(shot["text"])))
         if "split" in shot and "_wipe_at" in shot:
             mid = tt + shot["_wipe_at"] + shot["_wipe"][1] / 2
-            LK.label_text(sub, th, tt + 0.15, mid, "BEFORE", fade=(140, 100), at=lay["label"])
-            LK.label_text(sub, th, mid, t_end, "AFTER", hi=True, fade=(100, 140), at=lay["label"])
+            first, second = shot.get("labels") or ("BEFORE", "AFTER")  # e.g. ["GAME", "REFERENCE"]
+            LK.label_text(sub, th, tt + 0.15, mid, mask(str(first)).upper(), fade=(140, 100), at=lay["label"])
+            LK.label_text(sub, th, mid, t_end, mask(str(second)).upper(), hi=True, fade=(100, 140), at=lay["label"])
         if shot.get("note"):
             # On the beat after the cut (the chapter's first: after its title).
             t_note = tt + (2 * u if si == 0 else u)

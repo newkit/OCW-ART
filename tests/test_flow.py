@@ -12,6 +12,7 @@ import json
 import os
 import re
 import sys
+import random
 import unittest
 from pathlib import Path
 
@@ -184,6 +185,43 @@ class TimelapseTest(unittest.TestCase):
 
     def test_none(self):
         self.assertEqual(FL.timelapse_plan(FL.Grid(120), 0), [])
+
+    def test_spread_by_clock_and_number(self):
+        # A day with a quiet morning, 1500 pictures within seven minutes and a normal evening.
+        r = random.Random(7)
+        ts = sorted([r.uniform(0, 6 * 3600) for _ in range(60)] + [r.uniform(50000, 50400) for _ in range(1500)]
+                    + [r.uniform(60000, 86000) for _ in range(300)])
+        m = 31
+        idx = FL.spread(ts, m)
+        self.assertEqual(len(idx), m)
+        self.assertEqual((idx[0], idx[-1]), (0, len(ts) - 1))
+        self.assertTrue(all(b > a for a, b in zip(idx, idx[1:])))  # no picture twice, in time order
+        burst = sum(1 for i in idx if 50000 <= ts[i] <= 50400)
+        even = sum(1 for k in range(m) if 50000 <= ts[round(k * (len(ts) - 1) / (m - 1))] <= 50400)
+        self.assertLess(burst, even)  # the burst no longer fills the time-lapse …
+        self.assertGreaterEqual(burst, 5)  # … but is still there
+        self.assertGreaterEqual(sum(1 for i in idx if ts[i] < 6 * 3600), 3)  # the morning is seen (by number: once)
+        in_burst = [i for i in idx if 50000 <= ts[i] <= 50400]
+        self.assertTrue(all(b - a >= 10 for a, b in zip(in_burst, in_burst[1:])))  # not neighbours
+
+    def test_spread_small_days(self):
+        for n in (1, 2, 5, 30, 31, 40, 200):
+            idx = FL.spread([float(x) for x in range(n)], 31)
+            self.assertEqual(len(idx), 31)
+            self.assertEqual(idx, sorted(idx))
+            self.assertLessEqual(idx[-1], n - 1)
+            if n >= 31:
+                self.assertEqual(len(set(idx)), 31)
+        self.assertEqual(FL.spread([], 4), [])
+
+    def test_plan_with_times(self):
+        g = FL.Grid(126)
+        ts = [float(i * i) for i in range(400)]
+        plan = FL.timelapse_plan(g, 400, times=ts)
+        idx = [i for i, _ in plan]
+        self.assertEqual((idx[0], idx[-1]), (0, 399))
+        self.assertEqual(len(set(idx)), len(idx))
+        self.assertEqual([d for _, d in plan], [d for _, d in FL.timelapse_plan(g, 400)])  # same rhythm
 
 
 class TransitionTest(unittest.TestCase):

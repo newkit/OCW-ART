@@ -213,11 +213,42 @@ def chapter_figures(n_chapters: int, seed) -> list[str]:
 
 # -------------------------------------------------------------- time-lapse
 
-def timelapse_plan(grid: Grid, n_pictures: int, target_s: float = 18.0) -> list[tuple[int, float]]:
+def spread(times: list[float], m: int) -> list[int]:
+    """Which m of the day's pictures the time-lapse shows (indices, rising):
+    spread half by their number and half by the clock, so a burst of a
+    thousand pictures in one hour does not fill the time-lapse with one
+    minute (the clock would stand still) and a quiet night is not skipped.
+    Never the same picture twice while there are enough of them."""
+    n = len(times)
+    if n <= 1 or m <= 1:
+        return [0] * max(0, m) if n else []
+    span = (times[-1] - times[0]) or 1.0
+    key = [(i / (n - 1) + (times[i] - times[0]) / span) / 2 for i in range(n)]
+    out, i = [], 0
+    step = max(1, n // (4 * m))                    # neighbours in a burst look alike: skip a few
+    for k in range(m):
+        want = k / (m - 1)
+        left = m - 1 - k
+        lo = i if not out else min(n - 1 - left, out[-1] + step)
+        lo = max(lo, (out[-1] + 1) if out else 0)
+        hi = max(lo, n - 1 - left)                 # leave one picture for every slot to come
+        if n < m:                                  # fewer pictures than slots: repeats
+            lo, hi = (out[-1] if out else 0), n - 1
+        j = lo
+        while j < hi and abs(key[j + 1] - want) <= abs(key[j] - want):
+            j += 1
+        out.append(j)
+        i = j
+    return out
+
+
+def timelapse_plan(grid: Grid, n_pictures: int, target_s: float = 18.0,
+                   times: list[float] | None = None) -> list[tuple[int, float]]:
     """The time-lapse as (picture index, seconds): one picture per cut unit,
-    spread evenly over the day's pictures, the last picture of every four-bar
-    phrase held twice as long; a whole number of four-bar phrases (two bars
-    for a day with very few pictures), about `target_s` long."""
+    spread over the day's pictures (`times`, their seconds of the day:
+    `spread`; without them evenly by number), the last picture of every
+    four-bar phrase held twice as long; a whole number of four-bar phrases
+    (two bars for a day with very few pictures), about `target_s` long."""
     if n_pictures <= 0:
         return []
     upb = grid.units_per_bar
@@ -234,7 +265,10 @@ def timelapse_plan(grid: Grid, n_pictures: int, target_s: float = 18.0) -> list[
             slots.append(hold)
             k += hold
     m = len(slots)
-    idx = [round(i * (n_pictures - 1) / max(1, m - 1)) for i in range(m)] if n_pictures > 1 else [0] * m
+    if times and len(times) == n_pictures and n_pictures > 1:
+        idx = spread(times, m)
+    else:
+        idx = [round(i * (n_pictures - 1) / max(1, m - 1)) for i in range(m)] if n_pictures > 1 else [0] * m
     return [(i, h * grid.unit) for i, h in zip(idx, slots)]
 
 

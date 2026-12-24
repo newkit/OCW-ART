@@ -494,7 +494,8 @@ def chapter_layout(th: Theme, ch: dict, k: int, n: int, shots: list) -> dict:
 
     {"pos": (side, v), "rect": the panel at its largest, "panels":
     {"title": (w, h), "caption": (w, h)}, "label": corner, "notes": [corner
-    or None per shot], "pages": [(x, y, w, h) or None per shot]}; a corner
+    or None per shot], "pages": [(x, y, w, h) or None per shot – the free
+    region a page picture is fitted into, whatever its shape]}; a corner
     is (x, y, alignment, dx to move in from)."""
     title, caption = ch.get("title"), ch.get("caption")
     k1, k2 = chapter_kickers(ch, k, n)
@@ -580,10 +581,7 @@ def chapter_layout(th: Theme, ch: dict, k: int, n: int, shots: list) -> dict:
                 col_w = spot[1][2] + MARGIN + PAGE_GAP
                 avail_w = W - PAGE_GAP - col_w
                 x_lo = col_w if spot[0][1] == "l" else PAGE_GAP
-            sc_ = min(avail_h / H, avail_w / W, 1.0)
-            pw, ph = 2 * round(W * sc_ / 2), 2 * round(H * sc_ / 2)
-            px = x_lo + (avail_w - pw) / 2
-            pages.append((round(px), round(top + (avail_h - ph) / 2), pw, ph))
+            pages.append((round(x_lo), round(top), 2 * int(avail_w / 2), 2 * int(avail_h / 2)))
         else:
             pages.append(None)
     return {"pos": pos, "rect": panel, "panels": sizes, "label": box(label_corner, lw)[1],
