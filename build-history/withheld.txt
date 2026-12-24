@@ -751,3 +751,7 @@
 2026-12-22/112140-ride-page-production-0216-chromium-webgpu-main-104.5s.png  # loading screen with a server error message
 2026-12-22/112140-ride-page-production-0216-chromium-webgpu-main-104.5s-canvas.png  # loading screen with a server error message
 2026-12-22/112140-ride-page-production-0216-chromium-webgpu-main-96.5s.png  # loading screen with a server error message
+2026-12-23/105545-web-o5-webgpu-web-world-clear.jpg  # loading screen with a server error message
+2026-12-23/105629-web-o5-webgl2-web-world-webgl2-clear.jpg  # loading screen with a server error message
+2026-12-23/115228-web-o5b-webgpu-web-clear.jpg  # loading screen with a server error message
+2026-12-23/115518-web-o5b-webgl2-web-webgl2-clear.jpg  # loading screen with a server error message

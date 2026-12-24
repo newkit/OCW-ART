@@ -183,6 +183,8 @@ def _secrets() -> list[tuple[str, str]]:
     # is public and would never mask away.
     reps = {r for _, r in out}
     out = [(v, r) for v, r in out if not any(v in r_ for r_ in reps)]
+    # Added after that filter: a machine name is public by default, these not.
+    out += _hidden_machines()
     _SECRETS = sorted(set(out), key=lambda kv: -len(kv[0]))
     return _SECRETS
 
@@ -190,8 +192,21 @@ def _secrets() -> list[tuple[str, str]]:
 NAME_REP = "<name>"
 BRAND_REP = "<brand>"
 IP_REP = "<ip>"
+MACHINE_REP = "<machine>"
 # A deploy server's public domains in config/machines.toml (OCW spec 11.6).
 PUBLIC_DOMAIN_FIELDS = ("game_domain", "art_domain", "files_domain")
+
+
+def _hidden_machines() -> list[tuple[str, str]]:
+    """`mask_machines` of ocw-art.toml: build machines' names that must not be
+    published (e.g. one added that day), masked as "<machine>"."""
+    if not C.CONFIG.is_file():
+        return []
+    try:
+        conf = tomllib.loads(C.CONFIG.read_text())
+    except tomllib.TOMLDecodeError as e:
+        raise SystemExit(f"{C.CONFIG.name}: {e}") from None
+    return [(n, MACHINE_REP) for n in conf.get("mask_machines", []) if len(n) >= 3]
 
 
 def _private_words() -> list[tuple[str, str]]:

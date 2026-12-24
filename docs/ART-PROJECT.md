@@ -354,7 +354,8 @@ plain git (since v2.0 the day folders' pictures and videos are in Git LFS, §2.8
   name that reached a prompt; `mask_secrets` → `<secret>`, a key that may
   never be published, such as the ANT+ network key, a hex key also written
   byte by byte; `mask_brands` → `<brand>`, another company's brand name
-  that reached a prompt, in any case), API tokens (Vercel `vck_…`, Fly.io `FlyV1 fm2_…`, GitHub,
+  that reached a prompt, in any case; `mask_machines` → `<machine>`, a build
+  machine's name that must not be published – names are public otherwise), API tokens (Vercel `vck_…`, Fly.io `FlyV1 fm2_…`, GitHub,
   `sk-…`, Slack, AWS key ids) with `<token>` (2026-11-27: two tokens had
   reached day 16's prompts), e-mail addresses
   with `<e-mail>` and private IP addresses with `<ip>`. A user name is masked

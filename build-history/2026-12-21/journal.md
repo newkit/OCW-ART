@@ -1,6 +1,6 @@
 # OCW build diary – day 41, 2026-12-21
 
-116 commits (36 merges), +23638 / −2054 lines, 911 images, 23 videos, 0 sounds.
+140 commits (38 merges), +32758 / −2608 lines, 946 images, 23 videos, 0 sounds.
 
 ## Commits
 
@@ -100,6 +100,7 @@
 | 14:46 | `f27ebb02` (merge) | Merge bridge-crossing-clearance (merge queue, batch 23) |
 | 14:46 | `07069959` | Spec: next rows in queue order (merge queue, batch 23) |
 | 14:48 | `e0747844` | The status line is centred at the top (user, 2026-12-21: "center the top level HUD") |
+| 15:21 | `5e7c102c` | Detailed close plant models from the TreeGen Studio generator, in our low-poly look (T1) |
 | 15:37 | `5de29026` | Weather by region: a preset holds for the whole room, real and simulated weather per 25 km cell at each rider's place |
 | 15:40 | `5035ac3d` | E4d: the game server rides the earth root and names it; earth publish and GC |
 | 15:47 | `09577fb7` | E4d: box Notice::WorldChange (WorldGridId grew a field) |
@@ -112,16 +113,39 @@
 | 16:00 | `73c4a5ec` (merge) | Merge hud-h1-status-line (merge queue, batch 24) |
 | 16:00 | `52deeb23` | Spec: next rows in queue order (merge queue, batch 24) |
 | 16:44 | `72a514db` | E4d: the desktop test's WorldGridId names earth |
+| 17:07 | `3c480e1e` | Close plant level in the renderer (T2, WIP) |
 | 17:07 | `23c03c24` | Spec: version numbers at landing (11.37, 11.36, 11.35, 11.34) |
+| 17:14 | `ef57ebab` | Close plants: the dither test counts pixels |
 | 17:42 | `59147895` (merge) | Merge e4d-server-earth (merge queue, batch 25) |
 | 17:42 | `5ea3e270` | Spec: next rows in queue order (merge queue, batch 25) |
+| 18:09 | `c572ae82` | WIP: a path crosses a road without a junction by dipping under it |
+| 18:15 | `50528bf1` | A way ending on a road meets it and does not dip; one crossing at a polyline point counts once; spec row |
+| 18:15 | `fee1592d` (merge) | Merge origin/main into paths-under-roads |
 | 18:24 | `325d4353` | Spec: version numbers at landing (11.38) |
+| 18:30 | `2e83ea8e` | The price of a short dip is 4,000 per metre: the upper main road stays near its cap |
+| 19:26 | `65dcf374` | The price of a short dip is 1,000 per metre: a main road stays within 0.15 m of its cap where the headroom cannot be reached |
 | 19:27 | `5d5dd3c9` (merge) | Merge remote-tracking branch 'origin/main' into regional-weather |
+| 20:15 | `b52be404` | E4e: four regions on one earth: far view, routes, names and the connected region (work in progress) |
 | 20:18 | `9cc59a47` (merge) | Merge regional-weather (merge queue, batch 26) |
 | 20:18 | `7266bf65` | Spec: version numbers at landing (11.39) |
+| 20:22 | `10e5f3dc` | The detailed close plant models are drawn near the camera on the desktop (T2) |
+| 20:40 | `146c89a8` | The "newk it" down tube word is whole again far from a world's origin; the bike's hubs entirely green, its spokes black |
+| 20:56 | `41572658` | E4e: tests of four regions on one earth |
+| 21:00 | `79fea5c6` | Weather: no sun through a closed deck, strikes with one identity in every cell, each client only the cells near its rider |
+| 21:00 | `23dd36ea` (merge) | Merge remote-tracking branch 'origin/main' into regional-weather-2 |
+| 21:36 | `8e411a84` | Close Norway spruces get a real conifer crown: tiers of drooping branch whorls on the basic model's cone |
+| 21:42 | `d59b72b9` | Regional weather follow-up: older apps in the host's cell keep the room's message, tests read directed snapshots, spec row |
+| 22:10 | `952fe03b` | Fixed: riders and cars stand on the road that is drawn |
+| 22:22 | `33e8b629` | WIP note (deb restart): running at the restart – merge-check of d59b72b9 (log ~/tmp/rw2-mergecheck.log) and the after pictures on marge (rain-light-after); left: rerun both, before/after comparison, push, merge-queue add |
+| 22:22 | `64881b79` | Andorra trial config for the paths-under-roads builds (marge's data copy) |
+| 22:22 | `2f3742bc` | E4e: state before the deb restart (no code change) |
+| 23:15 | `8ad35e11` | A dip its ramps cannot reach (the ways share a vertex a few metres away) gets no rows and is listed short |
+| 23:19 | `6ab13f3f` | Fix the fixture of the unreachable dip test (one crossing) |
+| 23:21 | `ccc5cbc7` | Close plants: the flash check's ride as a shot list |
 | 23:23 | `8586318a` | Docs: a distilled, current-state summary of the spec |
 | 23:33 | `f84b7e62` (merge) | Merge spec-distilled (merge queue, batch 27) |
 | 23:43 | `e365d6b1` | Release 0.2.16 |
+| 23:51 | `be434e93` | Shot list for the Andorra path dip |
 
 ## Builds and build servers
 
@@ -1016,18 +1040,28 @@ Releases:
 | 15:46:29 | [154629-regional-weather-2026-12-21-weather-blend-5-x24500.jpg](154629-regional-weather-2026-12-21-weather-blend-5-x24500.jpg) |
 | 15:50:52 | [155052-earth-server-join-vaduz.jpg](155052-earth-server-join-vaduz.jpg) |
 | 15:52:08 | [155208-earth-server-join-andorra.jpg](155208-earth-server-join-andorra.jpg) |
+| 17:03:14 | [170314-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-basic.jpg](170314-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-basic.jpg) |
 | 17:03:14 | [170314-conifer-crowns-v1-tree-spruce-conical-a-basic.jpg](170314-conifer-crowns-v1-tree-spruce-conical-a-basic.jpg) |
+| 17:03:30 | [170330-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-close.jpg](170330-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-close.jpg) |
 | 17:03:30 | [170330-conifer-crowns-v1-tree-spruce-conical-a-close.jpg](170330-conifer-crowns-v1-tree-spruce-conical-a-close.jpg) |
 | 17:03:30 | [170330-conifer-crowns-v1-tree-spruce-conical-a-pair.jpg](170330-conifer-crowns-v1-tree-spruce-conical-a-pair.jpg) |
+| 17:03:45 | [170345-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-winter.jpg](170345-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-winter.jpg) |
 | 17:03:45 | [170345-conifer-crowns-v1-tree-spruce-conical-a-winter.jpg](170345-conifer-crowns-v1-tree-spruce-conical-a-winter.jpg) |
+| 17:04:01 | [170401-cf553dfb-dirty-shot-wayland-tree-spruce-conical-b-basic.jpg](170401-cf553dfb-dirty-shot-wayland-tree-spruce-conical-b-basic.jpg) |
 | 17:04:01 | [170401-conifer-crowns-v1-tree-spruce-conical-b-basic.jpg](170401-conifer-crowns-v1-tree-spruce-conical-b-basic.jpg) |
+| 17:04:16 | [170416-cf553dfb-dirty-shot-wayland-tree-spruce-conical-b-close.jpg](170416-cf553dfb-dirty-shot-wayland-tree-spruce-conical-b-close.jpg) |
 | 17:04:17 | [170417-conifer-crowns-v1-tree-spruce-conical-b-close.jpg](170417-conifer-crowns-v1-tree-spruce-conical-b-close.jpg) |
 | 17:04:17 | [170417-conifer-crowns-v1-tree-spruce-conical-b-pair.jpg](170417-conifer-crowns-v1-tree-spruce-conical-b-pair.jpg) |
+| 17:04:33 | [170433-cf553dfb-dirty-shot-wayland-tree-spruce-conical-c-basic.jpg](170433-cf553dfb-dirty-shot-wayland-tree-spruce-conical-c-basic.jpg) |
 | 17:04:33 | [170433-conifer-crowns-v1-tree-spruce-conical-c-basic.jpg](170433-conifer-crowns-v1-tree-spruce-conical-c-basic.jpg) |
+| 17:04:49 | [170449-cf553dfb-dirty-shot-wayland-tree-spruce-conical-c-close.jpg](170449-cf553dfb-dirty-shot-wayland-tree-spruce-conical-c-close.jpg) |
 | 17:04:49 | [170449-conifer-crowns-v1-tree-spruce-conical-c-close.jpg](170449-conifer-crowns-v1-tree-spruce-conical-c-close.jpg) |
 | 17:04:50 | [170450-conifer-crowns-v1-tree-spruce-conical-c-pair.jpg](170450-conifer-crowns-v1-tree-spruce-conical-c-pair.jpg) |
+| 17:07:43 | [170743-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-basic.jpg](170743-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-basic.jpg) |
+| 17:07:59 | [170759-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-close.jpg](170759-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-close.jpg) |
 | 17:07:59 | [170759-conifer-crowns-v2-tree-spruce-conical-a-close.jpg](170759-conifer-crowns-v2-tree-spruce-conical-a-close.jpg) |
 | 17:07:59 | [170759-conifer-crowns-v2-tree-spruce-conical-a-pair.jpg](170759-conifer-crowns-v2-tree-spruce-conical-a-pair.jpg) |
+| 17:08:15 | [170815-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-winter.jpg](170815-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-winter.jpg) |
 | 17:08:16 | [170816-conifer-crowns-v2-tree-spruce-conical-a-winter.jpg](170816-conifer-crowns-v2-tree-spruce-conical-a-winter.jpg) |
 | 17:18:48 | [171848-perf-forest-2026-12-21-leela-1280x720-capped-forest-dense-frames.png](171848-perf-forest-2026-12-21-leela-1280x720-capped-forest-dense-frames.png) |
 | 17:19:15 | [171915-perf-forest-2026-12-21-leela-1280x720-capped-forest-dense-graph.jpg](171915-perf-forest-2026-12-21-leela-1280x720-capped-forest-dense-graph.jpg) |
@@ -1162,8 +1196,11 @@ Releases:
 | 20:38:22 | [203822-23c03c24-dirty-shot-wayland-newkit-pine-right-8m.jpg](203822-23c03c24-dirty-shot-wayland-newkit-pine-right-8m.jpg) |
 | 20:38:40 | [203840-23c03c24-dirty-shot-wayland-newkit-pine-left-3m.jpg](203840-23c03c24-dirty-shot-wayland-newkit-pine-left-3m.jpg) |
 | 20:38:58 | [203858-23c03c24-dirty-shot-wayland-newkit-pine-left-8m.jpg](203858-23c03c24-dirty-shot-wayland-newkit-pine-left-8m.jpg) |
+| 20:39:33 | [203933-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-basic.jpg](203933-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-basic.jpg) |
+| 20:39:48 | [203948-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-close.jpg](203948-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-close.jpg) |
 | 20:39:48 | [203948-conifer-crowns-v3-tree-spruce-conical-a-close.jpg](203948-conifer-crowns-v3-tree-spruce-conical-a-close.jpg) |
 | 20:39:48 | [203948-conifer-crowns-v3-tree-spruce-conical-a-pair.jpg](203948-conifer-crowns-v3-tree-spruce-conical-a-pair.jpg) |
+| 20:40:04 | [204004-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-winter.jpg](204004-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-winter.jpg) |
 | 20:40:04 | [204004-conifer-crowns-v3-tree-spruce-conical-a-winter.jpg](204004-conifer-crowns-v3-tree-spruce-conical-a-winter.jpg) |
 | 20:42:50 | [204250-2026-12-21-plants-close-2-pine-tenerife-compare.jpg](204250-2026-12-21-plants-close-2-pine-tenerife-compare.jpg) |
 | 20:45:14 | [204514-where-to-ride-web-after-andorra-mouse-globe.png](204514-where-to-ride-web-after-andorra-mouse-globe.png) |
@@ -1230,12 +1267,18 @@ Releases:
 | 21:06:06 | [210606-where-to-ride-x11-after-blackforest-keys-pick.png](210606-where-to-ride-x11-after-blackforest-keys-pick.png) |
 | 21:06:10 | [210610-where-to-ride-x11-after-blackforest-keys-ask.png](210610-where-to-ride-x11-after-blackforest-keys-ask.png) |
 | 21:06:14 | [210614-where-to-ride-x11-after-blackforest-keys-after.png](210614-where-to-ride-x11-after-blackforest-keys-after.png) |
+| 21:08:41 | [210841-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-basic.jpg](210841-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-basic.jpg) |
 | 21:08:41 | [210841-conifer-crowns-v4-tree-pine-canary-a-basic.jpg](210841-conifer-crowns-v4-tree-pine-canary-a-basic.jpg) |
+| 21:08:57 | [210857-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-close.jpg](210857-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-close.jpg) |
 | 21:08:57 | [210857-conifer-crowns-v4-tree-pine-canary-a-close.jpg](210857-conifer-crowns-v4-tree-pine-canary-a-close.jpg) |
 | 21:08:57 | [210857-conifer-crowns-v4-tree-pine-canary-a-pair.jpg](210857-conifer-crowns-v4-tree-pine-canary-a-pair.jpg) |
+| 21:09:13 | [210913-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-winter.jpg](210913-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-winter.jpg) |
 | 21:09:13 | [210913-conifer-crowns-v4-tree-pine-canary-a-winter.jpg](210913-conifer-crowns-v4-tree-pine-canary-a-winter.jpg) |
+| 21:09:29 | [210929-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-basic.jpg](210929-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-basic.jpg) |
+| 21:09:45 | [210945-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-close.jpg](210945-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-close.jpg) |
 | 21:09:45 | [210945-conifer-crowns-v4-tree-spruce-conical-a-close.jpg](210945-conifer-crowns-v4-tree-spruce-conical-a-close.jpg) |
 | 21:09:45 | [210945-conifer-crowns-v4-tree-spruce-conical-a-pair.jpg](210945-conifer-crowns-v4-tree-spruce-conical-a-pair.jpg) |
+| 21:10:01 | [211001-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-winter.jpg](211001-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-winter.jpg) |
 | 21:10:01 | [211001-conifer-crowns-v4-tree-spruce-conical-a-winter.jpg](211001-conifer-crowns-v4-tree-spruce-conical-a-winter.jpg) |
 | 21:11:08 | [211108-where-to-ride-web-trace-andorra-mouse-globe.png](211108-where-to-ride-web-trace-andorra-mouse-globe.png) |
 | 21:11:27 | [211127-where-to-ride-web-trace-andorra-mouse-pick.png](211127-where-to-ride-web-trace-andorra-mouse-pick.png) |
@@ -1371,22 +1414,38 @@ Releases:
 | 21:49:35 | [214935-web-newkit-webgpu-web.jpg](214935-web-newkit-webgpu-web.jpg) |
 | 21:50:12 | [215012-web-newkit-webgl2-web-webgl2-newkit.jpg](215012-web-newkit-webgl2-web-webgl2-newkit.jpg) |
 | 21:50:12 | [215012-web-newkit-webgl2-web-webgl2.jpg](215012-web-newkit-webgl2-web-webgl2.jpg) |
+| 21:59:48 | [215948-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-basic.jpg](215948-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-basic.jpg) |
+| 22:00:05 | [220005-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-close.jpg](220005-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-close.jpg) |
 | 22:00:05 | [220005-conifer-crowns-tree-pine-canary-a-close.jpg](220005-conifer-crowns-tree-pine-canary-a-close.jpg) |
 | 22:00:06 | [220006-conifer-crowns-tree-pine-canary-a-pair.jpg](220006-conifer-crowns-tree-pine-canary-a-pair.jpg) |
+| 22:00:22 | [220022-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-winter.jpg](220022-cf553dfb-dirty-shot-wayland-tree-pine-canary-a-winter.jpg) |
 | 22:00:22 | [220022-conifer-crowns-tree-pine-canary-a-winter.jpg](220022-conifer-crowns-tree-pine-canary-a-winter.jpg) |
+| 22:00:39 | [220039-cf553dfb-dirty-shot-wayland-tree-pine-canary-b-basic.jpg](220039-cf553dfb-dirty-shot-wayland-tree-pine-canary-b-basic.jpg) |
 | 22:00:39 | [220039-conifer-crowns-tree-pine-canary-b-basic.jpg](220039-conifer-crowns-tree-pine-canary-b-basic.jpg) |
+| 22:00:56 | [220056-cf553dfb-dirty-shot-wayland-tree-pine-canary-b-close.jpg](220056-cf553dfb-dirty-shot-wayland-tree-pine-canary-b-close.jpg) |
 | 22:00:56 | [220056-conifer-crowns-tree-pine-canary-b-close.jpg](220056-conifer-crowns-tree-pine-canary-b-close.jpg) |
 | 22:00:56 | [220056-conifer-crowns-tree-pine-canary-b-pair.jpg](220056-conifer-crowns-tree-pine-canary-b-pair.jpg) |
+| 22:01:12 | [220112-cf553dfb-dirty-shot-wayland-tree-pine-canary-c-basic.jpg](220112-cf553dfb-dirty-shot-wayland-tree-pine-canary-c-basic.jpg) |
 | 22:01:12 | [220112-conifer-crowns-tree-pine-canary-c-basic.jpg](220112-conifer-crowns-tree-pine-canary-c-basic.jpg) |
+| 22:01:29 | [220129-cf553dfb-dirty-shot-wayland-tree-pine-canary-c-close.jpg](220129-cf553dfb-dirty-shot-wayland-tree-pine-canary-c-close.jpg) |
 | 22:01:29 | [220129-conifer-crowns-tree-pine-canary-c-close.jpg](220129-conifer-crowns-tree-pine-canary-c-close.jpg) |
 | 22:01:30 | [220130-conifer-crowns-tree-pine-canary-c-pair.jpg](220130-conifer-crowns-tree-pine-canary-c-pair.jpg) |
+| 22:01:46 | [220146-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-basic.jpg](220146-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-basic.jpg) |
+| 22:02:02 | [220202-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-close.jpg](220202-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-close.jpg) |
 | 22:02:02 | [220202-conifer-crowns-tree-spruce-conical-a-close.jpg](220202-conifer-crowns-tree-spruce-conical-a-close.jpg) |
 | 22:02:03 | [220203-conifer-crowns-tree-spruce-conical-a-pair.jpg](220203-conifer-crowns-tree-spruce-conical-a-pair.jpg) |
+| 22:02:19 | [220219-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-winter.jpg](220219-cf553dfb-dirty-shot-wayland-tree-spruce-conical-a-winter.jpg) |
 | 22:02:19 | [220219-conifer-crowns-tree-spruce-conical-a-winter.jpg](220219-conifer-crowns-tree-spruce-conical-a-winter.jpg) |
+| 22:02:35 | [220235-cf553dfb-dirty-shot-wayland-tree-spruce-conical-b-basic.jpg](220235-cf553dfb-dirty-shot-wayland-tree-spruce-conical-b-basic.jpg) |
+| 22:02:51 | [220251-cf553dfb-dirty-shot-wayland-tree-spruce-conical-b-close.jpg](220251-cf553dfb-dirty-shot-wayland-tree-spruce-conical-b-close.jpg) |
 | 22:02:51 | [220251-conifer-crowns-tree-spruce-conical-b-close.jpg](220251-conifer-crowns-tree-spruce-conical-b-close.jpg) |
 | 22:02:51 | [220251-conifer-crowns-tree-spruce-conical-b-pair.jpg](220251-conifer-crowns-tree-spruce-conical-b-pair.jpg) |
+| 22:03:08 | [220308-cf553dfb-dirty-shot-wayland-tree-spruce-conical-c-basic.jpg](220308-cf553dfb-dirty-shot-wayland-tree-spruce-conical-c-basic.jpg) |
+| 22:03:23 | [220323-cf553dfb-dirty-shot-wayland-tree-spruce-conical-c-close.jpg](220323-cf553dfb-dirty-shot-wayland-tree-spruce-conical-c-close.jpg) |
 | 22:03:24 | [220324-conifer-crowns-tree-spruce-conical-c-close.jpg](220324-conifer-crowns-tree-spruce-conical-c-close.jpg) |
 | 22:03:24 | [220324-conifer-crowns-tree-spruce-conical-c-pair.jpg](220324-conifer-crowns-tree-spruce-conical-c-pair.jpg) |
+| 22:08:06 | [220806-leela-OCW-road-height-bumps-road-heights-after-after-duo-ada.jpg](220806-leela-OCW-road-height-bumps-road-heights-after-after-duo-ada.jpg) |
+| 22:08:06 | [220806-leela-OCW-road-height-bumps-road-heights-after-after-duo-bea.jpg](220806-leela-OCW-road-height-bumps-road-heights-after-after-duo-bea.jpg) |
 | 23:20:12 | [232012-where-to-ride-web-live-blackforest-mouse-globe.png](232012-where-to-ride-web-live-blackforest-mouse-globe.png) |
 | 23:20:12 | [232012-where-to-ride-web-live-blackforest-mouse-pick.png](232012-where-to-ride-web-live-blackforest-mouse-pick.png) |
 | 23:20:14 | [232014-where-to-ride-web-live-blackforest-mouse-ask.png](232014-where-to-ride-web-live-blackforest-mouse-ask.png) |

@@ -1,6 +1,6 @@
 # OCW build diary – day 42, 2026-12-22
 
-81 commits (28 merges), +9663 / −1205 lines, 2039 images, 108 videos, 0 sounds.
+92 commits (32 merges), +10741 / −1307 lines, 2061 images, 108 videos, 0 sounds.
 
 ## Commits
 
@@ -14,6 +14,7 @@
 | 01:47 | `1b4f9d38` | The reach of a dip counts the upper road's cap at the dip, not its class grade |
 | 02:06 | `0a2b4437` | README: the latest release is v0.2.16 |
 | 02:18 | `62b4f535` | HUD H2: the navi's five screens (Map, Ride, Climb, Totals, Status), N cycles them, automatic switching |
+| 03:07 | `1625e19a` | Fixed: parked cars stand with all four wheels on the drawn ground, and only where a car would be parked |
 | 03:54 | `34cb177f` | Perf recorder test: build the image with its data (clippy field_reassign_with_default) |
 | 04:17 | `3f7a73a3` (merge) | Merge newkit-downtube-lettering (merge queue, batch 28) |
 | 04:17 | `40b173e4` | Spec: next rows in queue order (merge queue, batch 28) |
@@ -73,6 +74,8 @@
 | 19:28 | `92b28c1c` | Spec: version numbers at landing (11.53, 11.52, 11.51) |
 | 20:01 | `92a8857e` | Spec: the navi's room on an upright phone, as found |
 | 20:08 | `c62d7de9` (merge) | Merge remote-tracking branch 'origin/main' into hud-h3-navi-settings |
+| 20:33 | `5b0f472c` | Net: a ride goes on at once after a network drop (spec 6.2) |
+| 20:33 | `5f7b3e30` | Tests: no tight wall-clock limits on busy machines |
 | 20:56 | `c331ed4e` | Spec: the tile handover's measured flashes |
 | 20:56 | `c4a41a00` (merge) | Merge main into plants-one-frame-gap |
 | 20:56 | `61c84cfa` | Spec: the one open far-ground frame |
@@ -82,11 +85,19 @@
 | 21:28 | `280a7fb7` (merge) | Merge hud-h3-navi-settings (merge queue, batch 34) |
 | 21:28 | `6b359720` | Spec: next rows in queue order (merge queue, batch 34) |
 | 22:42 | `0f867fb8` | Spec: version numbers at landing (11.55, 11.54) |
+| 22:44 | `d0c563b6` | Parked cars: the before / after shot list with places where cars hung |
+| 23:14 | `70bc2d2f` | VR pictures without a headset: --vr-sim-eye sets the simulated eyes' pixels, the screenshot is the left eye; vr look-down leans in |
+| 23:15 | `27ba1f45` | Grid world pictures: riders on a gravel, a mountain and a time-trial bike; the VR bike computer's before list |
 | 23:18 | `43025a59` (merge) | Merge remote-tracking branch 'origin/main' into build-machine-paris |
 | 23:19 | `153bb150` | paris: a fourth Linux build machine, without a GPU and with 16 GB |
+| 23:21 | `5ed50dbc` (merge) | Merge remote-tracking branch 'origin/main' into merge-queue-gc-after |
+| 23:22 | `76ff316e` (merge) | Merge main (parked cars' stand and the driving cars' road heights kept together) |
+| 23:22 | `1955b42e` | Merge queue: the clean-up after a landing runs detached |
 | 23:26 | `de8f1618` (merge) | Merge pick-machine-free-disk (merge queue, batch 35) |
 | 23:26 | `ffd81c88` (merge) | Merge where-to-ride-live-maps (merge queue, batch 35) |
 | 23:26 | `0c31437a` | Spec: next rows in queue order (merge queue, batch 35) |
+| 23:29 | `ecc899ea` (merge) | Merge main (spec 11.55) into parked-cars-stand |
+| 23:30 | `a87a9a8d` (merge) | Merge parked-merge (parked cars' stand on main 11.55) into traffic-lean-grid |
 
 ## Builds and build servers
 
@@ -387,7 +398,7 @@ Releases:
 
 ## Incidents
 
-335 collected (disk-full 28, janitor-delete 273, machine-offline 11, machine-online 10, runs-failed 1, unit-failed 12), 0 with root-cause notes ([incidents.md](incidents.md)).
+335 collected (disk-full 28, janitor-delete 273, machine-offline 11, machine-online 10, runs-failed 1, unit-failed 12), 0 with user-cause notes ([incidents.md](incidents.md)).
 
 | Time | Kind | Machine | What |
 |---|---|---|---|
@@ -2402,7 +2413,9 @@ Releases:
 | 22:28:05 | [222805-xr-base-grid-web-xr-page-quest3-layers.jpg](222805-xr-base-grid-web-xr-page-quest3-layers.jpg) |
 | 22:28:05 | [222805-xr-base-grid-web-xr-page-quest3-no-layers.jpg](222805-xr-base-grid-web-xr-page-quest3-no-layers.jpg) |
 | 22:28:05 | [222805-xr-base-grid-web-xr-page-quest3-switch.jpg](222805-xr-base-grid-web-xr-page-quest3-switch.jpg) |
+| 22:31:46 | [223146-c301f651-shot-wayland-town-air-frames.jpg](223146-c301f651-shot-wayland-town-air-frames.jpg) |
 | 22:34:10 | [223410-o16-o16-after-marge-x-photo-forest-frames.png](223410-o16-o16-after-marge-x-photo-forest-frames.png) |
+| 22:37:05 | [223705-c301f651-shot-wayland-country-air-frames.jpg](223705-c301f651-shot-wayland-country-air-frames.jpg) |
 | 22:41:49 | [224149-2026-12-22-parked-cars-2-after-parked-street2-l.jpg](224149-2026-12-22-parked-cars-2-after-parked-street2-l.jpg) |
 | 22:43:51 | [224351-2026-12-22-parked-cars-2-after-parked-street3-l.jpg](224351-2026-12-22-parked-cars-2-after-parked-street3-l.jpg) |
 | 22:44:27 | [224427-parked-cars-stand-after-parked-street1-l.jpg](224427-parked-cars-stand-after-parked-street1-l.jpg) |
@@ -2506,6 +2519,12 @@ Releases:
 | 23:18:59 | [231859-web-xr-web-xr-xr-sweep.mp4](231859-web-xr-web-xr-xr-sweep.mp4) |
 | 23:18:59 | [231859-web-xr-web-xr-xr-turned.jpg](231859-web-xr-web-xr-xr-turned.jpg) |
 | 23:18:59 | [231859-web-xr-web-xr-xr-view.jpg](231859-web-xr-web-xr-xr-view.jpg) |
+| 23:22:18 | [232218-f9aad4db-dirty-shot-wayland-web-mp-drop-5s-desktop.jpg](232218-f9aad4db-dirty-shot-wayland-web-mp-drop-5s-desktop.jpg) |
+| 23:22:18 | [232218-leela-OCW-net-recover-after-drop-drop-after-web-mp-drop-5s.jpg](232218-leela-OCW-net-recover-after-drop-drop-after-web-mp-drop-5s.jpg) |
+| 23:24:51 | [232451-f9aad4db-dirty-shot-wayland-web-mp-home-wifi-desktop.jpg](232451-f9aad4db-dirty-shot-wayland-web-mp-home-wifi-desktop.jpg) |
+| 23:24:51 | [232451-leela-OCW-net-recover-after-drop-drop-after-web-mp-home-wifi.jpg](232451-leela-OCW-net-recover-after-drop-drop-after-web-mp-home-wifi.jpg) |
+| 23:27:23 | [232723-f9aad4db-dirty-shot-wayland-web-mp-mobile-4g-desktop.jpg](232723-f9aad4db-dirty-shot-wayland-web-mp-mobile-4g-desktop.jpg) |
+| 23:27:23 | [232723-leela-OCW-net-recover-after-drop-drop-after-web-mp-mobile-4g.jpg](232723-leela-OCW-net-recover-after-drop-drop-after-web-mp-mobile-4g.jpg) |
 | 23:29:05 | [232905-xr-before-web-xr-headset-broken-layers.png](232905-xr-before-web-xr-headset-broken-layers.png) |
 | 23:29:05 | [232905-xr-before-web-xr-headset-opaque.png](232905-xr-before-web-xr-headset-opaque.png) |
 | 23:29:05 | [232905-xr-before-web-xr-headset-quest3-layers.png](232905-xr-before-web-xr-headset-quest3-layers.png) |
@@ -2516,6 +2535,14 @@ Releases:
 | 23:29:05 | [232905-xr-before-web-xr-page-quest3-layers.jpg](232905-xr-before-web-xr-page-quest3-layers.jpg) |
 | 23:29:05 | [232905-xr-before-web-xr-page-quest3-no-layers.jpg](232905-xr-before-web-xr-page-quest3-no-layers.jpg) |
 | 23:29:05 | [232905-xr-before-web-xr-page-quest3-switch.jpg](232905-xr-before-web-xr-page-quest3-switch.jpg) |
+| 23:29:56 | [232956-f9aad4db-dirty-shot-wayland-web-mp-bad-desktop.jpg](232956-f9aad4db-dirty-shot-wayland-web-mp-bad-desktop.jpg) |
+| 23:29:56 | [232956-leela-OCW-net-recover-after-drop-drop-after-web-mp-bad.jpg](232956-leela-OCW-net-recover-after-drop-drop-after-web-mp-bad.jpg) |
+| 23:32:29 | [233229-f9aad4db-dirty-shot-wayland-web-mp-drop-5s-desktop.jpg](233229-f9aad4db-dirty-shot-wayland-web-mp-drop-5s-desktop.jpg) |
+| 23:32:29 | [233229-leela-OCW-net-recover-after-drop-drop-after-web-mp-drop-5s.jpg](233229-leela-OCW-net-recover-after-drop-drop-after-web-mp-drop-5s.jpg) |
+| 23:36:41 | [233641-f9aad4db-dirty-shot-wayland-web-mp-drop-5s-desktop.jpg](233641-f9aad4db-dirty-shot-wayland-web-mp-drop-5s-desktop.jpg) |
+| 23:36:41 | [233641-leela-OCW-net-recover-after-drop-drop-before-web-mp-drop-5s.jpg](233641-leela-OCW-net-recover-after-drop-drop-before-web-mp-drop-5s.jpg) |
+| 23:39:15 | [233915-f9aad4db-dirty-shot-wayland-web-mp-home-wifi-desktop.jpg](233915-f9aad4db-dirty-shot-wayland-web-mp-home-wifi-desktop.jpg) |
+| 23:39:15 | [233915-leela-OCW-net-recover-after-drop-drop-before-web-mp-home-wifi.jpg](233915-leela-OCW-net-recover-after-drop-drop-before-web-mp-home-wifi.jpg) |
 | 23:40:07 | [234007-web-xr-streamed-web-xr-after.jpg](234007-web-xr-streamed-web-xr-after.jpg) |
 | 23:40:07 | [234007-web-xr-streamed-web-xr-blit-stopped.jpg](234007-web-xr-streamed-web-xr-blit-stopped.jpg) |
 | 23:40:07 | [234007-web-xr-streamed-web-xr-flat.jpg](234007-web-xr-streamed-web-xr-flat.jpg) |
@@ -2602,4 +2629,10 @@ Releases:
 | 23:40:07 | [234007-web-xr-streamed-web-xr-xr-sweep.mp4](234007-web-xr-streamed-web-xr-xr-sweep.mp4) |
 | 23:40:07 | [234007-web-xr-streamed-web-xr-xr-turned.jpg](234007-web-xr-streamed-web-xr-xr-turned.jpg) |
 | 23:40:07 | [234007-web-xr-streamed-web-xr-xr-view.jpg](234007-web-xr-streamed-web-xr-xr-view.jpg) |
+| 23:41:49 | [234149-f9aad4db-dirty-shot-wayland-web-mp-mobile-4g-desktop.jpg](234149-f9aad4db-dirty-shot-wayland-web-mp-mobile-4g-desktop.jpg) |
+| 23:41:49 | [234149-leela-OCW-net-recover-after-drop-drop-before-web-mp-mobile-4g.jpg](234149-leela-OCW-net-recover-after-drop-drop-before-web-mp-mobile-4g.jpg) |
+| 23:44:26 | [234426-f9aad4db-dirty-shot-wayland-web-mp-bad-desktop.jpg](234426-f9aad4db-dirty-shot-wayland-web-mp-bad-desktop.jpg) |
+| 23:44:26 | [234426-leela-OCW-net-recover-after-drop-drop-before-web-mp-bad.jpg](234426-leela-OCW-net-recover-after-drop-drop-before-web-mp-bad.jpg) |
+| 23:47:05 | [234705-f9aad4db-dirty-shot-wayland-web-mp-drop-5s-desktop.jpg](234705-f9aad4db-dirty-shot-wayland-web-mp-drop-5s-desktop.jpg) |
+| 23:47:05 | [234705-leela-OCW-net-recover-after-drop-drop-before-web-mp-drop-5s.jpg](234705-leela-OCW-net-recover-after-drop-drop-before-web-mp-drop-5s.jpg) |
 | 23:50:51 | [235051-o16-o16-after-marge-x-photo-valley-frames.png](235051-o16-o16-after-marge-x-photo-valley-frames.png) |
