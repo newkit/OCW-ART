@@ -21,12 +21,15 @@ from . import co2 as CO2
 from . import core as C
 from . import emoji as E
 from . import features as F
+from . import flow as FL
+from . import look as LK
+from . import sfx as SFX
 from .core import ART, DAYS, ffmpeg, FONTS, FPS, H, log, LOGO, now_meta, PINK, probe_duration, RATE, VIDEO, VIOLET, W
 from .fonts import render_fonts_dir
 from .journal import incident_text, journal, media_of
 from .mask import mask
 from .music import Music
-from .sfx import sfx_bell, sfx_ding, sfx_pop, sfx_tick, sfx_whoosh, write_wav
+from .sfx import write_wav
 from .subtitles import esc, num_fmt, prompt_lines, Subs
 
 # ------------------------------------------------------------------ frames
@@ -114,6 +117,64 @@ def seeded(name: str) -> random.Random:
     return random.Random(int(hashlib.md5(name.encode()).hexdigest()[:8], 16))
 
 
+DETAIL = (96, 54)  # the detail map's cells over the frame
+
+
+def detail_map(src: Path, day: str):
+    """How busy a picture is, cell by cell (look.place puts text where it is
+    calm): the brightness steps between neighbouring cells of the picture
+    as it is shown, scaled down to 96 x 54. Rows of numbers 0 … 255, or
+    None if the picture cannot be read. Cached beside the norm stills."""
+    cols, rows = DETAIL
+    try:
+        cache = C.WORK / day / "detail" / (src.name + ".json")
+        if cache.exists():
+            return json.loads(cache.read_text())
+        still = norm_still(src, day)
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        raw = cache.with_name(f".{os.getpid()}-{src.name}.gray")
+        ffmpeg("-i", still, "-frames:v", "1", "-vf", f"scale={cols}:{rows},format=gray", "-f", "rawvideo", raw)
+        px = raw.read_bytes()
+        raw.unlink()
+        if len(px) < cols * rows:
+            return None
+        det = []
+        for r in range(rows):
+            row = []
+            for c in range(cols):
+                v = px[r * cols + c]
+                right = px[r * cols + min(cols - 1, c + 1)]
+                down = px[min(rows - 1, r + 1) * cols + c]
+                row.append(abs(right - v) + abs(down - v))
+            det.append(row)
+        tmp = cache.with_name(f".{os.getpid()}-{cache.name}")
+        tmp.write_text(json.dumps(det, separators=(",", ":")))
+        tmp.replace(cache)
+        return det
+    except Exception:  # a missing or unreadable picture: no map, the default place
+        return None
+
+
+def page_fit(src: str, dst: str, box: tuple) -> str:
+    """A filter chain: the picture `src` whole in `box` (x, y, w, h of the
+    frame) over a blurred, darkened copy of itself."""
+    x, y, w, h = box
+    return (f"{src}split[pa{dst}][pb{dst}];"
+            f"[pa{dst}]scale={W}:{H},boxblur=30:3,eq=brightness=-0.22:saturation=0.9[pbg{dst}];"
+            f"[pb{dst}]scale={w}:{h}[pfg{dst}];"
+            f"[pbg{dst}][pfg{dst}]overlay={x}:{y},setsar=1,format=yuv420p[{dst}]")
+
+
+def page_still(src: Path, seconds: float, out: Path, day: str, box: tuple):
+    """A screenshot of a menu or a page (the day script's `page`): shown
+    whole and still in the part of the frame the texts leave free (`box`,
+    look.chapter_layout), so that no panel or note covers its own text."""
+    still = norm_still(src, day)
+    n = max(1, round(seconds * FPS))
+    ffmpeg("-loop", "1", "-framerate", str(FPS), "-t", f"{seconds + 1:.3f}", "-i", still, "-filter_complex",
+           page_fit("[0:v]", "v", box), "-map", "[v]", "-frames:v", str(n), *ENC, out)
+
+
 def kenburns(src: Path, seconds: float, out: Path, day: str, focus=None):
     """A still with a slow zoom and drift (direction from the file name).
     `focus` = [x, y, zoom] (x, y as fractions of the picture): a push in
@@ -162,6 +223,57 @@ def split(a: Path, b: Path, seconds: float, out: Path, day: str):
            "-map", "[v]", "-frames:v", str(n), *ENC, out)
 
 
+def split_times(grid: FL.Grid, seconds: float) -> tuple[float, float]:
+    """When a before / after shot of `seconds` wipes, from the shot's start:
+    (start of the wipe, its length) – the "before" picture holds for about
+    two fifths of the shot, to a cut unit; the wipe takes about half a second."""
+    u = grid.unit
+    hold = max(1, round(seconds * 0.4 / u)) * u
+    wipe = max(2, 2 * round(min(0.7, max(0.4, u)) * FPS / 2)) / FPS
+    return min(hold, max(u, seconds - wipe - u)), wipe
+
+
+def before_after(a: Path, b: Path, seconds: float, out: Path, day: str, wipe_at: float, wipe_s: float,
+                 box: tuple | None = None):
+    """Before, then after, both as whole pictures in the same place: the
+    "before" picture holds, a bright seam wipes across from the left and
+    leaves the "after" picture; a slow push in over all (the labels are
+    text, look.label_text). `wipe_at`: seconds into the file."""
+    n = max(1, round(seconds * FPS))
+    sa, sb = norm_still(a, day), norm_still(b, day)
+    src = ["-loop", "1", "-framerate", str(FPS), "-t", f"{seconds + 1:.3f}"]
+    pre = f"fps={FPS},format=yuv420p,settb=AVTB,setsar=1"
+    wipe = (f"[a][b]xfade=transition=wiperight:duration={wipe_s:.4f}:offset={wipe_at:.4f}[x];"
+            f"[x][2:v]overlay=x='W*(t-{wipe_at:.4f})/{wipe_s:.4f}-5':y=0:eval=frame:"
+            f"enable='between(t,{wipe_at:.4f},{wipe_at + wipe_s:.4f})'")
+    if box:  # a page: whole and still in its box (page_still), the seam over the frame
+        graph = (f"[0:v]{pre}[a0];[1:v]{pre}[b0];{page_fit('[a0]', 'a', box)};{page_fit('[b0]', 'b', box)};"
+                 f"{wipe},setsar=1,format=yuv420p[v]")
+    else:
+        graph = (f"[0:v]{pre}[a];[1:v]{pre}[b];{wipe},"
+                 f"scale={W * 3 // 2}:{H * 3 // 2},"
+                 f"zoompan=z='1+0.035*on/{n}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=1:s={W}x{H}:fps={FPS},"
+                 f"setsar=1,format=yuv420p[v]")
+    ffmpeg(*src, "-i", sa, *src, "-i", sb, "-f", "lavfi", "-i", f"color=c=0x{PINK}:s=10x{H}:r={FPS}",
+           "-filter_complex", graph, "-map", "[v]", "-frames:v", str(n), *ENC, out)
+
+
+def logo_graph(logos: list, base: str) -> tuple[list[str], str]:
+    """The project's logo on top of the stream `base` (after the text layer,
+    so it sits on the panels): (x, y) its top left, `size` px, fading in at
+    `from` and out before `to` (seconds of the video). Returns the filters
+    and the output label. A movie source, read only when asked (4.3)."""
+    filt, prev = [], base
+    for i, (x, y, size, a, b) in enumerate(logos):
+        filt.append(f"movie=filename='{LOGO}',loop=loop=-1:size=1,setpts=N/({FPS}*TB),scale={size}:{size},"
+                    f"format=rgba,fade=t=in:st={a:.3f}:d=0.26:alpha=1,"
+                    f"fade=t=out:st={max(a + 0.3, b - 0.22):.3f}:d=0.22:alpha=1[lg{i}]")
+        filt.append(f"{prev}[lg{i}]overlay=x={x:.0f}:y={y:.0f}:eval=frame:eof_action=pass:"
+                    f"enable='between(t,{a:.3f},{b:.3f})'[lv{i}]")
+        prev = f"[lv{i}]"
+    return filt, prev
+
+
 def card(seconds: float, out: Path, color: str = VIOLET):
     n = max(1, round(seconds * FPS))
     ffmpeg("-f", "lavfi", "-i", f"color=c=0x{color}:s={W}x{H}:r={FPS}", "-vf",
@@ -195,26 +307,35 @@ def stills_of(day: str, skip=()) -> list[dict]:
     return out
 
 
-def timelapse(day: str, out: Path, skip=()) -> tuple[float, list[tuple[float, float, dict]]]:
-    """Every picture of the day, fast, in time order. Returns the duration
-    and (start, end, picture) for the overlay."""
+def timelapse(day: str, out: Path, skip=(), grid: FL.Grid | None = None, head: float = 0.0,
+              tail: float = 0.0) -> tuple[float, list[tuple[float, float, dict]]]:
+    """The day in a few bars: pictures spread evenly over the day, in time
+    order, one per cut unit of the beat grid (flow.timelapse_plan: never more
+    than three a second), hard cuts. `head` / `tail`: seconds the first and
+    the last picture are longer (the join's overlaps). Returns the duration
+    without head and tail and (start, end, picture) for the overlay, from
+    the first cut; each picture has `count`, its number among all the day's
+    pictures."""
     pics = stills_of(day, skip)
-    total = min(26.0, max(10.0, len(pics) * 0.11))
-    per = total / max(1, len(pics))
-    frames = max(2, round(per * FPS))
+    grid = grid or FL.Grid(108)
+    plan = FL.timelapse_plan(grid, len(pics))
     lst = out.with_suffix(".txt")
     rows, t, lines = [], 0.0, []
-    for m in pics:
+    f0 = FL.frame(-head)
+    for k, (i, d) in enumerate(plan):
+        m = dict(pics[i], count=i + 1)
         p = norm_still(C.HIST / day / m["file"], day)
-        d = frames / FPS
-        lines.append(f"file '{p}'\nduration {d:.4f}\n")
+        a = t if k else -head
+        b = t + d + (tail if k == len(plan) - 1 else 0.0)
+        frames = FL.frame(b) - FL.frame(a)
+        lines.append(f"file '{p}'\nduration {frames / FPS:.5f}\n")
         rows.append((t, t + d, m))
         t += d
-    lines.append(f"file '{norm_still(C.HIST / day / pics[-1]['file'], day)}'\n")
+    lines.append(f"file '{norm_still(C.HIST / day / pics[plan[-1][0]]['file'], day)}'\n")
     lst.write_text("".join(lines))
     ffmpeg("-f", "concat", "-safe", "0", "-i", lst, "-vf",
-           f"fps={FPS},eq=saturation=1.15:contrast=1.05,vignette=PI/5,format=yuv420p",
-           "-frames:v", str(round(t * FPS)), *ENC, out)
+           f"fps={FPS},eq=saturation=1.1:contrast=1.03,vignette=PI/5,format=yuv420p",
+           "-frames:v", str(FL.frame(t + tail) - f0), *ENC, out)
     return t, rows
 
 
@@ -233,7 +354,7 @@ def mosaic(day: str, seconds: float, out: Path, skip=()):
     ffmpeg(*inputs, "-filter_complex", ";".join(filt), "-map", "[m]", "-frames:v", "1", tile)
     ffmpeg("-loop", "1", "-i", tile, "-filter_complex",
            f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-           f"eq=brightness=-0.32:saturation=0.7,boxblur=3:1,"
+           f"eq=brightness=-0.36:saturation=0.75,boxblur=6:2,"
            f"zoompan=z='1.12-0.1*on/{n}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=1:s={W}x{H}:fps={FPS},"
            f"vignette=PI/4,format=yuv420p[v]",
            "-map", "[v]", "-frames:v", str(n), *ENC, out)
@@ -339,9 +460,11 @@ class Ctx:
 
     Times are seconds of the finished video. `segs`: (file, seconds, music
     section) in order; `at()` is where the next one starts (segments overlap
-    by `xf`). `sub`: the ASS text layer; `sfx`: (time, kind) with kind
-    "bell", "pop", "tick", "ding", "whoosh" or a list of samples at RATE
-    (mono floats, e.g. from ocwart.sfx), optionally a third item, the gain;
+    by `xf`). `sub`: the ASS text layer; `sfx`: (time, kind) with kind a
+    job of ocwart.sfx ("open", "chapter", "move", "note", "count", "end"; the
+    old names "bell", "ding", "whoosh", "pop", "tick" give the same sounds)
+    or a list of samples at RATE (mono floats), optionally a third item, the
+    gain;
     `emoji`: emoji.Overlay on the finished video; `duck`: (start, end, music
     level) for the music; `audio`: (file, start, gain) sounds mixed in."""
     day: str
@@ -364,6 +487,18 @@ class Ctx:
     ch0: int = 0
     tl_rows: list = field(default_factory=list)
     roll: list = field(default_factory=list)  # the features roll's pages
+    # The beat-grid timeline of the standard video (3.3); a concept that
+    # joins its own segments leaves them empty and gets the uniform `xf`.
+    lines: list = field(default_factory=list)   # where each segment is first seen whole: a bar line
+    trans: list = field(default_factory=list)   # per segment: (kind, seconds) of the transition into it
+    marked: list = field(default_factory=list)  # per segment: the music leads into it (fill, riser)
+    total: float = 0.0
+    parts: list = field(default_factory=list)   # plan_standard()'s segments
+    logos: list = field(default_factory=list)   # the logo over the text: (x, y, size, from, to), video times
+    title_view: tuple | None = None             # (subject, detail map) of the hero picture (look.place)
+    ch_layout: dict = field(default_factory=dict)  # per chapter: look.chapter_layout()
+    band: object = None                         # music.Music of the day
+    sound: dict = field(default_factory=dict)   # the measured mix (soundtrack())
 
     @property
     def num(self) -> int:
@@ -377,11 +512,27 @@ class Ctx:
     def beat(self) -> float:
         return 60.0 / self.bpm
 
+    @property
+    def grid(self) -> FL.Grid:
+        return FL.Grid(self.bpm)
+
+    @property
+    def theme(self) -> LK.Theme:
+        return LK.theme_for(self.num, self.sc)
+
+    def music_band(self) -> Music:
+        if self.band is None:
+            self.band = Music(bpm=self.bpm, key=self.sc.get("key", "C"), seed=self.num,
+                              style=self.sc.get("style"), mode=self.sc.get("mode"))
+        return self.band
+
     def at(self) -> float:
         return sum(d - self.xf for _, d, _ in self.segs)
 
     def timeline(self) -> float:
         """Fills `starts`; returns the total length."""
+        if self.trans:  # laid out on the beat grid already (plan_standard)
+            return self.total
         self.starts, t = [], 0.0
         for _, d, _ in self.segs:
             self.starts.append(t)
@@ -454,14 +605,14 @@ def chat_layout(lines: list, seconds: float, start: float = 0.0) -> list[dict]:
 
 
 def chat_subs(ctx: "Ctx", lines: list, start: float, seconds: float):
-    """A chat card's text (4.2): the bubbles in the prompt style, a pop each,
+    """A chat card's text (4.2): the bubbles in the prompt style, a tap each,
     an emoji beside a bubble when the line has one."""
     end = start + seconds - 0.15
     for b in chat_layout(lines, seconds, start):
         an, x = ("\\an7", 60) if b["left"] else ("\\an9", 1860)
         ctx.sub.add(b["t"], end, "PromptWho", f"{{{an}\\pos({x},{b['y']})\\fad(80,150)}}{esc(b['who'].upper())}")
         ctx.sub.add(b["t"], end, "Prompt", f"{{{an}\\pos({x},{b['text_y']})\\fad(80,150)}}{b['text']}")
-        ctx.sfx.append((b["t"], "pop"))
+        ctx.sfx.append((b["t"], "note"))
         if b["emoji"]:
             ctx.emoji.append(E.Overlay(b["emoji"], b["x_emoji"], b["y_emoji"], 110, b["t"] + 0.1, end,
                                        fade_out=0.15, pop=0.2))
@@ -478,6 +629,7 @@ def render(day: str, variant: str | None = None) -> Path:
     work.mkdir(parents=True)
     ctx = Ctx(day=day, variant=variant, sc=sc, j=j, work=work, out=video_path(day, int(j["number"]), variant),
               module=concept(sc), xf=float(sc.get("xfade", XF)))
+    ctx.sub.theme = ctx.theme
     if ctx.hook("setup"):
         ctx.module.setup(ctx)
     if ctx.hook("render"):  # the concept makes the whole video itself (with assemble())
@@ -499,190 +651,273 @@ def render_shot(ctx: Ctx, shot: dict, secs: float, out: Path, at: float):
         shots[shot["kind"]](ctx, shot, secs, out, at)
     elif "split" in shot:
         a, b = shot["split"]
-        split(media_path(day, a), media_path(day, b), secs, out, day)
+        if ctx.trans:  # before, a wipe, after; `_wipe`: (seconds into the file, length), plan_standard
+            before_after(media_path(day, a), media_path(day, b), secs, out, day, *shot["_wipe"],
+                         box=shot.get("_page"))
+        else:
+            split(media_path(day, a), media_path(day, b), secs, out, day)
     elif "flicker" in shot:
         period = float(shot.get("beats", 1)) * ctx.beat
         flicker([media_path(day, f) for f in shot["flicker"]], secs, out, day, period, at,
                 float(shot.get("zoom", 0.04)))
     elif "card" in shot or "chat" in shot:
-        card(secs, out, shot.get("color", VIOLET))
+        card(secs, out, shot.get("color", ctx.theme.c["card"] if ctx.trans else VIOLET))
     else:
         src = media_path(day, shot["file"])
         if src.suffix.lower() in VIDEO:
             clip(src, float(shot.get("start", 0)), secs, float(shot.get("speed", 1)), out)
+        elif shot.get("_page"):
+            page_still(src, secs, out, day, shot["_page"])
         else:
             kenburns(src, secs, out, day, shot.get("focus"))
 
 
-def standard_segments(ctx: Ctx):
-    """Title, time-lapse, chapters, features roll, end card (§3, §4)."""
-    day, sc, work, j = ctx.day, ctx.sc, ctx.work, ctx.j
+def chapter_number(ctx: Ctx, ci: int) -> tuple[int, int]:
+    """(k, n): the chapter is the k-th (from 0) of n chapters with a title."""
+    titled = [c for c in ctx.chapters if c.get("title")]
+    ch = ctx.chapters[ci]
+    return (titled.index(ch) if ch in titled else ci), (len(titled) or 1)
 
-    # 1. Title.
-    title_s = float(sc.get("title_seconds", 6.5))
-    t1 = work / "00-title.mp4"
-    kenburns(media_path(day, sc["hero"]), title_s, t1, day)
-    ctx.segs.append((t1, title_s, "intro"))
 
-    # 2. Time-lapse of the whole day (`timelapse = false`: none, e.g. a day
-    # without a build, whose only pictures are the diary's own, §4).
+def shot_view(day: str, shot: dict, secs: float) -> dict:
+    """What look.chapter_layout needs to know of a shot: its subject (the
+    day script's `subject` or `focus`), how busy the picture is where
+    (detail_map; not for cards, concept shots or a zoom to a `focus`), its
+    note, whether it has a label and whether it is a `page`."""
+    det = None
+    if not shot.get("kind") and not shot.get("focus") and not shot.get("page"):
+        name = shot["split"][1] if "split" in shot else shot["flicker"][-1] if "flicker" in shot else shot.get("file")
+        if name:
+            det = detail_map(media_path(day, name), day)
+    plain = "file" in shot or "split" in shot
+    return {"seconds": secs, "subject": LK.subject_of(shot), "detail": det, "note": shot.get("note"),
+            "label": "split" in shot or float(shot.get("speed", 1)) > 1,
+            "page": bool(shot.get("page")) and plain and not shot.get("kind")
+            and Path(str(shot.get("file", "x.jpg"))).suffix.lower() not in VIDEO}
+
+
+def plan_standard(ctx: Ctx) -> list[dict]:
+    """The standard video laid out on the beat grid (3.3), before anything
+    is rendered: one dict per segment – kind (title, timelapse, chapter,
+    roll, end), section (the music's), line (the bar line where it is first
+    seen whole), seconds (whole bars), trans ((kind, seconds) of the
+    transition into it), marked (the music leads into it with a fill or a
+    riser), head / tail (the overlaps of the join, in the segment's file);
+    a chapter also has `shots`, the seconds of each shot. Fills ctx.lines,
+    trans, marked, starts, total and parts."""
+    g, sc, j, day = ctx.grid, ctx.sc, ctx.j, ctx.day
+    skip = sc.get("timelapse_skip", [])
+    parts: list[dict] = [{"kind": "title", "section": "intro", "seconds": LK.title_seconds(g, sc)}]
     if sc.get("timelapse", True):
-        t2 = work / "01-timelapse.mp4"
-        tl_s, ctx.tl_rows = timelapse(day, t2, sc.get("timelapse_skip", []))
-        ctx.segs.append((t2, tl_s, "drive"))
-    ctx.ch0 = len(ctx.segs)  # the first chapter's segment
-
-    # 3. Chapters.
-    ctx.chapters = sc.get("chapter", [])
-    for ci, ch in enumerate(ctx.chapters):
-        parts, shots = [], []
-        at = ctx.at()
-        for si, shot in enumerate(ch["shots"]):
-            out = work / f"ch{ci:02d}-{si:02d}.mp4"
-            secs = float(shot.get("seconds", 3.5))
-            render_shot(ctx, shot, secs, out, at)
-            parts.append(out)
-            shots.append((secs, shot, at))
-            at += secs
-        seg = work / f"ch{ci:02d}.mp4"
-        concat(parts, seg)
-        ctx.segs.append((seg, sum(s for s, _, _ in shots), ch.get("section", "groove")))
-        ctx.ch_shots.append(shots)
-
-    # 3b. "Today's features": a paged roll of the merged spec rows (§4 features_roll).
-    roll = F.roll_pages(j.get("features") or []) if sc.get("features_roll", True) else []
-    ctx.roll = roll
+        pics = stills_of(day, skip)
+        if pics:
+            parts.append({"kind": "timelapse", "section": "drive",
+                          "seconds": sum(d for _, d in FL.timelapse_plan(g, len(pics)))})
+    chapters = sc.get("chapter", [])
+    figures = FL.chapter_figures(len(chapters), ctx.num)
+    for ci, ch in enumerate(chapters):
+        keep = "script" in (sc.get("pace"), ch.get("pace"))
+        secs = FL.chapter_plan(g, ch["shots"], (ctx.num, ci), LK.chapter_min_seconds(g, ch),
+                               figure=figures[ci], keep=keep)
+        parts.append({"kind": "chapter", "section": ch.get("section", "groove"), "seconds": sum(secs),
+                      "shots": secs, "ci": ci})
+    roll = F.roll_pages(j.get("features") or [], width=74) if sc.get("features_roll", True) else []
     if roll:
-        t3 = work / "98-features.mp4"
-        card(ROLL_PAGE_S * len(roll), t3)
-        ctx.segs.append((t3, ROLL_PAGE_S * len(roll), "groove"))
+        page_s = g.bars_up(ROLL_PAGE_S) * g.bar
+        parts.append({"kind": "roll", "section": "groove", "seconds": page_s * len(roll), "page_s": page_s,
+                      "pages": roll})
+    parts.append({"kind": "end", "section": "outro",
+                  "seconds": LK.end_seconds(g, sc, len(end_stats(j, sc)))})
+    t = 0.0
+    for p in parts:
+        p["line"] = t
+        t += p["seconds"]
+    total = t
+    # What the music does in the last bar before each line decides the
+    # transition (a stop: a cut) and whether a swell is needed at all.
+    band = ctx.music_band()
+    specs = band.plan(total, [(p["line"], p["section"]) for p in parts])
+    drums = band.st.get("drums", True) and not ctx.hook("music")
+    names = sc.get("transitions")
+    for i, p in enumerate(parts):
+        if i == 0:
+            p["trans"], p["marked"] = (FL.CUT, 0.0), True
+            continue
+        spec = specs[min(len(specs) - 1, max(0, round(p["line"] / g.bar) - 1))]
+        fill, riser = (spec[2], spec[4]) if drums else (None, False)
+        kind = FL.transition_kind(parts[i - 1]["section"], p["section"], fill)
+        if float(sc.get("xfade", XF)) == 0:
+            kind = FL.CUT
+        p["trans"] = (kind, FL.transition_seconds(g, kind))
+        if names and kind != FL.CUT:  # the script's own xfade names, in turn
+            p["xfade"] = names[(i + ctx.num) % len(names)]
+        p["marked"] = bool(fill or riser)
+    for i, p in enumerate(parts):
+        p["head"] = p["trans"][1] / 2
+        p["tail"] = parts[i + 1]["trans"][1] / 2 if i + 1 < len(parts) else 0.0
+    ctx.parts, ctx.total = parts, total
+    ctx.lines = [p["line"] for p in parts]
+    ctx.trans = [p["trans"] for p in parts]
+    ctx.marked = [p["marked"] for p in parts]
+    ctx.starts = [p["line"] - p["head"] for p in parts]
+    return parts
 
-    # 4. End card.
-    end_s = float(sc.get("end_seconds", 9))
-    t4 = work / "99-end.mp4"
-    mosaic(day, end_s, t4, sc.get("timelapse_skip", []))
-    ctx.segs.append((t4, end_s, "outro"))
+
+def standard_segments(ctx: Ctx):
+    """Title, time-lapse, chapters, features roll, end card (§3, §4), each a
+    whole number of bars of the day's music, every shot a whole number of
+    cut units (plan_standard)."""
+    day, sc, work = ctx.day, ctx.sc, ctx.work
+    g, th = ctx.grid, ctx.theme
+    skip = sc.get("timelapse_skip", [])
+    ctx.chapters = sc.get("chapter", [])
+    for p in plan_standard(ctx):
+        a, b = p["line"] - p["head"], p["line"] + p["seconds"] + p["tail"]
+        file_s = (FL.frame(b) - FL.frame(a)) / FPS
+        kind = p["kind"]
+        if kind == "title":
+            seg = work / "00-title.mp4"
+            hero = media_path(day, sc["hero"])
+            kenburns(hero, file_s, seg, day)
+            ctx.title_view = (LK.subject_of({"subject": sc.get("hero_subject")}), detail_map(hero, day))
+            x, y, size = LK.title_block(th, sc.get("tagline", ""), sc.get("title", ""), ctx.num,
+                                        LK.title_date(day), ctx.title_view)["logo"]
+            ctx.logos.append((x, y, size, max(0.3, g.unit), p["seconds"] - 0.25))
+        elif kind == "timelapse":
+            seg = work / "01-timelapse.mp4"
+            _, ctx.tl_rows = timelapse(day, seg, skip, g, p["head"], p["tail"])
+        elif kind == "chapter":
+            if not ctx.ch_shots:
+                ctx.ch0 = len(ctx.segs)  # the first chapter's segment
+            ci, ch = p["ci"], ctx.chapters[p["ci"]]
+            files, shots, at = [], [], p["line"]
+            lay = LK.chapter_layout(th, ch, *chapter_number(ctx, ci),
+                                    [shot_view(day, sh, secs) for sh, secs in zip(ch["shots"], p["shots"])])
+            ctx.ch_layout[ci] = lay
+            for si, (shot, secs) in enumerate(zip(ch["shots"], p["shots"])):
+                if lay["pages"][si]:
+                    shot = dict(shot, _page=lay["pages"][si])
+                out = work / f"ch{ci:02d}-{si:02d}.mp4"
+                head = p["head"] if si == 0 else 0.0
+                tail = p["tail"] if si == len(p["shots"]) - 1 else 0.0
+                shot_s = (FL.frame(at + secs + tail) - FL.frame(at - head)) / FPS
+                if "split" in shot:
+                    wipe_at, wipe_s = split_times(g, secs)
+                    shot = dict(shot, _wipe=(wipe_at + head, wipe_s), _wipe_at=wipe_at)
+                render_shot(ctx, shot, shot_s, out, at - head if "flicker" in shot else at)
+                files.append(out)
+                shots.append((secs, shot, at))
+                at += secs
+            seg = work / f"ch{ci:02d}.mp4"
+            concat(files, seg)
+            ctx.ch_shots.append(shots)
+        elif kind == "roll":
+            seg = work / "98-features.mp4"
+            card(file_s, seg, th.c["card"])
+            ctx.roll = p["pages"]
+        else:
+            seg = work / "99-end.mp4"
+            mosaic(day, file_s, seg, skip)
+            n = len(end_stats(ctx.j, sc))
+            co2 = None if sc.get("stats") else end_co2(ctx.j)
+            x, y, size = LK.end_layout(n, bool(co2), sc.get("outro", ""), sc.get("teaser"))["logo"]
+            ctx.logos.append((x, y, size, p["line"] + LK.end_times(g, n)["panel"], p["line"] + p["seconds"] - 0.2))
+        ctx.segs.append((seg, file_s, p["section"]))
+    if not ctx.ch_shots:
+        ctx.ch0 = len(ctx.segs) - 1
 
 
 def standard_text(ctx: Ctx):
-    """The text layer of the standard parts (title, time-lapse ticker and
-    prompts, chapters, roll, end card) and their sound effects."""
-    sub, sc, j, day, starts, segs = ctx.sub, ctx.sc, ctx.j, ctx.day, ctx.starts, ctx.segs
-    num, date = ctx.num, dt.date.fromisoformat(day)
-    title_s, tl_rows, chapters, ch0 = segs[0][1], ctx.tl_rows, ctx.chapters, ctx.ch0
-    tl_s = segs[1][1] if tl_rows else 0.0
-    roll = ctx.roll
-    roll_s = ROLL_PAGE_S * len(roll)
-    end_s = segs[-1][1]
-    sub.add(0.4, title_s - 0.3, "Kicker",
-            "{\\fad(300,300)\\pos(960,300)}OCW BUILD DIARY")
-    sub.add(0.7, title_s - 0.3, "Title",
-            f"{{\\fad(150,300)\\pos(960,450)\\fscx150\\fscy150\\t(0,450,\\fscx100\\fscy100)}}DAY {num}")
-    sub.add(1.2, title_s - 0.3, "Date",
-            f"{{\\fad(300,300)\\pos(960,590)}}{date.strftime('%A, %d %B %Y').upper()}")
-    sub.typed(1.9, title_s - 0.2, "Tag", esc(sc["tagline"]), pre="{\\pos(960,720)\\fad(0,300)}")
-    if sc.get("title"):
-        sub.add(1.5, title_s - 0.3, "Caption",
-                f"{{\\fad(300,300)\\pos(960,880)}}{esc(sc['title'])}")
+    """The text layer of the standard parts (title, time-lapse, chapters,
+    roll, end card) in the day's look (look.py), every text arriving on the
+    beat, and their sounds (sfx.py)."""
+    sub, sc, j, day = ctx.sub, ctx.sc, ctx.j, ctx.day
+    g, th, num = ctx.grid, ctx.theme, ctx.num
+    u = g.unit
+    for i, p in enumerate(ctx.parts):
+        line, secs, kind = p["line"], p["seconds"], p["kind"]
+        if i and not p["marked"]:  # the music does not lead in: a swell does
+            ctx.sfx.append((line, "move"))
+        if kind == "title":
+            got = LK.title_text(sub, th, g, sc, num, day, secs, ctx.title_view)
+            ctx.sfx.append((got["land"], "open"))
+        elif kind == "timelapse":
+            LK.timelapse_text(sub, th, g, line, ctx.tl_rows, j["commits"], secs)
+            timelapse_prompts(ctx, line, secs)
+        elif kind == "chapter":
+            chapter_text(ctx, p)
+        elif kind == "roll":
+            LK.roll_text(sub, th, g, line, p["page_s"], p["pages"])
+        else:
+            end_card_text(ctx, line, secs)
 
-    # Time-lapse: clock, counters and the commit ticker.
-    t0 = starts[1] if len(starts) > 1 else 0.0
-    commits = j["commits"]
-    if tl_rows:
-        sub.add(t0 + 0.2, t0 + tl_s - 0.2, "Kicker",
-                "{\\an9\\pos(1860,40)\\fad(200,200)}THE DAY IN " + f"{round(tl_s)}" + " SECONDS")
-    for k, (a, b, m) in enumerate(tl_rows):
-        hhmm = m["time"][:5]
-        done = [c for c in commits if c["time"] <= m["time"]]
-        sub.add(t0 + a, t0 + b, "Clock", f"{{\\an9\\pos(1860,84)}}{hhmm}")
-        sub.add(t0 + a, t0 + b, "Counter",
-                f"{{\\an9\\pos(1856,222)}}commits {len(done):3d}  ·  merges "
-                f"{sum(c['merge'] for c in done):2d}  ·  pictures {k + 1:3d}")
-        last = done[-6:]
-        y = 1040
-        for i, c in enumerate(reversed(last)):
-            txt = esc(f"{c['time'][:5]} {c['sha']} {c['subject'][:64]}")
-            style = "TickerHi" if i == 0 and c is done[-1] and (
-                k == 0 or c["time"] > tl_rows[k - 1][2]["time"]) else "Ticker"
-            alpha = min(200, i * 34)
-            sub.add(t0 + a, t0 + b, style, f"{{\\pos(1880,{y})\\alpha&H{alpha:02X}&}}{txt}")
-            y -= 46
 
-    # Prompts in the time-lapse: each one as a chat bubble when its time comes.
-    ps = j.get("prompts") or []
-    shown, bubbles = set(), []
-    for k, (a, b, m) in enumerate(tl_rows):
+def timelapse_prompts(ctx: Ctx, t0: float, seconds: float):
+    """Prompts in the time-lapse: a chat bubble when a prompt's time comes,
+    at most one new bubble per 2.4 s (the newest prompt wins), each held
+    long enough to read."""
+    sub, rows = ctx.sub, ctx.tl_rows
+    ps = ctx.j.get("prompts") or []
+    shown, last = set(), -9.0
+    y = 330 if ctx.theme.side != "c" else 330
+    for a, b, m in rows:
         due = [p_ for p_ in ps if p_["time"] <= m["time"] and p_["time"] not in shown]
-        if not due or (bubbles and a - bubbles[-1] < 1.2):
-            continue  # at most one new bubble per 1.2 s; the newest prompt wins
+        if not due or a - last < 2.4 or a > seconds - 1.6:
+            continue
         p_ = due[-1]
         shown.update(x["time"] for x in due)
-        bubbles.append(a)
-        nxt = next((r[0] for r in tl_rows[k + 1:] if r[0] - a >= 1.2), tl_s)
-        end = min(t0 + tl_s - 0.2, t0 + a + 2.2, t0 + nxt)
-        txt = prompt_lines(p_["text"])
-        sub.add(t0 + a, end, "PromptWho", f"{{\\pos(60,330)\\fad(80,150)}}YOU · {p_['time'][:5]}")
-        sub.add(t0 + a, end, "Prompt", f"{{\\pos(60,380)\\fad(80,150)}}{txt}")
+        last = a
+        end = min(t0 + seconds - 0.25, t0 + a + 2.4)
+        x, an = (1860, "\\an9") if ctx.theme.side == "l" else (60, "\\an7")
+        sub.add(t0 + a, end, "PromptWho", f"{{{an}\\pos({x},{y})\\fad(120,150)}}YOU · {p_['time'][:5]}")
+        sub.add(t0 + a, end, "Prompt", f"{{{an}\\pos({x},{y + 56})\\fad(120,150)}}{prompt_lines(p_['text'])}")
 
-    # Chapters.
-    ctx.sfx.append((0.25, "bell"))
-    for ci, ch in enumerate(chapters):
-        cs = starts[ch0 + ci]
-        cd = segs[ch0 + ci][1]
-        if ch.get("title"):
-            sub.add(cs + 0.25, cs + min(cd, 3.6), "ChTime",
-                    f"{{\\move(-300,700,80,700,0,260)\\fad(0,250)}}{esc(ch.get('time', ''))}")
-            sub.add(cs + 0.35, cs + min(cd, 3.6), "ChTitle",
-                    f"{{\\move(-1400,830,80,830,40,330)\\fad(0,250)}}{esc(ch['title'])}")
-        if ch.get("prompt"):
-            ptxt = prompt_lines(mask(ch["prompt"]))
-            sub.add(cs + 0.4, cs + min(cd, 4.5), "PromptWho", "{\\pos(60,300)\\fad(150,200)}YOU ASKED")
-            sub.add(cs + 0.4, cs + min(cd, 4.5), "Prompt", f"{{\\pos(60,350)\\fad(150,200)}}{ptxt}")
-        if ch.get("caption"):
-            sub.typed(cs + min(cd - 1.0, 2.4), cs + cd - 0.25, "Caption", esc(ch["caption"]),
-                      pre="{\\fad(0,200)}")
-        for secs, shot, tt in ctx.ch_shots[ci]:
-            if shot.get("incident"):  # an incident card: "HH:MM" of the incident, its text centred
-                inc_txt = incident_text(j, str(shot["incident"]), shot.get("text"))
-                sub.add(tt + 0.2, tt + secs - 0.15, "Kicker",
-                        f"{{\\pos(960,380)\\fad(150,150)}}INCIDENT · {esc(str(shot['incident']))}")
-                sub.typed(tt + 0.5, tt + secs - 0.15, "Outro", esc(inc_txt), pre="{\\pos(960,560)\\fad(0,150)}")
-            elif shot.get("chat"):  # a chat card: the lines one by one (4.2)
-                chat_subs(ctx, shot["chat"], tt, secs)
-            elif shot.get("card") and shot.get("text"):  # a plain card with its own text, centred
-                sub.typed(tt + 0.3, tt + secs - 0.15, "Outro", esc(mask(str(shot["text"]))),
-                          pre="{\\pos(960,520)\\fad(0,150)}")
-            if shot.get("note"):
-                sub.add(tt + 0.5, tt + secs - 0.15, "Note",
-                        f"{{\\pos(1860,70)\\frz{seeded(shot['note']).uniform(-5, 5):.1f}"
-                        f"\\fscx40\\fscy40\\t(0,180,\\fscx112\\fscy112)\\t(180,280,\\fscx100\\fscy100)"
-                        f"\\fad(0,150)}}{esc(shot['note'])}")
-                ctx.sfx.append((tt + 0.5, "pop"))
-            for em in shot.get("emoji", []):  # [char, x, y, size] or a table (4.2)
-                ctx.emoji.append(shot_emoji(em, tt, secs))
-            spd = float(shot.get("speed", 1))
-            if spd > 1:
-                sub.add(tt + 0.2, tt + secs - 0.1, "Badge",
-                        f"{{\\pos(1880,1040)}}▶▶ TIME-LAPSE ×{spd:g}")
-        if ch.get("sound"):
-            ctx.duck.append((cs, cs + cd, 0.35))
-            ctx.audio.append((media_path(day, ch["sound"]), cs, float(ch.get("sound_gain", 1.0)), cd))
-        ctx.sfx.append((cs - ctx.xf / 2, "whoosh"))
-    if tl_rows:
-        ctx.sfx.append((starts[1] - ctx.xf / 2, "whoosh"))
-    ctx.sfx.append((starts[-1] - ctx.xf / 2, "whoosh"))
 
-    # The features roll: a kicker, then one page of lines after the other.
-    if roll:
-        rs = starts[-2]
-        sub.add(rs + 0.2, rs + roll_s - 0.2, "Kicker", "{\\pos(960,150)\\fad(200,200)}TODAY'S FEATURES")
-        for pi, page in enumerate(roll):
-            a = rs + pi * ROLL_PAGE_S
-            for li, line in enumerate(page):
-                sub.add(a + 0.15 + li * 0.12, a + ROLL_PAGE_S - 0.1, "Counter",
-                        f"{{\\an4\\pos(260,{300 + li * 100})\\fad(180,180)}}{esc(line)}")
-        ctx.sfx.append((rs - ctx.xf / 2, "whoosh"))
-    end_card_text(ctx, starts[-1], end_s)
+def chapter_text(ctx: Ctx, p: dict):
+    """A chapter's texts: the lower third (time, title, then the caption),
+    the prompt, each shot's note, before / after labels, cards and emoji."""
+    sub, j, day, g, th = ctx.sub, ctx.j, ctx.day, ctx.grid, ctx.theme
+    u = g.unit
+    ci = p["ci"]
+    ch, cs, cd = ctx.chapters[ci], p["line"], p["seconds"]
+    shots = ctx.ch_shots[ci]
+    lay = ctx.ch_layout.get(ci) or LK.chapter_layout(
+        th, ch, *chapter_number(ctx, ci),
+        [{"seconds": secs, "note": sh.get("note"), "label": "split" in sh} for secs, sh, _ in shots])
+    t_title = LK.chapter_text(sub, th, g, ch, *chapter_number(ctx, ci), cs, cd, shots, pos=lay["pos"])
+    if t_title is not None:
+        ctx.sfx.append((t_title, "chapter"))
+    if ch.get("prompt"):
+        ptxt = prompt_lines(mask(ch["prompt"]))
+        x, an = (1860, "\\an9") if th.side == "r" else (60, "\\an7")
+        sub.add(cs + 2 * u, cs + min(cd, 2 * u + 4.5), "PromptWho", f"{{{an}\\pos({x},260)\\fad(150,200)}}YOU ASKED")
+        sub.add(cs + 2 * u, cs + min(cd, 2 * u + 4.5), "Prompt", f"{{{an}\\pos({x},316)\\fad(150,200)}}{ptxt}")
+    for si, (secs, shot, tt) in enumerate(shots):
+        t_end = tt + secs - 0.2
+        if shot.get("incident"):  # an incident card: "HH:MM" of the incident, its text centred
+            LK.card_text(sub, th, tt + 0.2, t_end, mask(incident_text(j, str(shot["incident"]), shot.get("text"))),
+                         kicker=f"INCIDENT · {shot['incident']}")
+        elif shot.get("chat"):  # a chat card: the lines one by one (4.2)
+            chat_subs(ctx, shot["chat"], tt, secs)
+        elif shot.get("card") and shot.get("text"):  # a plain card with its own text, centred
+            LK.card_text(sub, th, tt + 0.2, t_end, mask(str(shot["text"])))
+        if "split" in shot and "_wipe_at" in shot:
+            mid = tt + shot["_wipe_at"] + shot["_wipe"][1] / 2
+            LK.label_text(sub, th, tt + 0.15, mid, "BEFORE", fade=(140, 100), at=lay["label"])
+            LK.label_text(sub, th, mid, t_end, "AFTER", hi=True, fade=(100, 140), at=lay["label"])
+        if shot.get("note"):
+            # On the beat after the cut (the chapter's first: after its title).
+            t_note = tt + (2 * u if si == 0 else u)
+            LK.note_text(sub, th, t_note, t_end, shot["note"], at=lay["notes"][si])
+            ctx.sfx.append((t_note, "note"))
+        for em in shot.get("emoji", []):  # [char, x, y, size] or a table (4.2)
+            ctx.emoji.append(shot_emoji(em, tt, secs))
+        spd = float(shot.get("speed", 1))
+        if spd > 1:
+            LK.label_text(sub, th, tt + 0.2, t_end, f"TIME-LAPSE ×{spd:g}", hi=True, at=lay["label"])
+    if ch.get("sound"):
+        ctx.duck.append((cs, cs + cd, 0.35))
+        ctx.audio.append((media_path(day, ch["sound"]), cs, float(ch.get("sound_gain", 1.0)), cd))
 
 
 def shot_emoji(em, start: float, secs: float) -> "E.Overlay":
@@ -699,78 +934,59 @@ def shot_emoji(em, start: float, secs: float) -> "E.Overlay":
 
 
 def end_card_text(ctx: Ctx, es: float, end_s: float):
-    """The end card's count-up numbers, CO2 line, outro, teaser and kicker."""
-    sub, sc, j = ctx.sub, ctx.sc, ctx.j
-    num, date = ctx.num, dt.date.fromisoformat(ctx.day)
+    """The end card (look.end_text): the numbers of the day landing on the
+    beat, the CO2 line, the closing line and the teaser; a soft tick as each
+    number lands and the closing chord when they are complete."""
+    sc, j = ctx.sc, ctx.j
     stats = end_stats(j, sc)
-    # One row for up to five numbers, else two rows with smaller numbers.
-    rows = [stats] if len(stats) <= 5 else [stats[: (len(stats) + 1) // 2],
-                                            stats[(len(stats) + 1) // 2 :]]
-    pos = []  # (x, y of the number, y of the label, scale %)
-    for r, row in enumerate(rows):
-        step = min(360, 1760 / max(1, len(row)))
-        y, sc_ = (380, 100) if len(rows) == 1 else (300 + r * 190, 78)
-        pos += [(960 + (i - (len(row) - 1) / 2) * step, y, y + 72 * sc_ / 100 + 18, sc_)
-                for i in range(len(row))]
-    outro_y = 650 if len(rows) == 1 else 700
-    for i, (val, label) in enumerate(stats):
-        x, y, ly, scl = pos[i]
-        fs = f"\\fscx{scl}\\fscy{scl}"
-        a = es + 0.5 + i * 0.25
-        steps = 24
-        for k in range(steps):
-            v = round(val * ((k + 1) / steps) ** 0.6)
-            sub.add(a + k / FPS * 1.4, a + (k + 1) / FPS * 1.4, "StatNum",
-                    f"{{\\pos({x:.0f},{y}){fs}}}{num_fmt(v)}")
-            if k % 3 == 0:
-                ctx.sfx.append((a + k / FPS * 1.4, "tick"))
-        sub.add(a + steps / FPS * 1.4, es + end_s - 0.2, "StatNum",
-                f"{{\\pos({x:.0f},{y}){fs}\\t(0,120,\\fscx{scl * 1.15:.0f}\\fscy{scl * 1.15:.0f})"
-                f"\\t(120,260,\\fscx{scl}\\fscy{scl})\\fad(0,300)}}"
-                f"{num_fmt(val)}")
-        sub.add(a, es + end_s - 0.2, "StatLabel",
-                f"{{\\pos({x:.0f},{ly:.0f})\\fad(200,300)}}{label}")
-    ctx.sfx.append((es + 0.5 + len(stats) * 0.25 + 1.4, "ding"))
     co2 = None if sc.get("stats") else end_co2(j)
-    if co2:
-        sub.add(es + 0.5 + len(stats) * 0.25 + 1.4, es + end_s - 0.2, "StatLabel",
-                f"{{\\pos(960,{outro_y - 70})\\fad(300,300)}}{esc(co2[2])}")
-    sub.typed(es + 3.2, es + end_s - 0.2, "Outro", esc(sc["outro"]), pre=f"{{\\pos(960,{outro_y})\\fad(0,300)}}")
-    if sc.get("teaser"):
-        sub.add(es + 5.2, es + end_s - 0.1, "Teaser",
-                f"{{\\pos(960,800)\\fad(400,300)}}{esc(sc['teaser'])}")
-    sub.add(es + 0.3, es + end_s - 0.1, "Kicker",
-            f"{{\\pos(960,170)\\fad(300,300)}}DAY {num}  ·  {date.strftime('%d.%m.%Y')}  ·  "
-            "OPEN CYCLING WORLD")
+    got = LK.end_text(ctx.sub, ctx.theme, ctx.grid, es, end_s, ctx.num, ctx.day, stats,
+                      co2[2] if co2 else None, sc.get("outro", ""), sc.get("teaser"), num_fmt)
+    for t in got["lands"]:
+        ctx.sfx.append((t, "count"))
+    ctx.sfx.append((got["done"], "end"))
 
 
 def soundtrack(ctx: Ctx, total: float) -> Path:
     """The music (the concept's `music(ctx, total, sections)` if it has one,
-    else the day's band) with the sound effects mixed in."""
-    sc, num = ctx.sc, ctx.num
-    sections = [(ctx.starts[i], ctx.segs[i][2]) for i in range(len(ctx.segs))]
+    else the day's band) with the sound effects mixed in under it: the named
+    effects are made from the band's voices in the chord of their bar and
+    moved onto the beat grid (sfx.SoundDesign, sfx.place). Writes
+    soundtrack.wav, the effects alone (sfx.wav) and the measured levels
+    (sound.json) into the work folder."""
+    if ctx.parts:
+        sections = [(p["line"], p["section"]) for p in ctx.parts]
+    else:
+        sections = [(ctx.starts[i], ctx.segs[i][2]) for i in range(len(ctx.segs))]
+    band = ctx.music_band()
     music = ctx.module.music(ctx, total, sections) if ctx.hook("music") else None
+    plan = None
     if music is None:
-        band = Music(bpm=ctx.bpm, key=sc.get("key", "C"), seed=num, style=sc.get("style"), mode=sc.get("mode"))
         log(f"{ctx.day}: music {band.describe()}")
         music = band.render(total, sections, ctx.duck)
+        plan = band.plan(total, sections)
     music = list(music)
-    rng = random.Random(num)
-    fx = {"bell": sfx_bell(), "pop": sfx_pop(), "tick": sfx_tick(), "ding": sfx_ding()}
-    for ev in ctx.sfx:
-        at, kind = ev[0], ev[1]
-        if isinstance(kind, str):
-            data = sfx_whoosh(rng) if kind == "whoosh" else fx[kind]
-            gain = ev[2] if len(ev) > 2 else (0.5 if kind == "whoosh" else 1.0)
-        else:
-            data, gain = kind, (ev[2] if len(ev) > 2 else 1.0)
-        s = round(max(0.0, at) * RATE)
+    design = SFX.SoundDesign(band, plan, seed=ctx.num)
+    track, placed = SFX.place(ctx.sfx, design, len(music) / RATE, music)
+    ctx.sound = SFX.levels(music, track, placed, ctx.grid.bar)
+    for i, v in enumerate(track):
+        if v:
+            music[i] += v
+    for ev in ctx.sfx:  # a concept's own samples, as they are
+        if isinstance(ev[1], str):
+            continue
+        data, gain = ev[1], (ev[2] if len(ev) > 2 else 1.0)
+        s = round(max(0.0, ev[0]) * RATE)
         for i, v in enumerate(data):
             if s + i < len(music):
                 music[s + i] += v * gain
-    track = ctx.work / "soundtrack.wav"
-    write_wav(track, music)
-    return track
+    track_path = ctx.work / "soundtrack.wav"
+    write_wav(track_path, music)
+    if placed:
+        write_wav(ctx.work / "sfx.wav", track)
+    (ctx.work / "sound.json").write_text(json.dumps(ctx.sound, indent=1) + "\n")
+    log(f"{ctx.day}: sound {json.dumps(ctx.sound)}")
+    return track_path
 
 
 def assemble(ctx: Ctx, total: float) -> Path:
@@ -790,7 +1006,15 @@ def assemble(ctx: Ctx, total: float) -> Path:
         filt.append(f"[{i}:v]scale=out_range=tv,format=yuv420p,setsar=1,fps={FPS},"
                     f"settb=1/{FPS * 512}[n{i}]")
     trs = ctx.sc.get("transitions") or TRANSITIONS
-    if ctx.xf > 0:
+    if ctx.trans:  # the beat-grid timeline: a transition per boundary, centred on its bar line
+        prev = "[n0]"
+        for i in range(1, len(segs)):
+            kind, d = ctx.trans[i]
+            name = ctx.parts[i].get("xfade") or FL.XFADE_NAME[kind]
+            dur = 1 / FPS if kind == FL.CUT else d
+            filt.append(f"{prev}[n{i}]xfade=transition={name}:duration={dur:.5f}:offset={ctx.starts[i]:.5f}[x{i}]")
+            prev = f"[x{i}]"
+    elif ctx.xf > 0:
         prev = "[n0]"
         for i in range(1, len(segs)):
             tr = trs[(i + num) % len(trs)]
@@ -800,7 +1024,9 @@ def assemble(ctx: Ctx, total: float) -> Path:
         filt.append("".join(f"[n{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[cat]")
         prev = "[cat]"
     filt.append(f"{prev}ass={ass}:fontsdir={render_fonts_dir()}[sub]")
-    e_in, e_filt, last = E.graph(ctx.emoji, "[sub]", len(segs))
+    l_filt, sub_out = logo_graph(ctx.logos, "[sub]")
+    filt += l_filt
+    e_in, e_filt, last = E.graph(ctx.emoji, sub_out, len(segs))
     inputs += e_in
     filt += e_filt
     filt.append(f"{last}format=yuv420p[v]")
@@ -866,8 +1092,9 @@ def diary() -> Path:
            "-map", "[v]", "-map", "2:a", "-t", f"{sec}", "-c:v", "libx264", "-preset", "medium",
            "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k",
            "-ar", "48000", "-ac", "2", opener)
-    bell = work / "bell.wav"
-    write_wav(bell, [0.0] * round(0.3 * RATE) + sfx_bell())
+    bell = work / "opening.wav"  # the opening sound, in the diary's own key
+    design = SFX.SoundDesign(Music(bpm=108, key="C", seed=1, style="lofi"), None, seed=len(days))
+    write_wav(bell, [0.0] * round(0.6 * RATE) + design.make("open")[0])
     opener2 = work / "opener-bell.mp4"
     ffmpeg("-i", opener, "-i", bell, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
            "-b:a", "192k", "-ar", "48000", "-ac", "2", "-af", "apad", "-t", f"{sec}", opener2)

@@ -51,7 +51,6 @@ from ..mask import mask
 from ..music import BASS as M_BASS
 from ..music import DRUMS as M_DRUMS
 from ..music import Music, hz
-from ..sfx import sfx_ding, sfx_pop, sfx_tick
 from ..subtitles import ass_header, col, esc, num_fmt, prompt_lines, ts
 
 # ----------------------------------------------------------------- layout

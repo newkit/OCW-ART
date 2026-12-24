@@ -19,7 +19,8 @@ beat, segs, starts, sub, sfx, emoji, duck, audio, chapters, ch_shots, …):
         After the standard text (title, time-lapse, chapters, end card) is
         laid out and ctx.starts is known: add text (ctx.sub), emoji
         (ctx.emoji: emoji.Overlay at absolute times), sound effects
-        (ctx.sfx: (time, "pop" | samples[, gain])), ducking, sounds.
+        (ctx.sfx: (time, "note" | another job of ocwart.sfx | samples[, gain])),
+        ducking, sounds.
 
     def music(ctx, total, sections) -> list[float] | None: ...
         The soundtrack (mono floats at core.RATE, `total` s long) instead of

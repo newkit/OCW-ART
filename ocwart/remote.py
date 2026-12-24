@@ -29,7 +29,9 @@ from pathlib import Path
 from . import core as C
 from .core import log
 
-REMOTE_DIR = "src/OCW-ART-render"  # relative to the build user's home
+# Relative to the build user's home. OCW_ART_REMOTE_DIR names another folder
+# (a branch's own, so its code never mixes with a render of the main checkout).
+REMOTE_DIR = os.environ.get("OCW_ART_REMOTE_DIR") or "src/OCW-ART-render"
 BRAND_DIR = "brand-fonts"          # in the remote checkout
 # What of a day's logs/ a render reads (concepts/diffrave.py).
 LOG_KEEP = ("logs/build-log/runs.jsonl",)

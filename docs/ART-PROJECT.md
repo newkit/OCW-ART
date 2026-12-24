@@ -1,6 +1,6 @@
 # OCW Build Diary – Art Project Specification
 
-Version 3.22 – 10 December 2026
+Version 3.23 – 24 December 2026
 
 | Version | Change |
 |---|---|
@@ -47,6 +47,7 @@ Version 3.22 – 10 December 2026
 | 3.20 | **More forms of a private source are left out from day 27 on** (3.18, extended 2026-12-08 after day 27's journal still showed some): mentions without the name – "the private repo" (also typed "privare repo"), "private hosting repository", "mask private repo name", "art-mask-private" – and the name as a build-machine checkout (`NAME-BRANCH/…`, the janitor's rows) or at the start of a title (an agent job, a task: "NAME workshop redirect"); commands ("NAME --listen", "-p NAME"), "NAME:" and the config keys stay (`private.GENERIC_RES`, `name_res`). The incidents leave out such a janitor deletion, also from every total made of them (`incidents.janitor_bytes`): day 27's janitor total is 1,078 GB (without: 1,089 GB). Day 27's journal was written again; day 26 stays as published |
 | 3.21 | **Alternative day videos: variants, concept modules and shared blocks** (§4.2; for the three concepts of day 27, 2026-12-07): `days/DAY-NAME.toml` renders with `diary.py render DAY-NAME` into `diary/variants/` (never the regular video, the diary, publishing, the README or the gallery; no archive lock, reads the written journal); `concept = "NAME"` loads `ocwart/concepts/NAME.py` with the hooks `setup`, `SHOTS`, `overlay`, `music`, `render` (`render.Ctx`, `render.assemble`); colour emoji as pictures (`ocwart/emoji.py`: Noto Emoji SVGs pinned by commit and SHA-256 in `assets/emoji/`, Apache-2.0, rasterised by ffmpeg's librsvg; `Overlay` with fade and pop; `diary.py emoji fetch`); the shot forms `flicker` (pictures alternating on the beat), `chat` (lines one by one in the prompt bubble style) and `emoji`, chapter `section`, script `xfade` / `transitions`. The regular render is unchanged (same filter graph and text layer) |
 | 3.22 | **Never render on the coordinator; heavy jobs run capped** (user 2026-12-10, after deb ran out of memory at 00:25: a local `make render` beside the session's agents took the session's scope to 14.6 GB + 3.2 GB swap and the OOM killer ended the whole session): `diary.py render` (also variants) on deb picks the least busy enabled Linux build machine with OCW's `scripts/pick-machine.sh` (marge or leela; the other if it is not reachable) and renders there as `--on` does; no usable machine: it refuses. Only `--local` renders on deb, under the cap. The coordinator is the host `deb` or `OCW_ART_COORDINATOR=1`; `OCW_ART_RENDER_ONLY=1` (a render machine) renders locally. Heavy local commands (collect, gather, sheet, publish, stage / sync, gallery, LFS, diary, all, `render --local`) re-execute under `systemd-run --user --scope -p MemoryMax=6G -p MemorySwapMax=1G` with oom_score_adj 500 (`ocwart/guard.py`; `OCW_ART_NO_CAP=1` turns it off), so an overrun ends that job only; the collector's and gather's user units carry the same limits (`systemd/`, reinstall with `make install-timer`). §4.3 |
+| 3.23 | **New sound, flow and look of the day videos** (user 2026-12-24: "update the sound effects for the day videos. I can't hear the ding and the chime anymore. Make better sounds, make a cool flow and style. Change it up a little bit, do some rework for the design."): **sound** (§3.2 *Effects*, `ocwart/sfx.py`) – the bicycle bell and the ding are gone everywhere, with the whoosh, the pop and the tick; in their place a family of designed sounds per job (opening, chapter title, a swell into a section, note, a number landing, the end card's closing chord), made from the day's band: its voices, the chord of the bar they fall in, on the 16th grid, several variants per job ordered by the day's seed and never the same form twice in a video, low-passed (nothing rings above about 700 Hz), at most −12 dBFS and turned down with the music where it is quiet; chapter changes are marked by the music itself (its fill, build-up or stop, and the crash); **flow** (§3.3, `ocwart/flow.py`) – every segment starts on a bar line of the day's music and lasts whole bars, every cut inside a chapter falls on a beat, a chapter's stills are paced as a short run and a longer look, the time-lapse shows one picture per beat (never more than three a second; before: every picture for two frames), three kinds of transitions chosen by rule (a cut where the music stops, a push between chapters, a short fade where the section changes), before / after shots show both pictures whole with a wipe and labels; **look** (§3.1, `ocwart/look.py`) – the title, chapter cards, captions, notes, the time-lapse's clock and the end card are text on panels in one style, with the logo on the title and the end card, no text under 34 px, every text on screen long enough to read, nothing changing more than three times a second; panels are only as wide as their text and are placed by the picture (off the subject the script names – `subject`, `hero_subject`, `focus` – and off the busiest part of the stills; `panel` fixes a chapter's), a screenshot of a menu or page (`page = true`) is shown whole beside the texts, the chapter's number is shown only when there is more than one, and the end card takes 8 to 10 s (its numbers land a column per beat from the first beat); a day has one of three layouts and three colour moods, in turn or by the day script (`layout`, `mood`). Day scripts of old days render in the new style; `seconds`, `title_seconds` and `end_seconds` are now targets that are moved onto the beat grid, `split` is a wipe instead of two halves, `transitions` names replace only the kind, not the timing (§4). The music's intro brings the arpeggio and the bass in under the title, and its outro keeps a sparse kick and the bass for four bars, then pad, a softer bass and the arpeggio (before: both almost silent, 20 dB under the rest; the loudness range of a video fell from about 20 LU to 14 LU). Tests: `tests/test_sfx.py`, `test_flow.py` (every day script of `days/` laid out on its grid), `test_look.py`; `tools/sound_proof.py` writes an old / new comparison of the sounds |
 
 ## 1. The brief
 
@@ -557,46 +558,110 @@ free GitHub plan's quota, which nothing may exceed:
 
 ## 3. The day video
 
-About 1.5–3 minutes, 1920×1080, 30 fps, H.264 + AAC, built from these parts,
-joined with short animated transitions (pixelize, slides, wipes …):
+About 2–4 minutes, 1920×1080, 30 fps, H.264 + AAC, built from these parts.
+Each part starts on a bar line of the day's music and lasts a whole number
+of bars (§3.3):
 
-1. **Title** (≈6 s): the day's hero picture with a slow zoom; "OCW BUILD DIARY",
-   **DAY N**, the date, the tagline typed out, the day's title. A bicycle bell rings.
-2. **The day in N seconds** (≈10–26 s, time-lapse): every picture of the day in
-   time order (no review sheets or before/after crops). A big clock shows the time
-   of each picture; counters for commits, merges and pictures run up; on the
-   right the commit log scrolls, the newest commit highlighted in pink.
-3. **Chapters** (the story, ≈6–10 s each): a time stamp (gold) and a chapter
-   title (violet lower third) slide in, then a caption is typed out. Shots are
-   stills with a slow Ken-Burns zoom, video clips (optionally sped up, with a
-   time-lapse badge) or before/after **split** shots. A yellow **sticker note**
-   pops in with a joke or a pointer. A chapter can play a sound file of that day
-   (e.g. the game's own audio) while the music ducks.
-   - **Images stay on screen longer** (decided by the user 2026-11-14): stills
-     and comparison splits run about 1.4× their earlier lengths, roughly
-     3–5 s each. Video clips keep their lengths.
+1. **Title** (≈8–11 s, as long as its texts need): the day's hero picture with a
+   slow zoom and the title block – the logo, "OCW BUILD DIARY", **DAY N**, the
+   date, the day's title and its tagline – arriving one after the other on the
+   beat. The opening sound lands with DAY N.
+2. **The day in N seconds** (≈13–20 s, time-lapse): pictures spread evenly over
+   the day, in time order, one per beat (no review sheets or before/after
+   crops). A panel shows the clock of the picture on screen and the counters
+   for commits, merges and pictures; a line at the bottom shows the newest
+   commit, changing on bar lines; prompts appear as chat bubbles.
+3. **Chapters** (the story, ≈8–16 s each): a lower third arrives a beat after
+   the cut with the time (the chapter's number of the day's chapters beside
+   it, when there is more than one) and the title; after about two seconds the title becomes the small
+   line above the caption, which stays to the chapter's end. Marks in the
+   panel's corner show which shot of the chapter is on. Shots are stills
+   with a slow Ken-Burns zoom, video clips (optionally sped up, with a
+   time-lapse label) or **before / after** shots. A **note** (dark text on the
+   sticker yellow) moves in at a top corner on the beat, with a joke or a
+   pointer. A chapter can play a sound file of that day (e.g. the game's own
+   audio) while the music ducks.
+   - **Before / after** (`split`): the "before" picture whole, labelled
+     BEFORE; on a beat a bright seam wipes across from the left in about half
+     a second and leaves the "after" picture, labelled AFTER (pink). Both are
+     seen whole and in the same place, so they can be compared. (Until 3.22:
+     the left half of one next to the right half of the other.)
    - **Shots run in capture order** (decided by the user 2026-11-14): within a
      chapter the shots follow their `HHMMSS-` time, so images and videos mix
      chronologically. A card stays after the shot it follows.
    - **Today's features** (§2.7, optional, on by default): after the
-     chapters, the merged spec rows of the day, six per page, 3.6 s per page.
-4. **End card** (≈9 s): a mosaic of the day's pictures, the numbers of the day
-   counting up (commits, merges, lines written, pictures and videos, tests
-   passing), a closing line and a teaser for the next day.
+     chapters, the merged spec rows of the day, six per page, a page for
+     whole bars of at least 3.6 s.
+4. **End card** (≈8–10 s): a dimmed mosaic of the day's pictures under a
+   panel with the logo, there from the start; the numbers of the day
+   (commits, merges, lines written, pictures and videos, tests passing, …)
+   land a column per beat from the first beat on (ten numbers: five beats),
+   then at once the CO2 line and the closing line, two beats later the
+   teaser for the next day. It lasts what its texts need (the closing lines
+   at 20 letters a second, the closing line alone at the usual reading
+   time), in whole beats.
 
 **Diary video** (`ocw-build-diary.mp4`): a short opener ("The Build Diary",
-the logo, a bell), then every day video in order. Rebuilding it after a new
+the logo, the opening sound), then every day video in order. Rebuilding it after a new
 day is the same as appending the new day to the previous diary.
 
 ### 3.1 Visual identity
 
-- Colours from the logo (`assets/logos/ocw.svg`, a copy of OCW's `artwork/logos/`): rider pink `#FF1472`, deep
+One calm style for every text of the video (`ocwart/look.py`; since 3.23):
+
+- **Colours** from the logo (`assets/logos/ocw.svg`, a copy of OCW's `artwork/logos/`): rider pink `#FF1472`, deep
   violet `#3A2F55`, gold `#C98A00`; sticker yellow `#FFE45C`.
-- Type: the titles (*Title*, *ChTitle*, *Outro*) and the site's headings in the brand font
+- **Type:** the titles and the site's headings in the brand font
   **Gobold Uplow** where this machine has it, else **Oswald Bold** (`assets/fonts/`; OCW spec 3.2.7,
-  `ocwart/fonts.py`); **Lato** (Semibold, Medium Italic) for captions and tags,
-  **Fira Mono** (the app's UI font, `assets/fonts/`, copied from OCW's `crates/ocw-render/assets/fonts/`) for clocks,
-  counters, the commit log and badges.
+  `ocwart/fonts.py`); **Lato** (Semibold, Medium Italic, Black for the numbers) for captions, taglines and notes,
+  **Fira Mono** (the app's UI font, `assets/fonts/`, copied from OCW's `crates/ocw-render/assets/fonts/`) for times,
+  the clock, counters and labels.
+- **The logo** (`assets/logos/ocw-512.png`) sits on the title block and on the end card.
+- **Text is on a support, never bare on a picture:** a panel (a rounded
+  rectangle, 88–94 % opaque, with an accent bar in pink or yellow) for the
+  title block, the lower third, the time-lapse's clock and commit line and
+  the end card; a box of its own for a note (sticker yellow), a BEFORE /
+  AFTER label and the prompt bubbles; cards are plain.
+- **Readable on a phone:** no text under 34 px of the 1080 px frame
+  (`look.MIN_TEXT_PX`); a text block stays at least as long as it takes to
+  read (`flow.read_time`: 0.9 s plus a second per 18 characters, at least
+  1.5 s) – a title, an end card, a chapter or a shot gets longer for its
+  text, never the text shorter; nothing on screen changes more than three
+  times a second (pictures of a run, numbers, text blocks; `flow.MIN_HOLD_S`).
+  No typewriter effect any more: a text block fades and moves in over a fifth
+  of a second, starting on a beat.
+- **Panels fit their text:** the title block and the lower third are only
+  as wide and high as their lines (`look.tw` measures a line from the font
+  files, `ocwart/metrics.py`), so a short title gets a small panel.
+- **Placed by the picture** (`look.place`, `look.chapter_layout`): a panel
+  has a default place – the layout's side, the lower third at the bottom –
+  and leaves it when the picture says so: (1) when the **subject** lies
+  under it – the day script names it per shot (`subject = "left"`,
+  `"right"`, `"centre"`, `"top"`, `"bottom"`, `"top-left"` … or `[x, y]` as
+  fractions of the frame; a `focus` counts too), for the title's picture
+  `hero_subject`; (2) when the picture there is clearly **busier** than at
+  the next candidate (a detail map of every still, 96 × 54 cells of
+  brightness steps, `render.detail_map`; another side has to be a quarter
+  calmer, the top 1.6 times). The candidates of a lower third: the layout's
+  side at the bottom, the other side at the bottom, then the same two at the
+  top; it keeps one place for the whole chapter (weighed over all its
+  shots), `panel = "top-right"` … in a chapter fixes it. The title block
+  changes sides the same way. A **note** takes, shot by shot, the free
+  corner that is calmest and off the subject (first the top corner away
+  from the panel), never the label's corner.
+- **Menus and pages stay readable** (`page = true` on a still or a before /
+  after shot): a screenshot of a menu, a settings page or a web page is
+  shown whole and still, scaled into the part of the frame the panel leaves
+  free (over a blurred, darkened copy of itself), and its note goes into
+  the panel's band beside the panel – or, if it is too long for that, into
+  a column beside the picture. No panel or note covers the page's own text.
+- **A day's look:** one of three **layouts** – where the text block sits:
+  `left`, `centre`, `right` (notes go to the top corner away from it, labels
+  to its side) – and one of three **colour moods**: `night` (near-black
+  panels, white text, pink accent), `violet` (deep violet panels, yellow
+  accent) and `paper` (off-white panels, ink text, pink accent). The layout
+  changes every day, the mood every third day (nine looks in turn,
+  `look.theme_for`); a day script can name them (`layout`, `mood`, §4).
 - Pictures that are not 16:9 sit on a blurred, darkened copy of themselves (no
   black bars). Time-lapse and end card get a light vignette.
 
@@ -633,11 +698,16 @@ day is the same as appending the new day to the previous diary.
   `mixolydian`, `lydian`, `phrygian`; §4).
 - **Sections follow the video:** *intro* under the title, *drive* under the
   time-lapse, one *groove* per chapter, *outro* under the end card. A bar
-  belongs to the segment that holds its middle.
+  belongs to the segment that holds its middle – and since 3.23 every
+  segment starts on a bar line and lasts whole bars (§3.3), so a section's
+  first bar starts with its first picture and its fill ends on the cut.
 - **Variation within a day** (decided by the user 2026-11-14: "a bit
   monotone, make it a bit more varied"):
-  - *Intro:* no drums, the pad's filter opens and the volume swells, the motif
-    enters, and a riser leads into the drive.
+  - *Intro:* no drums, the pad's filter opens and the volume swells, the
+    arpeggio or stabs come in from the second bar and grow, the bass joins in
+    the second half, and a riser leads into the drive (since 3.23; before,
+    only the pad played, about 20 dB under the rest of the video, while the
+    title is read).
   - *Drive:* the style's drive pattern, the motif stated as call and response
     in its second phrase, and a build-up at the end.
   - *Chapters:* each chapter picks its own progression (never the previous
@@ -654,7 +724,10 @@ day is the same as appending the new day to the previous diary.
     on, including the end card, the key goes up 1–3 semitones (the style's
     lift).
   - *Outro:* a cadence (e.g. IV–V–I–I, VI–VII–i–i, ii–V–I–I) and the last
-    answer ending on the root, while drums, bass and arpeggio thin out.
+    answer ending on the root; a sparse kick and the bass stay for four bars
+    (the end card's numbers land over them), then the pad, a softer bass and
+    the arpeggio carry the closing lines (since 3.23; before, the music was
+    almost silent from the second bar).
 - **Melody:** a two-bar motif from the seed, with degrees relative to each
   bar's chord, so it follows the harmony. It develops over the video: every
   second chapter adds a variation (sequence, inversion, syncopation,
@@ -668,10 +741,100 @@ day is the same as appending the new day to the previous diary.
   check determinism, that the days sound different, that nothing clips, the
   loudness, and the variation.
 - Tempo and key per day (`bpm`, `key`).
-- **Effects**, also synthesised: bicycle bell (title), whooshes (transitions),
-  pops (sticker notes), ticks (counters), a ding (end card).
+- **Effects** (`ocwart/sfx.py`; since 3.23, user 2026-12-24: "I can't hear the
+  ding and the chime anymore"): **no bell, no chime, no ding** – and no
+  whoosh, pop or high tick. A small family of designed sounds, synthesised
+  by the tool from the day's music, so a drum and bass day sounds different
+  from a house day:
+
+  | Job | Where | The sound |
+  |---|---|---|
+  | `open` | DAY N lands on the title | three tones of the bar's chord in one of the band's voices, a soft low thump under the first (≤ 0.9 s) |
+  | `chapter` | a chapter's title arrives, a beat after the cut | a low root and a chord tone above it, a 16th apart, sometimes as a pick-up before the beat (≤ 0.5 s) |
+  | `move` | into a new section – only where the music has no fill or riser of its own (the drumless `ambient` style, a concept's own music) | a short swell of low-passed noise and a tone that stops on the bar line (≤ 0.6 s) |
+  | `note` | a note moves in | a tap on a chord tone: one, two (the second a tone up) or a low one in the bass voice (≤ 0.2 s) |
+  | `count` | a number of the day lands on the end card | a soft tick that climbs the chord from number to number (≤ 0.07 s) |
+  | `end` | the end card's numbers are complete, on a bar line | the bar's chord, strummed, soft and round (≤ 1.0 s) |
+
+  - **Of the music:** the tones are played by the band's own voices (the
+    day's arpeggio or stab voice, its lead, its bass; `music.Music.tone`), in
+    the chord of the bar they fall in (so in the day's key, and lifted with
+    it), in the register G3 – about F5; every event is moved to the nearest
+    16th of the beat grid.
+  - **Variants:** each job has 3–18 forms (voice, chord tone, figure,
+    voicing); the day's seed orders them, and within a video no sound is made
+    twice in the same form (40 notes are 40 different sounds).
+  - **Under the music:** every sound goes through a two-pole low-pass at
+    about 1.6 kHz (almost no energy above 3 kHz – the old bell rang at 2.3 kHz
+    and above); peaks at most **−12 dBFS** (`sfx.CEIL_DB`; the old bell
+    peaked near −7), per job −12 … −16 dBFS (`LEVEL_DB`); where the music is
+    quiet (the title's swell, the end of the outro, a chapter ducked for game
+    audio) a sound is turned down with it, to at least 3 dB under the music's
+    RMS over the bar that starts with it, by at most 10 dB (`UNDER_DB`,
+    `MAX_RIDE_DB`). A render logs the measured mix and writes it to the work
+    folder (`sound.json`: the effects' peak, the music's RMS, how far the
+    effects are below the music per job; `sfx.wav`: the effects alone).
+  - **Where the music does the job, there is no effect:** a chapter change
+    is the music's own fill, build-up (snare roll and riser) or stop and the
+    crash on the new bar – now exactly on the cut; the title's swell and
+    riser lead into the time-lapse. The picture follows: where the music
+    stops, the picture cuts (§3.3).
+  - The old names in a concept's `ctx.sfx` still work and give the new
+    sounds: `bell` → `open`, `ding` → `end`, `pop` → `note`, `tick` →
+    `count`, `whoosh` → `move`. A concept's own samples pass through as
+    they are.
+  - `tools/sound_proof.py OUT.wav` writes a comparison: per job the old
+    sound, then the new ones, then eight bars of music with the old and with
+    the new sounds (the old sounds live only in that tool).
 - **Game audio** from the day's archive (e.g. the freehub demo) can be mixed in
   per chapter.
+
+### 3.3 Flow: everything on the beat (since 3.23)
+
+`ocwart/flow.py` lays a video out on the beat grid of its music before
+anything is rendered (`render.plan_standard`); the music's bars start at
+t = 0, a bar is four beats of the script's `bpm`.
+
+- **The cut unit** is the shortest of an 8th, a beat or two beats that still
+  lasts a third of a second (74 bpm: an 8th, 0.41 s; 124 bpm: a beat, 0.48 s;
+  172 bpm: a beat, 0.35 s): nothing is cut faster, so nothing flashes more
+  than three times a second.
+- **Segments** (title, time-lapse, each chapter, the features roll, the end
+  card) start on a bar line and last a whole number of bars – but the end
+  card, the last one, whole beats. The title and the end card take the time
+  their texts need (at least `title_seconds` / `end_seconds`).
+- **Shots** start on a cut unit. A chapter keeps about the length its script
+  gives it (to the nearest bar, longer when its title, caption or notes need
+  it). Clips, before / after shots and cards keep their own lengths (moved
+  to the grid; a before / after at least 4.2 s, a card as long as its text
+  needs); the **stills are paced**: a run of short ones and one to look at
+  for longer – the long one last (`run-hold`), first (`hold-run`) or in the
+  middle; a figure per chapter by the day's seed, never the same twice in a
+  row. A still is at least 2 s, and long enough for its note. `pace =
+  "script"` (in a script or a chapter) keeps the script's lengths.
+- **The time-lapse** is a whole number of four-bar phrases of about 18 s:
+  one picture per cut unit, spread evenly over the day's pictures, the last
+  picture of each phrase held twice as long. (Until 3.22 every picture was
+  shown for two frames – fifteen pictures a second, 80 s on a day with 1,100
+  pictures.) The clock and the counters still count through all of the
+  day's pictures.
+- **Three kinds of transitions, by rule** (`flow.transition_kind`), each
+  centred on its bar line:
+  - a **cut** where the music's last bar is a *stop* (everything breaks off
+    at the half bar – the picture changes on the downbeat with the crash);
+  - a **push** (the new chapter moves in from the right, a quarter of a
+    second) between chapters and from the time-lapse into the first chapter;
+  - a short **fade** (a third to half a second) where the section changes:
+    into the time-lapse, the features roll and the end card.
+
+  Inside a chapter shots change with hard cuts on the beat. `xfade = 0`
+  makes every transition a cut; `transitions = [...]` replaces the kind
+  (ffmpeg xfade names, in turn), not the timing.
+- **Text and sound on the grid:** a lower third arrives one cut unit after
+  the chapter's first picture, a note one unit after its shot's cut (two in
+  the chapter's first shot, after the title), the before / after wipe starts
+  on a unit, the end card's numbers land a column per unit and the closing
+  chord one unit after the last.
 
 ## 4. The day script (`days/YYYY-MM-DD.toml`)
 
@@ -680,7 +843,7 @@ rendered again.
 
 ```toml
 title = "A one-line title of the day"
-tagline = "In which … (typed out on the title)"
+tagline = "In which … (on the title, under the day's title)"
 hero = "HHMMSS-label.png"          # title background
 bpm = 108                          # music tempo (optional)
 key = "C"                          # music key, the tonic (optional)
@@ -693,10 +856,21 @@ mode = "dorian"                    # music mode (optional; default the style's):
                                    # major, minor, dorian, mixolydian, lydian
 tests = 903                        # tests passing at the end of the day (optional;
                                    # else the highest "N tests" in a commit message)
+layout = "left"                    # optional: where the text block sits – left, centre,
+                                   # right (default: by the day number, §3.1)
+mood = "night"                     # optional: the colour mood – night, violet, paper
+                                   # (default: by the day number, §3.1)
+pace = "script"                    # optional, also per chapter: keep the shots' own
+                                   # seconds (moved to the beat) instead of the paced
+                                   # stills (§3.3)
 outro = "Closing line on the end card."
 teaser = "NEXT TIME: …"            # optional
-title_seconds = 6.5                # optional
-end_seconds = 9                    # optional
+title_seconds = 6.5                # optional: at least this long (whole bars; longer
+                                   # when the tagline needs it)
+end_seconds = 12                   # optional: at least this long (whole beats; default:
+                                   # what the numbers and closing lines need, 8–10 s)
+hero_subject = "right"             # optional: where the hero picture's subject is
+                                   # (as `subject` of a shot); the title block keeps off it
 features_roll = true               # the closing "Today's features" roll (§2.7;
                                    # default true, false turns it off)
 timelapse_skip = ["HHMMSS-x.jpg"]  # optional: pictures left out of the time-lapse
@@ -712,16 +886,23 @@ stats = [[0, "COMMITS"], [1440, "DASHBOARD SAMPLES"]]
 [[chapter]]
 time = "15:02"                     # when it happened (shown in gold)
 title = "Hello, Liechtenstein"
-caption = "The funny caption, typed out."
+caption = "The funny caption, under the chapter's title."
 prompt = "the user's prompt that started it"   # optional, shown as a chat bubble
 sound = "HHMMSS-audio.wav"         # optional: the day's sound file, music ducks
 sound_gain = 1.0                   # optional
+panel = "top-right"                # optional: the lower third's place (top / bottom and
+                                   # left / centre / right); default: by the pictures (§3.1)
 shots = [
-  { file = "HHMMSS-x.png", seconds = 4.2, note = "sticker text" },     # still: Ken Burns
+  { file = "HHMMSS-x.png", seconds = 4.2, note = "note text" },        # still: Ken Burns
   { file = "HHMMSS-x.png", seconds = 4.2, focus = [0.42, 0.41, 2.5] }, # push in on a detail
                                                                        # (x, y as fractions, end zoom)
   { file = "HHMMSS-y.mp4", seconds = 4.0, start = 2.0, speed = 2 },    # clip, 2× time-lapse
-  { split = ["before.png", "after.png"], seconds = 4.9 },              # before | after
+  { file = "HHMMSS-x.png", seconds = 4.2, subject = "left" },          # where its subject is:
+                                                                       # texts keep off it (§3.1);
+                                                                       # or [x, y] as fractions
+  { file = "HHMMSS-menu.png", seconds = 4.2, page = true },            # a menu or page: whole,
+                                                                       # beside the texts (§3.1)
+  { split = ["before.png", "after.png"], seconds = 4.9 },              # before, a wipe, after
   { card = true, seconds = 2.0 },                                      # plain violet card;
                                                                        # optional text = "…" (centred)
   { card = true, seconds = 4.0, incident = "00:39" },                  # an incident (§2.6);
@@ -732,15 +913,43 @@ shots = [
 `file` is a name in the day folder, or a path in the repository (e.g.
 `assets/logos/ocw-512.png`), or `../YYYY-MM-DD/name` for another day.
 
+**Fields whose meaning changed with 3.23** (old scripts render unchanged in
+the new style; the published videos of old days are not rendered again):
+
+- `seconds` of a shot is a target, not an exact length: a clip, a before /
+  after shot and a card get the nearest whole number of cut units (§3.3),
+  the stills of a chapter share the chapter's time by the pacing figure
+  (`pace = "script"`: each its own length, to the nearest unit). A shot is
+  never shorter than its note or card text needs.
+- `title_seconds` and `end_seconds` are lower bounds (the title in whole
+  bars, the end card in whole beats); without `end_seconds` the end card is
+  as long as its texts need (before: at least 9 s).
+- `emoji` positions are still frame positions; on a `page` shot the picture
+  is scaled, so place them for the scaled picture.
+- `split = [a, b]` shows `a` whole, then wipes to `b` whole, with BEFORE /
+  AFTER labels – so `a` must be the before picture. A note such as
+  "before | after" on it is no longer needed.
+- `xfade`: only `xfade = 0` (cuts everywhere) is still read in a standard
+  video; the length of a transition comes from the tempo. `transitions`
+  replaces the kind of the transitions that are not cuts.
+- `timelapse_skip` works as before; the time-lapse shows a selection of the
+  remaining pictures (one per beat), not all of them.
+- `color` of a card still sets its colour; without it a card has the mood's
+  card colour (before: violet).
+- In a concept (§4.2) nothing changes but the sounds behind the old names
+  (`bell`, `ding`, `pop`, `tick`, `whoosh`; §3.2).
+
 Writing guidelines:
 
 - 6–12 chapters in time order, each one thing that changed what you see or
   how it works. Use the journal (`journal.md`) and the contact sheets.
 - Shots of a chapter in capture order (their `HHMMSS-` time), images and
   videos mixed; a card right after the shot it belongs to (§3).
-- Stills about 3–5 s (3.5–4.9 s is typical), splits about 4.5–5 s; clips as
-  long as the action needs (§3).
-- Captions ≤ 120 characters, notes ≤ 40. One joke per chapter is plenty.
+- Stills about 3–5 s (3.5–4.9 s is typical; the flow paces them, §3.3),
+  before / after shots about 4.5–5 s; clips as long as the action needs (§3).
+- Captions ≤ 120 characters, notes ≤ 40, titles ≤ 30. One joke per chapter
+  is plenty. Notes on a before / after shot say what or where, not
+  "before | after" (the labels do).
 - Prefer shots that show change: first appearances, before/after, failures that
   look funny (a rider inside a tree is content).
 - Facts must be true: times, numbers and names come from the journal.

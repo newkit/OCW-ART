@@ -955,18 +955,29 @@ class Music:
             pad_g, harm_g, bass_g, gain = 1.0, 1.0, 1.0, 1.0
             alpha = self.st["pad"]["lp"]
             if kind == "intro":
-                bass, harm_g, drums = None, 0.0, None
+                # No drums; the title is read for several bars, so the band
+                # comes in under it (since ART-PROJECT 3.23; before only the
+                # pad played, 20 dB under the rest): the arpeggio or stabs
+                # from the second bar, growing, the bass in the second half.
+                drums = None
+                harm_g = 0.0 if k == 0 else round(min(0.8, 0.3 + 0.1 * k), 2)
+                if k < max(1, seg_len // 2):
+                    bass = None
+                bass_g = 0.75
                 alpha = round(0.008 + (self.st["pad"]["lp"] - 0.008) * min(1.0, (k + 1) / max(1, seg_len)), 4)
                 gain = 0.75 + 0.25 * min(1.0, k / max(1, seg_len - 1))  # swell in
-                pad_g = 1.5
+                pad_g = 2.0
                 if last:
-                    harm_g, riser = 0.6, True
+                    harm_g, riser = max(harm_g, 0.6), True
             elif kind == "outro":
-                drums = "sparse" if k == 0 else None
-                bass = bass if k < 2 else None
-                harm_g = max(0.0, 0.7 - 0.2 * k)
-                pad_g = 1.4
-                gain = max(0.55, 1.0 - 0.12 * k)
+                # The end card is read for a while (its numbers land over the
+                # first bars): the cadence keeps a sparse kick and the bass for
+                # four bars, then pad, a softer bass and the arpeggio stay under the text.
+                drums = "sparse" if k < 4 else None
+                bass_g = 1.0 if k < 4 else 0.7
+                harm_g = max(0.45, 0.7 - 0.05 * k)
+                pad_g = 1.5 if k < 4 else 2.0
+                gain = max(0.8, 1.0 - 0.04 * k)
             else:
                 if p["breakdown"] and k < max(1, seg_len - 1):
                     sparse = self.st.get("breakdown_drums", "sparse")
