@@ -240,6 +240,25 @@ class PlacingTest(unittest.TestCase):
             self.assertEqual(LK.title_block(th, TAG, "Stand on the road", 42)["side"], th.side)
 
 
+class UprightAndBoxTest(unittest.TestCase):
+    def test_a_box_subject_keeps_the_panel_off_a_close_rider(self):
+        head = (0.45, 0.02, 0.7, 1.0)
+        self.assertEqual(LK.subject_of({"subject": list(head)}), head)
+        top = LK.rect_at("c", "t", 900, 220)
+        low = LK.rect_at("l", "b", 500, 220)
+        self.assertEqual(LK.place([top, low], [(1.0, head, None)]), 1)
+
+    def test_an_upright_page_takes_the_height_beside_the_panel(self):
+        th = LK.theme_for(3, {"layout": "centre"})
+        ch = {"time": "01:00", "title": "Phones", "caption": "A caption of an ordinary length for a chapter."}
+        shot = {"seconds": 4.0, "subject": None, "detail": None, "note": "a note", "label": False,
+                "page": True, "aspect": 390 / 844}
+        lay = LK.chapter_layout(th, ch, 0, 2, [shot])
+        x, y, w, h = lay["pages"][0]
+        self.assertGreater(h, 950)
+        self.assertFalse(LK.overlap((x, y, w, h), lay["rect"]))
+
+
 class TimesTest(unittest.TestCase):
     def test_title_and_end_card_are_on_the_grid_and_readable(self):
         for bpm in (74, 108, 124, 172):

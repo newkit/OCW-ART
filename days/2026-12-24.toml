@@ -1,0 +1,139 @@
+# OCW Build Diary - day 44 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-24/.
+# Privacy check: every picture is the app's own render or the app in a (phone-sized) browser on a
+# build machine, with made-up riders only (no desktop captures, no screenshots of real phones, no
+# uploads, no user names, addresses or home paths). Withheld: start-pick logs and texts, garbled
+# workshop pictures, flawed light-grid gallery pictures, three relief scenes, a before / after pair of
+# two places and the build dashboard's screenshots (build-history/withheld.txt).
+# Work on the realism branch is captioned as such.
+
+title = "Nothing in the road"
+tagline = "In which walls step aside and glasses notice the sun."
+hero = "065852-ground-plants-final-after-bilberry.jpg"
+hero_subject = [0.12, 0.12, 0.42, 0.95]
+bpm = 132
+key = "G"
+style = "garage"                   # days 38-43 electro, house, funk, deep house, liquid drum and bass, darkchip: skipping 2-step garage (last heard on day 35)
+outro = "Roads with room, walls that step aside, and lenses that notice the sun."
+teaser = "NEXT TIME: what happens to start number 13?"
+skip_prompts = ["00:25", "07:16", "10:05", "14:47", "20:31", "21:24", "22:44"]
+timelapse_skip = ["*compare*", "*before-after*", "*-before*", "*joined*", "*.txt", "*.md", "*.json", "*.log", "*perf-*", "*heat*", "*-diff-*", "*heap*", "*ride-memory*", "*stats-*", "*panes-*", "*web-web*", "*fix-web*", "*strava*", "*join*", "*console*", "*error*", "*hosting*", "*account*", "*sweep*", "*domes*", "*probe*", "*o16-*", "*frames*", "*studio*"]
+
+[[chapter]]
+time = "04:15"
+title = "Company, please"
+caption = "Pick a place, and if a public ride is open near it, you can join it there. Or ride alone."
+shots = [
+  { file = "020555-room-pick-phone-390x844-pick-with-room.png", seconds = 4.5, note = "ride here with others", page = true },
+  { file = "020941-room-pick-phone-844x390-pick-with-room.png", seconds = 4.2, note = "sideways, too", page = true },
+  { file = "020607-room-pick-phone-390x844-ask.png", seconds = 4.0, note = "one question first", page = true },
+]
+
+[[chapter]]
+time = "05:25"
+title = "Under, not into"
+caption = "A road above had walled up the way below. Every way under a road is open now, or the build fails."
+shots = [
+  { split = ["001635-marge-OCW-open-underpasses-open-underpasses-round3-before-oblique.jpg", "000936-marge-OCW-open-underpasses-open-underpasses-round3-oblique.jpg"], seconds = 4.9, note = "the wall opens", subject = [0.5, 0.62] },
+  { file = "001212-marge-OCW-open-underpasses-open-underpasses-round3-ride-from-west.mp4", seconds = 6.0, start = 6.0, speed = 2, note = "straight through", subject = [0.35, 0.3, 0.65, 0.95] },
+]
+
+[[chapter]]
+time = "09:49"
+title = "Something grows"
+caption = "Real little plants near the camera: bilberry, grass and ferns. On the realism branch."
+shots = [
+  { split = ["065433-ground-plants-final-before-bilberry.jpg", "065852-ground-plants-final-after-bilberry.jpg"], seconds = 4.9, note = "a blob becomes a bush", subject = [0.1, 0.1, 0.4, 0.95] },
+  { split = ["065329-ground-plants-final-before-meadow.jpg", "065749-ground-plants-final-after-meadow.jpg"], seconds = 4.5, note = "the meadow", subject = [0.02, 0.15, 0.32, 0.95] },
+]
+
+[[chapter]]
+time = "11:05"
+title = "Knock, knock"
+caption = "Window shutters and front doors with real panels, one kind per house, by the region. Realism branch."
+shots = [
+  { split = ["045408-look-tx29a-door-base-tf-near-noon.jpg", "045937-look-tx29a-door-head-tf-near-noon.jpg"], seconds = 4.9, note = "a door with panels", subject = [0.55, 0.75] },
+  { file = "101411-realism-tx29a-shutters-doors-li-street-noon-joined.jpg", seconds = 4.5, note = "before | after", page = true },
+]
+
+[[chapter]]
+time = "11:17"
+title = "Light from everywhere"
+caption = "Realism branch: riders and cars get light from the sky, and bounced light is now on by default."
+shots = [
+  { split = ["053815-sky-light-riders-raw-cars-kerb-overcast-before.png", "053817-sky-light-riders-raw-cars-kerb-overcast-after.png"], seconds = 4.5, note = "a grey day", subject = [0.6, 0.6] },
+  { split = ["053649-sky-light-riders-raw-rider-snow-noon-before.png", "053651-sky-light-riders-raw-rider-snow-noon-after.png"], seconds = 4.5, note = "on snow" },
+  { split = ["100638-light-grid-merged-build-bridge-noon-before.png", "100638-light-grid-merged-build-bridge-noon-after.png"], seconds = 4.9, note = "under a bridge", subject = [0.5, 0.35, 0.7, 0.95] },
+  { file = "153049-gi3b-light-grid-ride-underpass-after.mp4", seconds = 4.5, start = 3.0, note = "into the underpass", subject = [0.35, 0.35, 0.6, 0.95] },
+]
+
+[[chapter]]
+time = "12:02"
+title = "Shades of hearts"
+caption = "Seven new pairs of cycling glasses, our own designs, paid in hearts. They change only the looks."
+prompt = "Plan for real cyclists sunglasses."
+shots = [
+  { file = "121319-2d14dfdd-dirty-shot-wayland-glasses-picker-worn.jpg", seconds = 4.5, note = "the choice", page = true },
+  { file = "121028-2d14dfdd-dirty-shot-wayland-glasses-shield-half-threeq.jpg", seconds = 4.0, note = "half frame", subject = [0.28, 0.0, 0.78, 0.75] },
+  { file = "121150-2d14dfdd-dirty-shot-wayland-glasses-shield-rimless-threeq.jpg", seconds = 4.0, note = "rimless", subject = [0.3, 0.0, 0.75, 0.75] },
+  { file = "121428-2d14dfdd-dirty-video-wayland-glasses-ride.mp4", seconds = 4.5, start = 2.0, note = "out on the road", subject = [0.4, 0.05, 0.72, 0.95] },
+]
+
+[[chapter]]
+time = "13:08"
+title = "Move over, wall"
+caption = "Two roads at different heights: the lower one gives a little, and the wall stands beside it."
+prompt = "make the lower road a little narrower there and put the wall beside it"
+shots = [
+  { file = "124459-marge-OCW-narrow-lower-road-nlr-after-ride-llorts.jpg", seconds = 4.5, note = "beside the lane", subject = [0.42, 0.45, 0.58, 0.95] },
+  { file = "124610-marge-OCW-narrow-lower-road-nlr-after-ride-twin.jpg", seconds = 4.5, note = "not in it", subject = [0.42, 0.45, 0.58, 0.95] },
+]
+
+[[chapter]]
+time = "14:47"
+title = "Freshly polished"
+caption = "Cars, buses and motorbikes get paint that shines, glass, dirt and number plates. Realism branch."
+prompt = "make textures for vehicles"
+shots = [
+  { split = ["172911-vehicle-materials-bus-sun-before.png", "172911-vehicle-materials-bus-sun-after.png"], seconds = 4.9, note = "line 7", subject = [0.65, 0.5] },
+  { split = ["172911-vehicle-materials-car-rear-sun-before.png", "172911-vehicle-materials-car-rear-sun-after.png"], seconds = 4.5, note = "windows and plates", subject = [0.4, 0.55] },
+  { split = ["172911-vehicle-materials-bus-night-before.png", "172911-vehicle-materials-bus-night-after.png"], seconds = 4.5, note = "at night", subject = [0.5, 0.55] },
+]
+
+[[chapter]]
+time = "15:44"
+title = "Bumps, not dents"
+caption = "A test full of domes showed the reliefs lit from the wrong side. Fixed, on the realism branch."
+shots = [
+  { split = ["150525-domes-base-cobbles-1915-0.jpg", "151027-domes-head-cobbles-1915-0.jpg"], seconds = 4.9, note = "look which side is lit", subject = [0.5, 0.5] },
+  { split = ["150337-domes-base-house-1230-0.jpg", "150837-domes-head-house-1230-0.jpg"], seconds = 4.5, note = "a very bumpy house", subject = [0.5, 0.5] },
+]
+
+[[chapter]]
+time = "17:59"
+title = "Glasses that notice"
+caption = "A self-tinting lens: dark in the sun, clear at night, in tunnels and under heavy cloud."
+shots = [
+  { split = ["174906-2026-12-24-sunglasses-s2-glasses-tinting-overcast.jpg", "174906-2026-12-24-sunglasses-s2-glasses-tinting-sun.jpg"], labels = ["CLOUD", "SUN"], seconds = 4.9, note = "clear, then dark", subject = [0.32, 0.0, 0.68, 0.65] },
+  { split = ["174906-2026-12-24-sunglasses-s2-glasses-tinting-shield-sun.jpg", "174906-2026-12-24-sunglasses-s2-glasses-tinting-tunnel.jpg"], labels = ["SUN", "TUNNEL"], seconds = 4.9, note = "and back", subject = [0.32, 0.0, 0.68, 0.7] },
+  { file = "174927-2026-12-24-sunglasses-s2-glasses-tinting-video.mp4", seconds = 7.0, speed = 6, note = "watch the lens", subject = [0.32, 0.0, 0.68, 0.65] },
+]
+
+[[chapter]]
+time = "19:30"
+title = "Room to breathe"
+caption = "A new build container takes over the world builds, and jobs wait when memory runs short."
+shots = [
+  { card = true, seconds = 2.5, text = "a new build container" },
+  { card = true, seconds = 2.5, text = "no memory free? the job waits" },
+]
+
+[[chapter]]
+time = "22:50"
+title = "Nothing in the road"
+caption = "New rule, landing at midnight: every road keeps its width and headroom free, or the build fails."
+shots = [
+  { file = "155655-nothing-obstructs-the-road-santa-cruz-underpass-before-realism.jpg", seconds = 4.5, note = "a wall in the lane", subject = [0.4, 0.4, 0.62, 0.95], emoji = [["😬", 1720, 870, 170]] },
+  { file = "192910-nothing-obstructs-the-road-santa-cruz-underpass-after.mp4", seconds = 6.0, start = 4.0, speed = 2, note = "and on we ride", subject = [0.35, 0.35, 0.65, 0.95] },
+  { split = ["194605-nothing-obstructs-the-road-track-boulder-before.jpg", "194605-nothing-obstructs-the-road-track-boulder-after.jpg"], seconds = 4.5, note = "a boulder moves out", subject = [0.4, 0.4, 0.55, 0.85] },
+]

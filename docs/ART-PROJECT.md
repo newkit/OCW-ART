@@ -873,8 +873,10 @@ pace = "script"                    # optional, also per chapter: keep the shots'
                                    # stills (§3.3)
 outro = "Closing line on the end card."
 teaser = "NEXT TIME: …"            # optional
-title_seconds = 6.5                # optional: at least this long (whole bars; longer
-                                   # when the tagline needs it)
+title_seconds = 6.5                # optional: at least this long (whole bars; default
+                                   # about 5 s, longer only if the tagline needs it –
+                                   # keep taglines under about 80 characters)
+skip_prompts = ["00:25"]           # optional: prompts not shown in the time-lapse
 end_seconds = 12                   # optional: at least this long (whole beats; default:
                                    # what the numbers and closing lines need, 8–10 s)
 hero_subject = "right"             # optional: where the hero picture's subject is
@@ -907,7 +909,9 @@ shots = [
   { file = "HHMMSS-y.mp4", seconds = 4.0, start = 2.0, speed = 2 },    # clip, 2× time-lapse
   { file = "HHMMSS-x.png", seconds = 4.2, subject = "left" },          # where its subject is:
                                                                        # texts keep off it (§3.1);
-                                                                       # or [x, y] as fractions
+                                                                       # or [x, y] as fractions,
+                                                                       # or a box [x0, y0, x1, y1]
+                                                                       # for a rider seen close
   { file = "HHMMSS-menu.png", seconds = 4.2, page = true },            # a menu or page: whole,
                                                                        # beside the texts (§3.1)
   { split = ["before.png", "after.png"], seconds = 4.9 },              # before, a wipe, after;
@@ -951,6 +955,10 @@ the new style; the published videos of old days are not rendered again):
 
 Writing guidelines:
 
+- A rider seen close gets a `subject` box round head and body, so that no
+  panel lies on the head (a point only protects its surroundings). An
+  upright phone picture as a `page` stands beside the panel over the whole
+  height of the frame.
 - 6–12 chapters in time order, each one thing that changed what you see or
   how it works. Use the journal (`journal.md`) and the contact sheets.
 - Shots of a chapter in capture order (their `HHMMSS-` time), images and

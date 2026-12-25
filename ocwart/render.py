@@ -9,6 +9,7 @@ import hashlib
 import importlib
 import json
 import os
+import subprocess
 import random
 import re
 import shutil
@@ -689,6 +690,17 @@ def chapter_number(ctx: Ctx, ci: int) -> tuple[int, int]:
     return (titled.index(ch) if ch in titled else ci), (len(titled) or 1)
 
 
+def picture_aspect(p: Path) -> float | None:
+    """Width / height of a picture, None if ffprobe cannot read it."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                        "stream=width,height", "-of", "csv=p=0:s=x", str(p)], capture_output=True, text=True)
+    try:
+        w, h = (int(x) for x in r.stdout.strip().split("x")[:2])
+        return w / h
+    except ValueError:
+        return None
+
+
 def shot_view(day: str, shot: dict, secs: float) -> dict:
     """What look.chapter_layout needs to know of a shot: its subject (the
     day script's `subject` or `focus`), how busy the picture is where
@@ -700,7 +712,13 @@ def shot_view(day: str, shot: dict, secs: float) -> dict:
         if name:
             det = detail_map(media_path(day, name), day)
     plain = "file" in shot or "split" in shot
-    return {"seconds": secs, "subject": LK.subject_of(shot), "detail": det, "note": shot.get("note"),
+    aspect = None
+    if shot.get("page") and plain:
+        name = shot["split"][1] if "split" in shot else shot["file"]
+        p = media_path(day, name)
+        if p.suffix.lower() not in VIDEO:
+            aspect = picture_aspect(p)
+    return {"aspect": aspect, "seconds": secs, "subject": LK.subject_of(shot), "detail": det, "note": shot.get("note"),
             "label": "split" in shot or float(shot.get("speed", 1)) > 1,
             "page": bool(shot.get("page")) and plain and not shot.get("kind")
             and Path(str(shot.get("file", "x.jpg"))).suffix.lower() not in VIDEO}
@@ -867,7 +885,8 @@ def timelapse_prompts(ctx: Ctx, t0: float, seconds: float):
     at most one new bubble per 2.4 s (the newest prompt wins), each held
     long enough to read."""
     sub, rows = ctx.sub, ctx.tl_rows
-    ps = ctx.j.get("prompts") or []
+    skip = tuple(ctx.sc.get("skip_prompts", []))   # "HH:MM" of prompts not to show
+    ps = [p_ for p_ in ctx.j.get("prompts") or [] if not (skip and p_["time"].startswith(skip))]
     shown, last = set(), -9.0
     y = 330 if ctx.theme.side != "c" else 330
     for a, b, m in rows:

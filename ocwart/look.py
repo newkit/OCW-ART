@@ -25,6 +25,7 @@ from __future__ import annotations
 import datetime as dt
 from dataclasses import dataclass
 
+from .features import shorten, unmasked_gaps
 from . import metrics as MT
 from .core import GOLD, H, INK, PINK, VIOLET, W
 from .flow import Grid, read_time
@@ -224,6 +225,8 @@ def subject_of(shot: dict) -> tuple[float, float] | None:
     "top-left" … or [x, y]; else from `focus` = [x, y, zoom], which the
     picture zooms towards (so the point ends near the middle)."""
     v = shot.get("subject")
+    if isinstance(v, (list, tuple)) and len(v) == 4:  # a box: a rider seen close
+        return tuple(float(x) for x in v)
     if isinstance(v, str):
         if v not in WHERE:
             raise SystemExit(f"subject: {v!r} is not one of {', '.join(WHERE)} or [x, y]")
@@ -255,6 +258,9 @@ def detail_mean(det, rect) -> float:
 
 def covers(rect, point, grow: float = 110) -> bool:
     x, y, w, h = rect
+    if len(point) == 4:  # the subject's box [x0, y0, x1, y1]
+        x0, y0, x1, y1 = point
+        return overlap(rect, (x0 * W, y0 * H, (x1 - x0) * W, (y1 - y0) * H))
     px, py = point[0] * W, point[1] * H
     return x - grow <= px <= x + w + grow and y - grow <= py <= y + h + grow
 
@@ -262,6 +268,22 @@ def covers(rect, point, grow: float = 110) -> bool:
 def overlap(a, b, gap: float = 0) -> bool:
     return not (a[0] + a[2] + gap <= b[0] or b[0] + b[2] + gap <= a[0]
                 or a[1] + a[3] + gap <= b[1] or b[1] + b[3] + gap <= a[1])
+
+
+def covered(rect, subj) -> float:
+    """How much of a subject lies under a rectangle: 1 for a point; for a box
+    the hidden share of it, its upper third (a rider's head) counted twice."""
+    if len(subj) != 4:
+        return 1.0
+    x0, y0, x1, y1 = subj[0] * W, subj[1] * H, subj[2] * W, subj[3] * H
+    x, y, w, h = rect
+
+    def hid(top, bottom):
+        dx = max(0.0, min(x + w, x1) - max(x, x0))
+        dy = max(0.0, min(y + h, bottom) - max(y, top))
+        return dx * dy / max(1.0, (x1 - x0) * (bottom - top))
+
+    return 0.1 + hid(y0, y1) + hid(y0, y0 + (y1 - y0) / 3)
 
 
 def place(rects: list, views: list, bias: list | None = None) -> int:
@@ -277,7 +299,7 @@ def place(rects: list, views: list, bias: list | None = None) -> int:
         c = 0.0
         for wgt, subj, det in views:
             if subj and covers(rects[i], subj):
-                c += 1000.0 * wgt / total
+                c += 1000.0 * wgt / total * covered(rects[i], subj)
             if det:
                 c += detail_mean(det, rects[i]) * wgt / total
         return (c + 1.0) * bias[i]
@@ -326,10 +348,11 @@ def title_date(day: str) -> str:
 
 
 def title_seconds(grid: Grid, sc: dict) -> float:
-    """The title's length: the script's `title_seconds` or what its texts
-    need, in whole bars (at least two)."""
-    need = 6 * grid.unit + read_time(sc.get("tagline", "")) + 0.6
-    return grid.bars_up(max(float(sc.get("title_seconds", 6.5)), need), 2) * grid.bar
+    """The title's length in whole bars (at least two): about 5 s, longer only
+    where the script's `title_seconds` asks for it or the tagline could not be
+    read in that time (so: keep taglines short)."""
+    need = 3 * grid.unit + read_time(sc.get("tagline", "")) + 0.6
+    return grid.bars_up(max(float(sc.get("title_seconds", 5.0)), need), 2) * grid.bar
 
 
 def title_text(sub, th: Theme, grid: Grid, sc: dict, num: int, day: str, seconds: float,
@@ -369,7 +392,7 @@ def title_text(sub, th: Theme, grid: Grid, sc: dict, num: int, day: str, seconds
         k = squeeze(t, 34)
         text(sub, t_title, end, "DHead", ax, yy, t, an, 0, 12, 180, 220, extra=f"\\fscx{k}" if k < 100 else "")
     yy += 74 + 12
-    t_tag = t_title + 2 * u
+    t_tag = t_day + u   # early: a short title card still leaves time to read it
     for i, line in enumerate(b["tag"]):
         text(sub, t_tag, end, "DSoft", ax, yy + 54 * i, esc(line), an, 0, 12, 240, 220)
     return {"logo": (*b["logo"], t_panel), "land": t_day, "tag_in": t_tag, "rect": (x, y, w, h)}
@@ -507,7 +530,10 @@ def chapter_layout(th: Theme, ch: dict, k: int, n: int, shots: list) -> dict:
         sizes["caption"] = panel_size(k2 if title else k1, None, wrap(caption, 58, 3), n_shots)
     w = max((sz[0] for sz in sizes.values()), default=0)
     h = max((sz[1] for sz in sizes.values()), default=0)
+    tall = any(sh.get("page") and sh.get("aspect") and sh["aspect"] < 0.8 for sh in shots)
     s0 = th.side
+    if tall and s0 == "c":   # an upright picture stands beside the panel
+        s0 = "l"
     if s0 == "c":
         cands = [("c", "b"), ("l", "b"), ("r", "b"), ("c", "t")]
     else:
@@ -552,6 +578,7 @@ def chapter_layout(th: Theme, ch: dict, k: int, n: int, shots: list) -> dict:
     notes, pages = [], []
     for sh in shots:
         note, page = sh.get("note"), bool(sh.get("page"))
+        upright = page and sh.get("aspect") and sh["aspect"] < 0.8 and side != "c"
         spot = None
         if note:
             nw = tw("DNote", str(note)) + 2 * NOTE_PAD
@@ -560,6 +587,8 @@ def chapter_layout(th: Theme, ch: dict, k: int, n: int, shots: list) -> dict:
             prefer = [away + opp, band + opp, away + same, band + same]
             if page:
                 prefer = [band + opp, band + same, away + opp, away + same]
+            if upright:  # the picture takes the other side's full height
+                prefer = [away + same, away + opp, band + opp]
             ok = [cn for cn in prefer if free(box(cn, nw)[0]) and not (sh.get("label") and cn == label_corner)]
             ok = ok or [prefer[0]]
             if page:
@@ -569,7 +598,17 @@ def chapter_layout(th: Theme, ch: dict, k: int, n: int, shots: list) -> dict:
                               [1.0 + 0.7 * i for i in range(len(ok))])]
             spot = (cn, *box(cn, nw))
         notes.append(spot)
-        if page:
+        if upright:
+            # Next to the panel, as high as the frame, so it can be read.
+            avail_h = H - 2 * PAGE_GAP
+            left_of = (w + MARGIN + PAGE_GAP) if panel else PAGE_GAP
+            free_w = W - PAGE_GAP - left_of
+            pw = min(free_w, avail_h * sh["aspect"])
+            x_lo = left_of + (free_w - pw) / 2
+            if side == "r":
+                x_lo = W - x_lo - pw
+            pages.append((round(x_lo), PAGE_GAP, 2 * int(pw / 2), 2 * int(avail_h / 2)))
+        elif page:
             # The picture, whole, in what the panel (and a note outside the
             # panel's band) leaves free.
             band_h = (h + BOTTOM) if panel else 0
@@ -675,7 +714,7 @@ def timelapse_text(sub, th: Theme, grid: Grid, t0: float, rows: list, commits: l
             new = cm is not last
             body = (f"{{\\an4\\pos({MARGIN + 40},{ly + lh / 2:.0f})\\fad({160 if new else 0},0)}}"
                     f"{{\\1c{col(c['meta'])}\\fnFira Mono\\b1}}{cm['time'][:5]}{{\\r}}"
-                    f"{{\\an4\\1c{col(c['text'])}}}   {esc(cm['subject'] if len(cm['subject']) <= 76 else cm['subject'][:75].rstrip() + '…')}")
+                    f"{{\\an4\\1c{col(c['text'])}}}   {esc(shorten(unmasked_gaps(cm['subject']), 76))}")
             sub.add(max(t0 + t, a0), min(t0 + e, a1), "DLine", body, layer=4)
             last = cm
         t = e
@@ -799,6 +838,10 @@ def roll_text(sub, th: Theme, grid: Grid, start: float, page_s: float, pages: li
     step = min(0.15, grid.unit / 2)
     for pi, page in enumerate(pages):
         a = start + pi * page_s
+        y = 290
         for li, line in enumerate(page):
-            text(sub, a + 0.15 + li * step, a + page_s - 0.1, "DLine", 230, 290 + li * 104, esc(line), 4,
-                 0, 10, 180, 180)
+            parts = line.split("\n")
+            for j, part in enumerate(parts):
+                text(sub, a + 0.15 + li * step, a + page_s - 0.1, "DLine", 230, y + j * 48, esc(part), 4,
+                     0, 10, 180, 180)
+            y += 104 + 48 * (len(parts) - 1)
