@@ -13,7 +13,7 @@ from . import features as F
 from .agents import agents_path, branch_of
 from .archive import TIME_RE
 from .core import _next_day, AUDIO, day_number, git_lines, git_out, IMAGE, log, OCW_GH, run, VIDEO
-from .incidents import _jsonl, incidents_of
+from .incidents import _jsonl, incidents_of, jsonl_rows
 from .mask import write_tracked
 from . import co2 as CO2
 from .prompts import fmt_tokens, prompts, tokens
@@ -23,7 +23,7 @@ from . import private as P
 
 
 def commits_of(day: str) -> list[dict]:
-    out = []
+    out, shas = [], []
     fmt = "%H%x1f%h%x1f%ad%x1f%P%x1f%s"
     for line in git_lines(
         "log", "--reverse", f"--format={fmt}", "--date=format-local:%Y-%m-%d %H:%M:%S"
@@ -31,6 +31,7 @@ def commits_of(day: str) -> list[dict]:
         full, short, when, parents, subject = line.split("\x1f")
         if not when.startswith(day):
             continue
+        shas.append(full)
         out.append(
             {
                 "sha": short,
@@ -39,13 +40,13 @@ def commits_of(day: str) -> list[dict]:
                 "subject": subject,
             }
         )
-    # Lines changed (non-merge commits).
+    # Lines changed (non-merge commits); only the day's commits: the whole
+    # history took 20 s.
     stats = {}
     cur = None
     for line in git_lines(
-        "log", "--no-merges", "--format=@%h", "--shortstat",
-        "--date=format-local:%Y-%m-%d",
-    ):
+        "log", "--no-walk", "--no-merges", "--format=@%h", "--shortstat", *shas,
+    ) if shas else []:
         if line.startswith("@"):
             cur = line[1:]
         elif cur and "changed" in line:
@@ -85,15 +86,7 @@ def tests_of(commits: list[dict]) -> int | None:
 def builds_of(day: str) -> dict:
     """Summary of the day's build log: remote.sh runs and build-server samples."""
     d = C.HIST / day / "logs" / "build-log"
-    runs, samples = [], []
-    for name, out in (("runs.jsonl", runs), ("servers.jsonl", samples)):
-        p = d / name
-        if p.exists():
-            for line in p.read_text(errors="replace").splitlines():
-                try:
-                    out.append(json.loads(line))
-                except ValueError:
-                    pass
+    runs = _jsonl(d / "runs.jsonl")
     machines = {}
     for r in runs:
         m = machines.setdefault(r.get("machine", "?"), {"runs": 0, "seconds": 0.0, "failed": 0,
@@ -106,8 +99,9 @@ def builds_of(day: str) -> dict:
         m["cargo_s"] += float(r.get("cargo_s") or 0)
         m["compiled"] += int(r.get("compiled") or 0)
         m["wait_s"] += float(r.get("wait_s") or 0)
-    online = {}
-    for s_ in samples:
+    online, samples = {}, 0
+    for s_ in jsonl_rows(d / "servers.jsonl"):  # one by one: over 1 GB a day
+        samples += 1
         for m in (s_.get("status") or {}).get("machines", []) or []:
             o = online.setdefault(m.get("name", "?"), [0, 0])
             o[0] += 1 if m.get("online") else 0
@@ -122,7 +116,7 @@ def builds_of(day: str) -> dict:
         "longest": sorted(runs, key=lambda r: -float(r.get("seconds") or 0))[:5],
         "machines": machines,
         "online": {k: (v[0] / v[1] if v[1] else 0.0) for k, v in online.items()},
-        "samples": len(samples),
+        "samples": samples,
     }
 
 

@@ -11,7 +11,7 @@ from pathlib import Path
 
 from . import core as C
 from . import private as P
-from .core import log, run
+from .core import log, read_lines, run
 from .mask import _secrets, mask
 
 # --------------------------------------------------------------- incidents
@@ -96,22 +96,26 @@ def journal_lines(day: str) -> list[str]:
     return lines
 
 
-def _jsonl(path: Path) -> list[dict]:
-    out = []
+def jsonl_rows(path: Path):
+    """The rows of a .jsonl file one by one (broken lines are left out). For
+    servers.jsonl, over 1 GB a day: a list of its rows takes several times that."""
     if path.exists():
-        for line in path.read_text(errors="replace").splitlines():
+        for line in read_lines(path):
             try:
-                out.append(json.loads(line))
+                yield json.loads(line)
             except ValueError:
                 pass
-    return out
+
+
+def _jsonl(path: Path) -> list[dict]:
+    return list(jsonl_rows(path))
 
 
 def build_log_incidents(day: str, build_log: Path) -> list[dict]:
     """Incidents from the day's build log: machines going offline / online,
     disks over 90 %, janitor deletions, failed remote.sh runs (a count)."""
     out, online, full = [], {}, set()
-    for s_ in _jsonl(build_log / "servers.jsonl"):
+    for s_ in jsonl_rows(build_log / "servers.jsonl"):
         t = str(s_.get("time", ""))[11:19]
         for m in (s_.get("status") or {}).get("machines", []) or []:
             name, on = m.get("name", "?"), bool(m.get("online"))

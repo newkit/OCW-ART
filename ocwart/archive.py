@@ -12,7 +12,8 @@ import struct
 from pathlib import Path
 
 from . import core as C
-from .core import ART_GH, AUDIO, COLLECTOR_FILES, ffmpeg, IMAGE, log, LOGS, OCW_GH, RELEASE, run, sha, TEXT, VIDEO
+from .core import ART_GH, AUDIO, COLLECTOR_FILES, ffmpeg, IMAGE, log, LOGS, OCW_GH, RELEASE, run, TEXT, VIDEO
+from .seen import Seen
 
 # ------------------------------------------------------------------ gather
 
@@ -134,7 +135,51 @@ def is_build_log(f: Path) -> bool:
     return f.parent.parent.name == "build-log"
 
 
-def gather(day: str):
+def scan() -> dict[str, list[tuple[Path, Path]]]:
+    """Every source file worth keeping, by its day: {day: [(source folder,
+    file)]}. One walk over the checkouts for all days (their test-output/
+    folders hold over 50,000 files)."""
+    out: dict[str, list[tuple[Path, Path]]] = {}
+    for src in sources():
+        for f in sorted(src.rglob("*")):
+            if f.suffix.lower() not in IMAGE | VIDEO | AUDIO | TEXT | LOGS or f.name == "index.md":
+                continue
+            if C.HIST in f.parents or not f.is_file():
+                continue
+            try:
+                day, _ = file_time(f)
+            except FileNotFoundError:  # its worktree is being removed
+                continue
+            out.setdefault(day, []).append((src, f))
+    return out
+
+
+# A build log file above this size is only added to (servers.jsonl, over 1 GB
+# a day): its archive copy gets the new end, not the whole file again.
+BIG_LOG = 16 << 20
+
+
+def update_copy(src: Path, target: Path):
+    """Brings the archive's copy of a build log up to date."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    have = target.stat().st_size if target.exists() else 0
+    if src.suffix == ".jsonl" and BIG_LOG <= have < src.stat().st_size:
+        tail = 1 << 16
+        with open(src, "rb") as s, open(target, "r+b") as t:
+            s.seek(have - tail)
+            t.seek(have - tail)
+            if s.read(tail) == t.read(tail):  # the same file, grown
+                shutil.copyfileobj(s, t, 1 << 20)
+                t.flush()
+                shutil.copystat(src, target)
+                return
+    shutil.copy2(src, target)
+
+
+def gather(day: str, found: dict | None = None) -> int:
+    """Copies the day's new files into the archive. `found`: a scan() to use
+    (several days: one walk for all)."""
+    files = (scan() if found is None else found).get(day, [])
     held = withheld()
     dest = C.HIST / day
     dest.mkdir(parents=True, exist_ok=True)
@@ -143,56 +188,72 @@ def gather(day: str):
     # (stamp), so their own checksums differ from the sources'.
     manifest = dest / "logs" / ".sources.json"
     known = json.loads(manifest.read_text()) if manifest.exists() else {}
-    for f in dest.rglob("*"):
-        if f.is_file() and f.name != manifest.name:
-            known.setdefault(sha(f), f.name)
+    build_log = dest / "logs" / "build-log"
     added = 0
-    for src in sources():
-        for f in sorted(src.rglob("*")):
-            if not f.is_file() or C.HIST in f.parents:
-                continue
-            ext = f.suffix.lower()
-            if ext not in IMAGE | VIDEO | AUDIO | TEXT | LOGS or f.name == "index.md":
-                continue
-            d, hms = file_time(f)
-            if d != day:
-                continue
-            if is_build_log(f):
-                # The build log (remote.sh runs, dashboard samples) grows
-                # during the day: keep one copy per file, updated in place.
-                target = dest / "logs" / "build-log" / f.name
-                if not target.exists() or target.stat().st_size != f.stat().st_size:
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(f, target)
-                    # The collector's own status and log change every run.
-                    added += f.name not in COLLECTOR_FILES
-                continue
-            h = sha(f)
-            if h in known:
-                continue
-            rel = f.relative_to(src).with_suffix("").as_posix()
-            stem = re.sub(r"^\d{4}-\d{2}-\d{2}/", "", rel)
-            stem = DIR_TIME_RE.sub("", stem)
-            stem = re.sub(r"(^|/)\d{6}-", r"\1", stem)
-            stem = re.sub(r"(^|[-/])(nogit|[0-9a-f]{7}(-dirty)?)-", r"\1", stem)
-            stem = re.sub(r"agent-[0-9a-f]{17}", "agent", stem)
-            name = f"{hms}-{slug(stem)[:90] or 'file'}{ext}"
-            if f"{day}/{name}" in held:
-                known[h] = name
-                continue
-            target = (dest / "logs" if ext in LOGS else dest) / name
-            n = 2
-            while target.exists():
-                target = target.with_name(f"{hms}-{slug(stem)[:90]}-{n}{ext}")
-                n += 1
-            shutil.copy2(f, target)
-            known[h] = target.name
-            added += 1
-    manifest.write_text(json.dumps(known, indent=0))
-    stamp(day)
+    with Seen() as seen:
+        for f in dest.rglob("*"):
+            if f.is_file() and f.name != manifest.name:
+                if f.parent == build_log and f.stat().st_size >= BIG_LOG:
+                    continue  # updated in place, never compared by checksum
+                known.setdefault(seen.sha(f), f.name)
+        for src, f in files:
+            try:
+                added += gather_file(day, src, f, dest, known, held, seen)
+            except FileNotFoundError:
+                if f.exists():
+                    raise
+                log(f"{day}: {f.name} is gone (its worktree was removed)")
+        manifest.write_text(json.dumps(known, indent=0))
+        stamp(day, seen)
     media = [f for f in dest.iterdir() if f.suffix.lower() in IMAGE | VIDEO | AUDIO]
     log(f"{day}: {added} new files; {len(media)} images/videos/sounds in {dest}")
     return added
+
+
+def gather_file(day: str, src: Path, f: Path, dest: Path, known: dict, held: set[str], seen: Seen) -> int:
+    """One source file into the day's folder; 1 when it is new there."""
+    ext = f.suffix.lower()
+    if is_build_log(f):
+        # The build log (remote.sh runs, dashboard samples) grows
+        # during the day: keep one copy per file, updated in place.
+        target = dest / "logs" / "build-log" / f.name
+        if target.exists() and target.stat().st_size == f.stat().st_size:
+            return 0
+        update_copy(f, target)
+        # The collector's own status and log change every run.
+        return int(f.name not in COLLECTOR_FILES)
+    h = seen.sha(f)
+    if h in known:
+        return 0
+    _, hms = file_time(f)
+    rel = f.relative_to(src).with_suffix("").as_posix()
+    stem = re.sub(r"^\d{4}-\d{2}-\d{2}/", "", rel)
+    stem = DIR_TIME_RE.sub("", stem)
+    stem = re.sub(r"(^|/)\d{6}-", r"\1", stem)
+    stem = re.sub(r"(^|[-/])(nogit|[0-9a-f]{7}(-dirty)?)-", r"\1", stem)
+    stem = re.sub(r"agent-[0-9a-f]{17}", "agent", stem)
+    name = f"{hms}-{slug(stem)[:90] or 'file'}{ext}"
+    if f"{day}/{name}" in held:
+        known[h] = name
+        return 0
+    target = (dest / "logs" if ext in LOGS else dest) / name
+    n = 2
+    while target.exists():
+        target = target.with_name(f"{hms}-{slug(stem)[:90]}-{n}{ext}")
+        n += 1
+    shutil.copy2(f, target)
+    known[h] = target.name
+    return 1
+
+
+def gather_days(days: list[str]):
+    """gather for several days: one walk over the sources, and what the cache
+    holds of files that are gone is forgotten."""
+    found = scan()
+    for d in days:
+        gather(d, found)
+    with Seen() as seen:
+        seen.prune()
 
 
 # ------------------------------------------------------------------- stamp
@@ -210,17 +271,27 @@ def capture_time(day: str, name: str) -> dt.datetime:
     return t.astimezone()  # local time zone of this machine (the build's)
 
 
-def png_text(path: Path) -> dict[str, str]:
-    data = path.read_bytes()
-    out, i = {}, 8
-    while i + 8 <= len(data):
-        n, kind = struct.unpack(">I4s", data[i:i + 8])
-        if kind == b"tEXt":
-            k, _, v = data[i + 8:i + 8 + n].partition(b"\0")
-            out[k.decode("latin-1")] = v.decode("latin-1")
-        if kind == b"IEND":
-            break
+def png_chunks(f, size: int):
+    """(offset, length, kind) of a PNG's chunks up to its end; only the chunk
+    headers are read, never the picture data."""
+    i = 8
+    while i + 8 <= size:
+        f.seek(i)
+        n, kind = struct.unpack(">I4s", f.read(8))
+        yield i, n, kind
         i += 12 + n
+
+
+def png_text(path: Path) -> dict[str, str]:
+    out = {}
+    with open(path, "rb") as f:
+        for i, n, kind in png_chunks(f, path.stat().st_size):
+            if kind == b"tEXt":
+                f.seek(i + 8)
+                k, _, v = f.read(min(n, 1 << 20)).partition(b"\0")
+                out[k.decode("latin-1")] = v.decode("latin-1")
+            if kind == b"IEND":
+                break
     return out
 
 
@@ -228,22 +299,26 @@ def png_add_text(path: Path, items: dict[str, str]):
     """Insert tEXt chunks before the first IDAT."""
     import zlib
 
-    data = path.read_bytes()
-    if data[:8] != b"\x89PNG\r\n\x1a\n":
-        return
-    i = 8
-    while i + 8 <= len(data):
-        n, kind = struct.unpack(">I4s", data[i:i + 8])
-        if kind == b"IDAT":
-            break
-        i += 12 + n
-    chunks = b""
-    for k, v in items.items():
-        body = k.encode("latin-1") + b"\0" + v.encode("latin-1")
-        chunks += struct.pack(">I", len(body)) + b"tEXt" + body + struct.pack(
-            ">I", zlib.crc32(b"tEXt" + body) & 0xFFFFFFFF)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_bytes(data[:i] + chunks + data[i:])
+    size = path.stat().st_size
+    with open(path, "rb") as f:
+        if f.read(8) != b"\x89PNG\r\n\x1a\n":
+            return
+        at = size
+        for i, _, kind in png_chunks(f, size):
+            if kind == b"IDAT":
+                at = i
+                break
+        chunks = b""
+        for k, v in items.items():
+            body = k.encode("latin-1") + b"\0" + v.encode("latin-1")
+            chunks += struct.pack(">I", len(body)) + b"tEXt" + body + struct.pack(
+                ">I", zlib.crc32(b"tEXt" + body) & 0xFFFFFFFF)
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        f.seek(0)
+        with open(tmp, "wb") as t:
+            t.write(f.read(at))  # the header chunks
+            t.write(chunks)
+            shutil.copyfileobj(f, t, 1 << 20)
     os.utime(tmp, (path.stat().st_atime, path.stat().st_mtime))
     tmp.replace(path)
 
@@ -254,21 +329,29 @@ def mp4_creation_time(path: Path) -> str:
                check=False).stdout.strip()
 
 
-def stamp(day: str):
-    """Writes the capture time into every archived PNG and MP4 that has none."""
+def stamp(day: str, seen: Seen | None = None):
+    """Writes the capture time into every archived PNG and MP4 that has none
+    (`seen`: the files checked before are not opened again)."""
+    if seen is None:
+        with Seen() as s:
+            return stamp(day, s)
     n = 0
     for f in sorted((C.HIST / day).iterdir()):
         ext = f.suffix.lower()
         if ext not in {".png", ".mp4"}:
             continue
+        if seen.stamped(f):
+            continue
         t = capture_time(day, f.name)
         if ext == ".png":
             if "Creation Time" in png_text(f):
+                seen.set_stamped(f)
                 continue
             png_add_text(f, {"Creation Time": t.isoformat(timespec="seconds"),
                              "Comment": "OCW build history (time from the capture's file name)"})
         else:
             if mp4_creation_time(f):
+                seen.set_stamped(f)
                 continue
             tmp = f.with_name(f.stem + ".stamp.mp4")
             ffmpeg("-i", f, "-map", "0", "-c", "copy", "-metadata",
@@ -276,5 +359,6 @@ def stamp(day: str):
                    "-metadata", "comment=OCW build history (time from the capture's file name)", tmp)
             os.utime(tmp, (f.stat().st_atime, f.stat().st_mtime))
             tmp.replace(f)
+        seen.set_stamped(f)
         n += 1
     log(f"{day}: stamped {n} files with their ISO 8601 capture time")

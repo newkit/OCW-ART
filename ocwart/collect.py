@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import core as C
 from . import files, gallery, lfs
-from .archive import gather
+from .archive import gather, scan
 from .core import log, STATUS_NAME
 from .incidents import incidents
 from .journal import journal, media_of
@@ -81,10 +81,11 @@ def collect(days: list[str] | None = None, sheets: bool | None = None,
             st["errors"].append(why)
             lfs_on = False
     write_status(st)
+    found = scan()  # one walk over the checkouts for all days
     for day in days:
         r = st["days"][day] = {"new_files": 0, "media": 0}
         try:
-            r["new_files"] = gather(day) or 0
+            r["new_files"] = gather(day, found) or 0
             r["incidents"] = len(incidents(day))
             journal(day)
         except Exception as e:  # one day failing must not hide the other

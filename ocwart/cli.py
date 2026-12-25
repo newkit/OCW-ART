@@ -124,8 +124,8 @@ from . import features as F
 from . import files, gallery, lfs, readme
 from . import guard as G
 from .agents import agent_backfill, agent_event
-from .archive import fetch, gather, stamp
-from .collect import collect, iso_now, write_status
+from .archive import fetch, gather, gather_days, stamp
+from .collect import collect, default_collect_days, iso_now, write_status
 from .core import all_days, art_lock, check_ocw, days_with_scripts, log
 from .co2 import co2
 from .crab import render_crab
@@ -429,7 +429,11 @@ def run_command(cmd: str, a: argparse.Namespace):
             render(d)
         diary()
         return
-    fn = {"fetch": fetch, "gather": gather, "journal": journal, "sheet": sheet,
+    if cmd == "gather":
+        # Without DAY also yesterday and today: they may have no commit yet.
+        gather_days(days if a.days else sorted({*days, *default_collect_days()}))
+        return
+    fn = {"fetch": fetch, "journal": journal, "sheet": sheet,
           "render": render, "stamp": stamp, "prompts": prompts,
           "tokens": tokens, "co2": co2, "agent-backfill": agent_backfill, "crab": crab}[cmd]
     for d in days:

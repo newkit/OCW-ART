@@ -193,12 +193,43 @@ def probe_duration(path: Path) -> float:
         return 0.0
 
 
+# Big files are read in pieces, and every DROP_EVERY bytes the kernel is told
+# that the piece is not needed again: the pages read count as memory of the
+# collector's unit (its limit is 6 GB) and push others out of the cache.
+DROP_EVERY = 64 << 20
+
+
+def drop_cache(f):
+    if hasattr(os, "posix_fadvise"):  # (not on macOS)
+        os.posix_fadvise(f.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)
+
+
 def sha(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
+        n = 0
         for b in iter(lambda: f.read(1 << 20), b""):
             h.update(b)
+            n += len(b)
+            if n >= DROP_EVERY:
+                drop_cache(f)
+                n = 0
+        drop_cache(f)
     return h.hexdigest()
+
+
+def read_lines(path: Path):
+    """The lines of a text file one by one, never the whole file: the day's
+    server samples and the session transcripts pass 1 GB."""
+    with open(path, "rb") as f:
+        n = 0
+        for line in f:
+            n += len(line)
+            if n >= DROP_EVERY:
+                drop_cache(f)
+                n = 0
+            yield line.decode("utf-8", errors="replace")
+        drop_cache(f)
 
 
 def days_with_scripts() -> list[str]:

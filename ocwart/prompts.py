@@ -34,6 +34,14 @@ def transcript_files(root: Path) -> list[Path]:
     if parent.is_dir():
         dirs.add(parent)
     return sorted(f for d in dirs for f in d.glob("*.jsonl"))
+
+
+def written_since(f: Path, day: str) -> bool:
+    """Whether the transcript was written on `day` or later: only then can it
+    hold a message of that day (all of them together are over 10 GB)."""
+    return f.stat().st_mtime >= dt.datetime.fromisoformat(day).timestamp()
+
+
 REMINDER_RE = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
 # A page log of the browser app that the user pasted into a prompt (device,
 # browser and address details): their own words stay, the log does not.
@@ -74,7 +82,9 @@ def prompts_of(day: str) -> list[dict]:
     seen, out = set(), []
     files = transcript_files(Path(TRANSCRIPTS))
     for f in files:
-        for line in f.read_text(errors="replace").splitlines():
+        if not written_since(f, day):
+            continue
+        for line in C.read_lines(f):
             if '"user"' not in line and "queued_command" not in line:
                 continue
             try:
@@ -189,8 +199,10 @@ def tokens_of(day: str) -> dict:
             sources.append((a, desc or a.stem))
     secrets = _secrets()
     for f, agent in sources:
+        if not written_since(f, day):
+            continue
         last_prompt = None
-        for line in f.read_text(errors="replace").splitlines():
+        for line in C.read_lines(f):
             if agent is None and ('"user"' in line or "queued_command" in line):
                 try:
                     d = json.loads(line)

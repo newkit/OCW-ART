@@ -1,6 +1,6 @@
 # OCW Build Diary – Art Project Specification
 
-Version 3.22 – 10 December 2026
+Version 3.23 – 25 December 2026
 
 | Version | Change |
 |---|---|
@@ -47,6 +47,7 @@ Version 3.22 – 10 December 2026
 | 3.20 | **More forms of a private source are left out from day 27 on** (3.18, extended 2026-12-08 after day 27's journal still showed some): mentions without the name – "the private repo" (also typed "privare repo"), "private hosting repository", "mask private repo name", "art-mask-private" – and the name as a build-machine checkout (`NAME-BRANCH/…`, the janitor's rows) or at the start of a title (an agent job, a task: "NAME workshop redirect"); commands ("NAME --listen", "-p NAME"), "NAME:" and the config keys stay (`private.GENERIC_RES`, `name_res`). The incidents leave out such a janitor deletion, also from every total made of them (`incidents.janitor_bytes`): day 27's janitor total is 1,078 GB (without: 1,089 GB). Day 27's journal was written again; day 26 stays as published |
 | 3.21 | **Alternative day videos: variants, concept modules and shared blocks** (§4.2; for the three concepts of day 27, 2026-12-07): `days/DAY-NAME.toml` renders with `diary.py render DAY-NAME` into `diary/variants/` (never the regular video, the diary, publishing, the README or the gallery; no archive lock, reads the written journal); `concept = "NAME"` loads `ocwart/concepts/NAME.py` with the hooks `setup`, `SHOTS`, `overlay`, `music`, `render` (`render.Ctx`, `render.assemble`); colour emoji as pictures (`ocwart/emoji.py`: Noto Emoji SVGs pinned by commit and SHA-256 in `assets/emoji/`, Apache-2.0, rasterised by ffmpeg's librsvg; `Overlay` with fade and pop; `diary.py emoji fetch`); the shot forms `flicker` (pictures alternating on the beat), `chat` (lines one by one in the prompt bubble style) and `emoji`, chapter `section`, script `xfade` / `transitions`. The regular render is unchanged (same filter graph and text layer) |
 | 3.22 | **Never render on the coordinator; heavy jobs run capped** (user 2026-12-10, after deb ran out of memory at 00:25: a local `make render` beside the session's agents took the session's scope to 14.6 GB + 3.2 GB swap and the OOM killer ended the whole session): `diary.py render` (also variants) on deb picks the least busy enabled Linux build machine with OCW's `scripts/pick-machine.sh` (marge or leela; the other if it is not reachable) and renders there as `--on` does; no usable machine: it refuses. Only `--local` renders on deb, under the cap. The coordinator is the host `deb` or `OCW_ART_COORDINATOR=1`; `OCW_ART_RENDER_ONLY=1` (a render machine) renders locally. Heavy local commands (collect, gather, sheet, publish, stage / sync, gallery, LFS, diary, all, `render --local`) re-execute under `systemd-run --user --scope -p MemoryMax=6G -p MemorySwapMax=1G` with oom_score_adj 500 (`ocwart/guard.py`; `OCW_ART_NO_CAP=1` turns it off), so an overrun ends that job only; the collector's and gather's user units carry the same limits (`systemd/`, reinstall with `make install-timer`). §4.3 |
+| 3.23 | **The collector and the gather stay small** (after the collector passed its 6 GB limit and the gather its 10 minutes on 2026-12-25): the day's server samples (over 1 GB a day) and the session transcripts are read line by line, transcripts last written before the day are left out, pictures are stamped without loading them. The gather walks the checkouts once for all days, not once per day, and keeps each file's checksum with its size and times in `build-history/.work/seen.sqlite`, so an archived file is not opened again; a grown server log gets only its new end. Without DAY `gather` also takes yesterday and today when they have no commit yet. §5.1 |
 
 ## 1. The brief
 
@@ -908,6 +909,7 @@ OCW-ART/
 │   ├── core.py            #   settings, paths, the lock, git/ffmpeg helpers
 │   ├── mask.py            #   masking, the tracked files, check-masked (§2.3, §2.5)
 │   ├── archive.py         #   fetch, gather, stamp (§2, §2.1)
+│   ├── seen.py            #   the gather's cache of checksums (§5.1)
 │   ├── prompts.py         #   prompts and token usage (§2.3, §2.4)
 │   ├── incidents.py       #   incidents (§2.6)
 │   ├── agents.py          #   agent jobs (§2.7)
@@ -1009,7 +1011,9 @@ checkout) collects the day's data every hour.
 1. **`gather` + `journal` for yesterday and today**, so the last hour before
    midnight is not lost. Other days can be given as arguments:
    `bin/collect.sh 2026-11-12`. `gather` is idempotent: sources are
-   deduplicated by SHA-256, and the build log is updated in place. A day
+   deduplicated by SHA-256, and the build log is updated in place. The checksums
+   are kept with each file's size and times in `build-history/.work/seen.sqlite`
+   (only a cache), so unchanged files are not read again. A day
    that fails is reported, and the other day is still collected. Each day's
    incidents are collected too (§2.6), and the status counts them.
 2. **The mask check** (`check-masked`, §2.5) over all tracked text files

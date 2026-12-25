@@ -526,7 +526,7 @@ class GitHubTest(Fixture):
 
 
 class CollectTest(Fixture):
-    def fake_gather(self, day):
+    def fake_gather(self, day, found=None):
         if day == "2026-11-13":
             raise RuntimeError("disk full at /home/builder/x")
         (self.hist / day).mkdir(parents=True, exist_ok=True)

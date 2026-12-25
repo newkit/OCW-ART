@@ -165,7 +165,7 @@ def run_log(day: str) -> list[dict]:
     for p in srcs:
         if not p.is_file():
             continue
-        for line in p.read_text(errors="replace").splitlines():
+        for line in C.read_lines(p):
             try:
                 r = json.loads(line)
             except ValueError:
