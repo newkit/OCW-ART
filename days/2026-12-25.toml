@@ -1,0 +1,124 @@
+# OCW Build Diary - day 45 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-25/.
+# Privacy check: every picture is the app's own render, the app in a browser on a build machine, or
+# the build dashboard's CI panel (run numbers, commit ids and the error only), with made-up riders
+# (no desktop captures, no uploads, no user names, addresses or home paths). Withheld: one start-pick
+# picture whose loading line shows the test server's address (build-history/withheld.txt).
+# Work on the realism branch is captioned as such.
+
+title = "One base per side"
+tagline = "In which houses learn which side of the hill they are on."
+hero = "113824-house-base-per-side-andorra-a-after.jpg"
+hero_subject = [0.0, 0.05, 1.0, 0.85]
+bpm = 84
+key = "E"
+style = "lofi"                     # days 39-44 house, funk, deep house, liquid drum and bass, darkchip, garage: a calm lofi beat (last heard on day 31)
+outro = "Houses that fit their hills, a CI that is watched, and a number 13 that hangs upside down."
+teaser = "NEXT TIME: buildings that stand in the road."
+skip_prompts = ["13:15", "14:22", "14:24", "14:29", "23:25"]
+timelapse_skip = ["*compare*", "*before-after*", "*-before*", "*joined*", "*.txt", "*.md", "*.json", "*.log", "*perf-*", "*heat*", "*-diff-*", "*heap*", "*ride-memory*", "*stats-*", "*panes-*", "*web-web*", "*fix-web*", "*strava*", "*join*", "*console*", "*error*", "*hosting*", "*account*", "*sweep*", "*domes*", "*probe*", "*o16-*", "*frames*", "*studio*", "*start-pick-joined*"]
+
+[[chapter]]
+time = "01:12"
+title = "Unlucky, turned over"
+caption = "Start number 13 is now worn upside down, the old cyclists' trick against bad luck. 12 stays upright."
+shots = [
+  { file = "011127-86c527dc-dirty-shot-wayland-12-back.jpg", seconds = 3.5, note = "number 12", subject = [0.35, 0.0, 0.65, 0.75] },
+  { file = "011047-86c527dc-dirty-shot-wayland-13-back.jpg", seconds = 4.5, note = "and number 13", subject = [0.35, 0.0, 0.65, 0.75] },
+]
+
+[[chapter]]
+time = "04:20"
+title = "Hats on straight"
+caption = "Every helmet is now a closed shell that sits level. The jersey's shoulder spikes are gone too."
+shots = [
+  { file = "055428-012f1af4-shot-wayland-helmet-road-front.jpg", seconds = 3.8, note = "level", subject = [0.25, 0.05, 0.75, 0.85] },
+  { file = "055812-012f1af4-shot-wayland-helmet-dressing-room.jpg", seconds = 4.0, note = "in the dressing room", page = true },
+  { split = ["080337-jersey-shoulder-spikes-previews-shoulder-a-club-hoods-behind-before.png", "080337-jersey-shoulder-spikes-previews-shoulder-a-club-hoods-behind-after.png"], seconds = 4.9, note = "round again", subject = [0.5, 0.45] },
+]
+
+[[chapter]]
+time = "05:26"
+title = "Look up"
+caption = "In unicorn mode you can now look up with F, and a touchpad's two fingers look around."
+shots = [
+  { file = "031636-unicorn-touchpad-web-web-unicorn-flight.jpg", seconds = 4.0, note = "off we go", subject = [0.15, 0.1, 0.75, 0.9] },
+  { file = "031636-unicorn-touchpad-web-web-unicorn-touchpad-look.jpg", seconds = 4.0, note = "a look around", subject = [0.2, 0.15, 0.75, 0.95] },
+]
+
+[[chapter]]
+time = "06:49"
+title = "Ride there alone"
+caption = "In a shared ride, picking a new start now asks first, then you ride there on your own."
+shots = [
+  { file = "064947-start-pick-final-kiosk-1-list.jpg", seconds = 3.9, note = "pick a place", page = true },
+  { file = "064955-start-pick-final-kiosk-2-question.jpg", seconds = 4.0, note = "one question", page = true },
+  { file = "065032-start-pick-final-kiosk-4-after-30s.jpg", seconds = 3.8, note = "there, alone", subject = [0.3, 0.3, 0.7, 0.95] },
+]
+
+[[chapter]]
+time = "07:31"
+title = "Heavy traffic"
+caption = "The city bus, the lorries and the tractor get real shapes. On the realism branch."
+shots = [
+  { split = ["073132-vs3-heavy-before-artic-front.png", "073132-vs3-heavy-after-artic-front.png"], seconds = 4.9, note = "a lorry grows a face", subject = [0.55, 0.5] },
+  { file = "103310-realism-batch-4-vehicles-bus-front.png", seconds = 3.9, note = "the bus", subject = [0.15, 0.1, 0.85, 0.85] },
+  { file = "103313-realism-batch-4-vehicles-tractor-front.png", seconds = 3.9, note = "the tractor", subject = [0.2, 0.05, 0.85, 0.9] },
+]
+
+[[chapter]]
+time = "09:29"
+title = "Round and out"
+caption = "Press nothing and you now leave a roundabout instead of circling. You choose which exit."
+shots = [
+  { file = "153338-roundabout-exit-setting-vaduz-straight-default.mp4", seconds = 6.0, start = 0.0, speed = 2, note = "straight on", subject = [0.3, 0.25, 0.7, 0.9] },
+  { file = "162110-roundabout-exit-setting-menu-default.jpg", seconds = 4.5, note = "or first exit, or random", page = true },
+]
+
+[[chapter]]
+time = "10:51"
+title = "Houses in the road"
+caption = "Measured: some mapped buildings stand in roads. Ten open questions on what to do with them."
+shots = [
+  { card = true, seconds = 2.8, text = "buildings standing in roads" },
+  { card = true, seconds = 2.8, text = "ten questions, no answers yet" },
+]
+
+[[chapter]]
+time = "12:17"
+title = "A base for every side"
+caption = "A house on a slope had one tall plain base all round. Now every wall comes down to its own ground."
+prompt = "thats not how houses are really built, the basement is per side of the house"
+shots = [
+  { split = ["113753-house-base-per-side-andorra-a-before.jpg", "113824-house-base-per-side-andorra-a-after.jpg"], seconds = 4.9, note = "windows all the way down", subject = [0.5, 0.45] },
+  { split = ["141455-house-base-per-side-garage1-120-before.jpg", "135942-house-base-per-side-garage1-120-after.jpg"], seconds = 4.9, note = "a garage too", subject = [0.45, 0.5] },
+  { split = ["115128-house-base-per-side-liechtenstein-hillside-before.jpg", "115204-house-base-per-side-liechtenstein-hillside-after.jpg"], seconds = 4.5, note = "on the hillside", subject = [0.5, 0.45] },
+  { file = "140412-house-base-per-side-andorra-ride-after.mp4", seconds = 5.0, start = 2.0, speed = 2, note = "riding past", subject = [0.35, 0.3, 0.65, 0.85] },
+]
+
+[[chapter]]
+time = "13:08"
+title = "Red light"
+caption = "GitHub's check had been failing for three days. Fixed, and now it is looked at regularly."
+shots = [
+  { file = "130822-github-ci-watch-panel.png", seconds = 4.9, note = "48 runs in red", page = true },
+]
+
+[[chapter]]
+time = "15:09"
+title = "No more streaks"
+caption = "Road textures no longer smear into stripes at bends, junctions and verges. Realism branch."
+shots = [
+  { split = ["233358-look-road-stretch-base-cut-main-road-noon.jpg", "234458-look-road-stretch-head-cut-main-road-noon.jpg"], seconds = 4.9, note = "the stripes go", subject = [0.45, 0.4] },
+  { split = ["233504-look-road-stretch-base-cut-crossing-noon.jpg", "234604-look-road-stretch-head-cut-crossing-noon.jpg"], seconds = 4.5, note = "at a crossing", subject = [0.5, 0.45] },
+  { split = ["191159-look-verge-streak-base-hairpin-verge-noon.jpg", "192405-look-verge-streak-head-hairpin-verge-noon.jpg"], seconds = 4.5, note = "the verge", subject = [0.4, 0.45] },
+]
+
+[[chapter]]
+time = "20:43"
+title = "Moonlight"
+caption = "The moon now lights the night where lamps and bounced light are worked out. Realism branch."
+shots = [
+  { file = "205129-realism-gi5a-moonlight-ride-dusk-after.mp4", seconds = 6.0, start = 2.0, speed = 3, note = "dusk to night", subject = [0.35, 0.25, 0.65, 0.95] },
+  { file = "205129-realism-gi5a-moonlight-village-street-full-moon-after.png", seconds = 4.0, note = "a full moon", subject = [0.3, 0.4, 0.5, 0.8] },
+]

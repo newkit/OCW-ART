@@ -893,3 +893,5 @@
 2026-12-24/005207-2026-12-24-dashboard-job-model-tasks-light.jpg
 2026-12-24/005209-2026-12-24-dashboard-job-model-jobs-phone-light.jpg
 2026-12-24/005212-2026-12-24-dashboard-job-model-tasks-phone-dark.jpg
+# Day 45: a loading line shows the test server address:
+2026-12-25/045424-start-pick-joined-3-after-4s.jpg
