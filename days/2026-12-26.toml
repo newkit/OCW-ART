@@ -1,0 +1,119 @@
+# OCW Build Diary - day 46 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-26/.
+# Privacy check: every picture is the app's own render, its model editor, or the app in a browser /
+# simulator on a build machine, with made-up riders (no desktop captures, no uploads, no user names,
+# addresses or home paths). Withheld: pictures with the test server address, a home-folder path or a
+# page log (build-history/withheld.txt). Work that was not merged at the end
+# of the day (realism branch, start room stage 3, unicorn mouse, gravel on tarmac, ground shine) is
+# captioned as such.
+
+title = "Before you clip in"
+tagline = "In which the app gets a room, the tunnels get walls and the ground is too shiny."
+hero = "041533-homepage-hero-teide-0.2.16.png"
+hero_subject = [0.45, 0.2, 0.9, 0.9]
+bpm = 100
+key = "D"
+style = "synthwave"                # days 39-45 house, funk, deep house, liquid drum and bass, darkchip, garage, lofi: synthwave (last heard on day 35)
+outro = "A room to start from, tunnels that close, and a ground that still has to learn to be matt."
+teaser = "NEXT TIME: one road surface, and less glare."
+skip_prompts = ["00:32", "01:19", "01:46", "01:56", "01:57", "02:00", "02:05", "02:10", "21:42", "22:03", "22:09", "22:44", "23:31"]
+timelapse_skip = ["*compare*", "*before*", "*joined*", "*.txt", "*.md", "*.json", "*log*", "*console*", "*iphone*", "*start-room-2*", "*start-room-3*", "*raw*", "*matt-ground*", "*web-web*", "*first-screen*", "*worktree*", "*perf*", "*-diff-*", "*sr3*", "*devices*", "*release*", "*unicorn*", "*vr-box*", "*ride-page*", "*vr-start*", "*web-xr*", "*voice*", "*web-touch*", "*web-ble*", "*audio*", "*webkit*", "*phone-light*", "*trainer*", "*vrbox*", "*grade*", "*osr-piece*", "*realism-bikes-s*", "*realism-bikes-today*"]
+
+[[chapter]]
+time = "02:12"
+title = "Gravel on tarmac"
+caption = "Ways that touch should be one surface. Spotted in VR: gravel lying on asphalt. Not fixed yet."
+prompt = "no road goes on top of the other road. It's always one surface."
+shots = [
+  { file = "051935-osr-piece-piece-9-elsewhere-half-disc.jpg", seconds = 4.2, note = "a patch too many", subject = [0.45, 0.15, 0.85, 0.75] },
+  { file = "062959-osr-more2-13-crossing-2236-rider.jpg", seconds = 4.0, note = "a grass stripe crossing", subject = [0.35, 0.35, 0.7, 0.75] },
+]
+
+[[chapter]]
+time = "05:07"
+title = "A shop window"
+caption = "New pictures for a reworked homepage: hills, forests, snow, and of course the unicorn."
+shots = [
+  { file = "050742-homepage-loop-unicorn.mp4", seconds = 5.0, start = 0.0, speed = 1, note = "it moves", subject = [0.4, 0.3, 0.7, 0.7] },
+  { file = "041623-homepage-region-tenerife-0.2.16.png", seconds = 3.8, note = "Tenerife", subject = [0.1, 0.4, 0.75, 0.95] },
+  { file = "042037-homepage-region-blackforest-0.2.16.png", seconds = 3.8, note = "Black Forest", subject = [0.2, 0.4, 0.6, 0.8] },
+  { file = "045303-homepage-snow.png", seconds = 3.8, note = "and snow", subject = [0.35, 0.45, 0.65, 0.85] },
+]
+
+[[chapter]]
+time = "09:27"
+title = "Tunnels that close"
+caption = "Nothing stands inside a tunnel any more, and the portals no longer have holes."
+shots = [
+  { file = "071539-marge-OCW-tunnel-portals-clear-tpc-steg-after-lower-outside.jpg", seconds = 4.0, note = "closed all round", subject = [0.2, 0.05, 0.8, 0.85] },
+  { file = "071700-marge-OCW-tunnel-portals-clear-tpc-steg-after-upper-ride.mp4", seconds = 6.0, start = 1.0, speed = 2, note = "and out the other end", subject = [0.35, 0.1, 0.75, 0.9] },
+  { file = "071504-marge-OCW-tunnel-portals-clear-tpc-steg-after-upper-outside.jpg", seconds = 3.8, note = "the upper one", subject = [0.2, 0.15, 0.75, 0.85] },
+]
+
+[[chapter]]
+time = "12:12"
+title = "Headset, hurry up"
+caption = "The ride page gets a VR box, and the start in a headset is no longer held by one long frame."
+shots = [
+  { file = "045414-ride-page-vr-box-web-vr-box-desktop-unticked.png", seconds = 4.5, note = "one box to tick", focus = [0.5, 0.48, 1.35], subject = [0.1, 0.3, 0.85, 0.65] },
+  { file = "023314-ride-page-vr-box-web-vr-box-ride-xr-in-vr.png", seconds = 4.5, note = "one picture per eye", subject = [0.1, 0.2, 0.9, 0.9] },
+]
+
+[[chapter]]
+time = "16:43"
+title = "A room first"
+caption = "Behind a hidden option the app now opens in a room, not a ride. Ride, come back, ride again."
+prompt = "plan for an ingame menu when the app starts up."
+shots = [
+  { file = "053931-3157f69b-shot-wayland-room-menu.jpg", seconds = 4.0, note = "pick a bike", page = true },
+  { file = "075641-start-room-2-run4-end-ride.jpg", seconds = 4.0, note = "back to the room", page = true },
+  { file = "080648-start-room-2-run5-back-30.jpg", seconds = 4.0, note = "ride saved", page = true },
+  { file = "212427-start-room-3-trial-light-half.jpg", seconds = 4.9, note = "on a branch: calendar, rooms, globe", page = true },
+]
+
+[[chapter]]
+time = "16:50"
+title = "Release 0.2.17"
+caption = "Version 0.2.17 goes out as a pre-release, and the Linux kiosk learns to join streamed worlds."
+shots = [
+  { card = true, seconds = 2.8, text = "v0.2.17" },
+  { file = "132958-kiosk-streamed-room-tenerife-room.jpg", seconds = 4.5, note = "the kiosk, on Tenerife", subject = [0.3, 0.3, 0.65, 0.85] },
+]
+
+[[chapter]]
+time = "20:09"
+title = "Hidden memory"
+caption = "Phones closed the ride. The browser held over a gigabyte it did not show, and now it does not."
+shots = [
+  { file = "190803-2026-12-26-iphone-ride-fin-mac-ios-hills-context-lost-again.png", seconds = 4.5, note = "a test: graphics taken away", page = true },
+  { file = "190803-2026-12-26-iphone-ride-fin-mac-ios-hills-1min.png", seconds = 4.2, note = "a test ride, one minute in", page = true },
+]
+
+[[chapter]]
+time = "22:24"
+title = "Bikes, up close"
+caption = "Frames, wheels and drivetrains are modelled in much more detail. On the realism branch."
+shots = [
+  { split = ["024013-realism-bikes-today-road-aero-newkit-side.jpg", "223114-realism-bikes-s2-frames-road-aero-newkit-side.jpg"], seconds = 4.9, note = "the whole bike", subject = [0.4, 0.2, 0.9, 0.85] },
+  { split = ["024035-realism-bikes-today-road-aero-newkit-drivetrain.jpg", "223137-realism-bikes-s2-frames-road-aero-newkit-drivetrain.jpg"], seconds = 4.9, note = "the drivetrain", subject = [0.3, 0.2, 0.9, 0.85] },
+]
+
+[[chapter]]
+time = "23:17"
+title = "Look up, look down"
+caption = "In unicorn mode the mouse could not look up or down. On a branch, now it can."
+prompt = "moving the mouse up/down does not change anything, fix that."
+shots = [
+  { split = ["231737-unicorn-free-mouse-look-up-before.jpg", "231737-unicorn-free-mouse-look-up-after.jpg"], seconds = 4.9, note = "looking up", subject = [0.3, 0.35, 0.7, 0.95] },
+  { file = "231758-unicorn-free-mouse-god-mouse-look.mp4", seconds = 5.0, start = 0.5, speed = 2, note = "all around", subject = [0.3, 0.3, 0.7, 0.9] },
+]
+
+[[chapter]]
+time = "23:30"
+title = "Too shiny"
+caption = "No sand or plant gleams like this. Measuring where the glare comes from; no fix yet."
+prompt = "no real material (sand/plants, whatever) would be that shiny."
+shots = [
+  { file = "232955-matt-ground-A-towards-look-00-as-shipped.jpg", seconds = 4.5, note = "as it looks now", subject = [0.25, 0.25, 0.75, 0.9] },
+  { split = ["232955-matt-ground-A-towards-look-00-as-shipped.jpg", "232955-matt-ground-A-towards-look-01-refl0.jpg"], labels = ["NOW", "TEST"], seconds = 4.9, note = "a test: no reflection at all", subject = [0.45, 0.55] },
+]
