@@ -294,6 +294,38 @@ class MachinesConfTest(Fixture):
                          "https://game.public.example:44433 at <ip> by user on marge")
         self.assertEqual([k for _, k in mask.private_findings("ssh 100.1.2.3", secrets)], ["build-machine host"])
 
+    def test_public_domains_are_never_mask_words(self):
+        """The public domains stay whatever else machines.toml says; the
+        address in an ssh message is masked (2026-12-27)."""
+        conf = self.tmp / "machines.toml"
+        conf.write_text('[[machine]]\nname = "alpha"\n[[machine]]\nname = "ocw"\n[[machine]]\nname = "beta"\n')
+        values = {("alpha", "host"): "Game.public.example", ("beta", "host"): "files.public.example",
+                  ("ocw", "host"): "game.public.example", ("ocw", "game_domain"): "game.public.example",
+                  ("ocw", "art_domain"): "art.public.example", ("ocw", "files_domain"): "files.public.example"}
+
+        def fake_run(argv, **kw):
+            return mock.Mock(stdout=values.get((argv[1], argv[3]), "") + "\n", returncode=0)
+        with mock.patch.object(mask, "machines_conf", return_value=conf), mock.patch.object(mask, "_SECRETS", None), \
+                mock.patch.object(mask, "run", fake_run), mock.patch.object(core, "CONFIG", self.tmp / "none.toml"):
+            secrets = mask._secrets()
+        t = "issuer https://game.public.example/id, https://files.public.example/art/ and art.public.example"
+        self.assertEqual(mask.mask(t, secrets), t)
+        self.assertEqual(mask.mask("Timeout, server game.public.example not responding.\nssh: connect to host "
+                                   "game.public.example port 2222: Connection refused", secrets),
+                         "Timeout, server <server> not responding.\nssh: connect to host <server> port 2222: Connection refused")
+
+    def test_windows_account_and_macos_folder(self):
+        """MACHINE\\user of Windows goes whole, also JSON-escaped; the account
+        part of macOS' /var/folders; Windows' own network names."""
+        for t, want in ((r" BOX12ABC\builder  console  Active", " user  console  Active"),
+                        (r'{"who": "box12abc\\Builder"}', '{"who": "user"}'),
+                        (r"D:\src\builder\x and target\builder.rs", r"D:\src\builder\x and target\builder.rs"),
+                        ("on DESKTOP-4F7Q2XZ now", "on <machine> now"), ("WIN-CONDITION", "WIN-CONDITION"),
+                        ("/private/var/folders/q7/x1y2z3made0up0000gn/T/ocw-1/a.png", "<tmp>/ocw-1/a.png"),
+                        ("TMPDIR=/var/folders/q7/x1y2z3made0up0000gn/T/", "TMPDIR=<tmp>/")):
+            self.assertEqual(mask.mask(t, SECRETS), want)
+            self.assertEqual(bool(mask.private_findings(t, SECRETS)), t != want)
+
     def test_tokens_and_keys(self):
         """API tokens pasted into a prompt (a Vercel and a Fly.io token,
         2026-11-26) and mask_secrets (a hex key in any spelling); commit and

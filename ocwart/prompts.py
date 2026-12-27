@@ -7,6 +7,7 @@ import datetime as dt
 import json
 import os
 import re
+import tomllib
 from pathlib import Path
 
 from . import core as C
@@ -78,6 +79,20 @@ def prompt_text(raw: str) -> str | None:
     return drop_pasted_log(t)
 
 
+# Per day: how many prompts prompts_of() left out for the day script's
+# `skip_prompts` (their number is no secret, their text is).
+LEFT_OUT: dict[str, int] = {}
+
+
+def skip_times(day: str) -> tuple[str, ...]:
+    """`skip_prompts` of the day's script ("HH:MM", …): prompts that are not
+    shown anywhere – video, journal, prompts.*, tokens.json (§2.3)."""
+    p = C.DAYS / f"{day}.toml"
+    if not p.is_file():
+        return ()
+    return tuple(str(x) for x in tomllib.loads(p.read_text()).get("skip_prompts", []))
+
+
 def prompts_of(day: str) -> list[dict]:
     seen, out = set(), []
     files = transcript_files(Path(TRANSCRIPTS))
@@ -111,6 +126,10 @@ def prompts_of(day: str) -> list[dict]:
             seen.add(key)
             out.append({"time": local.strftime("%H:%M:%S"), "iso": local.isoformat(timespec="seconds"),
                         "text": text})
+    skip = skip_times(day)
+    kept = [p_ for p_ in out if not (skip and p_["time"].startswith(skip))]
+    LEFT_OUT[day] = len(out) - len(kept)
+    out = kept
     secrets = _secrets()
     if P.on(day):  # a prompt that mentions a private source is left out (3.18)
         out = [p_ for p_ in out
@@ -181,9 +200,18 @@ def _add(acc: dict, u: dict):
     acc["messages"] = acc.get("messages", 0) + 1
 
 
+def _local_second(ts: str | None) -> str:
+    """A transcript's timestamp as prompts_of() writes it (`iso`)."""
+    try:
+        return dt.datetime.fromisoformat((ts or "").replace("Z", "+00:00")).astimezone().isoformat(timespec="seconds")
+    except ValueError:
+        return ""
+
+
 def tokens_of(day: str) -> dict:
     root = Path(TRANSCRIPTS)
     seen = set()
+    shown = {p_["iso"]: p_["text"] for p_ in prompts_of(day)}
     total, per_task, per_feature, per_model = {}, {}, {}, {}
     sources = []
     for f in transcript_files(root):
@@ -201,7 +229,7 @@ def tokens_of(day: str) -> dict:
     for f, agent in sources:
         if not written_since(f, day):
             continue
-        last_prompt = None
+        last_prompt = last_at = None
         for line in C.read_lines(f):
             if agent is None and ('"user"' in line or "queued_command" in line):
                 try:
@@ -216,7 +244,7 @@ def tokens_of(day: str) -> dict:
                     if a_.get("type") == "queued_command" and (a_.get("origin") or {}).get("kind") == "human":
                         text = prompt_text(str(a_.get("prompt", "")))
                 if text:
-                    last_prompt = text
+                    last_prompt, last_at = text, d.get("timestamp", "")
                 continue
             if '"usage"' not in line or '"assistant"' not in line:
                 continue
@@ -242,10 +270,10 @@ def tokens_of(day: str) -> dict:
             if agent is not None:
                 task = "agent: " + agent
             else:
-                p = " ".join((last_prompt or "(session start)").split())
-                short = "" if P.on(day) and (P.mentions(p) or P.mentions(json.dumps(last_prompt or "", ensure_ascii=False))) else \
-                    mask(p[:80] + ("…" if len(p) > 80 else ""), secrets, day=day)
-                task = "coordination: " + short if short else "coordination"
+                # Only a prompt the day's journal shows is quoted: none of
+                # another day, none left out (skip_prompts, 3.25).
+                quoted = " ".join(shown.get(_local_second(last_at), "").split())
+                task = "coordination" + (f": {quoted[:80]}{'…' if len(quoted) > 80 else ''}" if quoted else "")
             feat = feature_of(agent if agent is not None else (last_prompt or ""))
             _add(total, u)
             _add(per_task.setdefault(task, {"feature": feat}), u)

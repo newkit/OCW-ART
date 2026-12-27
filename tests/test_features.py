@@ -87,7 +87,9 @@ class SpecRowTest(unittest.TestCase):
                                      "headphones** (7.1.7 Q22): …"),
                          "Voice: \"nobody hears you\" on the HUD when My voice is turned on")
         self.assertEqual(F.row_title(END["3.36"]), "Phase 10 public preview of the browser app on GitHub Pages")
-        self.assertTrue(F.row_title("x" * 200).endswith("…"))
+        self.assertEqual(F.row_title("x" * 200), "x" * 150)
+        self.assertEqual(F.shorten("the road is open and the wall stands beside it, not on the lane", 50),
+                         "the road is open and the wall stands beside it")
         # Decision rows show what was decided, not only who decided (user, 2026-11-16).
         self.assertEqual(F.row_title(
             "Decision by the user (2026-11-15): Phase 10 Q8 – the **dynamic mode is on by default** on every platform"),
@@ -238,8 +240,9 @@ class RollTest(unittest.TestCase):
         pages = F.roll_pages(feats, per_page=6, width=40)
         self.assertEqual([len(p) for p in pages], [6, 6, 3])
         self.assertEqual(pages[0][0], "3.00  Feature number 0")
-        self.assertTrue(all(len(x) <= 40 for p in pages for x in p))
-        self.assertTrue(pages[-1][-1].startswith("4.00  a very long") and pages[-1][-1].endswith("…"))
+        self.assertTrue(all(len(y) <= 40 for p in pages for x in p for y in x.split("\n")))
+        self.assertTrue(all(sum(len(x.split("\n")) for x in p) <= 6 for p in pages))
+        self.assertTrue(pages[-1][-1].startswith("4.00  a very long") and "\n" in pages[-1][-1] and "…" not in pages[-1][-1])
         self.assertNotIn("3.99", " ".join(x for p in pages for x in p))
         self.assertEqual(F.roll_pages([]), [])
 

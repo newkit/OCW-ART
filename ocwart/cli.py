@@ -33,7 +33,13 @@
                                 https://ocw-files.newk.it/art/), else
                                 to the release `build-history` (--all:
                                 every day with commits, never by default;
-                                --videos: only the videos and SHA256SUMS)
+                                --videos: only the videos and SHA256SUMS);
+                                --no-sync: build and stage, send nothing
+                                (`diary.py sync` sends exactly that later)
+    diary.py freeze DAY [--list FILE|--published|--off]
+                                fix which files of the day go out once its
+                                privacy check passed (ART-PROJECT 3.27):
+                                later finds of the collector stay local
     diary.py stage              write the publish plan (build-history/
                                 .work/server/publish.json) and the tracked
                                 build-history/MANIFEST.tsv (§6.4)
@@ -56,7 +62,7 @@
                                 OCW's test-output/build-log/DAY/art.json
                                 (the build dashboard reads it)
     diary.py gallery build|publish|deploy|serve [--max-mb N] [--jobs N]
-                 [--wait] [--port P]
+                 [--wait] [--no-sync] [--port P]
                                 the site (§6, §6.4): build it locally
                                 (build-history/.work/gallery/site/), publish
                                 it with the files (server: art-sync to
@@ -121,7 +127,7 @@ from pathlib import Path
 
 from . import core as C
 from . import features as F
-from . import files, gallery, lfs, readme
+from . import files, gallery, lfs, readme, selection
 from . import guard as G
 from .agents import agent_backfill, agent_event
 from .archive import fetch, gather, gather_days, stamp
@@ -153,6 +159,7 @@ COMMANDS = {
     "publish": "Zip the named days (masked) and publish the zips, the videos and the days' pictures and "
                "videos. Without DAY only with --all (every day with commits) or --videos (only the videos "
                "and SHA256SUMS).",
+    "freeze": "Fix which files of the DAY go out (after its privacy check): --list FILE, --published, --off.",
     "stage": "Write the publish plan and build-history/MANIFEST.tsv.",
     "sync": "Send the staged files and/or the built site to the deploy server (resumes).",
     "all": "gather + journal + render + diary.",
@@ -174,7 +181,7 @@ COMMANDS = {
 # commits (the others: every day with a script in days/; collect: yesterday
 # and today; lfs-commit: every finished day with new media).
 DAY_COMMANDS = {"fetch", "gather", "stamp", "prompts", "tokens", "co2", "journal", "sheet", "render", "publish", "all",
-                "crab", "collect", "agent-backfill", "lfs-commit"}
+                "crab", "collect", "agent-backfill", "lfs-commit", "freeze"}
 ALL_DAYS_DEFAULT = {"fetch", "gather", "journal", "stamp", "prompts", "tokens", "co2"}
 
 
@@ -195,6 +202,12 @@ def build_parser(cmd: str) -> argparse.ArgumentParser | None:
     if cmd == "publish":
         ap.add_argument("--all", action="store_true", help="every day with commits (needed when no DAY is named)")
         ap.add_argument("--videos", action="store_true", help="only the videos and SHA256SUMS, no day zips")
+        ap.add_argument("--no-sync", action="store_true", help="build and stage, send nothing (then `diary.py sync`)")
+    elif cmd == "freeze":
+        g = ap.add_mutually_exclusive_group()
+        g.add_argument("--list", metavar="FILE", help="the reviewed files, one path per line")
+        g.add_argument("--published", action="store_true", help="a day published before: its media as in MANIFEST.tsv")
+        g.add_argument("--off", action="store_true", help="put the selection aside")
     elif cmd == "sync":
         g = ap.add_mutually_exclusive_group()
         g.add_argument("--files", action="store_true", help="only the staged files")
@@ -231,6 +244,7 @@ def build_parser(cmd: str) -> argparse.ArgumentParser | None:
         ap.add_argument("--jobs", type=int, default=gallery.DEFAULT_JOBS,
                         help=f"ffmpeg processes at once (1-{gallery.MAX_JOBS})")
         ap.add_argument("--wait", action="store_true", help="publish/deploy: wait for the Pages deployment")
+        ap.add_argument("--no-sync", action="store_true", help="publish: build and stage, send nothing")
         ap.add_argument("--port", type=int, default=8000, help="serve: the local port")
     elif cmd == "lfs-commit":
         ap.add_argument("--dry-run", action="store_true")
@@ -273,6 +287,8 @@ def parse(argv: list[str]) -> tuple[str, argparse.Namespace]:
             ap.error("either DAYs or --all")
         if not (days or a.all or a.videos):
             ap.error("name the DAY(s) to publish, or --all for every day")
+    if cmd == "freeze" and (not days or (a.list and len(days) != 1)):
+        ap.error("name the DAY(s) to freeze (with --list exactly one)")
     return cmd, a
 
 
@@ -370,7 +386,7 @@ def gallery_command(a):
             if a.action == "build":
                 gallery.build(a.max_mb, a.jobs)
             else:
-                gallery.publish(a.max_mb, a.jobs, a.wait)
+                gallery.publish(a.max_mb, a.jobs, a.wait, sync=not a.no_sync)
 
 
 def lfs_command(cmd, a):
@@ -418,7 +434,18 @@ def run_command(cmd: str, a: argparse.Namespace):
             raise SystemExit("collect failed: " + "; ".join(st["errors"]))
         return
     if cmd == "publish":  # parse(): DAYs, --all, or --videos (only the videos + SHA256SUMS, no day zips)
-        publish([] if a.videos else days or all_days())
+        publish([] if a.videos else days or all_days(), sync=not a.no_sync)
+        return
+    if cmd == "freeze":
+        for d in days:
+            if a.off:
+                selection.thaw(d)
+            elif a.list:
+                selection.freeze_list(d, Path(a.list))
+            elif a.published:
+                selection.freeze_published(d)
+            else:
+                selection.freeze_now(d)
         return
     if not days:
         days = all_days() if cmd in ALL_DAYS_DEFAULT else days_with_scripts()

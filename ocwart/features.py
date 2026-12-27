@@ -58,7 +58,7 @@ def _keeps_case(what: str) -> bool:
     return any(c.isupper() for c in word[1:])
 
 
-def row_title(text: str, n: int = 90) -> str:
+def row_title(text: str, n: int = 150) -> str:
     """A row's title: its first clause, without parentheses and bold marks
     ("Phase 13 **G5's browser part built** (§14 …): …" → "Phase 13 G5's
     browser part built")."""
@@ -106,7 +106,34 @@ def row_title(text: str, n: int = 90) -> str:
             if " " not in t.strip() and len(parts) > 2 and parts[1].startswith(":"):
                 t = t.strip() + ": " + parts[2].strip(" ,.")
     t = t.strip(" ,.")
-    return t if len(t) <= n else t[: n - 1].rstrip() + "…"
+    return shorten(t, n)
+
+
+# Words a shortened line must not end in.
+_LOOSE = {"a", "an", "and", "as", "at", "be", "beside", "by", "for", "from", "in", "into", "is", "its", "no", "not",
+          "of", "on", "or", "so", "that", "the", "their", "then", "to", "too", "when", "where", "with", "without"}
+
+
+def unmasked_gaps(t: str) -> str:
+    """A line shown in the video without the mask's "<machine>" placeholder
+    ("A new machine, <machine>, takes over" → "A new machine takes over")."""
+    return re.sub(r"(, |-)?<machine>(,|: )?", "", t).strip()
+
+
+def shorten(t: str, n: int) -> str:
+    """At most `n` characters of `t` as a phrase that reads whole, without an
+    ellipsis: cut at the last comma or "and" in reach, else after a word."""
+    if len(t) <= n:
+        return t
+    head = t[: n + 1]
+    for mark in (", ", " and "):
+        i = head.rfind(mark)
+        if i >= n * 0.45:
+            return head[:i].rstrip(" ,.")
+    words = head.split(" ")[:-1] if " " in head else [t[:n]]
+    while len(words) > 1 and words[-1].lower().strip(",") in _LOOSE:
+        words.pop()
+    return " ".join(words).rstrip(" ,.:;")
 
 
 def parse_spec_log(log: str) -> list[dict]:
@@ -239,12 +266,23 @@ def agent_jobs(events: list[dict]) -> list[dict]:
 # ------------------------------------------------------------------ the roll
 
 def roll_pages(features: list[dict], per_page: int = 6, width: int = 84) -> list[list[str]]:
-    """The "Today's features" roll: pages of `per_page` lines, each
-    "3.39  Title" cut to `width` characters; merged rows only, in order."""
-    lines = []
+    """The "Today's features" roll: pages of at most `per_page` lines of at
+    most `width` characters; a longer "3.39  Title" takes two lines (joined by
+    a newline in one entry), shortened if even those do not hold it; merged
+    rows only, in order."""
+    pages, page, used = [], [], 0
     for f in features:
         if not f.get("commit"):
             continue
-        t = f"{f['version']}  {f['title']}"
-        lines.append(t if len(t) <= width else t[: width - 1].rstrip() + "…")
-    return [lines[i:i + per_page] for i in range(0, len(lines), per_page)]
+        t = f"{f['version']}  {unmasked_gaps(f['title'])}"
+        lines = [t]
+        if len(t) > width:
+            first = t[: t.rfind(" ", 0, width + 1)] if " " in t[: width + 1] else t[:width]
+            rest = shorten(t[len(first):].strip(), width - 7)
+            lines = [first, "       " + rest]
+        if page and used + len(lines) > per_page:
+            pages.append(page)
+            page, used = [], 0
+        page.append("\n".join(lines))
+        used += len(lines)
+    return pages + ([page] if page else [])

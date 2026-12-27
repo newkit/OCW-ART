@@ -74,6 +74,9 @@ def name_res(names: list[str]) -> list[re.Pattern]:
             # Its checkouts on the build machines (NAME-BRANCH/target, the
             # janitor's rows); a public program's path never has NAME-X/.
             re.compile(r"(?i)(?<![\w./-])" + name + r"-[\w.-]+(?=[/\\])"),
+            # … and named in a sentence of the clean-up log ("no checkout
+            # NAME-BRANCH", with nothing after it).
+            re.compile(r"(?i)\b(?:checkout|worktree)s?:?\s+[`'\"]?" + name + r"-\w[\w.-]*"),
             # A title that begins with NAME and a word ("NAME workshop
             # redirect": an agent job, a task, a table cell); a command
             # ("NAME --listen", "-p NAME") or "NAME:" stays.

@@ -1,6 +1,6 @@
 # OCW build diary – day 43, 2026-12-23
 
-94 commits (30 merges), +16957 / −2559 lines, 5494 images, 219 videos, 0 sounds.
+103 commits (32 merges), +17829 / −2720 lines, 5457 images, 220 videos, 0 sounds.
 
 ## Commits
 
@@ -17,6 +17,8 @@
 | 00:50 | `2cb0fcb7` (merge) | Merge branch 'build-machine-paris' into merge-queue-gc-after |
 | 00:51 | `0794c245` | The VR bike computer shows the navi's screens (HUD and navi, H4) |
 | 00:59 | `70add875` | Slim navigation bar: the app-layer tests run with a bare navi node |
+| 01:02 | `533be750` | Loose heights are not capped to their own (WIP) |
+| 01:03 | `d45ecac7` | List every dipped crossing in the build log (WIP) |
 | 01:10 | `40ecda8b` | VR bike computer: large speed on the Ride screen, the time-trial bike's unit clear of the fingers, no lines in the climb profile |
 | 01:10 | `09b519d4` (merge) | Merge remote-tracking branch 'origin/main' into hud-h4-vr-bike-computer |
 | 01:13 | `4b618fdb` | VR bike computer: the speed's size test, the measured angles in the spec |
@@ -25,6 +27,8 @@
 | 01:38 | `01b1439b` | VR bike computer: the draw-call shots use the frame recorder |
 | 01:49 | `c0d48125` (merge) | Merge remote-tracking branch 'origin/main' into parked-merge |
 | 02:18 | `db35168d` | Net: the newest snapshot first after a network drop (spec 6.2) |
+| 02:22 | `5c6cede9` | Only a road bending at its ends leaves a surface faster (WIP) |
+| 02:22 | `a0b578e9` | Spec: no false steep streets, roads stay at their terrain (WIP) |
 | 02:24 | `8b86dfd6` (merge) | Merge remote-tracking branch 'origin/main' into xr-test-streamed-grid |
 | 02:32 | `a265d7cc` | Navigation bar pictures: one GPU, varied riders, before and after at the same place |
 | 02:37 | `e7085620` | Road traffic on a lean network: per-block rules, a simulation that grows with the blocks, routes by road id |
@@ -33,6 +37,7 @@
 | 02:55 | `46cac221` | Spec: after a network drop (6.2) |
 | 03:04 | `da3c0531` (merge) | Merge merge-queue-gc-after (merge queue, batch 37) |
 | 03:04 | `87f3f9e8` | Spec: next rows in queue order (merge queue, batch 37) |
+| 03:13 | `9091897d` (merge) | Merge remote-tracking branch 'origin/main' into surface-solve-steps-2 |
 | 03:22 | `fa2ef9db` | Navigation bar pictures: the page opens again after the sign-in, with its notch |
 | 03:27 | `78888907` | Spec: version numbers at landing (11.65, 11.64, 11.63, 11.62) |
 | 03:45 | `172880a9` | VR bike computer: the measured draw calls in the spec, the walk test's own-screen title; the Monado test fails when no frame was shown |
@@ -87,6 +92,9 @@
 | 15:37 | `8ae3d2ff` | Spec: version numbers at landing (11.75, 11.74) |
 | 15:37 | `4e6329cc` (merge) | Merge gc-knows-integration-branches (merge queue, batch 47) |
 | 15:37 | `e0bd01ab` | Spec: next rows in queue order (merge queue, batch 47) |
+| 15:40 | `8c7141d6` | Streets whose profiles contradict each other follow the ground |
+| 15:40 | `acfcdd4a` (merge) | Merge remote-tracking branch 'origin/main' into surface-solve-steps-2 |
+| 15:43 | `95d5ae7e` | Comment: where the heights near a contradicting step come from |
 | 15:49 | `5870cdcc` | Spec: version numbers at landing (11.76) |
 | 15:53 | `bf089d43` | The ride screen on a phone: nothing cut, nothing over something else, no "-0" |
 | 16:21 | `93a103a6` | Aircraft lights: flashing beacon and strobes, faint steady position lights |
@@ -100,6 +108,7 @@
 | 19:46 | `17502021` (merge) | Merge phone-devices-button (merge queue, batch 50) |
 | 19:46 | `93298e51` | Spec: next rows in queue order (merge queue, batch 50) |
 | 20:21 | `1178e475` | Spec: version numbers at landing (11.80, 11.79) |
+| 20:44 | `e6b889a5` | Shots of the Ordino underpass (way 24493526) from both sides, above and riding through |
 
 ## Builds and build servers
 
@@ -171,7 +180,7 @@ Failed runs:
 - 12:01 paris: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/120149-paris-3118111.log`)
 - 12:18 paris: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/121853-paris-3214000.log`)
 - 13:31 ocw-ibg-build: `cargo clippy -p ocw-world -p ocw-assets -p ocw-render -p world-builder --all-tar` (exit 101, log `build-log/133110-ocw-ibg-build-3428460.log`)
-- 13:33 ocw-ibg-build: `set -e; export LC_ALL=C S=/srv/build/ocw-two-pass/steps2; cargo build --release ` (exit 1, log `build-log/133326-ocw-ibg-build-3432951.log`)
+- 13:33 ocw-ibg-build: `set -e; export LC_ALL=C S=~/ocw-two-pass/steps2; cargo build --release ` (exit 1, log `build-log/133326-ocw-ibg-build-3432951.log`)
 - 13:18 leela: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/131846-leela-3330419.log`)
 - 13:38 ocw-ibg-build: `cargo clippy -p ocw-world -p ocw-assets -p ocw-render -p world-builder --all-tar` (exit 101, log `build-log/133847-ocw-ibg-build-3521579.log`)
 - 12:54 ocw-ibg-build: `ocw_rc=0; ocw_s=$(date +%s); ( if cargo nextest --version >/dev/null 2>&1; then ` (exit 1, log `build-log/125402-ocw-ibg-build-3266035.log`)
@@ -235,6 +244,7 @@ Longest runs:
 
 | Task | Feature | Tokens | Output |
 |---|---|---|---|
+| coordination | Other | 187.2 M | 318 k |
 | agent: Realism: less memory on phones | Other | 103.7 M | 418 k |
 | agent: Road heights: the steps that are left | Other | 45.8 M | 159 k |
 | agent: Realism E1: textures on phones | Materials & look | 43.3 M | 204 k |
@@ -242,17 +252,14 @@ Longest runs:
 | agent: Roads under roads: opening stays open | Other | 39.4 M | 215 k |
 | agent: Realism TX1: the right roofs | Other | 37.7 M | 144 k |
 | agent: Realism O4a: faster trees in forests | Other | 37.7 M | 167 k |
-| coordination | Art project | 33.9 M | 96 k |
 | agent: Global illumination GI2: the light grid | Other | 33.7 M | 181 k |
 | agent: Log buttons in the menu's row | UI & menus | 32.2 M | 146 k |
-| coordination: [Image: original 3208x900, displayed at 2576x723. Multiply coordinates by 1.25 t… | Other | 31.9 M | 38 k |
 | agent: Road traffic on streamed maps | Other | 29.4 M | 88 k |
 | agent: Realism C2b: user's colours in the app | Other | 29.2 M | 127 k |
 | agent: Navi: clock and gradient bar as in VR | Planning & spec | 28.9 M | 127 k |
 | agent: Realism TX4a: bark on the trees | Other | 28.3 M | 152 k |
 | agent: Realism O7: less work per frame | Other | 24.8 M | 119 k |
 | agent: Aircraft lights: flashing and brightness | Other | 24.7 M | 143 k |
-| coordination: paris is booting up | Other | 24.4 M | 14 k |
 | agent: Phone screen: cut-off and overlapping parts | Other | 23.9 M | 107 k |
 | agent: Black pixels, perf-run photos, flaky tests | Other | 23.8 M | 87 k |
 | agent: Where to ride joins an open room | Other | 23.3 M | 153 k |
@@ -266,15 +273,17 @@ Longest runs:
 | agent: Realism T2: GPU pass times | Other | 20.5 M | 98 k |
 | agent: HUD H4: VR bike computer | UI & menus | 20.1 M | 48 k |
 | agent: Realism: right base colours of textures | Materials & look | 19.8 M | 90 k |
-| coordination: [Image: original 3840x1080, displayed at 2576x725. Multiply coordinates by 1.49 … | Other | 19.8 M | 28 k |
-| coordination: [Image: original 2892x540, displayed at 2576x481. Multiply coordinates by 1.12 t… | Other | 17.6 M | 40 k |
 | agent: Realism L1: computed sky for phones | Sky, time & weather | 16.6 M | 118 k |
 | agent: No jump after a network drop | Other | 15.8 M | 93 k |
 | agent: Realism O16: photographer stall | Other | 15.8 M | 26 k |
 | agent: Realism O11: faster server tick | Multiplayer & server | 15.7 M | 99 k |
 | agent: Phone: Devices button and sideways shadow | Materials & look | 15.2 M | 91 k |
 | agent: Phone: slim navi bar at junctions | Other | 13.5 M | 36 k |
-| coordination: [Image: original 2610x1000, displayed at 2576x987. Multiply coordinates by 1.01 … | Other | 12.3 M | 18 k |
+| agent: Faster recovery after a network drop | Other | 11.7 M | 38 k |
+| agent: Realism L2: skylight from above | Sky, time & weather | 11.3 M | 77 k |
+| coordination: whats running | Other | 9.1 M | 10 k |
+| coordination: planes hafe currently a steady position light, but in the reality its blinking. … | Planning & spec | 8.9 M | 28 k |
+| agent: Realism TX29a: shutters and front doors | Other | 8.3 M | 71 k |
 
 ## CO2 footprint (estimate)
 
@@ -311,14 +320,12 @@ Longest runs:
 
 ## Prompts
 
-5 prompts (full text: [prompts.md](prompts.md)).
+5 prompts, 3 shown (full text: [prompts.md](prompts.md)).
 
 | Time | Prompt |
 |---|---|
 | 08:14 | planes hafe currently a steady position light, but in the reality its blinking. check about the frequency. currently the light is too strong |
 | 11:46 | i like the crackes tarmac better than the newer version |
-| 23:30 | i gave u access to a new build container <machine>. make speed tests for the two mountponts /data* |
-| 23:32 | i changed the key for <machine>, try again |
 | 23:38 | whats running |
 
 ## Features
@@ -328,28 +335,28 @@ Longest runs:
 | Spec | Feature | Landed | Check (marge) |
 |---|---|---|---|
 | 11.57 | No new build jobs on a machine whose disk is nearly full | 00:26 `a4f2df30` | – |
-| 11.58 | Where to ride shows exactly what the map server has, a picked point is where the ride sta… | 00:26 `a4f2df30` | – |
+| 11.58 | Where to ride shows exactly what the map server has, a picked point is where the ride starts, and a ride that does not start says why | 00:26 `a4f2df30` | – |
 | 11.61 | A fourth Linux build machine, paris | 01:25 `3258eafe` | – |
 | 11.65 | The merge queue goes on right after a landing | 03:27 `78888907` | – |
-| 11.66 | Fixed: parked cars stand with all four wheels on the drawn ground, and only where a car w… | 04:16 `1b220155` | – |
-| 11.67 | Fixed: in VR on a streamed map the page could no longer read its own picture once the rid… | 05:35 `5f642e66` | – |
+| 11.66 | Fixed: parked cars stand with all four wheels on the drawn ground, and only where a car would be parked | 04:16 `1b220155` | – |
+| 11.67 | Fixed: in VR on a streamed map the page could no longer read its own picture once the ride photo was taken | 05:35 `5f642e66` | – |
 | 11.68 | After a network drop the ride goes on within about a second, however long the drop was | 06:43 `cac91a6a` | – |
 | 11.69 | A version row gets its number only once | 06:43 `cac91a6a` | – |
-| 11.70 | On a phone held upright a slim bar with two or three values takes the navi's place while… | 07:31 `9f860adf` | – |
+| 11.70 | On a phone held upright a slim bar with two or three values takes the navi's place while the junction's arrows are up | 07:31 `9f860adf` | – |
 | 11.71 | The bike computer in VR shows the navi's screens | 08:21 `338e2b46` | – |
 | 11.72 | Road traffic and parked cars on every streamed ride | 10:05 `c590352d` | – |
 | 11.73 | The navi on the screen and the bike computer on the bars in VR are one device | 14:40 `b170b990` | – |
 | 11.74 | The page log's buttons stand in the ride's button row as icons | 15:37 `8ae3d2ff` | – |
-| 11.75 | No more black dots on pedals, brakes and derailleurs, every test run in folders of its ow… | 15:37 `8ae3d2ff` | – |
-| 11.76 | The disk clean-up of the build machines counts work landed on realism as finished, and a… | 15:49 `5870cdcc` | – |
-| 11.77 | On a phone the navi cuts no value off, keys are named only where there is a keyboard, the… | 16:32 `c8254c5f` | – |
+| 11.75 | No more black dots on pedals, brakes and derailleurs, every test run in folders of its own, and a video run that ends | 15:37 `8ae3d2ff` | – |
+| 11.76 | The disk clean-up of the build machines counts work landed on realism as finished, and a disk that fills fast gets its emergency pass sooner | 15:49 `5870cdcc` | – |
+| 11.77 | On a phone the navi cuts no value off, keys are named only where there is a keyboard, the first-ride tip keeps off the *faster* mark | 16:32 `c8254c5f` | – |
 | 11.78 | Aircraft lights as in reality | 17:26 `89da5b45` | – |
-| 11.79 | On a phone held sideways the rider has a clear shadow on the road again, in the browser a… | 20:21 `1178e475` | – |
-| 11.80 | The browser page's Devices button is an icon in the ride's button row, no longer over the… | 20:21 `1178e475` | – |
+| 11.79 | On a phone held sideways the rider has a clear shadow on the road again, in the browser app with WebGL 2 | 20:21 `1178e475` | – |
+| 11.80 | The browser page's Devices button is an icon in the ride's button row, no longer over the steering and junction arrows of a phone | 20:21 `1178e475` | – |
 
 ## Agent jobs
 
-40 jobs (coordinator log agents.jsonl).
+44 jobs (coordinator log agents.jsonl).
 
 | Task | Branch | Start | End | Status | Interrupted | Merged |
 |---|---|---|---|---|---|---|
@@ -375,91 +382,95 @@ Longest runs:
 | Realism E1: textures on phones | a2fbfe5a | 08:18 | 14:37 | reported |  |  |
 | Texture plan: regions, plants, bridges (1) | texture- | 08:22 | 09:02 | reported |  |  |
 | Navi: clock and gradient bar as in VR | ab808143 | 08:41 | 14:48 | merged |  |  |
-| Realism TX1: the right roofs | realism- | 09:03 | 23:31 | started |  |  |
+| Realism TX1: the right roofs | realism- | 09:03 | 23:31 | reported |  |  |
 | Road traffic on streamed maps | acf4be18 | 09:06 | 10:18 | merged |  |  |
 | Global illumination GI0 and GI1 | a3ca18d4 | 10:23 | 10:23 | merged |  |  |
 | Realism C1b: HDR capture | aede8a6b | 11:17 | 13:13 | merged |  |  |
 | Realism O16: photographer stall | a57d2022 | 11:18 | 13:13 | merged |  |  |
-| Black pixels, perf-run photos, flaky tests | small-fi | 11:18 |  | started |  |  |
+| Black pixels, perf-run photos, flaky tests | a8607289 | 11:18 | 16:35 | merged |  |  |
 | Realism O12a: server with many riders | a6c8cd6e | 11:18 | 13:14 | merged |  |  |
-| Clean-up knows work landed on realism | gc-integ | 13:14 |  | started |  |  |
+| Clean-up knows work landed on realism | acd267e8 | 13:14 | 16:35 | merged |  |  |
 | Realism TX2a: bridge parts ready for textures | ae904e2d | 13:34 | 13:34 | reported |  |  |
-| Black pixels, perf-run photos, flaky tests | a8607289 | 14:24 | 16:35 | merged |  |  |
 | Phone screen: cut-off and overlapping parts | phone-sc | 14:39 | 16:35 | merged |  |  |
-| Clean-up knows work landed on realism | acd267e8 | 15:29 | 16:35 | merged |  |  |
+| Realism: less memory on phones | a6e531f6 | 15:08 |  | started |  |  |
 | Realism TX1: the right roofs | af8d488f | 16:08 | 16:08 | reported |  |  |
 | Realism TX10a: read graphics memory | a268b719 | 16:15 | 16:15 | reported |  |  |
 | Phone: Devices button in the top row, shadow sideways | phone-de | 16:35 | 20:48 | merged |  |  |
 | Realism C2a: fit the user's colours | a657e93c | 17:46 | 17:46 | reported |  |  |
-| Roads under roads: the opening stays open | open-und | 20:42 |  | started |  |  |
-| Where to ride joins an open room at the picked place | pick-joi | 21:47 |  | started |  |  |
+| Realism C2b: the user's colours in the app | a49a81b8 | 17:47 |  | started |  |  |
+| Realism L2: skylight from above | a0606624 | 20:06 |  | started |  |  |
+| Roads under roads: the opening stays open | a55c1c5d | 20:42 |  | started |  |  |
+| Realism G1: small plants beside the road in 3D | a6dd9115 | 20:55 |  | started |  |  |
+| Realism TX4a: bark on the trees | a2f556a1 | 21:32 |  | started |  |  |
+| Where to ride joins an open room at the picked place | a912dafd | 21:47 |  | started |  |  |
+| Realism TX29a: shutters and front doors | a59d1a03 | 23:33 |  | started |  |  |
 
 ## Incidents
 
-452 collected (disk-full 30, janitor-delete 344, machine-offline 11, machine-online 9, runs-failed 1, unit-failed 57), 0 with root-cause notes ([incidents.md](incidents.md)).
+78 collected (machine-offline 11, machine-online 9, runs-failed 1, unit-failed 57), 0 with root-cause notes ([incidents.md](incidents.md)).
 
 | Time | Kind | Machine | What |
 |---|---|---|---|
 | 00:00 | machine-offline | Weela | Weela unreachable (no route to host) |
-| 00:27 | janitor-delete | leela | janitor delete OCW-pick-machine-free-disk (0.1 GB) |
-| 00:27 | janitor-delete | ocw-ibg-build | janitor delete OCW-pick-machine-free-disk (24.2 GB) |
-| 00:27 | janitor-delete | macos | janitor delete OCW-pick-machine-free-disk (0.1 GB) |
-| 00:27 | janitor-delete | marge | janitor copy OCW-where-to-ride-live-maps (0.0 GB) |
-| 00:40 | janitor-delete | leela | janitor delete OCW-where-to-ride-live-maps (0.1 GB) |
-| 00:40 | janitor-delete | marge | janitor delete OCW-where-to-ride-live-maps (0.1 GB) |
-| 00:40 | janitor-delete | ocw-ibg-build | janitor delete OCW-where-to-ride-live-maps (113.8 GB) |
-| 00:40 | janitor-delete | macos | janitor delete OCW-where-to-ride-live-maps (0.1 GB) |
 | 00:50 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
-| 00:54 | disk-full | leela | disk home on leela at 90 % |
-| 00:59 | janitor-delete | leela | janitor delete OCW-realism-land-o1/target (53.5 GB) |
-| 00:59 | janitor-delete | leela | janitor delete OCW-net-recover-oldserver/target (3.0 GB) |
 | 01:00 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
-| 01:08 | janitor-delete | macos | janitor failed OCW-where-to-ride-merge/target (28.2 GB) |
-| 01:08 | janitor-delete | macos | janitor delete OCW-hud-h3-navi-settings.ocw-gc.47251/ (0.0 GB) |
-| 01:08 | janitor-delete | macos | janitor delete OCW/target (1.1 GB) |
 | 01:10 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
-| 01:26 | janitor-delete | ocw-ibg-build | janitor delete OCW-where-to-ride-merge/target (23.1 GB) |
-| 01:27 | disk-full | marge | disk home on marge at 90 % |
-| 01:35 | janitor-delete | marge | janitor delete parked-before-parked-before/target (6.0 GB) |
-| 01:35 | janitor-delete | marge | janitor delete rollout-0.2.16-pin-ocw-0.2.16/target (2.0 GB) |
-| 01:35 | janitor-delete | marge | janitor delete OCW-surface-solve-humps/target (23.8 GB) |
-| 01:35 | janitor-delete | marge | janitor delete OCW-site/target (13.3 GB) |
-| 01:35 | janitor-delete | marge | janitor delete OCW-navi-h3-before/target (11.3 GB) |
-| 01:35 | janitor-delete | marge | janitor delete OCW-o16-after-x/target (3.9 GB) |
-| 01:35 | janitor-delete | marge | janitor delete OCW-realism-o3-road-lod/target (61.5 GB) |
-| 01:37 | disk-full | leela | disk home on leela at 90 % |
 | 01:49 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
-| 01:58 | janitor-delete | leela | janitor alert  (0.0 GB) |
-| 01:59 | janitor-delete | leela | janitor delete OCW-realism-o3-road-lod/target (78.7 GB) |
-| 01:59 | janitor-delete | leela | janitor delete OCW-xr-test-streamed-grid/target (8.4 GB) |
-| 01:59 | janitor-delete | leela | janitor delete OCW-realism-o12a-broadcast/target (1.4 GB) |
-| 01:59 | janitor-delete | leela | janitor delete OCW-merge-queue-gc-after/target (53.5 GB) |
-| 02:20 | janitor-delete | leela | janitor copy OCW-realism-t3-look-suite (0.1 GB) |
-| 02:33 | disk-full | marge | disk home on marge at 90 % |
-| 02:36 | janitor-delete | marge | janitor delete OCW-realism-o1-upload-pacing/target (56.4 GB) |
-| 02:36 | janitor-delete | marge | janitor delete OCW-parked-before/target (6.0 GB) |
-| 02:36 | janitor-delete | marge | janitor delete OCW-realism-l10a-wet-roads/target (5.3 GB) |
-| 02:36 | janitor-delete | marge | janitor delete OCW-realism-land-c1a/target (57.3 GB) |
-| 02:43 | disk-full | macos | disk home on macos at 90 % |
-| 02:45 | janitor-delete | leela | janitor delete OCW-realism-t3-look-suite (0.2 GB) |
-| 02:45 | janitor-delete | ocw-ibg-build | janitor delete OCW-realism-t3-look-suite (26.0 GB) |
-| 02:46 | janitor-delete | leela | janitor delete OCW-realism-land-t3 (80.3 GB) |
-| 02:46 | janitor-delete | ocw-ibg-build | janitor delete OCW-realism-land-t3 (72.2 GB) |
-| 02:46 | janitor-delete | macos | janitor delete OCW-realism-land-t3 (4.2 GB) |
-| 03:09 | janitor-delete | macos | janitor alert  (0.0 GB) |
-| 03:10 | janitor-delete | macos | janitor delete OCW-where-to-ride-merge/target.ocw-gc.64551 (0.0 GB) |
-| 03:10 | janitor-delete | macos | janitor delete OCW-realism-l10a-wet-roads/target (5.9 GB) |
-| 03:10 | janitor-delete | macos | janitor delete OCW-realism-o12a-broadcast/target (4.7 GB) |
-| 03:10 | janitor-delete | macos | janitor delete OCW-parked-cars-stand/target (3.1 GB) |
-| 03:10 | janitor-delete | macos | janitor delete OCW-merge-queue-gc-after/target (21.4 GB) |
-| 03:10 | janitor-delete | macos | janitor delete OCW-surface-solve-steps-2/target (2.7 GB) |
-| 03:10 | janitor-delete | macos | janitor delete OCW-hud-phone-slim-navi/target (16.1 GB) |
 | 03:25 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
-| 03:27 | janitor-delete | leela | janitor delete OCW-merge-queue-gc-after (0.1 GB) |
-| 03:28 | janitor-delete | paris | janitor delete OCW-merge-queue-gc-after (77.0 GB) |
-| 03:28 | janitor-delete | macos | janitor delete OCW-merge-queue-gc-after (0.1 GB) |
 | 03:35 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
 | 03:45 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 03:55 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 04:05 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 04:30 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 04:40 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 04:50 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 05:00 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 05:10 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 05:35 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 05:45 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 08:25 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 08:50 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 09:04 | machine-offline | Win11Builder | Win11Builder unreachable (timeout) |
+| 09:06 | machine-online | Win11Builder | Win11Builder back online |
+| 09:10 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 09:35 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 09:55 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 10:55 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 11:45 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 11:55 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 12:05 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 12:30 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 12:40 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 12:44 | machine-offline | Win11Builder | Win11Builder unreachable (timeout) |
+| 12:47 | machine-online | Win11Builder | Win11Builder back online |
+| 12:50 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 13:00 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 13:10 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 15:00 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 15:10 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 15:26 | machine-offline | macos | macos unreachable (no route to host) |
+| 15:35 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 15:42 | machine-online | macos | macos back online |
+| 15:45 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 16:10 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 16:35 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 16:45 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 17:02 | machine-offline | Win11Builder | Win11Builder unreachable (timeout) |
+| 17:07 | machine-online | Win11Builder | Win11Builder back online |
+| 17:10 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 17:10 | machine-offline | Win11Builder | Win11Builder unreachable (timeout) |
+| 17:12 | machine-online | Win11Builder | Win11Builder back online |
+| 17:13 | machine-offline | Win11Builder | Win11Builder unreachable (ssh error) |
+| 17:14 | machine-online | Win11Builder | Win11Builder back online |
+| 17:35 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 17:45 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 17:55 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 18:05 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 18:30 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 18:40 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 18:50 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 19:00 | unit-failed | deb | ocw-art-gather.service failed (timeout) |
+| 19:01 | machine-offline | macos | macos unreachable (no route to host) |
 
 ## Media
 
@@ -575,6 +586,7 @@ Longest runs:
 | 01:38:11 | [013811-vr-h4-compare-ride-head-tt-before-after.jpg](013811-vr-h4-compare-ride-head-tt-before-after.jpg) |
 | 01:59:43 | [015943-net-drop-20261223-after-web-mp-drop-5s-desktop.jpg](015943-net-drop-20261223-after-web-mp-drop-5s-desktop.jpg) |
 | 01:59:43 | [015943-net-drop-20261223-after-web-mp-drop-5s.jpg](015943-net-drop-20261223-after-web-mp-drop-5s.jpg) |
+| 01:59:51 | [015951-ground-plants-models-fern-shrubs.png](015951-ground-plants-models-fern-shrubs.png) |
 | 02:02:21 | [020221-net-drop-20261223-after-web-mp-drop-5s-desktop.jpg](020221-net-drop-20261223-after-web-mp-drop-5s-desktop.jpg) |
 | 02:02:21 | [020221-net-drop-20261223-after-web-mp-drop-5s.jpg](020221-net-drop-20261223-after-web-mp-drop-5s.jpg) |
 | 02:04:56 | [020456-net-drop-20261223-after-web-mp-drop-5s-desktop.jpg](020456-net-drop-20261223-after-web-mp-drop-5s-desktop.jpg) |
@@ -694,6 +706,10 @@ Longest runs:
 | 02:55:45 | [025545-web-xr-web-xr-xr-view.jpg](025545-web-xr-web-xr-xr-view.jpg) |
 | 02:56:27 | [025627-navi-bar-sideways-ride-junction-after.png](025627-navi-bar-sideways-ride-junction-after.png) |
 | 02:58:35 | [025835-navi-bar-sideways-ride-junction-before.png](025835-navi-bar-sideways-ride-junction-before.png) |
+| 03:01:08 | [030108-open-underpasses-final-133b7926-above.jpg](030108-open-underpasses-final-133b7926-above.jpg) |
+| 03:01:08 | [030108-open-underpasses-final-133b7926-east.jpg](030108-open-underpasses-final-133b7926-east.jpg) |
+| 03:01:08 | [030108-open-underpasses-final-133b7926-second.jpg](030108-open-underpasses-final-133b7926-second.jpg) |
+| 03:01:08 | [030108-open-underpasses-final-133b7926-west.jpg](030108-open-underpasses-final-133b7926-west.jpg) |
 | 03:07:54 | [030754-navi-bar-430-ride-junction-after.png](030754-navi-bar-430-ride-junction-after.png) |
 | 03:08:59 | [030859-navi-bar-430-ride-after-it-after.png](030859-navi-bar-430-ride-after-it-after.png) |
 | 03:09:43 | [030943-navi-bar-430-map-night-junction-after.png](030943-navi-bar-430-map-night-junction-after.png) |
@@ -1041,18 +1057,11 @@ Longest runs:
 | 09:36:21 | [093621-navi-same-before-long-street-map.jpg](093621-navi-same-before-long-street-map.jpg) |
 | 09:37:02 | [093702-navi-same-before-long-street-ride.jpg](093702-navi-same-before-long-street-ride.jpg) |
 | 09:37:45 | [093745-navi-same-before-long-street-up.jpg](093745-navi-same-before-long-street-up.jpg) |
-| 09:38:06 | [093806-leela-OCW-log-buttons-in-row-web-console-web-console-430x932-hangs.png](093806-leela-OCW-log-buttons-in-row-web-console-web-console-430x932-hangs.png) |
 | 09:38:06 | [093806-leela-OCW-log-buttons-in-row-web-console-web-console-430x932-menu.png](093806-leela-OCW-log-buttons-in-row-web-console-web-console-430x932-menu.png) |
-| 09:38:06 | [093806-leela-OCW-log-buttons-in-row-web-console-web-console-568x320-hangs.png](093806-leela-OCW-log-buttons-in-row-web-console-web-console-568x320-hangs.png) |
 | 09:38:06 | [093806-leela-OCW-log-buttons-in-row-web-console-web-console-568x320-menu.png](093806-leela-OCW-log-buttons-in-row-web-console-web-console-568x320-menu.png) |
-| 09:38:06 | [093806-leela-OCW-log-buttons-in-row-web-console-web-console-932x430-hangs.png](093806-leela-OCW-log-buttons-in-row-web-console-web-console-932x430-hangs.png) |
 | 09:38:06 | [093806-leela-OCW-log-buttons-in-row-web-console-web-console-932x430-menu.png](093806-leela-OCW-log-buttons-in-row-web-console-web-console-932x430-menu.png) |
-| 09:38:06 | [093806-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-early.png](093806-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-early.png) |
-| 09:38:06 | [093806-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-panel.png](093806-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-panel.png) |
 | 09:38:06 | [093806-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-row.png](093806-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-row.png) |
 | 09:38:06 | [093806-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-start.png](093806-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-start.png) |
-| 09:38:06 | [093806-leela-OCW-log-buttons-in-row-web-console-web-console-phone-early.png](093806-leela-OCW-log-buttons-in-row-web-console-web-console-phone-early.png) |
-| 09:38:06 | [093806-leela-OCW-log-buttons-in-row-web-console-web-console-phone-panel.png](093806-leela-OCW-log-buttons-in-row-web-console-web-console-phone-panel.png) |
 | 09:38:06 | [093806-leela-OCW-log-buttons-in-row-web-console-web-console-phone-row.png](093806-leela-OCW-log-buttons-in-row-web-console-web-console-phone-row.png) |
 | 09:38:06 | [093806-leela-OCW-log-buttons-in-row-web-console-web-console-phone-start.png](093806-leela-OCW-log-buttons-in-row-web-console-web-console-phone-start.png) |
 | 09:38:26 | [093826-navi-same-before-long-street-side.jpg](093826-navi-same-before-long-street-side.jpg) |
@@ -1317,17 +1326,10 @@ Longest runs:
 | 10:29:08 | [102908-realism-tx1-right-roofs-bf-village-street-before-after.jpg](102908-realism-tx1-right-roofs-bf-village-street-before-after.jpg) |
 | 10:30:04 | [103004-ride-memory-ride-memory-blackforest-on-iphone.jpg](103004-ride-memory-ride-memory-blackforest-on-iphone.jpg) |
 | 10:32:56 | [103256-ride-memory-ride-memory-tenerife-off-iphone.jpg](103256-ride-memory-ride-memory-tenerife-off-iphone.jpg) |
-| 10:33:36 | [103336-leela-OCW-log-buttons-in-row-web-console-web-console-430x932-hangs.png](103336-leela-OCW-log-buttons-in-row-web-console-web-console-430x932-hangs.png) |
 | 10:33:36 | [103336-leela-OCW-log-buttons-in-row-web-console-web-console-430x932-menu.png](103336-leela-OCW-log-buttons-in-row-web-console-web-console-430x932-menu.png) |
-| 10:33:36 | [103336-leela-OCW-log-buttons-in-row-web-console-web-console-568x320-hangs.png](103336-leela-OCW-log-buttons-in-row-web-console-web-console-568x320-hangs.png) |
 | 10:33:36 | [103336-leela-OCW-log-buttons-in-row-web-console-web-console-568x320-menu.png](103336-leela-OCW-log-buttons-in-row-web-console-web-console-568x320-menu.png) |
-| 10:33:36 | [103336-leela-OCW-log-buttons-in-row-web-console-web-console-932x430-hangs.png](103336-leela-OCW-log-buttons-in-row-web-console-web-console-932x430-hangs.png) |
 | 10:33:36 | [103336-leela-OCW-log-buttons-in-row-web-console-web-console-932x430-menu.png](103336-leela-OCW-log-buttons-in-row-web-console-web-console-932x430-menu.png) |
-| 10:33:36 | [103336-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-early.png](103336-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-early.png) |
-| 10:33:36 | [103336-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-panel.png](103336-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-panel.png) |
 | 10:33:36 | [103336-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-row.png](103336-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-row.png) |
-| 10:33:36 | [103336-leela-OCW-log-buttons-in-row-web-console-web-console-phone-early.png](103336-leela-OCW-log-buttons-in-row-web-console-web-console-phone-early.png) |
-| 10:33:36 | [103336-leela-OCW-log-buttons-in-row-web-console-web-console-phone-panel.png](103336-leela-OCW-log-buttons-in-row-web-console-web-console-phone-panel.png) |
 | 10:33:36 | [103336-leela-OCW-log-buttons-in-row-web-console-web-console-phone-row.png](103336-leela-OCW-log-buttons-in-row-web-console-web-console-phone-row.png) |
 | 10:34:22 | [103422-navi-same-after-long-street-map.jpg](103422-navi-same-after-long-street-map.jpg) |
 | 10:35:05 | [103505-navi-same-after-long-street-ride.jpg](103505-navi-same-after-long-street-ride.jpg) |
@@ -1335,20 +1337,6 @@ Longest runs:
 | 10:36:05 | [103605-ride-memory-ride-memory-tenerife-on-iphone.jpg](103605-ride-memory-ride-memory-tenerife-on-iphone.jpg) |
 | 10:36:29 | [103629-navi-same-after-long-street-side.jpg](103629-navi-same-after-long-street-side.jpg) |
 | 10:37:01 | [103701-navi-same-after-vr-map-day.jpg](103701-navi-same-after-vr-map-day.jpg) |
-| 10:37:31 | [103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-bar-only.png](103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-bar-only.png) |
-| 10:37:31 | [103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-copy.png](103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-copy.png) |
-| 10:37:31 | [103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-killed.png](103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-killed.png) |
-| 10:37:31 | [103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-no-gpu-log.png](103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-no-gpu-log.png) |
-| 10:37:31 | [103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-no-gpu.png](103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-no-gpu.png) |
-| 10:37:31 | [103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-no-wasm-log.png](103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-no-wasm-log.png) |
-| 10:37:31 | [103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-no-wasm.png](103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-no-wasm.png) |
-| 10:37:31 | [103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-reload.png](103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-reload.png) |
-| 10:37:31 | [103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-retry-abort.png](103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-retry-abort.png) |
-| 10:37:31 | [103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-retry-half.png](103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-retry-half.png) |
-| 10:37:31 | [103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-ride.png](103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-ride.png) |
-| 10:37:31 | [103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-taps.png](103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-taps.png) |
-| 10:37:31 | [103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-too-old-log.png](103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-too-old-log.png) |
-| 10:37:31 | [103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-too-old.png](103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-too-old.png) |
 | 10:37:31 | [103731-navi-same-after-vr-ride-day.jpg](103731-navi-same-after-vr-ride-day.jpg) |
 | 10:38:00 | [103800-navi-same-after-vr-climb-day.jpg](103800-navi-same-after-vr-climb-day.jpg) |
 | 10:38:58 | [103858-navi-same-after-up-status-day.jpg](103858-navi-same-after-up-status-day.jpg) |
@@ -2242,18 +2230,11 @@ Longest runs:
 | 13:13:54 | [131354-colour-fit-run1-quick-preview-snow-forest-tony-key0.5-table-scene-exposure.jpg](131354-colour-fit-run1-quick-preview-snow-forest-tony-key0.5-table-scene-exposure.jpg) |
 | 13:13:55 | [131355-colour-fit-run1-quick-preview-snow-forest-tony-key0.5-table-one-joined.jpg](131355-colour-fit-run1-quick-preview-snow-forest-tony-key0.5-table-one-joined.jpg) |
 | 13:13:57 | [131357-colour-fit-run1-quick-preview-snow-forest-tony-key0.5-table-one-scene-exposure.jpg](131357-colour-fit-run1-quick-preview-snow-forest-tony-key0.5-table-one-scene-exposure.jpg) |
-| 13:13:57 | [131357-web-console-web-console-430x932-hangs.png](131357-web-console-web-console-430x932-hangs.png) |
 | 13:13:57 | [131357-web-console-web-console-430x932-menu.png](131357-web-console-web-console-430x932-menu.png) |
-| 13:13:57 | [131357-web-console-web-console-568x320-hangs.png](131357-web-console-web-console-568x320-hangs.png) |
 | 13:13:57 | [131357-web-console-web-console-568x320-menu.png](131357-web-console-web-console-568x320-menu.png) |
-| 13:13:57 | [131357-web-console-web-console-932x430-hangs.png](131357-web-console-web-console-932x430-hangs.png) |
 | 13:13:57 | [131357-web-console-web-console-932x430-menu.png](131357-web-console-web-console-932x430-menu.png) |
-| 13:13:57 | [131357-web-console-web-console-desktop-early.png](131357-web-console-web-console-desktop-early.png) |
-| 13:13:57 | [131357-web-console-web-console-desktop-panel.png](131357-web-console-web-console-desktop-panel.png) |
 | 13:13:57 | [131357-web-console-web-console-desktop-row.png](131357-web-console-web-console-desktop-row.png) |
 | 13:13:57 | [131357-web-console-web-console-desktop-start.png](131357-web-console-web-console-desktop-start.png) |
-| 13:13:57 | [131357-web-console-web-console-phone-early.png](131357-web-console-web-console-phone-early.png) |
-| 13:13:57 | [131357-web-console-web-console-phone-panel.png](131357-web-console-web-console-phone-panel.png) |
 | 13:13:57 | [131357-web-console-web-console-phone-row.png](131357-web-console-web-console-phone-row.png) |
 | 13:13:57 | [131357-web-console-web-console-phone-start.png](131357-web-console-web-console-phone-start.png) |
 | 13:13:58 | [131358-colour-fit-run1-quick-preview-snow-forest-agx-key0-table-one-joined.jpg](131358-colour-fit-run1-quick-preview-snow-forest-agx-key0-table-one-joined.jpg) |
@@ -3628,13 +3609,10 @@ Longest runs:
 | 16:51:07 | [165107-perf-o4a-season-winter7-1920x1080-frames.png](165107-perf-o4a-season-winter7-1920x1080-frames.png) |
 | 16:55:07 | [165507-perf-o4a-season-winter7-2560x1440-frames.png](165507-perf-o4a-season-winter7-2560x1440-frames.png) |
 | 16:57:48 | [165748-leela-OCW-phone-devices-button-web-console-web-console-430x932-devices.png](165748-leela-OCW-phone-devices-button-web-console-web-console-430x932-devices.png) |
-| 16:57:48 | [165748-leela-OCW-phone-devices-button-web-console-web-console-430x932-hangs.png](165748-leela-OCW-phone-devices-button-web-console-web-console-430x932-hangs.png) |
 | 16:57:48 | [165748-leela-OCW-phone-devices-button-web-console-web-console-430x932-menu.png](165748-leela-OCW-phone-devices-button-web-console-web-console-430x932-menu.png) |
 | 16:57:48 | [165748-leela-OCW-phone-devices-button-web-console-web-console-568x320-devices.png](165748-leela-OCW-phone-devices-button-web-console-web-console-568x320-devices.png) |
-| 16:57:48 | [165748-leela-OCW-phone-devices-button-web-console-web-console-568x320-hangs.png](165748-leela-OCW-phone-devices-button-web-console-web-console-568x320-hangs.png) |
 | 16:57:48 | [165748-leela-OCW-phone-devices-button-web-console-web-console-568x320-menu.png](165748-leela-OCW-phone-devices-button-web-console-web-console-568x320-menu.png) |
 | 16:57:48 | [165748-leela-OCW-phone-devices-button-web-console-web-console-932x430-devices.png](165748-leela-OCW-phone-devices-button-web-console-web-console-932x430-devices.png) |
-| 16:57:48 | [165748-leela-OCW-phone-devices-button-web-console-web-console-932x430-hangs.png](165748-leela-OCW-phone-devices-button-web-console-web-console-932x430-hangs.png) |
 | 16:57:48 | [165748-leela-OCW-phone-devices-button-web-console-web-console-932x430-menu.png](165748-leela-OCW-phone-devices-button-web-console-web-console-932x430-menu.png) |
 | 16:59:23 | [165923-look-it2-concrete-side-noon.jpg](165923-look-it2-concrete-side-noon.jpg) |
 | 16:59:39 | [165939-look-it2-concrete-near-noon.jpg](165939-look-it2-concrete-near-noon.jpg) |
@@ -3964,13 +3942,10 @@ Longest runs:
 | 17:46:26 | [174626-realism-base-colours-bf-join-back-before.jpg](174626-realism-base-colours-bf-join-back-before.jpg) |
 | 17:46:57 | [174657-material-web-tx2b-base-bf-arches-textured.jpg](174657-material-web-tx2b-base-bf-arches-textured.jpg) |
 | 17:49:47 | [174947-leela-OCW-phone-devices-button-web-console-web-console-430x932-devices.png](174947-leela-OCW-phone-devices-button-web-console-web-console-430x932-devices.png) |
-| 17:49:47 | [174947-leela-OCW-phone-devices-button-web-console-web-console-430x932-hangs.png](174947-leela-OCW-phone-devices-button-web-console-web-console-430x932-hangs.png) |
 | 17:49:47 | [174947-leela-OCW-phone-devices-button-web-console-web-console-430x932-menu.png](174947-leela-OCW-phone-devices-button-web-console-web-console-430x932-menu.png) |
 | 17:49:47 | [174947-leela-OCW-phone-devices-button-web-console-web-console-568x320-devices.png](174947-leela-OCW-phone-devices-button-web-console-web-console-568x320-devices.png) |
-| 17:49:47 | [174947-leela-OCW-phone-devices-button-web-console-web-console-568x320-hangs.png](174947-leela-OCW-phone-devices-button-web-console-web-console-568x320-hangs.png) |
 | 17:49:47 | [174947-leela-OCW-phone-devices-button-web-console-web-console-568x320-menu.png](174947-leela-OCW-phone-devices-button-web-console-web-console-568x320-menu.png) |
 | 17:49:47 | [174947-leela-OCW-phone-devices-button-web-console-web-console-932x430-devices.png](174947-leela-OCW-phone-devices-button-web-console-web-console-932x430-devices.png) |
-| 17:49:47 | [174947-leela-OCW-phone-devices-button-web-console-web-console-932x430-hangs.png](174947-leela-OCW-phone-devices-button-web-console-web-console-932x430-hangs.png) |
 | 17:49:47 | [174947-leela-OCW-phone-devices-button-web-console-web-console-932x430-menu.png](174947-leela-OCW-phone-devices-button-web-console-web-console-932x430-menu.png) |
 | 17:52:59 | [175259-2026-12-23-phone-devices-leela-web-touch-web-touch-web-touch-chromium-phone-controls-hidde-2.png](175259-2026-12-23-phone-devices-leela-web-touch-web-touch-web-touch-chromium-phone-controls-hidde-2.png) |
 | 17:52:59 | [175259-2026-12-23-phone-devices-leela-web-touch-web-touch-web-touch-chromium-phone-controls-hidde-3.png](175259-2026-12-23-phone-devices-leela-web-touch-web-touch-web-touch-chromium-phone-controls-hidde-3.png) |
@@ -4048,20 +4023,10 @@ Longest runs:
 | 17:57:34 | [175734-look-ae7b131-base-past-timber.jpg](175734-look-ae7b131-base-past-timber.jpg) |
 | 17:57:34 | [175734-look-ae7b131-head-past-stone.jpg](175734-look-ae7b131-head-past-stone.jpg) |
 | 17:57:34 | [175734-look-ae7b131-head-past-timber.jpg](175734-look-ae7b131-head-past-timber.jpg) |
-| 17:58:16 | [175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-base-early-log.png](175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-base-early-log.png) |
 | 17:58:16 | [175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-base-photo-1.jpg](175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-base-photo-1.jpg) |
-| 17:58:16 | [175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-base.png](175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-base.png) |
-| 17:58:16 | [175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-ios-safe-early-log.png](175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-ios-safe-early-log.png) |
-| 17:58:16 | [175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-ios-safe.png](175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-ios-safe.png) |
-| 17:58:16 | [175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-noegui-early-log.png](175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-noegui-early-log.png) |
 | 17:58:16 | [175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-noegui-photo-1.jpg](175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-noegui-photo-1.jpg) |
-| 17:58:16 | [175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-noegui.png](175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-noegui.png) |
-| 17:58:16 | [175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-nosee-early-log.png](175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-nosee-early-log.png) |
 | 17:58:16 | [175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-nosee-photo-1.jpg](175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-nosee-photo-1.jpg) |
-| 17:58:16 | [175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-nosee.png](175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-nosee.png) |
-| 17:58:16 | [175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-pipelines-serial-early-log.png](175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-pipelines-serial-early-log.png) |
 | 17:58:16 | [175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-pipelines-serial-photo-1.jpg](175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-pipelines-serial-photo-1.jpg) |
-| 17:58:16 | [175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-pipelines-serial.png](175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-pipelines-serial.png) |
 | 17:58:37 | [175837-perf-o4a-final-after-r1-forest-1920x1080-frames.png](175837-perf-o4a-final-after-r1-forest-1920x1080-frames.png) |
 | 18:00:09 | [180009-perf-o4a-final-after-r1-forest-2560x1440-frames.png](180009-perf-o4a-final-after-r1-forest-2560x1440-frames.png) |
 | 18:01:41 | [180141-perf-o4a-final-before-r2-forest-1920x1080-frames.png](180141-perf-o4a-final-before-r2-forest-1920x1080-frames.png) |
@@ -4751,7 +4716,9 @@ Longest runs:
 | 18:51:05 | [185105-look-o4a-rep-diff-before4-after4-through-autumn-joined.jpg](185105-look-o4a-rep-diff-before4-after4-through-autumn-joined.jpg) |
 | 18:51:07 | [185107-look-o4a-rep-diff-before4-after4-through-winter-heat.jpg](185107-look-o4a-rep-diff-before4-after4-through-winter-heat.jpg) |
 | 18:51:07 | [185107-look-o4a-rep-diff-before4-after4-through-winter-joined.jpg](185107-look-o4a-rep-diff-before4-after4-through-winter-joined.jpg) |
+| 18:51:29 | [185129-2026-12-24-m1-phone-memory-rides-before10-ride-memory-liechtenstein-off-iphone.jpg](185129-2026-12-24-m1-phone-memory-rides-before10-ride-memory-liechtenstein-off-iphone.jpg) |
 | 19:00:40 | [190040-perf-tx2b-1-679808208cae-stone-frames.png](190040-perf-tx2b-1-679808208cae-stone-frames.png) |
+| 19:02:00 | [190200-2026-12-24-m1-phone-memory-rides-before10-ride-memory-blackforest-off-iphone.jpg](190200-2026-12-24-m1-phone-memory-rides-before10-ride-memory-blackforest-off-iphone.jpg) |
 | 19:02:37 | [190237-perf-tx2b-1-679808208cae-concrete-frames.png](190237-perf-tx2b-1-679808208cae-concrete-frames.png) |
 | 19:04:27 | [190427-perf-tx2b-1-ae7b131d922d-stone-frames.png](190427-perf-tx2b-1-ae7b131d922d-stone-frames.png) |
 | 19:06:17 | [190617-perf-tx2b-1-ae7b131d922d-concrete-frames.png](190617-perf-tx2b-1-ae7b131d922d-concrete-frames.png) |
@@ -4821,6 +4788,7 @@ Longest runs:
 | 19:08:32 | [190832-2026-12-23-phone-devices-marge-web-touch-web-touch-web-touch-webkit-tablet-slower.png](190832-2026-12-23-phone-devices-marge-web-touch-web-touch-web-touch-webkit-tablet-slower.png) |
 | 19:09:58 | [190958-perf-tx2b-2-679808208cae-concrete-frames.png](190958-perf-tx2b-2-679808208cae-concrete-frames.png) |
 | 19:11:49 | [191149-perf-tx2b-2-ae7b131d922d-stone-frames.png](191149-perf-tx2b-2-ae7b131d922d-stone-frames.png) |
+| 19:12:15 | [191215-2026-12-24-m1-phone-memory-rides-before10-ride-memory-tenerife-off-iphone.jpg](191215-2026-12-24-m1-phone-memory-rides-before10-ride-memory-tenerife-off-iphone.jpg) |
 | 19:13:43 | [191343-perf-tx2b-2-ae7b131d922d-concrete-frames.png](191343-perf-tx2b-2-ae7b131d922d-concrete-frames.png) |
 | 19:13:54 | [191354-look-base-bf-dawn.jpg](191354-look-base-bf-dawn.jpg) |
 | 19:13:54 | [191354-look-base-bf-golden.jpg](191354-look-base-bf-golden.jpg) |
@@ -6046,9 +6014,14 @@ Longest runs:
 | 22:40:20 | [224020-2026-12-23-tx4a-first-beech-crown.jpg](224020-2026-12-23-tx4a-first-beech-crown.jpg) |
 | 22:41:03 | [224103-2026-12-23-tx4a-first-canary-pine.jpg](224103-2026-12-23-tx4a-first-canary-pine.jpg) |
 | 22:41:46 | [224146-2026-12-23-tx4a-first-dragon-tree.jpg](224146-2026-12-23-tx4a-first-dragon-tree.jpg) |
+| 22:42:14 | [224214-marge-OCW-open-underpasses-open-underpasses-round2-under-deck.jpg](224214-marge-OCW-open-underpasses-open-underpasses-round2-under-deck.jpg) |
 | 22:42:27 | [224227-2026-12-23-tx4a-first-forest-road.jpg](224227-2026-12-23-tx4a-first-forest-road.jpg) |
+| 22:42:32 | [224232-marge-OCW-open-underpasses-open-underpasses-round2-west-side.jpg](224232-marge-OCW-open-underpasses-open-underpasses-round2-west-side.jpg) |
 | 22:43:11 | [224311-2026-12-23-tx4a-first-forest-road-wet.jpg](224311-2026-12-23-tx4a-first-forest-road-wet.jpg) |
+| 22:43:12 | [224312-marge-OCW-open-underpasses-open-underpasses-round2-ride-from-west.jpg](224312-marge-OCW-open-underpasses-open-underpasses-round2-ride-from-west.jpg) |
 | 22:44:00 | [224400-2026-12-23-tx4a-first-forest-road-snow.jpg](224400-2026-12-23-tx4a-first-forest-road-snow.jpg) |
+| 22:44:27 | [224427-marge-OCW-open-underpasses-open-underpasses-round2-ride-from-east.jpg](224427-marge-OCW-open-underpasses-open-underpasses-round2-ride-from-east.jpg) |
+| 22:44:42 | [224442-marge-OCW-open-underpasses-open-underpasses-round2-ride-from-east.mp4](224442-marge-OCW-open-underpasses-open-underpasses-round2-ride-from-east.mp4) |
 | 22:44:44 | [224444-2026-12-23-tx4a-first-avenue.jpg](224444-2026-12-23-tx4a-first-avenue.jpg) |
 | 22:44:44 | [224444-2026-12-23-tx4a-first-raw-beech-plain.png](224444-2026-12-23-tx4a-first-raw-beech-plain.png) |
 | 22:44:44 | [224444-2026-12-23-tx4a-first-raw-birch-plain.png](224444-2026-12-23-tx4a-first-raw-birch-plain.png) |
@@ -6178,3 +6151,5 @@ Longest runs:
 | 23:38:05 | [233805-2026-12-23-tx4a-second-raw-spruce-snow-plain.png](233805-2026-12-23-tx4a-second-raw-spruce-snow-plain.png) |
 | 23:38:05 | [233805-2026-12-23-tx4a-second-raw-spruce-snow.png](233805-2026-12-23-tx4a-second-raw-spruce-snow.png) |
 | 23:38:05 | [233805-2026-12-23-tx4a-second-raw-spruce.png](233805-2026-12-23-tx4a-second-raw-spruce.png) |
+| 23:47:35 | [234735-2026-12-24-m1-phone-memory-rides-after11-ride-memory-liechtenstein-off-iphone.jpg](234735-2026-12-24-m1-phone-memory-rides-after11-ride-memory-liechtenstein-off-iphone.jpg) |
+| 23:58:01 | [235801-2026-12-24-m1-phone-memory-rides-after11-ride-memory-blackforest-off-iphone.jpg](235801-2026-12-24-m1-phone-memory-rides-after11-ride-memory-blackforest-off-iphone.jpg) |

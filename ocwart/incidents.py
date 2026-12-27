@@ -182,6 +182,20 @@ def janitor_bytes(events: list[dict]) -> float:
     return total
 
 
+# How full the machines' disks are and what is cleaned up there is no part of
+# the diary (journal, day zip) from day 43 on; the dashboard's log keeps it.
+HOSTING_KINDS = {"disk-full", "janitor-delete"}
+HOSTING_FROM = "2026-12-23"
+
+
+def hosting_line(line: str) -> bool:
+    """Whether a line of incidents.jsonl is of a hosting kind."""
+    try:
+        return json.loads(line).get("kind") in HOSTING_KINDS
+    except (ValueError, AttributeError):
+        return False
+
+
 def incidents_of(day: str) -> dict:
     """The day's incidents for the journal: the collected ones (test-output,
     else the archive's copy) and the coordinator's notes (incidents.md)."""
@@ -190,6 +204,8 @@ def incidents_of(day: str) -> dict:
         auto = _jsonl(C.HIST / day / "logs" / "build-log" / INCIDENTS_NAME)
     if P.on(day):
         auto = [e for e in auto if not P.mentions(json.dumps(e, ensure_ascii=False))]
+    if day >= HOSTING_FROM:
+        auto = [e for e in auto if e.get("kind") not in HOSTING_KINDS]
     notes_p = C.HIST / day / "incidents.md"
     notes = mask(notes_p.read_text(errors="replace")) if notes_p.exists() else ""
     heads = [h.strip("# ").strip() for h in notes.splitlines() if h.startswith("## ")]

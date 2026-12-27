@@ -153,7 +153,7 @@ class FlickerChatTest(Tmp):
         R.chat_subs(ctx, [["YOU", "hello"], ["CLAUDE", "hi", "🎉"]], 20.0, 5.0)
         self.assertEqual(sum("Prompt," in line for line in ctx.sub.lines), 2)
         self.assertEqual(sum("PromptWho," in line for line in ctx.sub.lines), 2)
-        self.assertEqual([k for _, k in ctx.sfx], ["pop", "pop"])
+        self.assertEqual([k for _, k in ctx.sfx], ["note", "note"])
         self.assertEqual([o.emoji for o in ctx.emoji], ["🎉"])
         self.assertTrue(any("\\an9" in line and "CLAUDE" in line for line in ctx.sub.lines))
 

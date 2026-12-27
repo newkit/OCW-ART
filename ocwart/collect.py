@@ -15,6 +15,7 @@ from .incidents import incidents
 from .journal import journal, media_of
 from .mask import check_masked, mask
 from .render import sheet
+from .selection import selected
 
 # ----------------------------------------------------------------- collect
 #
@@ -87,7 +88,8 @@ def collect(days: list[str] | None = None, sheets: bool | None = None,
         try:
             r["new_files"] = gather(day, found) or 0
             r["incidents"] = len(incidents(day))
-            journal(day)
+            if selected(day) is None:  # a frozen day's journal stays as it was checked (3.27)
+                journal(day)
         except Exception as e:  # one day failing must not hide the other
             st["errors"].append(f"{day}: {type(e).__name__}: {mask(str(e))[:300]}")
         r["media"] = len(media_of(day))

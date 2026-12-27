@@ -48,7 +48,7 @@ def prompt_lines(text: str, width: int = 52, lines: int = 3) -> str:
     return body + ("…" if len(out) >= lines and len(" ".join(out)) < len(" ".join(words)) else "")
 
 
-def ass_header() -> str:
+def ass_header(theme=None) -> str:
     # The titles in the brand font where this machine has it, else Oswald
     # (OCW spec 3.2.7 *Brand font*; ocwart/fonts.py).
     from .fonts import heading_family
@@ -91,9 +91,12 @@ def ass_header() -> str:
         style("Teaser", "Fira Mono", 38, "FFE45C", spacing=2, align=5),
         style("Prompt", "Lato Semibold", 38, "1A1A2E", border=3, outline=16, back="FFFFFF",
               back_a=10, outline_c="FFFFFF", align=7),
-        style("PromptWho", "Fira Mono", 28, "FFFFFF", bold=1, border=3, outline=8, back=PINK,
+        style("PromptWho", "Fira Mono", 34, "FFFFFF", bold=1, border=3, outline=8, back=PINK,
               back_a=0, outline_c=PINK, align=7),
     ]
+    # The look's own styles (look.py; names start with D), in the day's mood.
+    from . import look
+    styles += look.styles(theme or look.Theme("centre", "night"), head)
     return "\n".join([
         "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}",
         "WrapStyle: 0", "ScaledBorderAndShadow: yes", "",
@@ -108,8 +111,9 @@ def ass_header() -> str:
 
 
 class Subs:
-    def __init__(self):
+    def __init__(self, theme=None):
         self.lines = []
+        self.theme = theme  # look.Theme: the colours of the D styles
 
     def add(self, start, end, style, text, layer=1):
         if end > start:
@@ -143,4 +147,4 @@ class Subs:
                 break
 
     def write(self, path: Path):
-        path.write_text(ass_header() + "\n" + "\n".join(self.lines) + "\n")
+        path.write_text(ass_header(self.theme) + "\n" + "\n".join(self.lines) + "\n")

@@ -325,6 +325,8 @@ def build(sizes: dict[str, int] | None | bool = False, site: Site | None = None,
         sizes = release_sizes()
     if sizes is None:
         sizes = local_sizes(days)
+    if F.on_server():  # like the site: a day is shown once it is published (its privacy check ran)
+        days = [d for d in days if any(n.startswith(f"ocw-build-history-{d}") for n in sizes)]
     site = site or Site()
     text = TEMPLATE.read_text()
     parts = {"hero": hero(site, sizes, days), "totals": totals(days, sizes), "evolution": evolution(site),

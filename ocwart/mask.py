@@ -167,15 +167,15 @@ def _secrets() -> list[tuple[str, str]]:
         return run([C.ROOT / "scripts" / "remote.sh", name, "field", k], capture_output=True,
                    text=True, check=False).stdout.strip()
 
+    # A deploy server (OCW spec 11.6) names its public domains (the game
+    # server, the art site, the downloads): they are on the public web and
+    # may appear (user, 2026-11-30), so they are never mask
+    # words. Its address (`public_host`) is masked as <ip>.
+    public = {field(name, k).lower() for name in names for k in PUBLIC_DOMAIN_FIELDS} - {""}
     for name in names:
-        # A deploy server (OCW spec 11.6) names its public domains (the game
-        # server, the art site, the downloads): they are on the public web and
-        # may appear (user, 2026-11-30), so a host that is one of them is no
-        # mask word. Its address (`public_host`) is masked as <ip>.
-        public = {field(name, k) for k in PUBLIC_DOMAIN_FIELDS} - {""}
         for k in ("host", "user", "public_host"):
             v = field(name, k)
-            if len(v) >= 3 and not placeholder(v) and not (k == "host" and v in public):
+            if len(v) >= 3 and not placeholder(v) and not (k == "host" and v.lower() in public):
                 out.append((v, {"host": name, "user": "user"}.get(k, IP_REP)))
     out.append((str(Path.home()), "~"))
     out += _private_words()
@@ -193,6 +193,7 @@ NAME_REP = "<name>"
 BRAND_REP = "<brand>"
 IP_REP = "<ip>"
 MACHINE_REP = "<machine>"
+SERVER_REP = "<server>"
 # A deploy server's public domains in config/machines.toml (OCW spec 11.6).
 PUBLIC_DOMAIN_FIELDS = ("game_domain", "art_domain", "files_domain")
 
@@ -261,6 +262,25 @@ def _user_re(user: str) -> re.Pattern:
     return re.compile(r"(?<![\w./\\])" + re.escape(user) + r"(?![\w/]|\.\w)")
 
 
+def _win_user_re(user: str) -> re.Pattern:
+    """Windows' MACHINE\\user (also with JSON-escaped backslashes): the
+    network name goes with the user name. Not inside a longer path."""
+    return re.compile(r"(?i)(?<![\w.\\/:-])[a-z0-9][\w-]{0,62}\\{1,4}" + re.escape(user) + r"(?![\w\\/-]|\.\w)")
+
+
+# The network name Windows gives a computer by itself.
+WIN_NAME_RE = re.compile(r"\b(?:DESKTOP|LAPTOP|WIN)-(?=[A-Z0-9]*\d)[A-Z0-9]{7,11}\b")
+# macOS keeps each account's temporary files in /var/folders/XX/ID/: the ID
+# belongs to the account.
+MAC_TMP_RE = re.compile(r"(?:/private)?/var/folders/[^/\s\"'\\]+/[^/\s\"'\\]+(?:/[TC0X](?![\w.-]))?")
+
+# The address in ssh's own messages.
+SSH_HOST_RE = re.compile(r"(?i)(\btimeout, server |\bconnect to host |\bconnection to |\bresolve hostname "
+                         r"|\bconnection (?:closed|reset|refused|timed out) by )(?!localhost\b|127\.|<)"
+                         r"((?:[a-z0-9-]+\.)+[a-z]{2,}|\[?[0-9a-f.:]{7,}\]?)"
+                         r"(?=:? (?:not responding|port \d|closed|timed out|name or service|nodename|temporary failure))")
+
+
 def _mask_steps(secrets):
     """(kind, function) of every masking step, in order: hosts and home
     directories first (a user name is part of both), then the users, then
@@ -283,6 +303,11 @@ def _mask_steps(secrets):
         urls = []
     homes = [("home directory", lambda t, v=v: t.replace(v, "~")) for v, r in secrets if r == "~"]
     homes.append(("home directory", lambda t: HOME_RE.sub("~", t)))
+    homes.append(("a macOS account's folder", lambda t: MAC_TMP_RE.sub("<tmp>", t)))
+    homes += [("build-machine user", lambda t, rx=_win_user_re(v): rx.sub("user", t))
+              for v, r in secrets if r == "user"]
+    homes.append(("a computer's network name", lambda t: WIN_NAME_RE.sub(MACHINE_REP, t)))
+    homes.append(("a machine named by ssh", lambda t: SSH_HOST_RE.sub(r"\1" + SERVER_REP, t)))
     users = [("build-machine user", lambda t, rx=_user_re(v): rx.sub("user", t))
              for v, r in secrets if r == "user"]
     return [*keys, *hosts, *homes, *users, *urls, *names, *brands,
@@ -312,6 +337,42 @@ def leave_out(text: str) -> str:
     return P.drop_lines(text)
 
 
+# Where the build accounts keep their checkouts on a machine's data disk:
+# shown like a home folder, from day 43 on (older texts stay as published).
+STORE_RE = re.compile(r"(?<![\w.-])/(?:data|srv)/build(?![\w-])")
+STORE_FROM = "2026-12-23"
+# How much room a build machine has left (the world builds' and the memory
+# guard's lines): its state, no part of the diary, also from day 43 on.
+FREE_RE = re.compile(r"(?i)(?<![\w.])\d[\d.,]*(?=\s?(?:[GT]i?B)\s+(?:of memory\s+)?free\b)")
+_SERVERS: re.Pattern | bool | None = None
+
+
+def _names_re(names) -> re.Pattern | bool:
+    """Whole names, also in an address inside an address (`%2F%2FNAME`) and
+    after a line break written as `\\n` in a log."""
+    names = sorted((n for n in names if len(n) >= 3), key=len, reverse=True)
+    return re.compile(r"(?i)(?:(?<![\w.-])|(?<=%[0-9a-f]{2})|(?<=%25[0-9a-f]{2})|(?<=\\[nrt]))(?:"
+                      + "|".join(map(re.escape, names)) + r")(?![\w-])") if names else False
+
+
+def _server_re() -> re.Pattern | None:
+    """`mask_servers` of ocw-art.toml: names of servers that are not for the
+    public (a test server), masked as "<server>" from day 43 on."""
+    global _SERVERS
+    if _SERVERS is None:
+        names = tomllib.loads(C.CONFIG.read_text()).get("mask_servers", []) if C.CONFIG.is_file() else []
+        _SERVERS = _names_re(names)
+    return _SERVERS or None
+
+
+def _since_43(text: str, day: str | None) -> str:
+    if not day or day < STORE_FROM:
+        return text
+    rx = _server_re()
+    text = FREE_RE.sub("<n>", STORE_RE.sub("~", text))
+    return rx.sub(SERVER_REP, text) if rx else text
+
+
 def mask(text: str, secrets=None, day: str | None = None) -> str:
     """`text` masked; `day`: its day (default: made now). From day 27 on
     what mentions a private source is left out first (3.18)."""
@@ -319,7 +380,7 @@ def mask(text: str, secrets=None, day: str | None = None) -> str:
         text = leave_out(text)
     for _, f in _mask_steps(secrets if secrets is not None else _secrets()):
         text = f(text)
-    return text
+    return _since_43(text, day)
 
 
 def private_findings(text: str, secrets=None, day: str | None = None) -> list[tuple[int, str]]:
@@ -333,4 +394,6 @@ def private_findings(text: str, secrets=None, day: str | None = None) -> list[tu
         for kind, f in steps:
             if f(line) != line and (n, kind) not in out:
                 out.append((n, kind))
+        if _since_43(line, day) != line:
+            out.append((n, "a build account's folder, a machine's free space or a server that is not public"))
     return out

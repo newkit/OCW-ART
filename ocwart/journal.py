@@ -16,7 +16,7 @@ from .core import _next_day, AUDIO, day_number, git_lines, git_out, IMAGE, log, 
 from .incidents import _jsonl, incidents_of, jsonl_rows
 from .mask import write_tracked
 from . import co2 as CO2
-from .prompts import fmt_tokens, prompts, tokens
+from .prompts import fmt_tokens, LEFT_OUT, prompts, tokens
 from . import private as P
 
 # ----------------------------------------------------------------- journal
@@ -60,11 +60,12 @@ def commits_of(day: str) -> list[dict]:
 
 
 def media_of(day: str) -> list[dict]:
+    from .selection import keeps
     d = C.HIST / day
     out = []
     for f in sorted(d.iterdir()) if d.exists() else []:
         ext = f.suffix.lower()
-        if ext not in IMAGE | VIDEO | AUDIO or f.stat().st_size == 0:
+        if ext not in IMAGE | VIDEO | AUDIO or f.stat().st_size == 0 or not keeps(day, f.name):
             continue  # empty files (an aborted capture) are kept but not shown
         m = TIME_RE.match(f.name)
         hms = m.group(1) if m else "000000"
@@ -230,6 +231,7 @@ def journal(day: str) -> dict:
         "sounds": sum(m["kind"] == "audio" for m in media),
         "builds": {k: v for k, v in builds.items() if k not in ("longest",)},
         "prompts": ps,
+        "prompt_count": len(ps) + LEFT_OUT.get(day, 0),
         "tokens": {"total": tk["total"], "features": tk["features"], "co2": CO2.summary(tk["co2"])},
         "incidents": inc,
         "features": feat["features"],
@@ -298,7 +300,9 @@ def journal(day: str) -> dict:
     if CO2.journal_lines(tk["co2"]):
         md += [""] + CO2.journal_lines(tk["co2"])
     if ps:
-        md += ["", "## Prompts", "", f"{len(ps)} prompts (full text: [prompts.md](prompts.md)).", "",
+        md += ["", "## Prompts", "", f"{j['prompt_count']} prompts"
+               + (f", {len(ps)} shown" if j["prompt_count"] > len(ps) else "")
+               + " (full text: [prompts.md](prompts.md)).", "",
                "| Time | Prompt |", "|---|---|"]
         md += [f"| {p_['time'][:5]} | {p_['text'][:140].replace('|', '/').replace(chr(10), ' ')} |" for p_ in ps]
     if feat["features"] or feat["deploys"] or feat["releases"]:

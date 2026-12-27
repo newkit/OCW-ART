@@ -134,7 +134,10 @@ def gallery_days() -> list[str]:
 def items_of(day: str, secrets=None) -> tuple[list[dict], list[str]]:
     """The day's pictures and videos in time order, and the names skipped
     because the file name itself holds a private pattern (never published)."""
+    from .archive import withheld
+    from .selection import on_site
     d = C.HIST / day
+    held = withheld()
     notes = script_notes(script_of(day))
     out, skipped = [], []
     for f in sorted(d.iterdir()) if d.is_dir() else []:
@@ -144,6 +147,8 @@ def items_of(day: str, secrets=None) -> tuple[list[dict], list[str]]:
         st = f.stat()
         if st.st_size == 0:
             continue  # an aborted capture: kept, not shown
+        if f"{day}/{f.name}" in held or not on_site(day, f.name):
+            continue  # withheld (§2.5), or archived after the day was frozen (3.27)
         if private_findings(f.name, secrets):
             skipped.append(f.name)
             continue
@@ -746,15 +751,19 @@ def release_files(assets: set[str] | None) -> list[Path]:
     return out
 
 
-def publish(max_mb: float | None = None, jobs: int = DEFAULT_JOBS, wait: bool = False, build_first=True):
+def publish(max_mb: float | None = None, jobs: int = DEFAULT_JOBS, wait: bool = False, build_first=True,
+            sync: bool = True):
     """Build, then (server) the gallery zips, the plan and art-sync of the
-    files and the site; (github) upload the changed gallery zips to the
+    files and the site (sync=False: all but the upload); (github) upload the changed gallery zips to the
     release, start the Pages workflow."""
     if F.on_server():
         if build_first:
             build(max_mb, jobs)
         release_files(None)
         F.stage()
+        if not sync:
+            log("gallery: built and staged, nothing sent")
+            return
         F.sync("all")
         log(f"gallery: published → {site_url()}")
         return

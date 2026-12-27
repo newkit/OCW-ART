@@ -229,6 +229,7 @@ def stage(gallery_zips: Path | None = None, hashes: Hashes | None = None, secret
     files to publish, per folder. Returns {area: count} and the bytes."""
     from .archive import withheld
     from .mask import private_findings
+    from .selection import keeps
     hashes = hashes or Hashes()
     sums = sums_file(C.HIST / "SHA256SUMS")
     areas: dict[str, dict[str, dict]] = {a: {} for a in AREAS}
@@ -265,7 +266,7 @@ def stage(gallery_zips: Path | None = None, hashes: Hashes | None = None, secret
         folder = C.HIST / day
         for p in sorted(folder.iterdir()) if folder.is_dir() else []:
             rel = f"{day}/{p.name}"
-            if not p.is_file() or p.suffix.lower() not in MEDIA or rel in held:
+            if not p.is_file() or p.suffix.lower() not in MEDIA or rel in held or not keeps(day, p.name):
                 continue
             if private_findings(p.name, secrets):
                 skipped.append(rel)

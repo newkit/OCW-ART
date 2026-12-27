@@ -1,0 +1,28 @@
+# OCW Build Diary - day 42, a second short proof of the new sound, flow and look (ART-PROJECT 3.1-3.3)
+# in another music style, layout and colour mood: the opening, the day's time-lapse on the beat, one
+# chapter with before / after, the end card. A variant (4.2): never published, never in the diary.
+# Shots are files in build-history/2026-12-22/; texts and pictures are the day video's own
+# (privacy check: see days/2026-12-22.toml).
+
+title = "Stand on the road"
+tagline = "In which release 0.2.16 goes live, bumps are ironed out, cars come down to earth and wet roads stop glowing white."
+hero = "142047-c1b-hdr-masca-evening.png"
+bpm = 124
+key = "A"
+style = "house"
+layout = "right"
+mood = "paper"
+outro = "Fewer bumps, darker rain, and cars with all four wheels down."
+teaser = "NEXT TIME: the new build machine gets to work."
+features_roll = false
+timelapse_skip = ["*compare*", "*before-after*", "*-before*", "*joined*", "*.txt", "*.md", "*.json", "*.log", "*leela*", "*marge*", "*o16-*", "*perf-*", "*-diff-*", "*heat*", "*bf-two-pass*"]
+
+[[chapter]]
+time = "22:44"
+title = "All four wheels, please"
+caption = "Still on a branch: parked cars settle on the ground, instead of rearing up in mid-air."
+shots = [
+  { file = "224427-parked-cars-stand-before-parked-street1-l.jpg", seconds = 4.5, subject = [0.75, 0.3], note = "parking, expert level", emoji = [["😳", 1700, 330, 180]] },
+  { split = ["224427-parked-cars-stand-before-parked-street2-r.jpg", "224427-parked-cars-stand-after-parked-street2-r.jpg"], seconds = 4.5, subject = [0.12, 0.62], note = "down to earth" },
+  { split = ["224427-parked-cars-stand-before-parked-street1-r.jpg", "224427-parked-cars-stand-after-parked-street1-r.jpg"], seconds = 4.5, subject = [0.45, 0.8] },
+]

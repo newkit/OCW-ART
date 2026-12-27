@@ -91,6 +91,22 @@
    "removed": 3
   },
   {
+   "sha": "533be750",
+   "time": "01:02:27",
+   "merge": false,
+   "subject": "Loose heights are not capped to their own (WIP)",
+   "added": 45,
+   "removed": 15
+  },
+  {
+   "sha": "d45ecac7",
+   "time": "01:03:20",
+   "merge": false,
+   "subject": "List every dipped crossing in the build log (WIP)",
+   "added": 38,
+   "removed": 0
+  },
+  {
    "sha": "40ecda8b",
    "time": "01:10:36",
    "merge": false,
@@ -155,6 +171,22 @@
    "removed": 8
   },
   {
+   "sha": "5c6cede9",
+   "time": "02:22:26",
+   "merge": false,
+   "subject": "Only a road bending at its ends leaves a surface faster (WIP)",
+   "added": 18,
+   "removed": 7
+  },
+  {
+   "sha": "a0b578e9",
+   "time": "02:22:42",
+   "merge": false,
+   "subject": "Spec: no false steep streets, roads stay at their terrain (WIP)",
+   "added": 17,
+   "removed": 3
+  },
+  {
    "sha": "8b86dfd6",
    "time": "02:24:00",
    "merge": true,
@@ -217,6 +249,14 @@
    "subject": "Spec: next rows in queue order (merge queue, batch 37)",
    "added": 3,
    "removed": 3
+  },
+  {
+   "sha": "9091897d",
+   "time": "03:13:02",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into surface-solve-steps-2",
+   "added": 0,
+   "removed": 0
   },
   {
    "sha": "fa2ef9db",
@@ -651,6 +691,30 @@
    "removed": 1
   },
   {
+   "sha": "8c7141d6",
+   "time": "15:40:15",
+   "merge": false,
+   "subject": "Streets whose profiles contradict each other follow the ground",
+   "added": 742,
+   "removed": 134
+  },
+  {
+   "sha": "acfcdd4a",
+   "time": "15:40:15",
+   "merge": true,
+   "subject": "Merge remote-tracking branch 'origin/main' into surface-solve-steps-2",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "95d5ae7e",
+   "time": "15:43:29",
+   "merge": false,
+   "subject": "Comment: where the heights near a contradicting step come from",
+   "added": 2,
+   "removed": 2
+  },
+  {
    "sha": "5870cdcc",
    "time": "15:49:17",
    "merge": false,
@@ -753,11 +817,19 @@
    "subject": "Spec: version numbers at landing (11.80, 11.79)",
    "added": 8,
    "removed": 8
+  },
+  {
+   "sha": "e6b889a5",
+   "time": "20:44:08",
+   "merge": false,
+   "subject": "Shots of the Ordino underpass (way 24493526) from both sides, above and riding through",
+   "added": 10,
+   "removed": 0
   }
  ],
- "merges": 30,
- "lines_added": 16957,
- "lines_removed": 2559,
+ "merges": 32,
+ "lines_added": 17829,
+ "lines_removed": 2720,
  "spec_versions": [
   "6.2",
   "3.2"
@@ -1312,6 +1384,11 @@
   {
    "file": "015943-net-drop-20261223-after-web-mp-drop-5s.jpg",
    "time": "01:59:43",
+   "kind": "image"
+  },
+  {
+   "file": "015951-ground-plants-models-fern-shrubs.png",
+   "time": "01:59:51",
    "kind": "image"
   },
   {
@@ -1907,6 +1984,26 @@
   {
    "file": "025835-navi-bar-sideways-ride-junction-before.png",
    "time": "02:58:35",
+   "kind": "image"
+  },
+  {
+   "file": "030108-open-underpasses-final-133b7926-above.jpg",
+   "time": "03:01:08",
+   "kind": "image"
+  },
+  {
+   "file": "030108-open-underpasses-final-133b7926-east.jpg",
+   "time": "03:01:08",
+   "kind": "image"
+  },
+  {
+   "file": "030108-open-underpasses-final-133b7926-second.jpg",
+   "time": "03:01:08",
+   "kind": "image"
+  },
+  {
+   "file": "030108-open-underpasses-final-133b7926-west.jpg",
+   "time": "03:01:08",
    "kind": "image"
   },
   {
@@ -3645,17 +3742,7 @@
    "kind": "image"
   },
   {
-   "file": "093806-leela-OCW-log-buttons-in-row-web-console-web-console-430x932-hangs.png",
-   "time": "09:38:06",
-   "kind": "image"
-  },
-  {
    "file": "093806-leela-OCW-log-buttons-in-row-web-console-web-console-430x932-menu.png",
-   "time": "09:38:06",
-   "kind": "image"
-  },
-  {
-   "file": "093806-leela-OCW-log-buttons-in-row-web-console-web-console-568x320-hangs.png",
    "time": "09:38:06",
    "kind": "image"
   },
@@ -3665,22 +3752,7 @@
    "kind": "image"
   },
   {
-   "file": "093806-leela-OCW-log-buttons-in-row-web-console-web-console-932x430-hangs.png",
-   "time": "09:38:06",
-   "kind": "image"
-  },
-  {
    "file": "093806-leela-OCW-log-buttons-in-row-web-console-web-console-932x430-menu.png",
-   "time": "09:38:06",
-   "kind": "image"
-  },
-  {
-   "file": "093806-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-early.png",
-   "time": "09:38:06",
-   "kind": "image"
-  },
-  {
-   "file": "093806-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-panel.png",
    "time": "09:38:06",
    "kind": "image"
   },
@@ -3691,16 +3763,6 @@
   },
   {
    "file": "093806-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-start.png",
-   "time": "09:38:06",
-   "kind": "image"
-  },
-  {
-   "file": "093806-leela-OCW-log-buttons-in-row-web-console-web-console-phone-early.png",
-   "time": "09:38:06",
-   "kind": "image"
-  },
-  {
-   "file": "093806-leela-OCW-log-buttons-in-row-web-console-web-console-phone-panel.png",
    "time": "09:38:06",
    "kind": "image"
   },
@@ -5025,17 +5087,7 @@
    "kind": "image"
   },
   {
-   "file": "103336-leela-OCW-log-buttons-in-row-web-console-web-console-430x932-hangs.png",
-   "time": "10:33:36",
-   "kind": "image"
-  },
-  {
    "file": "103336-leela-OCW-log-buttons-in-row-web-console-web-console-430x932-menu.png",
-   "time": "10:33:36",
-   "kind": "image"
-  },
-  {
-   "file": "103336-leela-OCW-log-buttons-in-row-web-console-web-console-568x320-hangs.png",
    "time": "10:33:36",
    "kind": "image"
   },
@@ -5045,37 +5097,12 @@
    "kind": "image"
   },
   {
-   "file": "103336-leela-OCW-log-buttons-in-row-web-console-web-console-932x430-hangs.png",
-   "time": "10:33:36",
-   "kind": "image"
-  },
-  {
    "file": "103336-leela-OCW-log-buttons-in-row-web-console-web-console-932x430-menu.png",
    "time": "10:33:36",
    "kind": "image"
   },
   {
-   "file": "103336-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-early.png",
-   "time": "10:33:36",
-   "kind": "image"
-  },
-  {
-   "file": "103336-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-panel.png",
-   "time": "10:33:36",
-   "kind": "image"
-  },
-  {
    "file": "103336-leela-OCW-log-buttons-in-row-web-console-web-console-desktop-row.png",
-   "time": "10:33:36",
-   "kind": "image"
-  },
-  {
-   "file": "103336-leela-OCW-log-buttons-in-row-web-console-web-console-phone-early.png",
-   "time": "10:33:36",
-   "kind": "image"
-  },
-  {
-   "file": "103336-leela-OCW-log-buttons-in-row-web-console-web-console-phone-panel.png",
    "time": "10:33:36",
    "kind": "image"
   },
@@ -5112,76 +5139,6 @@
   {
    "file": "103701-navi-same-after-vr-map-day.jpg",
    "time": "10:37:01",
-   "kind": "image"
-  },
-  {
-   "file": "103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-bar-only.png",
-   "time": "10:37:31",
-   "kind": "image"
-  },
-  {
-   "file": "103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-copy.png",
-   "time": "10:37:31",
-   "kind": "image"
-  },
-  {
-   "file": "103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-killed.png",
-   "time": "10:37:31",
-   "kind": "image"
-  },
-  {
-   "file": "103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-no-gpu-log.png",
-   "time": "10:37:31",
-   "kind": "image"
-  },
-  {
-   "file": "103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-no-gpu.png",
-   "time": "10:37:31",
-   "kind": "image"
-  },
-  {
-   "file": "103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-no-wasm-log.png",
-   "time": "10:37:31",
-   "kind": "image"
-  },
-  {
-   "file": "103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-no-wasm.png",
-   "time": "10:37:31",
-   "kind": "image"
-  },
-  {
-   "file": "103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-reload.png",
-   "time": "10:37:31",
-   "kind": "image"
-  },
-  {
-   "file": "103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-retry-abort.png",
-   "time": "10:37:31",
-   "kind": "image"
-  },
-  {
-   "file": "103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-retry-half.png",
-   "time": "10:37:31",
-   "kind": "image"
-  },
-  {
-   "file": "103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-ride.png",
-   "time": "10:37:31",
-   "kind": "image"
-  },
-  {
-   "file": "103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-taps.png",
-   "time": "10:37:31",
-   "kind": "image"
-  },
-  {
-   "file": "103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-too-old-log.png",
-   "time": "10:37:31",
-   "kind": "image"
-  },
-  {
-   "file": "103731-leela-OCW-log-buttons-in-row-web-log-web-log-android-too-old.png",
-   "time": "10:37:31",
    "kind": "image"
   },
   {
@@ -9650,17 +9607,7 @@
    "kind": "image"
   },
   {
-   "file": "131357-web-console-web-console-430x932-hangs.png",
-   "time": "13:13:57",
-   "kind": "image"
-  },
-  {
    "file": "131357-web-console-web-console-430x932-menu.png",
-   "time": "13:13:57",
-   "kind": "image"
-  },
-  {
-   "file": "131357-web-console-web-console-568x320-hangs.png",
    "time": "13:13:57",
    "kind": "image"
   },
@@ -9670,22 +9617,7 @@
    "kind": "image"
   },
   {
-   "file": "131357-web-console-web-console-932x430-hangs.png",
-   "time": "13:13:57",
-   "kind": "image"
-  },
-  {
    "file": "131357-web-console-web-console-932x430-menu.png",
-   "time": "13:13:57",
-   "kind": "image"
-  },
-  {
-   "file": "131357-web-console-web-console-desktop-early.png",
-   "time": "13:13:57",
-   "kind": "image"
-  },
-  {
-   "file": "131357-web-console-web-console-desktop-panel.png",
    "time": "13:13:57",
    "kind": "image"
   },
@@ -9696,16 +9628,6 @@
   },
   {
    "file": "131357-web-console-web-console-desktop-start.png",
-   "time": "13:13:57",
-   "kind": "image"
-  },
-  {
-   "file": "131357-web-console-web-console-phone-early.png",
-   "time": "13:13:57",
-   "kind": "image"
-  },
-  {
-   "file": "131357-web-console-web-console-phone-panel.png",
    "time": "13:13:57",
    "kind": "image"
   },
@@ -16580,11 +16502,6 @@
    "kind": "image"
   },
   {
-   "file": "165748-leela-OCW-phone-devices-button-web-console-web-console-430x932-hangs.png",
-   "time": "16:57:48",
-   "kind": "image"
-  },
-  {
    "file": "165748-leela-OCW-phone-devices-button-web-console-web-console-430x932-menu.png",
    "time": "16:57:48",
    "kind": "image"
@@ -16595,22 +16512,12 @@
    "kind": "image"
   },
   {
-   "file": "165748-leela-OCW-phone-devices-button-web-console-web-console-568x320-hangs.png",
-   "time": "16:57:48",
-   "kind": "image"
-  },
-  {
    "file": "165748-leela-OCW-phone-devices-button-web-console-web-console-568x320-menu.png",
    "time": "16:57:48",
    "kind": "image"
   },
   {
    "file": "165748-leela-OCW-phone-devices-button-web-console-web-console-932x430-devices.png",
-   "time": "16:57:48",
-   "kind": "image"
-  },
-  {
-   "file": "165748-leela-OCW-phone-devices-button-web-console-web-console-932x430-hangs.png",
    "time": "16:57:48",
    "kind": "image"
   },
@@ -18260,11 +18167,6 @@
    "kind": "image"
   },
   {
-   "file": "174947-leela-OCW-phone-devices-button-web-console-web-console-430x932-hangs.png",
-   "time": "17:49:47",
-   "kind": "image"
-  },
-  {
    "file": "174947-leela-OCW-phone-devices-button-web-console-web-console-430x932-menu.png",
    "time": "17:49:47",
    "kind": "image"
@@ -18275,22 +18177,12 @@
    "kind": "image"
   },
   {
-   "file": "174947-leela-OCW-phone-devices-button-web-console-web-console-568x320-hangs.png",
-   "time": "17:49:47",
-   "kind": "image"
-  },
-  {
    "file": "174947-leela-OCW-phone-devices-button-web-console-web-console-568x320-menu.png",
    "time": "17:49:47",
    "kind": "image"
   },
   {
    "file": "174947-leela-OCW-phone-devices-button-web-console-web-console-932x430-devices.png",
-   "time": "17:49:47",
-   "kind": "image"
-  },
-  {
-   "file": "174947-leela-OCW-phone-devices-button-web-console-web-console-932x430-hangs.png",
    "time": "17:49:47",
    "kind": "image"
   },
@@ -18680,32 +18572,7 @@
    "kind": "image"
   },
   {
-   "file": "175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-base-early-log.png",
-   "time": "17:58:16",
-   "kind": "image"
-  },
-  {
    "file": "175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-base-photo-1.jpg",
-   "time": "17:58:16",
-   "kind": "image"
-  },
-  {
-   "file": "175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-base.png",
-   "time": "17:58:16",
-   "kind": "image"
-  },
-  {
-   "file": "175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-ios-safe-early-log.png",
-   "time": "17:58:16",
-   "kind": "image"
-  },
-  {
-   "file": "175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-ios-safe.png",
-   "time": "17:58:16",
-   "kind": "image"
-  },
-  {
-   "file": "175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-noegui-early-log.png",
    "time": "17:58:16",
    "kind": "image"
   },
@@ -18715,37 +18582,12 @@
    "kind": "image"
   },
   {
-   "file": "175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-noegui.png",
-   "time": "17:58:16",
-   "kind": "image"
-  },
-  {
-   "file": "175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-nosee-early-log.png",
-   "time": "17:58:16",
-   "kind": "image"
-  },
-  {
    "file": "175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-nosee-photo-1.jpg",
    "time": "17:58:16",
    "kind": "image"
   },
   {
-   "file": "175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-nosee.png",
-   "time": "17:58:16",
-   "kind": "image"
-  },
-  {
-   "file": "175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-pipelines-serial-early-log.png",
-   "time": "17:58:16",
-   "kind": "image"
-  },
-  {
    "file": "175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-pipelines-serial-photo-1.jpg",
-   "time": "17:58:16",
-   "kind": "image"
-  },
-  {
-   "file": "175816-leela-OCW-phone-devices-button-web-bisect-web-bisect-android-pipelines-serial.png",
    "time": "17:58:16",
    "kind": "image"
   },
@@ -22195,8 +22037,18 @@
    "kind": "image"
   },
   {
+   "file": "185129-2026-12-24-m1-phone-memory-rides-before10-ride-memory-liechtenstein-off-iphone.jpg",
+   "time": "18:51:29",
+   "kind": "image"
+  },
+  {
    "file": "190040-perf-tx2b-1-679808208cae-stone-frames.png",
    "time": "19:00:40",
+   "kind": "image"
+  },
+  {
+   "file": "190200-2026-12-24-m1-phone-memory-rides-before10-ride-memory-blackforest-off-iphone.jpg",
+   "time": "19:02:00",
    "kind": "image"
   },
   {
@@ -22542,6 +22394,11 @@
   {
    "file": "191149-perf-tx2b-2-ae7b131d922d-stone-frames.png",
    "time": "19:11:49",
+   "kind": "image"
+  },
+  {
+   "file": "191215-2026-12-24-m1-phone-memory-rides-before10-ride-memory-tenerife-off-iphone.jpg",
+   "time": "19:12:15",
    "kind": "image"
   },
   {
@@ -28670,8 +28527,18 @@
    "kind": "image"
   },
   {
+   "file": "224214-marge-OCW-open-underpasses-open-underpasses-round2-under-deck.jpg",
+   "time": "22:42:14",
+   "kind": "image"
+  },
+  {
    "file": "224227-2026-12-23-tx4a-first-forest-road.jpg",
    "time": "22:42:27",
+   "kind": "image"
+  },
+  {
+   "file": "224232-marge-OCW-open-underpasses-open-underpasses-round2-west-side.jpg",
+   "time": "22:42:32",
    "kind": "image"
   },
   {
@@ -28680,9 +28547,24 @@
    "kind": "image"
   },
   {
+   "file": "224312-marge-OCW-open-underpasses-open-underpasses-round2-ride-from-west.jpg",
+   "time": "22:43:12",
+   "kind": "image"
+  },
+  {
    "file": "224400-2026-12-23-tx4a-first-forest-road-snow.jpg",
    "time": "22:44:00",
    "kind": "image"
+  },
+  {
+   "file": "224427-marge-OCW-open-underpasses-open-underpasses-round2-ride-from-east.jpg",
+   "time": "22:44:27",
+   "kind": "image"
+  },
+  {
+   "file": "224442-marge-OCW-open-underpasses-open-underpasses-round2-ride-from-east.mp4",
+   "time": "22:44:42",
+   "kind": "video"
   },
   {
    "file": "224444-2026-12-23-tx4a-first-avenue.jpg",
@@ -29328,10 +29210,20 @@
    "file": "233805-2026-12-23-tx4a-second-raw-spruce.png",
    "time": "23:38:05",
    "kind": "image"
+  },
+  {
+   "file": "234735-2026-12-24-m1-phone-memory-rides-after11-ride-memory-liechtenstein-off-iphone.jpg",
+   "time": "23:47:35",
+   "kind": "image"
+  },
+  {
+   "file": "235801-2026-12-24-m1-phone-memory-rides-after11-ride-memory-blackforest-off-iphone.jpg",
+   "time": "23:58:01",
+   "kind": "image"
   }
  ],
- "images": 5494,
- "videos": 219,
+ "images": 5457,
+ "videos": 220,
  "sounds": 0,
  "builds": {
   "runs": 706,
@@ -35399,7 +35291,7 @@
     "checkout": "agent-a94d36c2b17e45f25",
     "branch": "surface-solve-steps-2",
     "commit": "9091897d-dirty",
-    "command": "set -e; export LC_ALL=C S=/srv/build/ocw-two-pass/steps2; cargo build --release -p world-builder 2>&1 | grep -E \"^(warning|error|    Finished)\" -A12; test ${PIPESTATUS[0]} = 0; cp target/release/wo...",
+    "command": "set -e; export LC_ALL=C S=~/ocw-two-pass/steps2; cargo build --release -p world-builder 2>&1 | grep -E \"^(warning|error|    Finished)\" -A12; test ${PIPESTATUS[0]} = 0; cp target/release/wo...",
     "exit": 1,
     "log": "133326-ocw-ibg-build-3432951.log",
     "sync_s": 3.5,
@@ -38948,21 +38840,12 @@
    "text": "i like the crackes tarmac better than the newer version"
   },
   {
-   "time": "23:30:56",
-   "iso": "2026-12-23T23:30:56+01:00",
-   "text": "i gave u access to a new build container <machine>. make speed tests for the two mountponts /data*"
-  },
-  {
-   "time": "23:32:41",
-   "iso": "2026-12-23T23:32:41+01:00",
-   "text": "i changed the key for <machine>, try again"
-  },
-  {
    "time": "23:38:16",
    "iso": "2026-12-23T23:38:16+01:00",
    "text": "whats running"
   }
  ],
+ "prompt_count": 5,
  "tokens": {
   "total": {
    "input": 12280,
@@ -39304,88 +39187,11 @@
     "text": "Weela unreachable (no route to host)"
    },
    {
-    "time": "00:27:09",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-pick-machine-free-disk (0.1 GB)"
-   },
-   {
-    "time": "00:27:16",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-pick-machine-free-disk (24.2 GB)"
-   },
-   {
-    "time": "00:27:18",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-pick-machine-free-disk (0.1 GB)"
-   },
-   {
-    "time": "00:27:35",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor copy OCW-where-to-ride-live-maps (0.0 GB)"
-   },
-   {
-    "time": "00:40:23",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-where-to-ride-live-maps (0.1 GB)"
-   },
-   {
-    "time": "00:40:23",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-where-to-ride-live-maps (0.1 GB)"
-   },
-   {
-    "time": "00:40:39",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-where-to-ride-live-maps (113.8 GB)"
-   },
-   {
-    "time": "00:40:40",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-where-to-ride-live-maps (0.1 GB)"
-   },
-   {
     "time": "00:50:15",
     "kind": "unit-failed",
     "source": "journal",
     "machine": "deb",
     "text": "ocw-art-gather.service failed (timeout)"
-   },
-   {
-    "time": "00:54:47",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "leela",
-    "text": "disk home on leela at 90 %"
-   },
-   {
-    "time": "00:59:14",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-o1/target (53.5 GB)"
-   },
-   {
-    "time": "00:59:14",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-net-recover-oldserver/target (3.0 GB)"
    },
    {
     "time": "01:00:15",
@@ -39395,102 +39201,11 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "01:08:55",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor failed OCW-where-to-ride-merge/target (28.2 GB)"
-   },
-   {
-    "time": "01:08:55",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-hud-h3-navi-settings.ocw-gc.47251/ (0.0 GB)"
-   },
-   {
-    "time": "01:08:57",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW/target (1.1 GB)"
-   },
-   {
     "time": "01:10:15",
     "kind": "unit-failed",
     "source": "journal",
     "machine": "deb",
     "text": "ocw-art-gather.service failed (timeout)"
-   },
-   {
-    "time": "01:26:07",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-where-to-ride-merge/target (23.1 GB)"
-   },
-   {
-    "time": "01:27:51",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "marge",
-    "text": "disk home on marge at 90 %"
-   },
-   {
-    "time": "01:35:39",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete parked-before-parked-before/target (6.0 GB)"
-   },
-   {
-    "time": "01:35:39",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete rollout-0.2.16-pin-ocw-0.2.16/target (2.0 GB)"
-   },
-   {
-    "time": "01:35:39",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-surface-solve-humps/target (23.8 GB)"
-   },
-   {
-    "time": "01:35:39",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-site/target (13.3 GB)"
-   },
-   {
-    "time": "01:35:39",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-navi-h3-before/target (11.3 GB)"
-   },
-   {
-    "time": "01:35:39",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-o16-after-x/target (3.9 GB)"
-   },
-   {
-    "time": "01:35:39",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-o3-road-lod/target (61.5 GB)"
-   },
-   {
-    "time": "01:37:52",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "leela",
-    "text": "disk home on leela at 90 %"
    },
    {
     "time": "01:49:54",
@@ -39500,207 +39215,11 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "01:58:51",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "01:59:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-o3-road-lod/target (78.7 GB)"
-   },
-   {
-    "time": "01:59:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-xr-test-streamed-grid/target (8.4 GB)"
-   },
-   {
-    "time": "01:59:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-o12a-broadcast/target (1.4 GB)"
-   },
-   {
-    "time": "01:59:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-merge-queue-gc-after/target (53.5 GB)"
-   },
-   {
-    "time": "02:20:36",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor copy OCW-realism-t3-look-suite (0.1 GB)"
-   },
-   {
-    "time": "02:33:19",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "marge",
-    "text": "disk home on marge at 90 %"
-   },
-   {
-    "time": "02:36:04",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-o1-upload-pacing/target (56.4 GB)"
-   },
-   {
-    "time": "02:36:04",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-parked-before/target (6.0 GB)"
-   },
-   {
-    "time": "02:36:04",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-l10a-wet-roads/target (5.3 GB)"
-   },
-   {
-    "time": "02:36:04",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-land-c1a/target (57.3 GB)"
-   },
-   {
-    "time": "02:43:20",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "macos",
-    "text": "disk home on macos at 90 %"
-   },
-   {
-    "time": "02:45:29",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-t3-look-suite (0.2 GB)"
-   },
-   {
-    "time": "02:45:39",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-t3-look-suite (26.0 GB)"
-   },
-   {
-    "time": "02:46:08",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-t3 (80.3 GB)"
-   },
-   {
-    "time": "02:46:17",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-land-t3 (72.2 GB)"
-   },
-   {
-    "time": "02:46:19",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-land-t3 (4.2 GB)"
-   },
-   {
-    "time": "03:09:46",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "03:10:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-where-to-ride-merge/target.ocw-gc.64551 (0.0 GB)"
-   },
-   {
-    "time": "03:10:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-l10a-wet-roads/target (5.9 GB)"
-   },
-   {
-    "time": "03:10:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-o12a-broadcast/target (4.7 GB)"
-   },
-   {
-    "time": "03:10:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-parked-cars-stand/target (3.1 GB)"
-   },
-   {
-    "time": "03:10:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-merge-queue-gc-after/target (21.4 GB)"
-   },
-   {
-    "time": "03:10:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-surface-solve-steps-2/target (2.7 GB)"
-   },
-   {
-    "time": "03:10:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-hud-phone-slim-navi/target (16.1 GB)"
-   },
-   {
     "time": "03:25:00",
     "kind": "unit-failed",
     "source": "journal",
     "machine": "deb",
     "text": "ocw-art-gather.service failed (timeout)"
-   },
-   {
-    "time": "03:27:54",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-merge-queue-gc-after (0.1 GB)"
-   },
-   {
-    "time": "03:28:01",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-merge-queue-gc-after (77.0 GB)"
-   },
-   {
-    "time": "03:28:01",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-merge-queue-gc-after (0.1 GB)"
    },
    {
     "time": "03:35:00",
@@ -39717,46 +39236,11 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "03:47:26",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "leela",
-    "text": "disk home on leela at 90 %"
-   },
-   {
     "time": "03:55:01",
     "kind": "unit-failed",
     "source": "journal",
     "machine": "deb",
     "text": "ocw-art-gather.service failed (timeout)"
-   },
-   {
-    "time": "03:59:59",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "04:00:14",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-o12a/target (58.4 GB)"
-   },
-   {
-    "time": "04:00:14",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-net-recover-after-drop/target (14.3 GB)"
-   },
-   {
-    "time": "04:04:28",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "marge",
-    "text": "disk home on marge at 90 %"
    },
    {
     "time": "04:05:01",
@@ -39766,95 +39250,11 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "04:17:11",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-parked-cars-stand (0.1 GB)"
-   },
-   {
-    "time": "04:17:12",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-parked-cars-stand (38.9 GB)"
-   },
-   {
-    "time": "04:17:13",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-parked-cars-stand (0.1 GB)"
-   },
-   {
-    "time": "04:17:14",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-parked-cars-stand (0.1 GB)"
-   },
-   {
-    "time": "04:22:30",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "ocw-ibg-build",
-    "text": "disk src on ocw-ibg-build at 90 %"
-   },
-   {
-    "time": "04:26:25",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-parked-merge/target (53.8 GB)"
-   },
-   {
-    "time": "04:26:25",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-land-leak/target (23.2 GB)"
-   },
-   {
-    "time": "04:26:31",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "macos",
-    "text": "disk home on macos at 90 %"
-   },
-   {
     "time": "04:30:14",
     "kind": "unit-failed",
     "source": "journal",
     "machine": "deb",
     "text": "ocw-art-gather.service failed (timeout)"
-   },
-   {
-    "time": "04:37:19",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-parked-merge/target (24.2 GB)"
-   },
-   {
-    "time": "04:37:19",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-parked-after/target (6.0 GB)"
-   },
-   {
-    "time": "04:37:19",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-land-l10a/target (56.8 GB)"
-   },
-   {
-    "time": "04:37:19",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-land-o1/target (84.8 GB)"
    },
    {
     "time": "04:40:15",
@@ -39871,67 +39271,11 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "04:59:38",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "04:59:54",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-o1/target (57.4 GB)"
-   },
-   {
-    "time": "04:59:54",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-o16-photographer-plan/target (54.2 GB)"
-   },
-   {
-    "time": "04:59:54",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-xr-test-streamed-grid/target (21.1 GB)"
-   },
-   {
     "time": "05:00:15",
     "kind": "unit-failed",
     "source": "journal",
     "machine": "deb",
     "text": "ocw-art-gather.service failed (timeout)"
-   },
-   {
-    "time": "05:09:42",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "05:09:58",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-parked-merge/target (7.7 GB)"
-   },
-   {
-    "time": "05:09:58",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-gi1-light-geometry/target (24.2 GB)"
-   },
-   {
-    "time": "05:09:58",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor failed OCW-realism-land-o12a/target (20.7 GB)"
    },
    {
     "time": "05:10:15",
@@ -39948,27 +39292,6 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "05:35:55",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor copy OCW-xr-test-streamed-grid (0.0 GB)"
-   },
-   {
-    "time": "05:36:38",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "ocw-ibg-build",
-    "text": "disk src on ocw-ibg-build at 90 %"
-   },
-   {
-    "time": "05:37:21",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW/target (0.1 GB)"
-   },
-   {
     "time": "05:45:15",
     "kind": "unit-failed",
     "source": "journal",
@@ -39976,438 +39299,11 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "05:53:30",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-build-machine-paris/target (104.3 GB)"
-   },
-   {
-    "time": "05:53:30",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-parked-merge/target (77.1 GB)"
-   },
-   {
-    "time": "05:57:11",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-xr-test-streamed-grid (0.1 GB)"
-   },
-   {
-    "time": "05:57:16",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-xr-test-streamed-grid (56.9 GB)"
-   },
-   {
-    "time": "05:57:21",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-xr-test-streamed-grid (24.2 GB)"
-   },
-   {
-    "time": "05:57:27",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-xr-test-streamed-grid (52.7 GB)"
-   },
-   {
-    "time": "06:05:14",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "06:05:28",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-gi1-light-geometry/target (4.5 GB)"
-   },
-   {
-    "time": "06:05:28",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-main-1161/target (54.1 GB)"
-   },
-   {
-    "time": "06:05:28",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-gi1/target (53.9 GB)"
-   },
-   {
-    "time": "06:12:41",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "marge",
-    "text": "disk home on marge at 90 %"
-   },
-   {
-    "time": "06:14:51",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "06:15:22",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor failed OCW-net-recover-after-drop/target (14.5 GB)"
-   },
-   {
-    "time": "06:15:22",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor failed OCW-realism-land-c1b/target (28.0 GB)"
-   },
-   {
-    "time": "06:27:58",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "06:28:08",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete height-probe-tree-height-probe/target (2.7 GB)"
-   },
-   {
-    "time": "06:28:08",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-surface-solve-humps/target (42.2 GB)"
-   },
-   {
-    "time": "06:28:08",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-p11-gradient-check/target (6.7 GB)"
-   },
-   {
-    "time": "06:28:08",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-land-p11/target (3.5 GB)"
-   },
-   {
-    "time": "06:28:08",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-c1a-colour-reference/target (24.9 GB)"
-   },
-   {
-    "time": "06:37:32",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-o12a-broadcast/target (24.1 GB)"
-   },
-   {
-    "time": "06:37:32",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-land-t3/target (96.2 GB)"
-   },
-   {
-    "time": "06:37:33",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW/target (0.0 GB)"
-   },
-   {
-    "time": "06:44:03",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor copy OCW-net-recover-after-drop (0.0 GB)"
-   },
-   {
-    "time": "06:54:45",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "ocw-ibg-build",
-    "text": "disk src on ocw-ibg-build at 90 %"
-   },
-   {
-    "time": "06:57:01",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-net-recover-after-drop (0.1 GB)"
-   },
-   {
-    "time": "06:57:03",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-net-recover-after-drop (53.0 GB)"
-   },
-   {
-    "time": "06:57:15",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-net-recover-after-drop (27.2 GB)"
-   },
-   {
-    "time": "06:57:36",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "Win11Builder",
-    "text": "janitor delete OCW-net-recover-after-drop (14.6 GB)"
-   },
-   {
-    "time": "06:57:37",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-net-recover-after-drop (0.1 GB)"
-   },
-   {
-    "time": "06:58:01",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-spec-rows-once (21.1 GB)"
-   },
-   {
-    "time": "06:58:06",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-spec-rows-once (56.9 GB)"
-   },
-   {
-    "time": "07:03:45",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "macos",
-    "text": "disk home on macos at 90 %"
-   },
-   {
-    "time": "07:05:11",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "07:05:25",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-o3/target (81.6 GB)"
-   },
-   {
-    "time": "07:05:25",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-traffic-lean-grid/target (30.4 GB)"
-   },
-   {
-    "time": "07:15:39",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-land-o12a/target.ocw-gc.14604 (0.0 GB)"
-   },
-   {
-    "time": "07:15:39",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-land-o1/target (21.4 GB)"
-   },
-   {
-    "time": "07:15:39",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor failed OCW-hud-h4-vr-bike-computer/target (33.9 GB)"
-   },
-   {
-    "time": "07:28:19",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-land-c1a/target (20.9 GB)"
-   },
-   {
-    "time": "07:28:19",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-l10a-wet-roads/target (23.4 GB)"
-   },
-   {
-    "time": "07:28:19",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-o3-road-lod/target (24.1 GB)"
-   },
-   {
-    "time": "07:28:19",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-land-l10a/target (20.3 GB)"
-   },
-   {
-    "time": "07:32:07",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor copy OCW-hud-phone-slim-navi (0.0 GB)"
-   },
-   {
-    "time": "07:47:29",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-hud-phone-slim-navi (44.9 GB)"
-   },
-   {
-    "time": "07:47:34",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-hud-phone-slim-navi (56.4 GB)"
-   },
-   {
-    "time": "07:47:38",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-hud-phone-slim-navi (20.6 GB)"
-   },
-   {
-    "time": "07:47:38",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-hud-phone-slim-navi (0.1 GB)"
-   },
-   {
-    "time": "08:06:10",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "08:06:26",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-hud-h4-vr-bike-computer/target (61.4 GB)"
-   },
-   {
-    "time": "08:06:26",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-o16/target (54.2 GB)"
-   },
-   {
-    "time": "08:06:26",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-c1b/target (54.1 GB)"
-   },
-   {
-    "time": "08:14:59",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-land-c1b/target.ocw-gc.83693 (0.0 GB)"
-   },
-   {
-    "time": "08:21:50",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor copy OCW-hud-h4-vr-bike-computer (0.0 GB)"
-   },
-   {
-    "time": "08:21:51",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor copy OCW-hud-h4-vr-bike-computer (0.0 GB)"
-   },
-   {
     "time": "08:25:15",
     "kind": "unit-failed",
     "source": "journal",
     "machine": "deb",
     "text": "ocw-art-gather.service failed (timeout)"
-   },
-   {
-    "time": "08:37:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-hud-h4-vr-bike-computer (0.1 GB)"
-   },
-   {
-    "time": "08:37:53",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-hud-h4-vr-bike-computer (44.0 GB)"
-   },
-   {
-    "time": "08:37:56",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-hud-h4-vr-bike-computer (52.7 GB)"
-   },
-   {
-    "time": "08:37:57",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-hud-h4-vr-bike-computer (0.1 GB)"
-   },
-   {
-    "time": "08:42:54",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "leela",
-    "text": "disk home on leela at 90 %"
-   },
-   {
-    "time": "08:48:55",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "macos",
-    "text": "disk home on macos at 90 %"
    },
    {
     "time": "08:50:15",
@@ -40424,48 +39320,6 @@
     "text": "Win11Builder unreachable (timeout)"
    },
    {
-    "time": "09:05:31",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "09:05:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-h4-merge/target (56.7 GB)"
-   },
-   {
-    "time": "09:05:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete lt-before-HEAD/target (6.0 GB)"
-   },
-   {
-    "time": "09:05:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-look-50e540c0ec32/target (4.3 GB)"
-   },
-   {
-    "time": "09:05:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-look-5c8070c8f7ed/target (4.3 GB)"
-   },
-   {
-    "time": "09:05:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-o5-shared-globals/target (4.2 GB)"
-   },
-   {
     "time": "09:06:56",
     "kind": "machine-online",
     "source": "dashboard",
@@ -40478,41 +39332,6 @@
     "source": "journal",
     "machine": "deb",
     "text": "ocw-art-gather.service failed (timeout)"
-   },
-   {
-    "time": "09:15:51",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "09:16:09",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-h4-merge/target (21.7 GB)"
-   },
-   {
-    "time": "09:16:09",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-worktree-agent-adb67871eba1f1dad/ (0.0 GB)"
-   },
-   {
-    "time": "09:16:09",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-surface-solve-steps-2/target (1.1 GB)"
-   },
-   {
-    "time": "09:16:09",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-t2-gpu-pass-times/target (45.0 GB)"
    },
    {
     "time": "09:35:15",
@@ -40529,228 +39348,11 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "10:01:01",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "ocw-ibg-build",
-    "text": "disk src on ocw-ibg-build at 90 %"
-   },
-   {
-    "time": "10:04:39",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "10:04:44",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-o11/target (59.3 GB)"
-   },
-   {
-    "time": "10:06:28",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor copy OCW-traffic-lean-grid (0.2 GB)"
-   },
-   {
-    "time": "10:15:57",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-worktree-agent-a318b069771a80073/ (0.0 GB)"
-   },
-   {
-    "time": "10:28:43",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "10:28:53",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-traffic-lean-grid/target (83.9 GB)"
-   },
-   {
-    "time": "10:31:42",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-traffic-lean-grid (56.5 GB)"
-   },
-   {
-    "time": "10:31:44",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-traffic-lean-grid (30.4 GB)"
-   },
-   {
-    "time": "10:31:45",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-traffic-lean-grid (0.1 GB)"
-   },
-   {
-    "time": "10:31:47",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-traffic-lean-grid (2.0 GB)"
-   },
-   {
-    "time": "10:43:52",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "Win11Builder",
-    "text": "janitor delete OCW-block-feed-test-waits (3.1 GB)"
-   },
-   {
-    "time": "10:44:47",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-land-t3 (0.1 GB)"
-   },
-   {
-    "time": "10:45:06",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor copy OCW-realism-o3-road-lod (0.7 GB)"
-   },
-   {
-    "time": "10:45:07",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor copy OCW-realism-o3-road-lod (0.0 GB)"
-   },
-   {
-    "time": "10:45:09",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-o3-road-lod (0.1 GB)"
-   },
-   {
-    "time": "10:45:10",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-o3-road-lod (0.1 GB)"
-   },
-   {
-    "time": "10:45:27",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor copy OCW-realism-o11-sim-tick (0.1 GB)"
-   },
-   {
-    "time": "10:45:29",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor copy OCW-realism-o11-sim-tick (0.1 GB)"
-   },
-   {
-    "time": "10:46:06",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "macos",
-    "text": "disk home on macos at 90 %"
-   },
-   {
     "time": "10:55:07",
     "kind": "unit-failed",
     "source": "journal",
     "machine": "deb",
     "text": "ocw-art-gather.service failed (timeout)"
-   },
-   {
-    "time": "11:08:21",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-o11-sim-tick (1.7 GB)"
-   },
-   {
-    "time": "11:08:24",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-o11-sim-tick (58.2 GB)"
-   },
-   {
-    "time": "11:08:36",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor failed OCW-realism-o11-sim-tick (0.0 GB)"
-   },
-   {
-    "time": "11:08:52",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor copy OCW-realism-land-o11 (0.1 GB)"
-   },
-   {
-    "time": "11:23:10",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "leela",
-    "text": "disk home on leela at 90 %"
-   },
-   {
-    "time": "11:26:07",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-worktree-agent-a6f5aa9dab2456bee/ (0.0 GB)"
-   },
-   {
-    "time": "11:34:59",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-o11 (0.1 GB)"
-   },
-   {
-    "time": "11:35:08",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-land-o11 (31.4 GB)"
-   },
-   {
-    "time": "11:37:36",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "11:37:44",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-o12a-broadcast/target (52.1 GB)"
-   },
-   {
-    "time": "11:37:44",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-land-o1/target (74.7 GB)"
    },
    {
     "time": "11:45:15",
@@ -40767,27 +39369,6 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "12:05:11",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "12:05:14",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-t2-gpu-pass-times/target (63.4 GB)"
-   },
-   {
-    "time": "12:05:14",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-c1b/target (55.9 GB)"
-   },
-   {
     "time": "12:05:15",
     "kind": "unit-failed",
     "source": "journal",
@@ -40795,53 +39376,11 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "12:16:15",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "ocw-ibg-build",
-    "text": "disk src on ocw-ibg-build at 90 %"
-   },
-   {
-    "time": "12:26:01",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-o11-sim-tick.ocw-gc.13251/ (0.0 GB)"
-   },
-   {
     "time": "12:30:14",
     "kind": "unit-failed",
     "source": "journal",
     "machine": "deb",
     "text": "ocw-art-gather.service failed (timeout)"
-   },
-   {
-    "time": "12:30:16",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "paris",
-    "text": "disk home on paris at 90 %"
-   },
-   {
-    "time": "12:38:18",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "12:38:29",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-land-o3/target (58.5 GB)"
-   },
-   {
-    "time": "12:38:29",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-gi1-light-geometry/target (47.9 GB)"
    },
    {
     "time": "12:40:15",
@@ -40865,13 +39404,6 @@
     "text": "Win11Builder back online"
    },
    {
-    "time": "12:48:00",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW/target (0.7 GB)"
-   },
-   {
     "time": "12:50:15",
     "kind": "unit-failed",
     "source": "journal",
@@ -40886,41 +39418,6 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "13:00:20",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-land-gi1 (76.3 GB)"
-   },
-   {
-    "time": "13:00:21",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-land-c1b (76.5 GB)"
-   },
-   {
-    "time": "13:00:24",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-land-o3 (55.4 GB)"
-   },
-   {
-    "time": "13:00:24",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-land-o7 (40.1 GB)"
-   },
-   {
-    "time": "13:00:25",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-land-o16 (78.4 GB)"
-   },
-   {
     "time": "13:10:16",
     "kind": "unit-failed",
     "source": "journal",
@@ -40928,473 +39425,11 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "13:21:21",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "ocw-ibg-build",
-    "text": "disk src on ocw-ibg-build at 90 %"
-   },
-   {
-    "time": "13:25:21",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "marge",
-    "text": "disk home on marge at 90 %"
-   },
-   {
-    "time": "13:26:29",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-worktree-agent-aa8b83829082695f0/ (0.0 GB)"
-   },
-   {
-    "time": "13:35:22",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "macos",
-    "text": "disk home on macos at 90 %"
-   },
-   {
-    "time": "13:38:37",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor alert  (0.0 GB)"
-   },
-   {
-    "time": "13:38:52",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-o1-upload-pacing/target (5.3 GB)"
-   },
-   {
-    "time": "13:38:52",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-main-1161/target (24.3 GB)"
-   },
-   {
-    "time": "13:38:52",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-land-o16/target (24.1 GB)"
-   },
-   {
-    "time": "13:38:52",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-t2-gpu-pass-times/target (33.1 GB)"
-   },
-   {
-    "time": "13:38:57",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor copy OCW-realism-c1b-hdr-capture (0.1 GB)"
-   },
-   {
-    "time": "13:38:58",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor copy OCW-realism-t2-gpu-pass-times (0.0 GB)"
-   },
-   {
-    "time": "13:38:58",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor copy OCW-realism-t2-gpu-pass-times (0.0 GB)"
-   },
-   {
-    "time": "13:39:00",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-c1b (0.1 GB)"
-   },
-   {
-    "time": "13:39:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-land-c1b (90.3 GB)"
-   },
-   {
-    "time": "13:39:17",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-land-c1b (118.3 GB)"
-   },
-   {
-    "time": "13:39:17",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-land-c1b (0.1 GB)"
-   },
-   {
-    "time": "13:39:33",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-land-t2 (1.8 GB)"
-   },
-   {
-    "time": "13:39:41",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-land-t2 (59.5 GB)"
-   },
-   {
-    "time": "13:39:59",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-o16-photographer-plan (0.1 GB)"
-   },
-   {
-    "time": "13:40:03",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-o16-photographer-plan (69.5 GB)"
-   },
-   {
-    "time": "13:40:04",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-o16-photographer-plan (0.1 GB)"
-   },
-   {
-    "time": "13:40:19",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-o16 (0.1 GB)"
-   },
-   {
-    "time": "13:40:20",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-land-o16 (0.1 GB)"
-   },
-   {
-    "time": "13:40:35",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor copy OCW-realism-o7-sky-client-churn (0.0 GB)"
-   },
-   {
-    "time": "13:40:35",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor copy OCW-realism-o7-sky-client-churn (0.0 GB)"
-   },
-   {
-    "time": "13:52:20",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-c1b-hdr-capture (0.2 GB)"
-   },
-   {
-    "time": "13:52:21",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-c1b-hdr-capture (0.1 GB)"
-   },
-   {
-    "time": "13:52:46",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-o7 (21.3 GB)"
-   },
-   {
-    "time": "13:52:50",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-land-o7 (14.2 GB)"
-   },
-   {
-    "time": "13:53:08",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-o12a-broadcast (0.1 GB)"
-   },
-   {
-    "time": "13:53:09",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-o12a-broadcast (0.1 GB)"
-   },
-   {
-    "time": "13:53:10",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-o12a-broadcast (0.1 GB)"
-   },
-   {
-    "time": "13:53:10",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-o12a-broadcast (0.1 GB)"
-   },
-   {
-    "time": "13:53:56",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-o12a (69.8 GB)"
-   },
-   {
-    "time": "13:54:02",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-land-o12a (91.7 GB)"
-   },
-   {
-    "time": "13:54:12",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-land-o12a (88.0 GB)"
-   },
-   {
-    "time": "13:54:18",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor failed OCW-realism-land-o12a (0.0 GB)"
-   },
-   {
-    "time": "13:54:33",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-gi1-light-geometry (0.1 GB)"
-   },
-   {
-    "time": "13:54:33",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-gi1-light-geometry (0.1 GB)"
-   },
-   {
-    "time": "13:54:34",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-gi1-light-geometry (0.1 GB)"
-   },
-   {
-    "time": "13:55:01",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-gi1 (0.1 GB)"
-   },
-   {
-    "time": "13:55:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-land-gi1 (24.5 GB)"
-   },
-   {
-    "time": "13:55:20",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-land-gi1 (111.8 GB)"
-   },
-   {
-    "time": "13:55:22",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-land-gi1 (3.3 GB)"
-   },
-   {
-    "time": "13:55:46",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-land-o3 (0.1 GB)"
-   },
-   {
-    "time": "13:55:52",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-land-o3 (92.7 GB)"
-   },
-   {
-    "time": "13:55:53",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-land-o3 (0.1 GB)"
-   },
-   {
-    "time": "14:05:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-t2-gpu-pass-times (0.1 GB)"
-   },
-   {
-    "time": "14:05:56",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-t2-gpu-pass-times (66.5 GB)"
-   },
-   {
-    "time": "14:05:56",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-t2-gpu-pass-times (0.1 GB)"
-   },
-   {
-    "time": "14:05:57",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-t2-gpu-pass-times (0.1 GB)"
-   },
-   {
-    "time": "14:11:40",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor copy OCW-log-row-before (0.0 GB)"
-   },
-   {
-    "time": "14:19:32",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-o7-sky-client-churn (12.9 GB)"
-   },
-   {
-    "time": "14:19:32",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-o7-sky-client-churn (0.1 GB)"
-   },
-   {
-    "time": "14:19:36",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-o7-sky-client-churn (13.3 GB)"
-   },
-   {
-    "time": "14:39:12",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "Win11Builder",
-    "text": "janitor delete OCW-worktree-agent-a765cbc595ec59a84/ (0.0 GB)"
-   },
-   {
-    "time": "14:39:12",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "Win11Builder",
-    "text": "janitor delete OCW-worktree-agent-addcd5dd97528cec7/ (0.0 GB)"
-   },
-   {
-    "time": "14:39:12",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "Win11Builder",
-    "text": "janitor delete rel-0.2.13-HEAD/target (7.4 GB)"
-   },
-   {
-    "time": "14:41:07",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor copy OCW-navi-same-as-vr (0.0 GB)"
-   },
-   {
-    "time": "14:41:09",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-navi-same-as-vr (46.8 GB)"
-   },
-   {
-    "time": "14:41:12",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-navi-same-as-vr (16.1 GB)"
-   },
-   {
-    "time": "14:41:21",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-navi-same-as-vr (99.0 GB)"
-   },
-   {
-    "time": "14:41:23",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-navi-same-as-vr (4.7 GB)"
-   },
-   {
-    "time": "14:47:12",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-log-row-before (0.1 GB)"
-   },
-   {
-    "time": "14:47:12",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-log-row-before (3.7 GB)"
-   },
-   {
     "time": "15:00:15",
     "kind": "unit-failed",
     "source": "journal",
     "machine": "deb",
     "text": "ocw-art-gather.service failed (timeout)"
-   },
-   {
-    "time": "15:06:25",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-navi-same-as-vr/target (6.0 GB)"
    },
    {
     "time": "15:10:15",
@@ -41418,34 +39453,6 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "15:38:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor copy OCW-log-buttons-in-row (0.1 GB)"
-   },
-   {
-    "time": "15:38:07",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor copy OCW-log-buttons-in-row (0.1 GB)"
-   },
-   {
-    "time": "15:38:16",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-log-buttons-in-row (60.4 GB)"
-   },
-   {
-    "time": "15:38:32",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor copy OCW-small-fixes-black-pixels (0.0 GB)"
-   },
-   {
     "time": "15:42:33",
     "kind": "machine-online",
     "source": "dashboard",
@@ -41460,88 +39467,11 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "15:50:03",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-gc-knows-integration-branches (40.2 GB)"
-   },
-   {
-    "time": "15:50:04",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-gc-knows-integration-branches (41.1 GB)"
-   },
-   {
-    "time": "15:50:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-gc-knows-integration-branches (3.6 GB)"
-   },
-   {
-    "time": "15:50:06",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-gc-knows-integration-branches (0.1 GB)"
-   },
-   {
-    "time": "15:59:35",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-small-fixes-black-pixels (26.7 GB)"
-   },
-   {
-    "time": "15:59:41",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-small-fixes-black-pixels (59.3 GB)"
-   },
-   {
-    "time": "15:59:43",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-small-fixes-black-pixels (22.1 GB)"
-   },
-   {
     "time": "16:10:14",
     "kind": "unit-failed",
     "source": "journal",
     "machine": "deb",
     "text": "ocw-art-gather.service failed (timeout)"
-   },
-   {
-    "time": "16:16:35",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "macos",
-    "text": "disk home on macos at 90 %"
-   },
-   {
-    "time": "16:27:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-land-o12a.ocw-gc.64114/ (0.0 GB)"
-   },
-   {
-    "time": "16:27:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor failed OCW-realism-o5-shared-globals/target (26.9 GB)"
-   },
-   {
-    "time": "16:27:05",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor failed OCW-log-buttons-in-row/target (38.4 GB)"
    },
    {
     "time": "16:35:15",
@@ -41558,32 +39488,11 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "16:54:11",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-batch-1/target (21.6 GB)"
-   },
-   {
     "time": "17:02:57",
     "kind": "machine-offline",
     "source": "dashboard",
     "machine": "Win11Builder",
     "text": "Win11Builder unreachable (timeout)"
-   },
-   {
-    "time": "17:07:11",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-log-buttons-in-row/target (4.4 GB)"
-   },
-   {
-    "time": "17:07:11",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-batch-1/target (6.5 GB)"
    },
    {
     "time": "17:07:57",
@@ -41628,41 +39537,6 @@
     "text": "Win11Builder back online"
    },
    {
-    "time": "17:26:53",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor failed OCW-fix-trainer-grade/ (0.0 GB)"
-   },
-   {
-    "time": "17:26:53",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor failed OCW-phone-screen-fixes/target (21.8 GB)"
-   },
-   {
-    "time": "17:27:39",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-aircraft-lights (7.6 GB)"
-   },
-   {
-    "time": "17:27:41",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-aircraft-lights (58.2 GB)"
-   },
-   {
-    "time": "17:27:46",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-aircraft-lights (23.8 GB)"
-   },
-   {
     "time": "17:35:15",
     "kind": "unit-failed",
     "source": "journal",
@@ -41684,130 +39558,11 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "17:58:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-aircraft-lights/target (9.7 GB)"
-   },
-   {
-    "time": "17:58:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-dashboard-cutover/ (0.0 GB)"
-   },
-   {
-    "time": "17:58:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-dashboard-favicon/ (0.0 GB)"
-   },
-   {
-    "time": "17:58:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-dashboard-restart/ (0.0 GB)"
-   },
-   {
-    "time": "17:58:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-dashboard-version/ (0.0 GB)"
-   },
-   {
-    "time": "17:58:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-fix-trainer-grade/ (0.1 GB)"
-   },
-   {
-    "time": "17:58:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-log-buttons-in-row/target (7.1 GB)"
-   },
-   {
-    "time": "17:58:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-no-tmp-on-deb/ (0.0 GB)"
-   },
-   {
-    "time": "17:58:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-phone-screen-fixes/target (70.5 GB)"
-   },
-   {
-    "time": "17:58:49",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete tmp/tmp.hUDEnVtaos (0.0 GB)"
-   },
-   {
     "time": "18:05:15",
     "kind": "unit-failed",
     "source": "journal",
     "machine": "deb",
     "text": "ocw-art-gather.service failed (timeout)"
-   },
-   {
-    "time": "18:07:55",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-phone-screen-fixes/target (6.5 GB)"
-   },
-   {
-    "time": "18:28:44",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-log-buttons-in-row/target.ocw-gc.3095 (0.0 GB)"
-   },
-   {
-    "time": "18:28:44",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-merge-j4/ (0.0 GB)"
-   },
-   {
-    "time": "18:28:44",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-phone-screen-fixes/target.ocw-gc.60943 (0.0 GB)"
-   },
-   {
-    "time": "18:28:44",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-o5-shared-globals/target.ocw-gc.3095 (0.0 GB)"
-   },
-   {
-    "time": "18:28:44",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-worktree-agent-a26ac3f82bbda79f8/ (0.0 GB)"
-   },
-   {
-    "time": "18:28:44",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-fix-trainer-grade.ocw-gc.60943/ (0.0 GB)"
    },
    {
     "time": "18:30:00",
@@ -41839,38 +39594,10 @@
    },
    {
     "time": "19:01:07",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "paris",
-    "text": "disk home on paris at 91 %"
-   },
-   {
-    "time": "19:01:07",
     "kind": "machine-offline",
     "source": "dashboard",
     "machine": "macos",
     "text": "macos unreachable (no route to host)"
-   },
-   {
-    "time": "19:01:07",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-o7-base/target (7.6 GB)"
-   },
-   {
-    "time": "19:01:07",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-o5-shared-globals/target (5.5 GB)"
-   },
-   {
-    "time": "19:01:07",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-tx2a-bridge-uvs/target (76.4 GB)"
    },
    {
     "time": "19:10:00",
@@ -41887,55 +39614,6 @@
     "text": "macos back online"
    },
    {
-    "time": "19:28:09",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "leela",
-    "text": "disk home on leela at 90 %"
-   },
-   {
-    "time": "19:29:15",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete lb-before-log-row-before/target (4.4 GB)"
-   },
-   {
-    "time": "19:29:15",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-look-ae408d8abc74/target (4.3 GB)"
-   },
-   {
-    "time": "19:29:15",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-look-4c2ab51cdaf8/target (4.3 GB)"
-   },
-   {
-    "time": "19:29:15",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-look-eac3dd4cac93/target (4.3 GB)"
-   },
-   {
-    "time": "19:29:15",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-tx2a-base/target (0.2 GB)"
-   },
-   {
-    "time": "19:29:15",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-tx2a-bridge-uvs/target (56.9 GB)"
-   },
-   {
     "time": "19:40:15",
     "kind": "unit-failed",
     "source": "journal",
@@ -41948,20 +39626,6 @@
     "source": "journal",
     "machine": "deb",
     "text": "ocw-art-gather.service failed (timeout)"
-   },
-   {
-    "time": "19:57:09",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-net-own-rider-step/target (63.6 GB)"
-   },
-   {
-    "time": "19:57:11",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "paris",
-    "text": "disk home on paris at 90 %"
    },
    {
     "time": "20:00:15",
@@ -41978,104 +39642,6 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "20:17:13",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "leela",
-    "text": "disk home on leela at 90 %"
-   },
-   {
-    "time": "20:19:30",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-tx2a-debug/target (5.5 GB)"
-   },
-   {
-    "time": "20:19:30",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-look-04559adec7bf/target (4.3 GB)"
-   },
-   {
-    "time": "20:19:30",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-o5-shared-globals/target (0.5 GB)"
-   },
-   {
-    "time": "20:19:30",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-tx1-right-roofs/target (6.8 GB)"
-   },
-   {
-    "time": "20:19:30",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-e1-second-texture-encoding/target (4.8 GB)"
-   },
-   {
-    "time": "20:19:30",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-look-68ca76013154/target (4.3 GB)"
-   },
-   {
-    "time": "20:19:30",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-small-fixes-probe/target (4.6 GB)"
-   },
-   {
-    "time": "20:19:30",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-look-c2cb4ebf9bfa/target (4.3 GB)"
-   },
-   {
-    "time": "20:19:30",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-tx10a-graphics-memory/target (63.5 GB)"
-   },
-   {
-    "time": "20:23:06",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor copy OCW-phone-devices-button (0.1 GB)"
-   },
-   {
-    "time": "20:23:07",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor copy OCW-phone-devices-button (0.1 GB)"
-   },
-   {
-    "time": "20:23:10",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-phone-devices-button (62.4 GB)"
-   },
-   {
-    "time": "20:23:32",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-phone-devices-button (24.0 GB)"
-   },
-   {
     "time": "20:40:14",
     "kind": "unit-failed",
     "source": "journal",
@@ -42083,67 +39649,11 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "21:01:17",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "macos",
-    "text": "disk home on macos at 90 %"
-   },
-   {
-    "time": "21:08:31",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-tx2a-bridge-uvs/target (1.9 GB)"
-   },
-   {
-    "time": "21:08:31",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor failed OCW-realism-tx10a-graphics-memory/target (21.6 GB)"
-   },
-   {
-    "time": "21:08:31",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor failed OCW-realism-e1-second-texture-encoding/target (44.5 GB)"
-   },
-   {
     "time": "21:10:14",
     "kind": "unit-failed",
     "source": "journal",
     "machine": "deb",
     "text": "ocw-art-gather.service failed (timeout)"
-   },
-   {
-    "time": "21:18:23",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-phone-devices-button/target (12.4 GB)"
-   },
-   {
-    "time": "21:18:24",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW/target (0.3 GB)"
-   },
-   {
-    "time": "21:29:19",
-    "kind": "disk-full",
-    "source": "dashboard",
-    "machine": "paris",
-    "text": "disk home on paris at 90 %"
-   },
-   {
-    "time": "21:29:25",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-tx1-right-roofs/target (62.3 GB)"
    },
    {
     "time": "21:40:14",
@@ -42160,67 +39670,11 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "22:08:27",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-c2a-grade-fitter/target (22.0 GB)"
-   },
-   {
-    "time": "22:08:27",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-gi2-light-grid/target (26.0 GB)"
-   },
-   {
-    "time": "22:08:27",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-tx1-right-roofs/target (22.0 GB)"
-   },
-   {
-    "time": "22:08:52",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor copy OCW-realism-o5-shared-globals (0.1 GB)"
-   },
-   {
-    "time": "22:08:52",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor copy OCW-realism-o5-shared-globals (0.0 GB)"
-   },
-   {
     "time": "22:11:36",
     "kind": "machine-offline",
     "source": "dashboard",
     "machine": "ocw-ibg-build",
     "text": "ocw-ibg-build unreachable (timeout)"
-   },
-   {
-    "time": "22:18:23",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-c2a-grade-fitter/target (10.8 GB)"
-   },
-   {
-    "time": "22:18:23",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-gi2-light-grid/target (6.9 GB)"
-   },
-   {
-    "time": "22:18:23",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-tx1c-base-colours/target (21.8 GB)"
    },
    {
     "time": "22:29:38",
@@ -42230,153 +39684,6 @@
     "text": "ocw-ibg-build back online"
    },
    {
-    "time": "22:29:41",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-c2a-grade-fitter/target (63.4 GB)"
-   },
-   {
-    "time": "22:29:41",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-gi2-light-grid/target (61.4 GB)"
-   },
-   {
-    "time": "22:29:41",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-tx10a-graphics-memory/target (24.8 GB)"
-   },
-   {
-    "time": "22:29:41",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-tx1c-base-colours/target (67.6 GB)"
-   },
-   {
-    "time": "22:44:03",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-o5-shared-globals (0.3 GB)"
-   },
-   {
-    "time": "22:44:03",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-o5-shared-globals (0.1 GB)"
-   },
-   {
-    "time": "22:44:06",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-o5-shared-globals (33.0 GB)"
-   },
-   {
-    "time": "22:44:11",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-o5-shared-globals (56.4 GB)"
-   },
-   {
-    "time": "22:44:11",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-o5-shared-globals (0.1 GB)"
-   },
-   {
-    "time": "22:44:15",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-phone-devices-button/target (5.4 GB)"
-   },
-   {
-    "time": "22:44:15",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-c2a-grade-fitter/target (3.6 GB)"
-   },
-   {
-    "time": "22:44:15",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-tx10a-graphics-memory/target (10.4 GB)"
-   },
-   {
-    "time": "22:44:15",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-tx1c-base-colours/target (10.0 GB)"
-   },
-   {
-    "time": "22:44:15",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-tx2a-bridge-uvs/target (24.4 GB)"
-   },
-   {
-    "time": "22:44:15",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete ~/ocw-release-0.2.13 (1.3 GB)"
-   },
-   {
-    "time": "22:44:24",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-tx2a-bridge-uvs (0.1 GB)"
-   },
-   {
-    "time": "22:44:24",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "paris",
-    "text": "janitor delete OCW-realism-tx2a-bridge-uvs (0.1 GB)"
-   },
-   {
-    "time": "22:44:24",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "marge",
-    "text": "janitor delete OCW-realism-tx2a-bridge-uvs (0.1 GB)"
-   },
-   {
-    "time": "22:44:25",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-tx2a-bridge-uvs (0.1 GB)"
-   },
-   {
-    "time": "22:45:51",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor copy OCW-realism-e1-second-texture-encoding (0.8 GB)"
-   },
-   {
-    "time": "22:45:52",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor copy OCW-realism-e1-second-texture-encoding (0.0 GB)"
-   },
-   {
     "time": "22:55:15",
     "kind": "unit-failed",
     "source": "journal",
@@ -42384,53 +39691,11 @@
     "text": "ocw-art-gather.service failed (timeout)"
    },
    {
-    "time": "23:12:58",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor delete OCW-realism-e1-second-texture-encoding (1.0 GB)"
-   },
-   {
-    "time": "23:13:10",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "ocw-ibg-build",
-    "text": "janitor delete OCW-realism-e1-second-texture-encoding (74.3 GB)"
-   },
-   {
-    "time": "23:13:11",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-e1-second-texture-encoding (0.2 GB)"
-   },
-   {
-    "time": "23:13:39",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "leela",
-    "text": "janitor copy OCW-realism-tx1-right-roofs (0.2 GB)"
-   },
-   {
     "time": "23:26:12",
     "kind": "machine-offline",
     "source": "dashboard",
     "machine": "<machine>",
     "text": "<machine> unreachable (host key mismatch)"
-   },
-   {
-    "time": "23:30:37",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-batch-2/target (22.2 GB)"
-   },
-   {
-    "time": "23:30:37",
-    "kind": "janitor-delete",
-    "source": "janitor",
-    "machine": "macos",
-    "text": "janitor delete OCW-realism-tx10a-graphics-memory/target.ocw-gc.28466 (0.0 GB)"
    },
    {
     "time": "23:33:27",
@@ -42476,7 +39741,7 @@
   },
   {
    "version": "11.58",
-   "title": "Where to ride shows exactly what the map server has, a picked point is where the ride sta…",
+   "title": "Where to ride shows exactly what the map server has, a picked point is where the ride starts, and a ride that does not start says why",
    "commit": "a4f2df30",
    "sha": "a4f2df307a070fd7a8e5ace9c98d3c05e98b5d53",
    "time": "2026-12-23T00:26:34+01:00",
@@ -42503,7 +39768,7 @@
   },
   {
    "version": "11.66",
-   "title": "Fixed: parked cars stand with all four wheels on the drawn ground, and only where a car w…",
+   "title": "Fixed: parked cars stand with all four wheels on the drawn ground, and only where a car would be parked",
    "commit": "1b220155",
    "sha": "1b2201550e5b0b8783175f30dabb2eda579e5436",
    "time": "2026-12-23T04:16:35+01:00",
@@ -42512,7 +39777,7 @@
   },
   {
    "version": "11.67",
-   "title": "Fixed: in VR on a streamed map the page could no longer read its own picture once the rid…",
+   "title": "Fixed: in VR on a streamed map the page could no longer read its own picture once the ride photo was taken",
    "commit": "5f642e66",
    "sha": "5f642e669f0fad260bc4b47ea2ed27677c4b9a4d",
    "time": "2026-12-23T05:35:16+01:00",
@@ -42539,7 +39804,7 @@
   },
   {
    "version": "11.70",
-   "title": "On a phone held upright a slim bar with two or three values takes the navi's place while…",
+   "title": "On a phone held upright a slim bar with two or three values takes the navi's place while the junction's arrows are up",
    "commit": "9f860adf",
    "sha": "9f860adf433324f0f7a90f270755f31a85857dde",
    "time": "2026-12-23T07:31:33+01:00",
@@ -42584,7 +39849,7 @@
   },
   {
    "version": "11.75",
-   "title": "No more black dots on pedals, brakes and derailleurs, every test run in folders of its ow…",
+   "title": "No more black dots on pedals, brakes and derailleurs, every test run in folders of its own, and a video run that ends",
    "commit": "8ae3d2ff",
    "sha": "8ae3d2ff36536e13b3454150225a8edab11e36a5",
    "time": "2026-12-23T15:37:20+01:00",
@@ -42593,7 +39858,7 @@
   },
   {
    "version": "11.76",
-   "title": "The disk clean-up of the build machines counts work landed on realism as finished, and a…",
+   "title": "The disk clean-up of the build machines counts work landed on realism as finished, and a disk that fills fast gets its emergency pass sooner",
    "commit": "5870cdcc",
    "sha": "5870cdcc9aba90e1c76eb0c23bc95eb8c157dc43",
    "time": "2026-12-23T15:49:17+01:00",
@@ -42602,7 +39867,7 @@
   },
   {
    "version": "11.77",
-   "title": "On a phone the navi cuts no value off, keys are named only where there is a keyboard, the…",
+   "title": "On a phone the navi cuts no value off, keys are named only where there is a keyboard, the first-ride tip keeps off the *faster* mark",
    "commit": "c8254c5f",
    "sha": "c8254c5fb5fb6a3ca5d2fad93e7e8431a79d2201",
    "time": "2026-12-23T16:32:24+01:00",
@@ -42620,7 +39885,7 @@
   },
   {
    "version": "11.79",
-   "title": "On a phone held sideways the rider has a clear shadow on the road again, in the browser a…",
+   "title": "On a phone held sideways the rider has a clear shadow on the road again, in the browser app with WebGL 2",
    "commit": "1178e475",
    "sha": "1178e475617b49ecdcf6d0f0e433a884f2216c22",
    "time": "2026-12-23T20:21:59+01:00",
@@ -42629,7 +39894,7 @@
   },
   {
    "version": "11.80",
-   "title": "The browser page's Devices button is an icon in the ride's button row, no longer over the…",
+   "title": "The browser page's Devices button is an icon in the ride's button row, no longer over the steering and junction arrows of a phone",
    "commit": "1178e475",
    "sha": "1178e475617b49ecdcf6d0f0e433a884f2216c22",
    "time": "2026-12-23T20:21:59+01:00",
@@ -42888,10 +40153,10 @@
    "branch": "realism-tx1-right-roofs",
    "start": "2026-12-23T09:03:05+01:00",
    "end": "2026-12-23T23:31:55+01:00",
-   "status": "started",
+   "status": "reported",
    "interruptions": 0,
    "merged": null,
-   "events": 29
+   "events": 23
   },
   {
    "agent": "acf4be18",
@@ -42938,15 +40203,15 @@
    "events": 2
   },
   {
-   "agent": "small-fi",
+   "agent": "a8607289",
    "task": "Black pixels, perf-run photos, flaky tests",
    "branch": "small-fixes-black-pixels",
    "start": "2026-12-23T11:18:24+01:00",
-   "end": null,
-   "status": "started",
+   "end": "2026-12-23T16:35:28+01:00",
+   "status": "merged",
    "interruptions": 0,
    "merged": null,
-   "events": 1
+   "events": 3
   },
   {
    "agent": "a6c8cd6e",
@@ -42960,15 +40225,15 @@
    "events": 2
   },
   {
-   "agent": "gc-integ",
+   "agent": "acd267e8",
    "task": "Clean-up knows work landed on realism",
    "branch": "gc-knows-integration-branches",
    "start": "2026-12-23T13:14:48+01:00",
-   "end": null,
-   "status": "started",
+   "end": "2026-12-23T16:35:33+01:00",
+   "status": "merged",
    "interruptions": 0,
    "merged": null,
-   "events": 1
+   "events": 3
   },
   {
    "agent": "ae904e2d",
@@ -42982,17 +40247,6 @@
    "events": 1
   },
   {
-   "agent": "a8607289",
-   "task": "Black pixels, perf-run photos, flaky tests",
-   "branch": "small-fixes-black-pixels",
-   "start": "2026-12-23T14:24:47+01:00",
-   "end": "2026-12-23T16:35:28+01:00",
-   "status": "merged",
-   "interruptions": 0,
-   "merged": null,
-   "events": 2
-  },
-  {
    "agent": "phone-sc",
    "task": "Phone screen: cut-off and overlapping parts",
    "branch": "phone-screen-fixes",
@@ -43004,15 +40258,15 @@
    "events": 3
   },
   {
-   "agent": "acd267e8",
-   "task": "Clean-up knows work landed on realism",
-   "branch": "gc-knows-integration-branches",
-   "start": "2026-12-23T15:29:42+01:00",
-   "end": "2026-12-23T16:35:33+01:00",
-   "status": "merged",
+   "agent": "a6e531f6",
+   "task": "Realism: less memory on phones",
+   "branch": "realism-m1-phone-memory",
+   "start": "2026-12-23T15:08:52+01:00",
+   "end": null,
+   "status": "started",
    "interruptions": 0,
    "merged": null,
-   "events": 2
+   "events": 1
   },
   {
    "agent": "af8d488f",
@@ -43059,7 +40313,29 @@
    "events": 1
   },
   {
-   "agent": "open-und",
+   "agent": "a49a81b8",
+   "task": "Realism C2b: the user's colours in the app",
+   "branch": "realism-c2b-looks-in-app",
+   "start": "2026-12-23T17:47:12+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a0606624",
+   "task": "Realism L2: skylight from above",
+   "branch": "realism-l2-hemisphere-sky",
+   "start": "2026-12-23T20:06:47+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a55c1c5d",
    "task": "Roads under roads: the opening stays open",
    "branch": "open-underpasses",
    "start": "2026-12-23T20:42:14+01:00",
@@ -43070,10 +40346,43 @@
    "events": 1
   },
   {
-   "agent": "pick-joi",
+   "agent": "a6dd9115",
+   "task": "Realism G1: small plants beside the road in 3D",
+   "branch": "realism-g1-ground-plants",
+   "start": "2026-12-23T20:55:41+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a2f556a1",
+   "task": "Realism TX4a: bark on the trees",
+   "branch": "realism-tx4a-bark",
+   "start": "2026-12-23T21:32:49+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a912dafd",
    "task": "Where to ride joins an open room at the picked place",
    "branch": "pick-joins-room",
    "start": "2026-12-23T21:47:06+01:00",
+   "end": null,
+   "status": "started",
+   "interruptions": 0,
+   "merged": null,
+   "events": 1
+  },
+  {
+   "agent": "a59d1a03",
+   "task": "Realism TX29a: shutters and front doors",
+   "branch": "realism-tx29a-shutters-doors",
+   "start": "2026-12-23T23:33:36+01:00",
    "end": null,
    "status": "started",
    "interruptions": 0,

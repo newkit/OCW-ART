@@ -38,6 +38,10 @@ ocw_repo = "../OCW"
 # characters). Default: none.
 # mask_machines = ["box9"]
 
+# Names of servers that are not for the public, e.g. a test server (masked as
+# "<server>" in the texts of day 43 and later). Default: none.
+# mask_servers = ["test.example.org"]
+
 # Where the diary is published (docs/ART-PROJECT.md §6.4; decided by the user
 # 2026-11-30): "server" (default) – the files to the deploy server's files
 # domain, the site to its art domain, sent by OCW's
