@@ -178,19 +178,21 @@ Longest runs:
 
 ## Token usage
 
-984.0 M tokens in 4,319 model messages (output 4.4 M, cache reads 883.4 M, cache writes 96.2 M, uncached input 10 k). Full breakdown: [tokens.json](tokens.json).
+1.08 B tokens in 4,756 model messages (output 5.2 M, cache reads 958.9 M, cache writes 112.2 M, uncached input 11 k). Full breakdown: [tokens.json](tokens.json).
+
+This day's video still shows the old numbers, which were too low: 984 million tokens and 38 kg CO2e.
 
 | Feature | Tokens | Output | Messages |
 |---|---|---|---|
-| Other | 654.3 M | 2.8 M | 2,849 |
+| Other | 726.7 M | 3.3 M | 3,192 |
 | Materials & look | 88.8 M | 534 k | 375 |
-| Planning & spec | 60.3 M | 211 k | 267 |
+| Planning & spec | 67.2 M | 285 k | 309 |
 | Riders & bikes | 45.8 M | 240 k | 201 |
 | Audio & voice | 36.3 M | 249 k | 168 |
 | Sky, time & weather | 36.1 M | 178 k | 157 |
+| Build, release & infra | 28.5 M | 251 k | 122 |
 | UI & menus | 24.4 M | 69 k | 101 |
 | Art project | 22.5 M | 70 k | 131 |
-| Build, release & infra | 15.6 M | 121 k | 70 |
 
 | Task | Feature | Tokens | Output |
 |---|---|---|---|
@@ -225,25 +227,25 @@ Longest runs:
 | agent: Vehicle shapes: motorbike and rider | Riders & bikes | 13.5 M | 105 k |
 | agent: Memory guard for remote build jobs | Build, release & infra | 13.2 M | 103 k |
 | agent: Realism fix: green faces, wet-looking slope | Other | 12.8 M | 70 k |
+| agent: fix:race-number | Other | 12.5 M | 82 k |
 | agent: Vehicle shapes: bus, lorries, tractor | Other | 12.0 M | 135 k |
 | agent: Where to ride joins an open room | Other | 11.5 M | 41 k |
+| agent: facts:counts | Other | 11.2 M | 116 k |
 | coordination: Are there already textures on the fences and gates? | Materials & look | 11.1 M | 29 k |
 | agent: Vehicle shapes: cars and van | Other | 11.1 M | 82 k |
+| agent: facts:place | Other | 9.3 M | 65 k |
 | agent: Road heights: the steps that are left | Other | 9.2 M | 27 k |
 | agent: Find the broken (NaN) ground pixels | Other | 8.9 M | 36 k |
-| agent: Dashboard: show each job's model | UI & menus | 5.9 M | 43 k |
-| agent: Realism L2: skylight from above | Sky, time & weather | 5.4 M | 16 k |
-| coordination: rule: if a rider has the startnumber 13 - it's mounted upside down then. | Riders & bikes | 4.8 M | 5 k |
 
 ## CO2 footprint (estimate)
 
-**≈ 38 kg CO2e (8.6–178)** – about as much as a toaster glowing for 110 hours. 100 kWh (33–397). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+**≈ 42 kg CO2e (9.8–199)** – about as much as a toaster glowing for 123 hours. 112 kWh (38–443). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
 
 | Part | kWh | kg CO2e | Range (kg) |
 |---|---|---|---|
-| Model work (tokens) | 87 | 33 | 6.7–169 |
+| Model work (tokens) | 99 | 38 | 7.8–189 |
 | Build machines and coordinator | 12 | 4.3 | 1.9–9.3 |
-| **Total** | 100 | 38 | 8.6–178 |
+| **Total** | 112 | 42 | 9.8–199 |
 
 | Machine | Hours | kWh | kg CO2e |
 |---|---|---|---|
@@ -258,15 +260,15 @@ Longest runs:
 
 | Feature | kg CO2e (model work) |
 |---|---|
-| Other | 23 (4.7–114) |
-| Materials & look | 2.9 (0.56–15) |
-| Planning & spec | 2.1 (0.43–10) |
+| Other | 26 (5.5–130) |
+| Materials & look | 2.9 (0.57–15) |
+| Planning & spec | 2.6 (0.56–12) |
 | Sky, time & weather | 1.5 (0.35–7.1) |
 | Riders & bikes | 1.4 (0.27–7.5) |
+| Build, release & infra | 1.2 (0.28–5.7) |
 | Audio & voice | 0.98 (0.16–5.5) |
 | Art project | 0.65 (0.12–3.5) |
-| UI & menus | 0.51 (0.063–3.3) |
-| Build, release & infra | 0.48 (0.090–2.5) |
+| UI & menus | 0.52 (0.063–3.3) |
 
 ## Prompts
 

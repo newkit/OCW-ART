@@ -261,19 +261,21 @@ Longest runs:
 
 ## Token usage
 
-1.19 B tokens in 5,757 model messages (output 3.6 M, cache reads 1.11 B, cache writes 73.2 M, uncached input 13 k). Full breakdown: [tokens.json](tokens.json).
+1.23 B tokens in 6,033 model messages (output 3.8 M, cache reads 1.15 B, cache writes 74.4 M, uncached input 13 k). Full breakdown: [tokens.json](tokens.json).
+
+This day's video still shows the old numbers, which were too low: 1,189 million tokens and 35 kg CO2e.
 
 | Feature | Tokens | Output | Messages |
 |---|---|---|---|
-| Other | 491.4 M | 1.5 M | 2,297 |
+| Other | 506.3 M | 1.6 M | 2,418 |
+| Planning & spec | 156.6 M | 498 k | 822 |
 | UI & menus | 148.4 M | 477 k | 724 |
-| Planning & spec | 145.9 M | 470 k | 765 |
 | Build, release & infra | 82.6 M | 186 k | 506 |
 | Sky, time & weather | 71.3 M | 217 k | 291 |
 | Riders & bikes | 61.9 M | 200 k | 257 |
+| Materials & look | 61.1 M | 226 k | 291 |
 | Worlds & terrain | 57.7 M | 154 k | 307 |
 | Multiplayer & server | 56.4 M | 174 k | 269 |
-| Materials & look | 48.7 M | 161 k | 193 |
 | Art project | 24.4 M | 60 k | 148 |
 
 | Task | Feature | Tokens | Output |
@@ -314,20 +316,20 @@ Longest runs:
 | coordination: Update the status line: "32.4 km/h 245 W │ ⛰ 7.3 % ⟳ 88 ♥ 142 ⏱ 1:12:05 │ ↑ 812 … | Worlds & terrain | 11.7 M | 14 k |
 | agent: BF north rebuild (step 4) | Build, release & infra | 11.1 M | 27 k |
 | agent: Plants: better close spruce crown | Planning & spec | 10.8 M | 49 k |
+| agent: audit:spec-decisions | Planning & spec | 10.7 M | 27 k |
 | coordination: can you create a distilled version of the specifications.md? structure it logica… | Build, release & infra | 10.4 M | 12 k |
 | agent: E4b: earth root format, merge, sign | Other | 9.9 M | 82 k |
 | agent: Honest missed-turn notice + server log | Multiplayer & server | 9.9 M | 54 k |
-| agent: Junction way picker: touch + rotate keys | Other | 8.2 M | 14 k |
 
 ## CO2 footprint (estimate)
 
-**≈ 35 kg CO2e (6.7–187)** – about as much as 3,390 hours of a laptop. 92 kWh (26–416). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+**≈ 36 kg CO2e (6.8–192)** – about as much as 3,470 hours of a laptop. 94 kWh (26–428). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
 
 | Part | kWh | kg CO2e | Range (kg) |
 |---|---|---|---|
-| Model work (tokens) | 84 | 32 | 5.4–181 |
+| Model work (tokens) | 87 | 33 | 5.5–187 |
 | Build machines and coordinator | 7.6 | 2.6 | 1.3–5.4 |
-| **Total** | 92 | 35 | 6.7–187 |
+| **Total** | 94 | 36 | 6.8–192 |
 
 | Machine | Hours | kWh | kg CO2e |
 |---|---|---|---|
@@ -340,14 +342,14 @@ Longest runs:
 
 | Feature | kg CO2e (model work) |
 |---|---|
-| Other | 13 (2.2–75) |
+| Other | 14 (2.3–77) |
 | UI & menus | 4.3 (0.76–23) |
-| Planning & spec | 3.6 (0.55–21) |
+| Planning & spec | 3.9 (0.58–23) |
 | Build, release & infra | 2.2 (0.37–13) |
 | Sky, time & weather | 1.8 (0.29–11) |
+| Materials & look | 1.8 (0.33–9.8) |
 | Riders & bikes | 1.8 (0.31–9.7) |
 | Worlds & terrain | 1.7 (0.32–9.3) |
-| Materials & look | 1.5 (0.29–8.1) |
 | Multiplayer & server | 1.4 (0.21–8.2) |
 | Art project | 0.54 (0.069–3.4) |
 

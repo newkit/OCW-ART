@@ -164,57 +164,72 @@ Longest runs:
 
 ## Token usage
 
-291.6 M tokens in 1,373 model messages (output 1.1 M, cache reads 257.3 M, cache writes 33.3 M, uncached input 3 k). Full breakdown: [tokens.json](tokens.json).
+478.6 M tokens in 2,266 model messages (output 2.5 M, cache reads 387.2 M, cache writes 88.8 M, uncached input 5 k). Full breakdown: [tokens.json](tokens.json).
+
+This day's video still shows the old numbers, which were too low: 292 million tokens and 14 kg CO2e.
 
 | Feature | Tokens | Output | Messages |
 |---|---|---|---|
-| Other | 175.2 M | 615 k | 819 |
+| Other | 264.2 M | 1.3 M | 1,290 |
+| Build, release & infra | 101.0 M | 685 k | 460 |
 | Materials & look | 64.1 M | 241 k | 267 |
 | Art project | 28.6 M | 107 k | 160 |
 | Worlds & terrain | 12.3 M | 79 k | 52 |
-| Build, release & infra | 7.8 M | 58 k | 61 |
-| Riders & bikes | 3.6 M | 11 k | 14 |
+| Planning & spec | 4.6 M | 45 k | 21 |
+| Riders & bikes | 3.8 M | 18 k | 16 |
 
 | Task | Feature | Tokens | Output |
 |---|---|---|---|
 | coordination | Riders & bikes | 82.3 M | 260 k |
 | agent: Tunnel portals: nothing inside, no holes | Materials & look | 37.2 M | 166 k |
+| agent: build:stage3 | Build, release & infra | 23.8 M | 115 k |
 | agent: Day video 2026-12-24 (new design, unpublished) | Other | 18.3 M | 60 k |
 | agent: Verge texture streaks (realism) | Materials & look | 17.5 M | 55 k |
+| agent: build:moonlight | Build, release & infra | 16.3 M | 103 k |
 | agent: Vehicle shapes: cars and van | Other | 12.6 M | 37 k |
 | agent: Jersey shoulder spikes from behind | Other | 12.5 M | 51 k |
 | agent: Smears on junction surfaces | Other | 11.7 M | 36 k |
 | agent: House base leftovers fix | Other | 10.6 M | 50 k |
 | agent: No fence inside a fence | Other | 10.2 M | 32 k |
+| agent: build:start-pick | Build, release & infra | 10.1 M | 73 k |
+| agent: build: base per side | Build, release & infra | 10.0 M | 79 k |
+| agent: build:roundabout | Build, release & infra | 9.5 M | 77 k |
 | agent: Realism TX13: walls, fences, gates textures | Materials & look | 9.5 M | 19 k |
+| agent: measure | Other | 9.2 M | 98 k |
+| agent: finish:exit-setting | Other | 8.7 M | 42 k |
 | coordination: the house basement rule needs an update. in the last videos you sent the basemen… | Worlds & terrain | 8.6 M | 29 k |
+| agent: build:road-stretch | Build, release & infra | 8.6 M | 65 k |
+| agent: build:exit-setting | Build, release & infra | 8.6 M | 77 k |
+| agent: finish:moonlight | Other | 8.5 M | 51 k |
 | agent: Cobble streak on Vaduz road | Other | 8.5 M | 29 k |
 | agent: Helmets: closed shells, real vents | Other | 7.4 M | 23 k |
+| agent: finish:roundabout | Other | 6.9 M | 36 k |
+| agent: finish | Other | 6.2 M | 55 k |
 | agent: Realism batch: land vehicle stages | Other | 6.0 M | 23 k |
+| agent: finish:race-number | Other | 5.9 M | 39 k |
+| agent: finish: base per side | Other | 5.7 M | 40 k |
+| agent: build:unicorn-touchpad | Build, release & infra | 5.6 M | 26 k |
 | agent: Art collector memory fix | Other | 5.0 M | 33 k |
 | agent: Vehicle shapes: bus, lorries, tractor | Other | 5.0 M | 17 k |
+| agent: finish:start-pick | Other | 4.9 M | 29 k |
 | agent: Merge main into realism | Other | 4.8 M | 18 k |
+| agent: check | Other | 4.2 M | 39 k |
+| agent: map:pictures | Other | 4.2 M | 16 k |
+| agent: review:exit-setting | Other | 4.1 M | 31 k |
+| agent: finish:unicorn-touchpad | Other | 3.9 M | 30 k |
 | agent: Gentle cleanup deletions | Worlds & terrain | 3.7 M | 50 k |
+| agent: fix:race-number | Other | 3.4 M | 16 k |
 | agent: Vehicle shapes: motorbike and rider | Riders & bikes | 3.4 M | 10 k |
-| agent: Fix failing GitHub web job | Other | 3.1 M | 15 k |
-| agent: GitHub CI status watch | Build, release & infra | 2.8 M | 37 k |
-| coordination: fix the failing github job. can you make that automatically in the fiture by che… | Other | 2.5 M | 9 k |
-| agent: Realism fix: green faces, wet-looking slope | Other | 2.2 M | 9 k |
-| agent: Globe near view: wrong folder, 404 retries | Other | 2.0 M | 23 k |
-| agent: Web build script on macOS | Build, release & infra | 1.6 M | 8 k |
-| agent: Rule: start number 13 upside down | Other | 1.5 M | 4 k |
-| agent: Spec: buildings-in-roads questions | Build, release & infra | 966 k | 6 k |
-| agent: Rule: nothing obstructs the road | Other | 324 k | 2 k |
 
 ## CO2 footprint (estimate)
 
-**≈ 14 kg CO2e (3.7–60)** – about as much as 136,000 web searches. 38 kWh (14–134). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+**≈ 27 kg CO2e (7.2–113)** – about as much as 266,000 web searches. 73 kWh (28–251). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
 
 | Part | kWh | kg CO2e | Range (kg) |
 |---|---|---|---|
-| Model work (tokens) | 28 | 11 | 2.2–52 |
+| Model work (tokens) | 63 | 24 | 5.8–105 |
 | Build machines and coordinator | 9.9 | 3.4 | 1.4–7.7 |
-| **Total** | 38 | 14 | 3.7–60 |
+| **Total** | 73 | 27 | 7.2–113 |
 
 | Machine | Hours | kWh | kg CO2e |
 |---|---|---|---|
@@ -228,12 +243,13 @@ Longest runs:
 
 | Feature | kg CO2e (model work) |
 |---|---|
-| Other | 6.1 (1.2–31) |
-| Materials & look | 3.0 (0.71–13) |
-| Art project | 0.67 (0.094–4.1) |
-| Worlds & terrain | 0.35 (0.061–1.9) |
-| Build, release & infra | 0.31 (0.067–1.5) |
-| Riders & bikes | 0.19 (0.047–0.81) |
+| Other | 13 (3.0–57) |
+| Build, release & infra | 6.7 (1.8–27) |
+| Materials & look | 3.0 (0.72–14) |
+| Art project | 0.68 (0.095–4.1) |
+| Worlds & terrain | 0.36 (0.062–2.0) |
+| Planning & spec | 0.22 (0.052–0.99) |
+| Riders & bikes | 0.22 (0.055–0.91) |
 
 ## Prompts
 

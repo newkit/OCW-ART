@@ -212,44 +212,73 @@ Longest runs:
 
 ## Token usage
 
-137.2 M tokens in 616 model messages (output 528 k, cache reads 126.2 M, cache writes 10.4 M, uncached input 1 k). Full breakdown: [tokens.json](tokens.json).
+1.20 B tokens in 5,235 model messages (output 6.4 M, cache reads 943.6 M, cache writes 246.9 M, uncached input 11 k). Full breakdown: [tokens.json](tokens.json).
+
+This day's video still shows the old numbers, which were too low: 137 million tokens and 8 kg CO2e.
 
 | Feature | Tokens | Output | Messages |
 |---|---|---|---|
+| Build, release & infra | 534.9 M | 3.0 M | 2,238 |
+| Other | 431.8 M | 2.2 M | 1,945 |
+| Materials & look | 89.7 M | 463 k | 396 |
 | Art project | 62.0 M | 177 k | 256 |
-| Other | 31.5 M | 152 k | 177 |
+| Riders & bikes | 35.9 M | 179 k | 167 |
+| Planning & spec | 24.5 M | 247 k | 152 |
 | UI & menus | 16.3 M | 100 k | 76 |
-| Materials & look | 15.1 M | 45 k | 61 |
-| Build, release & infra | 5.2 M | 17 k | 22 |
-| Riders & bikes | 3.5 M | 16 k | 13 |
-| Planning & spec | 1.8 M | 14 k | 6 |
 | Worlds & terrain | 1.8 M | 7 k | 5 |
 
 | Task | Feature | Tokens | Output |
 |---|---|---|---|
 | coordination | Build, release & infra | 80.2 M | 252 k |
+| agent: build:1:BK1 - Levels, measures, wheels and tyres | Materials & look | 74.6 M | 419 k |
+| agent: build:one-surface | Build, release & infra | 69.7 M | 359 k |
+| agent: build:2:BK2 - Frames and forks | Build, release & infra | 60.7 M | 394 k |
+| agent: build | Build, release & infra | 55.5 M | 298 k |
+| agent: build:quest-speed | Build, release & infra | 53.9 M | 205 k |
+| agent: build:start-room-2 | Build, release & infra | 40.5 M | 230 k |
+| agent: finish:stage3 | Other | 36.4 M | 158 k |
+| agent: plan:bikes | Riders & bikes | 32.0 M | 156 k |
+| agent: build:iphone-ride-dies | Build, release & infra | 29.7 M | 151 k |
+| agent: build:junction-never-covered | Build, release & infra | 29.1 M | 149 k |
+| agent: build:stage3 | Build, release & infra | 27.3 M | 126 k |
+| agent: measure:one-surface | Other | 26.8 M | 118 k |
+| agent: merge:main-into-realism | Other | 25.5 M | 86 k |
+| agent: finish:one-surface | Other | 23.4 M | 141 k |
+| agent: build:power | Build, release & infra | 22.5 M | 123 k |
+| agent: build:calm-first-screen | Build, release & infra | 22.0 M | 109 k |
+| agent: pictures | Other | 21.6 M | 106 k |
+| agent: build:phone-light-version | Build, release & infra | 20.7 M | 128 k |
+| agent: finish:start-room-2 | Other | 20.3 M | 94 k |
+| agent: finish:quest-speed | Other | 19.1 M | 64 k |
+| agent: finish:phone-light-version | Build, release & infra | 17.6 M | 91 k |
+| agent: build:mouse | Build, release & infra | 16.8 M | 105 k |
+| agent: finish:calm-first-screen | Other | 16.8 M | 78 k |
+| agent: finish:homepage | Other | 16.2 M | 79 k |
+| agent: build:3:BK3 - Drivetrain and brakes | Build, release & infra | 15.9 M | 168 k |
+| agent: build:homepage | Build, release & infra | 14.1 M | 112 k |
 | agent: Tunnel portals: nothing inside, no holes | Materials & look | 13.9 M | 37 k |
+| agent: measure | Other | 12.3 M | 54 k |
+| agent: review:one-surface | Other | 12.0 M | 66 k |
+| agent: review | Other | 11.9 M | 54 k |
+| agent: design:journey | Other | 11.1 M | 82 k |
+| agent: facts | Other | 10.7 M | 53 k |
+| agent: review:realism-merge | Other | 10.6 M | 47 k |
+| agent: review:start-room-2 | Other | 10.5 M | 51 k |
 | agent: Kiosk joins streamed rooms | UI & menus | 10.4 M | 47 k |
-| agent: Day video 2026-12-25 | Other | 8.9 M | 39 k |
-| agent: Fix two tests failing on GitHub | Other | 8.8 M | 35 k |
-| agent: Shrink the dashboard's server log | UI & menus | 3.0 M | 33 k |
-| coordination: the up/down keys work whether in unicorn mode nor in ride mode | Other | 2.5 M | 8 k |
-| agent: Fix flaky first-tiles test | Other | 2.4 M | 19 k |
-| coordination: plan for an ingame menu when the app starts up. the workshop/ dressing room is f… | UI & menus | 2.0 M | 16 k |
-| coordination: But what I noticed, and what's astonishing, that there are so many roads, especi… | Worlds & terrain | 1.8 M | 7 k |
-| coordination: Q1: b, have the camera fly through the room when the app opens. Q2: b Q3: b, the… | Other | 1.2 M | 12 k |
-| coordination: For the realism branch, make more detailed models of the bike. They still look r… | Riders & bikes | 1.1 M | 11 k |
-| coordination: in unicorn mode, the mouse does not allow to view freely. moving the mouse up/do… | Other | 980 k | 11 k |
+| agent: release:0.2.17 | Build, release & infra | 10.4 M | 43 k |
+| agent: review:stage3 | Other | 10.2 M | 49 k |
+| agent: finish:start-room-1 | Other | 10.2 M | 58 k |
+| agent: review:calm-first-screen | Other | 9.6 M | 44 k |
 
 ## CO2 footprint (estimate)
 
-**≈ 8.2 kg CO2e (2.5–31)** – about as much as 50 km by car. 23 kWh (8.9–70). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+**≈ 69 kg CO2e (18–287)** – about as much as 423 km by car. 182 kWh (70–639). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
 
 | Part | kWh | kg CO2e | Range (kg) |
 |---|---|---|---|
-| Model work (tokens) | 11 | 4.1 | 0.76–22 |
+| Model work (tokens) | 170 | 65 | 16–278 |
 | Build machines and coordinator | 12 | 4.1 | 1.7–9.1 |
-| **Total** | 23 | 8.2 | 2.5–31 |
+| **Total** | 182 | 69 | 18–287 |
 
 | Machine | Hours | kWh | kg CO2e |
 |---|---|---|---|
@@ -263,14 +292,14 @@ Longest runs:
 
 | Feature | kg CO2e (model work) |
 |---|---|
-| Art project | 1.3 (0.17–8.5) |
-| Other | 1.1 (0.21–5.4) |
-| UI & menus | 0.69 (0.15–3.2) |
-| Materials & look | 0.68 (0.16–3.1) |
-| Riders & bikes | 0.11 (0.021–0.58) |
-| Build, release & infra | 0.093 (0.008–0.66) |
-| Worlds & terrain | 0.091 (0.022–0.39) |
-| Planning & spec | 0.060 (0.011–0.31) |
+| Build, release & infra | 31 (7.8–130) |
+| Other | 25 (6.4–106) |
+| Materials & look | 3.9 (0.87–18) |
+| Planning & spec | 1.8 (0.47–7.0) |
+| Art project | 1.4 (0.17–8.7) |
+| Riders & bikes | 1.1 (0.20–5.9) |
+| UI & menus | 0.70 (0.16–3.3) |
+| Worlds & terrain | 0.093 (0.023–0.40) |
 
 ## Prompts
 

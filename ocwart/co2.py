@@ -335,14 +335,14 @@ def journal_lines(e: dict | None) -> list[str]:
     return md
 
 
-def replace_section(md: str, lines: list[str]) -> str:
-    """journal.md with its CO2 section replaced (or inserted after the token
+def replace_section(md: str, lines: list[str], section: str = SECTION) -> str:
+    """journal.md with its CO2 (or another) section replaced (or inserted after the token
     usage, else before the prompts, else at the end)."""
     text = md.rstrip("\n")
     block = "\n".join(lines)
-    i = text.find(SECTION)
+    i = text.find(section)
     if i >= 0:
-        j = text.find("\n## ", i + len(SECTION))
+        j = text.find("\n## ", i + len(section))
         head, tail = text[:i], (text[j:] if j >= 0 else "")
     else:
         k = text.find("## Token usage")

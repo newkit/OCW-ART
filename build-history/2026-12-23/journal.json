@@ -38848,21 +38848,21 @@
  "prompt_count": 5,
  "tokens": {
   "total": {
-   "input": 12280,
-   "cache_write": 122399752,
-   "cache_read": 1107219309,
-   "output": 5058195,
-   "total": 1234689536,
-   "messages": 5064
+   "input": 12622,
+   "cache_write": 125425479,
+   "cache_read": 1138717819,
+   "output": 5438159,
+   "total": 1269594079,
+   "messages": 5233
   },
   "features": {
    "Other": {
-    "input": 8082,
-    "cache_write": 75296827,
-    "cache_read": 749426767,
-    "output": 3143450,
-    "total": 827875126,
-    "messages": 3314
+    "input": 8298,
+    "cache_write": 77295562,
+    "cache_read": 768704607,
+    "output": 3368869,
+    "total": 849377336,
+    "messages": 3421
    },
    "Art project": {
     "input": 470,
@@ -38873,12 +38873,12 @@
     "messages": 160
    },
    "Planning & spec": {
-    "input": 784,
-    "cache_write": 6819656,
-    "cache_read": 76591509,
-    "output": 452274,
-    "total": 83864223,
-    "messages": 331
+    "input": 854,
+    "cache_write": 7391789,
+    "cache_read": 82953535,
+    "output": 550724,
+    "total": 90896902,
+    "messages": 365
    },
    "UI & menus": {
     "input": 588,
@@ -38896,6 +38896,14 @@
     "total": 3322230,
     "messages": 11
    },
+   "Sky, time & weather": {
+    "input": 306,
+    "cache_write": 3076709,
+    "cache_read": 24619631,
+    "output": 195555,
+    "total": 27892201,
+    "messages": 136
+   },
    "Materials & look": {
     "input": 1494,
     "cache_write": 18411509,
@@ -38905,28 +38913,12 @@
     "messages": 636
    },
    "Worlds & terrain": {
-    "input": 306,
-    "cache_write": 3910738,
-    "cache_read": 22245401,
-    "output": 127391,
-    "total": 26283836,
-    "messages": 137
-   },
-   "Multiplayer & server": {
-    "input": 168,
-    "cache_write": 2488526,
-    "cache_read": 13099709,
-    "output": 99061,
-    "total": 15687464,
-    "messages": 73
-   },
-   "Sky, time & weather": {
-    "input": 306,
-    "cache_write": 3076709,
-    "cache_read": 24619631,
-    "output": 195555,
-    "total": 27892201,
-    "messages": 136
+    "input": 362,
+    "cache_write": 4365597,
+    "cache_read": 28104045,
+    "output": 183486,
+    "total": 32653490,
+    "messages": 165
    },
    "Riders & bikes": {
     "input": 60,
@@ -38935,6 +38927,14 @@
     "output": 14089,
     "total": 7774426,
     "messages": 25
+   },
+   "Multiplayer & server": {
+    "input": 168,
+    "cache_write": 2488526,
+    "cache_read": 13099709,
+    "output": 99061,
+    "total": 15687464,
+    "messages": 73
    }
   },
   "co2": {
@@ -38942,52 +38942,39 @@
    "unit": "kg CO2e",
    "total": {
     "kwh": {
-     "low": 40.7079,
-     "central": 123.6718,
-     "high": 502.0342
+     "low": 41.811,
+     "central": 127.1252,
+     "high": 516.5098
     },
     "kg": {
-     "low": 10.4917,
-     "central": 47.0196,
-     "high": 225.5133
+     "low": 10.7674,
+     "central": 48.3457,
+     "high": 232.0273
     }
    },
    "tokens": {
     "kwh": {
-     "low": 34.4146,
-     "central": 111.912,
-     "high": 481.9298
+     "low": 35.5177,
+     "central": 115.3654,
+     "high": 496.4054
     },
     "kg": {
-     "low": 8.6037,
-     "central": 42.9742,
-     "high": 216.8684
+     "low": 8.8794,
+     "central": 44.3003,
+     "high": 223.3824
     },
     "models": {
      "user-opus-5-6": {
       "factor": 1.0,
       "kwh": {
-       "low": 33.4335,
-       "central": 108.6676,
-       "high": 467.7989
+       "low": 34.5366,
+       "central": 112.121,
+       "high": 482.2745
       },
       "kg": {
-       "low": 8.3584,
-       "central": 41.7284,
-       "high": 210.5095
-      }
-     },
-     "user-sonnet-5-6": {
-      "factor": 0.6,
-      "kwh": {
-       "low": 0.5146,
-       "central": 1.645,
-       "high": 7.0017
-      },
-      "kg": {
-       "low": 0.1286,
-       "central": 0.6317,
-       "high": 3.1508
+       "low": 8.6342,
+       "central": 43.0545,
+       "high": 217.0235
       }
      },
      "user-opus-5-5": {
@@ -39002,59 +38989,72 @@
        "central": 0.6142,
        "high": 3.2081
       }
+     },
+     "user-sonnet-5-6": {
+      "factor": 0.6,
+      "kwh": {
+       "low": 0.5146,
+       "central": 1.645,
+       "high": 7.0017
+      },
+      "kg": {
+       "low": 0.1286,
+       "central": 0.6317,
+       "high": 3.1508
+      }
      }
     },
-    "model_factor": 0.9903,
+    "model_factor": 0.9906,
     "features": {
      "Other": {
-      "low": 5.3323,
-      "central": 27.4757,
-      "high": 141.5431
+      "low": 5.5077,
+      "central": 28.3097,
+      "high": 145.6054
      },
      "Art project": {
       "low": 0.1213,
-      "central": 0.8282,
-      "high": 4.9423
+      "central": 0.8284,
+      "high": 4.9438
      },
      "Planning & spec": {
-      "low": 0.5254,
-      "central": 2.7427,
-      "high": 14.2457
+      "low": 0.5835,
+      "central": 3.0177,
+      "high": 15.5809
      },
      "UI & menus": {
-      "low": 0.5818,
-      "central": 2.5488,
-      "high": 11.6376
+      "low": 0.582,
+      "central": 2.5495,
+      "high": 11.641
      },
      "Build, release & infra": {
       "low": 0.0062,
       "central": 0.0639,
-      "high": 0.4357
-     },
-     "Materials & look": {
-      "low": 1.2666,
-      "central": 5.9077,
-      "high": 28.3775
-     },
-     "Worlds & terrain": {
-      "low": 0.2611,
-      "central": 1.1524,
-      "high": 5.2955
-     },
-     "Multiplayer & server": {
-      "low": 0.1698,
-      "central": 0.731,
-      "high": 3.2875
+      "high": 0.4358
      },
      "Sky, time & weather": {
-      "low": 0.2305,
-      "central": 1.0833,
-      "high": 5.2328
+      "low": 0.2306,
+      "central": 1.0836,
+      "high": 5.2343
+     },
+     "Materials & look": {
+      "low": 1.2669,
+      "central": 5.9094,
+      "high": 28.3857
+     },
+     "Worlds & terrain": {
+      "low": 0.3025,
+      "central": 1.3661,
+      "high": 6.3975
      },
      "Riders & bikes": {
       "low": 0.1103,
-      "central": 0.4406,
-      "high": 1.8462
+      "central": 0.4407,
+      "high": 1.8468
+     },
+     "Multiplayer & server": {
+      "low": 0.1698,
+      "central": 0.7312,
+      "high": 3.2884
      }
     }
    },
@@ -39172,8 +39172,8 @@
    },
    "comparison": {
     "key": "streaming",
-    "value": 1780.0,
-    "text": "about as much as 1,780 hours of video streaming"
+    "value": 1830.0,
+    "text": "about as much as 1,830 hours of video streaming"
    }
   }
  },

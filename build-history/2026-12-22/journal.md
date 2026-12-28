@@ -198,16 +198,18 @@ Longest runs:
 
 ## Token usage
 
-941.0 M tokens in 3,831 model messages (output 3.3 M, cache reads 863.8 M, cache writes 73.9 M, uncached input 9 k). Full breakdown: [tokens.json](tokens.json).
+1.03 B tokens in 4,488 model messages (output 3.9 M, cache reads 952.3 M, cache writes 76.7 M, uncached input 10 k). Full breakdown: [tokens.json](tokens.json).
+
+This day's video still shows the old numbers, which were too low: 941 million tokens and 32 kg CO2e.
 
 | Feature | Tokens | Output | Messages |
 |---|---|---|---|
-| Other | 487.2 M | 1.9 M | 2,068 |
+| Other | 557.9 M | 2.4 M | 2,559 |
 | Worlds & terrain | 176.6 M | 415 k | 791 |
 | Build, release & infra | 84.3 M | 190 k | 231 |
+| Planning & spec | 65.3 M | 207 k | 263 |
 | UI & menus | 58.6 M | 349 k | 236 |
-| Planning & spec | 56.2 M | 178 k | 203 |
-| Materials & look | 36.0 M | 59 k | 95 |
+| Materials & look | 48.3 M | 126 k | 201 |
 | Art project | 22.5 M | 63 k | 130 |
 | Riders & bikes | 15.3 M | 80 k | 63 |
 | Sky, time & weather | 4.2 M | 5 k | 14 |
@@ -244,26 +246,26 @@ Longest runs:
 | agent: HUD H4: VR bike computer | UI & menus | 12.6 M | 126 k |
 | agent: Six new pictures for colour grading | Other | 12.6 M | 66 k |
 | agent: Where to ride: pick start, live map list | Other | 12.3 M | 16 k |
+| agent: critic | Other | 12.2 M | 61 k |
+| agent: colour-pipeline | Other | 12.0 M | 46 k |
 | agent: Road traffic on streamed maps | Other | 11.8 M | 144 k |
+| agent: colour-critic | Other | 11.7 M | 68 k |
 | agent: Realism O12a: server with many riders | Riders & bikes | 9.7 M | 73 k |
 | agent: Release 0.2.16: build and publish | Build, release & infra | 9.5 M | 18 k |
+| agent: audit:spec-decisions | Planning & spec | 9.0 M | 29 k |
+| agent: audit:optimizations | Other | 9.0 M | 38 k |
 | agent: Trees for main without the stress test | Other | 8.4 M | 32 k |
 | agent: Realism T4b: tick and view benches | Other | 8.0 M | 51 k |
-| agent: Plants T2: close level in renderer | Planning & spec | 7.7 M | 15 k |
-| coordination: i added a new build machine: paris, check and make yourself at home | Build, release & infra | 7.3 M | 10 k |
-| agent: Phone: slim navi bar at junctions | Other | 7.1 M | 66 k |
-| agent: Janitor: loose build folders | Build, release & infra | 6.7 M | 50 k |
-| coordination: 2. Underpass or level crossing? we simply cannot know if its a mistake or not. s… | Other | 6.2 M | 4 k |
 
 ## CO2 footprint (estimate)
 
-**≈ 32 kg CO2e (6.8–160)** – about as much as 398 bananas. 84 kWh (26–355). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+**≈ 34 kg CO2e (7.2–173)** – about as much as 427 bananas. 90 kWh (28–386). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
 
 | Part | kWh | kg CO2e | Range (kg) |
 |---|---|---|---|
-| Model work (tokens) | 74 | 29 | 5.2–153 |
+| Model work (tokens) | 80 | 31 | 5.6–167 |
 | Build machines and coordinator | 9.6 | 3.3 | 1.6–6.9 |
-| **Total** | 84 | 32 | 6.8–160 |
+| **Total** | 90 | 34 | 7.2–173 |
 
 | Machine | Hours | kWh | kg CO2e |
 |---|---|---|---|
@@ -277,15 +279,15 @@ Longest runs:
 
 | Feature | kg CO2e (model work) |
 |---|---|
-| Other | 16 (3.2–83) |
+| Other | 18 (3.5–93) |
 | Worlds & terrain | 3.7 (0.45–24) |
 | UI & menus | 2.5 (0.55–11) |
+| Planning & spec | 2.0 (0.36–11) |
 | Build, release & infra | 1.9 (0.25–12) |
-| Planning & spec | 1.8 (0.34–9.3) |
-| Materials & look | 1.1 (0.20–5.8) |
+| Materials & look | 1.4 (0.24–7.5) |
 | Riders & bikes | 0.67 (0.15–3.1) |
-| Art project | 0.50 (0.064–3.1) |
-| Sky, time & weather | 0.26 (0.067–1.1) |
+| Art project | 0.50 (0.065–3.1) |
+| Sky, time & weather | 0.26 (0.068–1.1) |
 
 ## Prompts
 

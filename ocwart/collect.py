@@ -14,6 +14,7 @@ from .core import log, STATUS_NAME
 from .incidents import incidents
 from .journal import journal, media_of
 from .mask import check_masked, mask
+from .prompts import UNKNOWN_LOGS, unknown_text
 from .render import sheet
 from .selection import selected
 
@@ -90,6 +91,8 @@ def collect(days: list[str] | None = None, sheets: bool | None = None,
             r["incidents"] = len(incidents(day))
             if selected(day) is None:  # a frozen day's journal stays as it was checked (3.27)
                 journal(day)
+                if UNKNOWN_LOGS.get(day):  # tokens nobody counts: loud, in the status
+                    st["errors"].append(f"{day}: {mask(unknown_text(UNKNOWN_LOGS[day]))}")
         except Exception as e:  # one day failing must not hide the other
             st["errors"].append(f"{day}: {type(e).__name__}: {mask(str(e))[:300]}")
         r["media"] = len(media_of(day))

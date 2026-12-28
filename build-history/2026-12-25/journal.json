@@ -11760,29 +11760,29 @@
  "prompt_count": 7,
  "tokens": {
   "total": {
-   "input": 3342,
-   "cache_write": 33281553,
-   "cache_read": 257250342,
-   "output": 1110590,
-   "total": 291645827,
-   "messages": 1373
+   "input": 5156,
+   "cache_write": 88845142,
+   "cache_read": 387222573,
+   "output": 2491109,
+   "total": 478563980,
+   "messages": 2266
   },
   "features": {
    "Riders & bikes": {
-    "input": 32,
-    "cache_write": 769989,
-    "cache_read": 2824222,
-    "output": 11046,
-    "total": 3605289,
-    "messages": 14
+    "input": 36,
+    "cache_write": 868803,
+    "cache_read": 2935838,
+    "output": 18269,
+    "total": 3822946,
+    "messages": 16
    },
    "Other": {
-    "input": 2006,
-    "cache_write": 18625180,
-    "cache_read": 155925297,
-    "output": 615068,
-    "total": 175167551,
-    "messages": 819
+    "input": 2960,
+    "cache_write": 46560414,
+    "cache_read": 216286418,
+    "output": 1316948,
+    "total": 264166740,
+    "messages": 1290
    },
    "Art project": {
     "input": 386,
@@ -11801,12 +11801,12 @@
     "messages": 52
    },
    "Build, release & infra": {
-    "input": 138,
-    "cache_write": 911696,
-    "cache_read": 6862418,
-    "output": 57628,
-    "total": 7831880,
-    "messages": 61
+    "input": 948,
+    "cache_write": 27724597,
+    "cache_read": 72546005,
+    "output": 684508,
+    "total": 100956058,
+    "messages": 460
    },
    "Materials & look": {
     "input": 654,
@@ -11815,6 +11815,14 @@
     "output": 240877,
     "total": 64083301,
     "messages": 267
+   },
+   "Planning & spec": {
+    "input": 46,
+    "cache_write": 716640,
+    "cache_read": 3815907,
+    "output": 44536,
+    "total": 4577129,
+    "messages": 21
    }
   },
   "co2": {
@@ -11822,26 +11830,26 @@
    "unit": "kg CO2e",
    "total": {
     "kwh": {
-     "low": 13.692,
-     "central": 37.669,
-     "high": 133.9664
+     "low": 27.9307,
+     "central": 72.6072,
+     "high": 251.1702
     },
     "kg": {
-     "low": 3.6617,
-     "central": 14.0688,
-     "high": 59.9252
+     "low": 7.2214,
+     "central": 27.4851,
+     "high": 112.6669
     }
    },
    "tokens": {
     "kwh": {
-     "low": 8.917,
-     "central": 27.7673,
-     "high": 115.9803
+     "low": 23.1557,
+     "central": 62.7055,
+     "high": 233.1841
     },
     "kg": {
-     "low": 2.2292,
-     "central": 10.6626,
-     "high": 52.1912
+     "low": 5.7889,
+     "central": 24.0789,
+     "high": 104.9329
     },
     "models": {
      "user-fable-5-2": {
@@ -11860,14 +11868,14 @@
      "user-opus-5-6": {
       "factor": 1.0,
       "kwh": {
-       "low": 7.761,
-       "central": 21.6621,
-       "high": 82.8254
+       "low": 21.9997,
+       "central": 56.6003,
+       "high": 200.0292
       },
       "kg": {
-       "low": 1.9403,
-       "central": 8.3182,
-       "high": 37.2714
+       "low": 5.4999,
+       "central": 21.7345,
+       "high": 90.0131
       }
      },
      "user-sonnet-5-6": {
@@ -11884,37 +11892,42 @@
       }
      }
     },
-    "model_factor": 0.9744,
+    "model_factor": 0.9885,
     "features": {
      "Riders & bikes": {
-      "low": 0.0467,
-      "central": 0.1902,
-      "high": 0.8123
+      "low": 0.0547,
+      "central": 0.2183,
+      "high": 0.914
      },
      "Other": {
-      "low": 1.2478,
-      "central": 6.1374,
-      "high": 30.6465
+      "low": 3.0345,
+      "central": 12.8256,
+      "high": 56.7321
      },
      "Art project": {
-      "low": 0.0936,
-      "central": 0.6673,
-      "high": 4.053
+      "low": 0.0949,
+      "central": 0.677,
+      "high": 4.1117
      },
      "Worlds & terrain": {
-      "low": 0.0615,
-      "central": 0.3533,
-      "high": 1.9404
+      "low": 0.0624,
+      "central": 0.3584,
+      "high": 1.9685
      },
      "Build, release & infra": {
-      "low": 0.0669,
-      "central": 0.3093,
-      "high": 1.4746
+      "low": 1.7583,
+      "central": 6.7283,
+      "high": 26.9111
      },
      "Materials & look": {
-      "low": 0.7061,
-      "central": 3.0052,
-      "high": 13.3769
+      "low": 0.7164,
+      "central": 3.0487,
+      "high": 13.5706
+     },
+     "Planning & spec": {
+      "low": 0.0525,
+      "central": 0.2226,
+      "high": 0.9879
      }
     }
    },
@@ -12032,8 +12045,8 @@
    },
    "comparison": {
     "key": "search",
-    "value": 136000.0,
-    "text": "about as much as 136,000 web searches"
+    "value": 266000.0,
+    "text": "about as much as 266,000 web searches"
    }
   }
  },

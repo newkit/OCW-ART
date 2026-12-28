@@ -18558,37 +18558,37 @@
  ],
  "tokens": {
   "total": {
-   "input": 8706,
-   "cache_write": 73921904,
-   "cache_read": 863776736,
-   "output": 3251322,
-   "total": 940958668,
-   "messages": 3831
+   "input": 10024,
+   "cache_write": 76735506,
+   "cache_read": 952333618,
+   "output": 3880040,
+   "total": 1032959188,
+   "messages": 4488
   },
   "features": {
    "Other": {
-    "input": 4708,
-    "cache_write": 45652052,
-    "cache_read": 439660602,
-    "output": 1912685,
-    "total": 487230047,
-    "messages": 2068
+    "input": 5694,
+    "cache_write": 47968624,
+    "cache_read": 507459249,
+    "output": 2445402,
+    "total": 557878969,
+    "messages": 2559
    },
    "Planning & spec": {
-    "input": 486,
-    "cache_write": 5007879,
-    "cache_read": 51043138,
-    "output": 178070,
-    "total": 56229573,
-    "messages": 203
+    "input": 606,
+    "cache_write": 5203152,
+    "cache_read": 59861939,
+    "output": 206864,
+    "total": 65272561,
+    "messages": 263
    },
    "Materials & look": {
-    "input": 226,
-    "cache_write": 3120056,
-    "cache_read": 32788834,
-    "output": 58717,
-    "total": 35967833,
-    "messages": 95
+    "input": 438,
+    "cache_write": 3421813,
+    "cache_read": 44728268,
+    "output": 125924,
+    "total": 48276443,
+    "messages": 201
    },
    "Build, release & infra": {
     "input": 596,
@@ -18644,39 +18644,39 @@
    "unit": "kg CO2e",
    "total": {
     "kwh": {
-     "low": 26.2455,
-     "central": 83.9875,
-     "high": 355.4408
+     "low": 27.6364,
+     "central": 90.0549,
+     "high": 386.0808
     },
     "kg": {
-     "low": 6.8319,
-     "central": 31.8657,
-     "high": 159.6295
+     "low": 7.1797,
+     "central": 34.1956,
+     "high": 173.4175
     }
    },
    "tokens": {
     "kwh": {
-     "low": 20.8334,
-     "central": 74.3498,
-     "high": 339.4982
+     "low": 22.2243,
+     "central": 80.4172,
+     "high": 370.1382
     },
     "kg": {
-     "low": 5.2083,
-     "central": 28.5503,
-     "high": 152.7742
+     "low": 5.5561,
+     "central": 30.8802,
+     "high": 166.5622
     },
     "models": {
      "user-opus-5-5": {
       "factor": 1.0,
       "kwh": {
-       "low": 6.7901,
-       "central": 28.0069,
-       "high": 137.9565
+       "low": 8.181,
+       "central": 34.0743,
+       "high": 168.5966
       },
       "kg": {
-       "low": 1.6975,
-       "central": 10.7547,
-       "high": 62.0804
+       "low": 2.0452,
+       "central": 13.0845,
+       "high": 75.8685
       }
      },
      "user-opus-5-6": {
@@ -18706,52 +18706,52 @@
       }
      }
     },
-    "model_factor": 0.9749,
+    "model_factor": 0.9768,
     "features": {
      "Other": {
-      "low": 3.1776,
-      "central": 16.1893,
-      "high": 82.7881
+      "low": 3.4644,
+      "central": 18.0297,
+      "high": 93.4725
      },
      "Planning & spec": {
-      "low": 0.3427,
-      "central": 1.7939,
-      "high": 9.3351
+      "low": 0.3647,
+      "central": 1.9835,
+      "high": 10.5644
      },
      "Materials & look": {
-      "low": 0.2021,
-      "central": 1.0938,
-      "high": 5.8094
+      "low": 0.24,
+      "central": 1.3756,
+      "high": 7.5489
      },
      "Build, release & infra": {
-      "low": 0.2453,
-      "central": 1.8708,
-      "high": 11.6541
+      "low": 0.2458,
+      "central": 1.8743,
+      "high": 11.6762
      },
      "Art project": {
-      "low": 0.0644,
-      "central": 0.4955,
-      "high": 3.0977
+      "low": 0.0645,
+      "central": 0.4965,
+      "high": 3.1036
      },
      "UI & menus": {
-      "low": 0.5495,
-      "central": 2.4596,
-      "high": 11.4351
+      "low": 0.5505,
+      "central": 2.4643,
+      "high": 11.4568
      },
      "Worlds & terrain": {
-      "low": 0.4461,
-      "central": 3.713,
-      "high": 23.8303
+      "low": 0.4469,
+      "central": 3.7201,
+      "high": 23.8755
      },
      "Sky, time & weather": {
-      "low": 0.0674,
-      "central": 0.2611,
-      "high": 1.0581
+      "low": 0.0675,
+      "central": 0.2616,
+      "high": 1.0601
      },
      "Riders & bikes": {
-      "low": 0.1537,
-      "central": 0.6733,
-      "high": 3.0739
+      "low": 0.154,
+      "central": 0.6746,
+      "high": 3.0798
      }
     }
    },
@@ -18869,8 +18869,8 @@
    },
    "comparison": {
     "key": "banana",
-    "value": 398.32,
-    "text": "about as much as 398 bananas"
+    "value": 427.44,
+    "text": "about as much as 427 bananas"
    }
   }
  },

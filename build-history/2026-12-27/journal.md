@@ -201,34 +201,67 @@ Longest runs:
 
 ## Token usage
 
-120.5 M tokens in 515 model messages (output 371 k, cache reads 114.6 M, cache writes 5.5 M, uncached input 1 k). Full breakdown: [tokens.json](tokens.json).
+834.2 M tokens in 3,697 model messages (output 4.3 M, cache reads 631.8 M, cache writes 198.1 M, uncached input 8 k). Full breakdown: [tokens.json](tokens.json).
+
+This day's video still shows the old numbers, which were too low: 120 million tokens and 7 kg CO2e.
 
 | Feature | Tokens | Output | Messages |
 |---|---|---|---|
+| Other | 384.7 M | 1.9 M | 1,802 |
+| Build, release & infra | 350.4 M | 2.1 M | 1,494 |
 | Art project | 69.2 M | 153 k | 273 |
-| Other | 47.0 M | 184 k | 217 |
-| Build, release & infra | 2.5 M | 32 k | 20 |
+| Materials & look | 28.3 M | 166 k | 123 |
 | UI & menus | 1.7 M | 2 k | 5 |
 
 | Task | Feature | Tokens | Output |
 |---|---|---|---|
+| agent: build | Build, release & infra | 234.2 M | 1.4 M |
 | coordination | Art project | 90.0 M | 212 k |
+| agent: finish | Other | 67.3 M | 337 k |
+| agent: review | Other | 56.8 M | 301 k |
+| agent: check of finished days | Other | 55.9 M | 275 k |
+| agent: build:4:BK4 - Cockpit, saddle, pedals, bottles, small parts | Build, release & infra | 47.1 M | 308 k |
+| agent: finish:one-surface | Other | 41.3 M | 184 k |
+| agent: build:3:BK3 - Drivetrain and brakes | Build, release & infra | 32.0 M | 135 k |
+| agent: build:5:BK5 - Materials, far level, costs | Materials & look | 28.3 M | 166 k |
+| agent: fix | Other | 26.6 M | 115 k |
+| agent: build:3b:rear derailleur | Build, release & infra | 21.1 M | 147 k |
+| agent: prepare | Other | 13.7 M | 64 k |
+| agent: merge | Other | 13.3 M | 65 k |
+| agent: finish:power | Other | 12.7 M | 65 k |
 | agent: Day video for 26 December | Other | 12.7 M | 44 k |
+| agent: finish:stage3 | Other | 11.1 M | 40 k |
 | agent: Merge main 12.30 into realism | Other | 7.8 M | 27 k |
+| agent: release:0.3.0-realism.1 | Build, release & infra | 7.4 M | 18 k |
+| agent: finish:mouse | Other | 6.9 M | 39 k |
+| agent: finish:junction-never-covered | Other | 6.7 M | 24 k |
+| agent: join | Other | 6.0 M | 43 k |
+| agent: fix1 | Other | 4.4 M | 25 k |
+| agent: finish:phone-light-version | Build, release & infra | 3.4 M | 14 k |
 | agent: Study real rear derailleurs | Other | 2.9 M | 38 k |
 | agent: Fix three unreliable tests on main | Other | 2.8 M | 14 k |
+| agent: review:power | Other | 2.7 M | 9 k |
+| agent: review:mouse | Other | 2.6 M | 20 k |
 | agent: CI status tells no-runner from failure | Build, release & infra | 2.5 M | 32 k |
+| agent: measure | Other | 2.2 M | 14 k |
+| agent: publish | Other | 2.2 M | 15 k |
+| agent: verify:releases | Build, release & infra | 1.9 M | 15 k |
 | coordination: What about the new start menu? Is that already done? | UI & menus | 1.7 M | 2 k |
+| agent: review:recorder | Other | 1.6 M | 21 k |
+| agent: review:render | Other | 1.5 M | 21 k |
+| agent: fix2 | Other | 1.4 M | 8 k |
+| agent: finish:calm-first-screen | Other | 814 k | 6 k |
+| agent: build:mouse | Build, release & infra | 755 k | 5 k |
 
 ## CO2 footprint (estimate)
 
-**≈ 6.7 kg CO2e (2.2–25)** – about as much as a dairy cow burping for 17 hours. 19 kWh (7.5–57). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+**≈ 54 kg CO2e (14–214)** – about as much as a dairy cow burping for 138 hours. 141 kWh (56–477). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
 
 | Part | kWh | kg CO2e | Range (kg) |
 |---|---|---|---|
-| Model work (tokens) | 7.2 | 2.8 | 0.40–17 |
+| Model work (tokens) | 129 | 50 | 13–205 |
 | Build machines and coordinator | 12 | 4.0 | 1.8–8.8 |
-| **Total** | 19 | 6.7 | 2.2–25 |
+| **Total** | 141 | 54 | 14–214 |
 
 | Machine | Hours | kWh | kg CO2e |
 |---|---|---|---|
@@ -242,10 +275,11 @@ Longest runs:
 
 | Feature | kg CO2e (model work) |
 |---|---|
-| Other | 1.3 (0.25–7.1) |
-| Art project | 1.3 (0.13–8.4) |
-| Build, release & infra | 0.12 (0.030–0.53) |
-| UI & menus | 0.025 (0.002–0.19) |
+| Other | 25 (6.6–102) |
+| Build, release & infra | 21 (5.4–88) |
+| Materials & look | 1.6 (0.39–6.7) |
+| Art project | 1.4 (0.14–9.2) |
+| UI & menus | 0.028 (0.002–0.20) |
 
 ## Prompts
 

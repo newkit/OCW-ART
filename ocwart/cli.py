@@ -14,6 +14,10 @@
                                 from the kept tokens.json and the run log:
                                 tokens.json, journal.json, the journal's CO2
                                 section (tokens and journal compute it too)
+    diary.py recount DAY...     count a finished day's tokens again and
+                                correct only them and the CO2 estimate in
+                                tokens.json, journal.json and journal.md
+                                (never lower; also on a frozen day)
     diary.py journal [DAY...]   write DAY/journal.md + journal.json (commits,
                                 merges, spec versions, tests, media; masked)
     diary.py sheet   DAY        contact sheets of the day's media (for
@@ -135,7 +139,7 @@ from .collect import collect, default_collect_days, iso_now, write_status
 from .core import all_days, art_lock, check_ocw, days_with_scripts, log
 from .co2 import co2
 from .crab import render_crab
-from .journal import journal
+from .journal import journal, recount
 from .mask import check_masked, tracked_files
 from .prompts import prompts, tokens
 from .publish import publish
@@ -152,6 +156,8 @@ COMMANDS = {
     "tokens": "The day's token counts (with the CO2 estimate).",
     "co2": "Recompute the days' CO2 estimate (co2.toml) from their tokens.json and the run log: only the "
            "tracked text (tokens.json, journal.json, the journal's CO2 section), no video.",
+    "recount": "Count the tokens of finished days again and correct only them and the CO2 estimate in "
+               "tokens.json, journal.json and journal.md (never lower).",
     "journal": "Write DAY/journal.md + journal.json (masked).",
     "sheet": "Contact sheets of the day's media.",
     "render": "Render the day video(s) from days/DAY.toml; DAY-NAME renders the variant days/DAY-NAME.toml.",
@@ -181,7 +187,7 @@ COMMANDS = {
 # commits (the others: every day with a script in days/; collect: yesterday
 # and today; lfs-commit: every finished day with new media).
 DAY_COMMANDS = {"fetch", "gather", "stamp", "prompts", "tokens", "co2", "journal", "sheet", "render", "publish", "all",
-                "crab", "collect", "agent-backfill", "lfs-commit", "freeze"}
+                "crab", "recount", "collect", "agent-backfill", "lfs-commit", "freeze"}
 ALL_DAYS_DEFAULT = {"fetch", "gather", "journal", "stamp", "prompts", "tokens", "co2"}
 
 
@@ -447,6 +453,8 @@ def run_command(cmd: str, a: argparse.Namespace):
             else:
                 selection.freeze_now(d)
         return
+    if cmd == "recount" and not days:
+        raise SystemExit("recount: name the days (YYYY-MM-DD ...)")
     if not days:
         days = all_days() if cmd in ALL_DAYS_DEFAULT else days_with_scripts()
     if cmd == "all":
@@ -462,7 +470,7 @@ def run_command(cmd: str, a: argparse.Namespace):
         return
     fn = {"fetch": fetch, "journal": journal, "sheet": sheet,
           "render": render, "stamp": stamp, "prompts": prompts,
-          "tokens": tokens, "co2": co2, "agent-backfill": agent_backfill, "crab": crab}[cmd]
+          "tokens": tokens, "co2": co2, "recount": recount, "agent-backfill": agent_backfill, "crab": crab}[cmd]
     for d in days:
         if cmd == "render":
             render(*split_variant(d))

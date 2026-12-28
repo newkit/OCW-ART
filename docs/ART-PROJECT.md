@@ -1,6 +1,6 @@
 # OCW Build Diary – Art Project Specification
 
-Version 3.27 – 27 December 2026
+Version 3.28 – 28 December 2026
 
 | Version | Change |
 |---|---|
@@ -52,6 +52,7 @@ Version 3.27 – 27 December 2026
 | 3.25 | **Prompts left out of the video are left out everywhere** (2026-12-27, before days 43 – 46 are published): `skip_prompts` (§4) also applies to the journal, `prompts.*` and `tokens.json`, which only count them; `tokens.json` quotes no prompt the day's journal does not show. From day 43 on the disks' state and the clean-up on the build machines are not in the journal or the day zip, the build accounts' folders are shown as `~`, servers named in `mask_servers` as `<server>`. The day zip leaves out withheld files (`withheld.txt`, also texts and logs) and files with a private name; the site shows no withheld picture either. New in the day script: `sfx_under` (effects closer to the music) and a chapter's `top` (labels, notes and prompt below a HUD's text) |
 | 3.26 | **What the privacy check of days 43 – 46 found** (2026-12-27): the clean-up logs of the merge queue are not in the day zip; a private source's checkout named at the end of a line is left out too; from day 43 on a machine's free memory or disk space is shown as `<n>`; the page-log panels and page logs of the browser tests are withheld |
 | 3.27 | **A checked day is frozen, and is built before it is sent** (2026-12-27): `diary.py freeze DAY --list FILE` (also `--published`, `--off`) fixes which files of the day go out; what the collector archives later for that day stays local, in the zip, the gallery, the plan and the journal's count (`build-history/.selection/`, local). `publish --no-sync` and `gallery publish --no-sync` build and stage everything without sending, so that the finished files can be searched; `diary.py sync` sends exactly those. The mask: a deploy server's public domains are never a mask word, the address in an ssh message is shown as `<server>`, Windows' `MACHINE\user` becomes `user`, macOS' `/var/folders/…` becomes `<tmp>`. The README shows a day once it is published |
+| 3.28 | **All agents' tokens are counted** (2026-12-28, after the user asked why the video of day 47 shows 120 million tokens): since 21 December agents also run inside workflows, and their logs lie deeper in the session's folder, where the count did not look. It now takes every agent's log below that folder, at any depth, and the collector's run fails when it finds a log it does not know (§2.4). The tokens and the CO2 estimate of 21 to 27 December are corrected in `tokens.json`, the journals, the site and the README (27 December: 120 → 834 million tokens, ≈ 6.7 → 54 kg CO2e); all other content of these days is as it was, and their videos and day zips keep the old numbers, which the journals say of the videos. New: `diary.py recount DAY`; a day counted again never gets lower numbers because old logs are gone |
 
 ## 1. The brief
 
@@ -199,14 +200,31 @@ of the story.
 How much model work went into the build is part of the record too.
 
 - **Source:** every assistant message in the project's Claude Code
-  transcripts: the main session and every agent
-  (`subagents/agent-*.jsonl` with its `meta.json`). Each message is counted
-  once (de-duplicated by message id), on the local day of its timestamp.
+  transcripts: the main session and every agent (`agent-*.jsonl` with its
+  `meta.json`, at any depth below the session's `subagents/` folder: also the
+  agents of workflows, since 3.28). Each message is counted once
+  (de-duplicated by message id and request id), on the local day of its timestamp.
+- **An unknown log is loud** (3.28): any other session log below a session's
+  folder is named in a warning, and the collector's run fails with it, so that
+  a new layout is not missed. A workflow's `journal.jsonl` holds no model
+  messages. Known and not counted, on no day: the calls that shorten a long
+  conversation, which are in a record of their own
+  (`model-calls/calls.jsonl.record`, about 1 to 3 % of a day since 21 December).
+- **A day never shrinks** (3.28): when fewer tokens are left in the logs than
+  `tokens.json` has (old logs are deleted), the kept numbers stay, with a
+  warning; `OCW_ART_TOKENS_LOWER=1` takes the lower count. The kept task list
+  stays as it is too: a prompt added to `skip_prompts` after its logs are gone
+  is taken out of `tokens.json` by hand.
+- **Correcting a finished day** (3.28): `diary.py recount DAY` counts again and
+  changes only the tokens and the CO2 estimate in `tokens.json`,
+  `journal.json` and `journal.md`, also of a frozen day (3.27). The day's
+  video keeps its numbers; the journal says so in one sentence.
 - **Counted:** uncached input, cache writes, cache reads and output tokens,
   their sum ("tokens"), and the number of model messages; per model too.
 - **Per task:** an agent's task description (e.g. "agent: Fix wheels sinking
   into road"); the main session's work under the user prompt it answered
-  ("coordination: <prompt>", masked like the prompts, §2.3).
+  ("coordination: <prompt>", masked like the prompts, §2.3). The agents that check
+  finished days are one task (3.28).
 - **Per feature:** tasks are grouped by keywords (`FEATURES` in `diary.py`:
   art project, materials & look, menus, sky & time, audio, multiplayer,
   riders, worlds & terrain, build & infra, planning; the first match wins).

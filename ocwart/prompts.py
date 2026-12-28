@@ -157,7 +157,8 @@ def prompts(day: str) -> list[dict]:
 #
 # Token usage of the build (ART-PROJECT §2.4): every assistant message of the
 # Claude Code sessions of this project – the main session and every agent
-# (subagents/agent-*.jsonl with their meta.json) – counted once per message
+# (agent-*.jsonl with their meta.json anywhere below the session's subagents/
+# folder: its own agents, those of workflows, …) – counted once per message
 # (de-duplicated by message id), by the local day of its timestamp.
 #   task:    an agent's task description; for the main session the user
 #            prompt the message answered ("coordination: <prompt>")
@@ -208,24 +209,87 @@ def _local_second(ts: str | None) -> str:
         return ""
 
 
+# Per day: session logs below a session's folder that tokens_of() does not
+# know (a new layout of Claude Code), as "folder/name" without the ids. The
+# collector reports them as an error; nothing of them is published.
+UNKNOWN_LOGS: dict[str, list[str]] = {}
+NO_SESSION_LOG = "journal.jsonl"  # a workflow's own record, no model messages
+# The calls that shorten a long conversation, a record of its own: known and
+# not counted, on no day (about 1 to 3 % of a day; ART-PROJECT 2.4).
+NOT_COUNTED = ("subagents/model-calls/calls.jsonl.record",)
+TOOL_OUTPUT = "tool-results"      # what a tool printed, kept by Claude Code
+
+
+def holds_usage(f: Path) -> bool:
+    """Whether the file has a model message with its token usage."""
+    for line in C.read_lines(f):
+        if '"usage"' in line and '"assistant"' in line:
+            try:
+                d = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(d, dict) and d.get("type") == "assistant" and (d.get("message") or {}).get("usage"):
+                return True
+    return False
+
+
+def session_logs(f: Path) -> tuple[list[Path], list[Path]]:
+    """The agents' logs of the main session `f` (agent-*.jsonl at any depth
+    below its subagents/ folder, the nearest first) and every other log below
+    the session's folder that may hold model messages nobody counts."""
+    folder = f.parent / f.stem
+    agents, others = [], []
+    for p in sorted(folder.rglob("*.jsonl*"), key=lambda p: (len(p.parts), str(p))):
+        parts = p.relative_to(folder).parts
+        if parts[0] == TOOL_OUTPUT or "/".join(parts) in NOT_COUNTED or not p.is_file():
+            continue
+        if parts[0] == "subagents" and p.name.startswith("agent-") and p.suffix == ".jsonl":
+            agents.append(p)
+        else:
+            others.append(p)
+    return agents, others
+
+
+def unknown_logs(files: list[Path], day: str) -> list[str]:
+    """Of the logs session_logs() does not count: those written since `day`,
+    without the workflows' records that hold no model message."""
+    out = []
+    for p in files:
+        if written_since(p, day) and (p.name != NO_SESSION_LOG or holds_usage(p)):
+            out.append(re.sub(r"[0-9a-f-]{8,}", "*", f"{p.parent.name}/{p.name}"))
+    return out
+
+
+DAY_CHECK = "check of finished days"
+DAY_CHECK_RE = re.compile(r"(?:privacy|check)\d+:")
+
+
+def agent_task(a: Path) -> str:
+    """An agent's task: the description of its meta file, else the log's name.
+    The art project's own checks of finished days are one task."""
+    meta = a.with_suffix(".meta.json")
+    try:
+        d = json.loads(meta.read_text())
+    except (OSError, ValueError):
+        return a.stem
+    task = str((d.get("description") if isinstance(d, dict) else "") or a.stem)
+    return DAY_CHECK if DAY_CHECK_RE.match(task) else task
+
+
 def tokens_of(day: str) -> dict:
     root = Path(TRANSCRIPTS)
     seen = set()
     shown = {p_["iso"]: p_["text"] for p_ in prompts_of(day)}
     total, per_task, per_feature, per_model = {}, {}, {}, {}
-    sources = []
+    sources, unknown = [], []
     for f in transcript_files(root):
         sources.append((f, None))
-        for a in (f.parent / f.stem / "subagents").glob("agent-*.jsonl"):
-            meta = a.with_suffix(".meta.json")
-            desc = ""
-            if meta.exists():
-                try:
-                    desc = json.loads(meta.read_text()).get("description", "")
-                except ValueError:
-                    pass
-            sources.append((a, desc or a.stem))
-    secrets = _secrets()
+        agents, others = session_logs(f)
+        sources += [(a, agent_task(a)) for a in agents]
+        unknown += unknown_logs(others, day)
+    UNKNOWN_LOGS[day] = unknown
+    if unknown:
+        log(f"WARNING: {day}: {unknown_text(unknown)}")
     for f, agent in sources:
         if not written_since(f, day):
             continue
@@ -282,8 +346,41 @@ def tokens_of(day: str) -> dict:
     return {"day": day, "total": total, "tasks": per_task, "features": per_feature, "models": per_model}
 
 
+def unknown_text(names: list[str]) -> str:
+    return (f"{len(names)} session log(s) the token count does not know, their tokens are missing "
+            f"(ocwart/prompts.py session_logs): {', '.join(sorted(set(names))[:5])}")
+
+
+def kept_tokens(day: str) -> dict:
+    """The day's tokens.json as it is ({}: none)."""
+    try:
+        t = json.loads((C.HIST / day / "tokens.json").read_text())
+    except (OSError, ValueError):
+        return {}
+    return t if isinstance(t, dict) else {}
+
+
+def _sum(t: dict) -> int:
+    return int((t.get("total") or {}).get("total") or 0)
+
+
+def counted(day: str) -> dict:
+    """tokens_of(), but never less than the kept tokens.json: Claude Code
+    deletes old session logs, and a day counted again without them would
+    shrink. Then the kept numbers stay, with a warning
+    (OCW_ART_TOKENS_LOWER=1 takes the lower count)."""
+    t, old = tokens_of(day), kept_tokens(day)
+    if _sum(t) < _sum(old) and os.environ.get("OCW_ART_TOKENS_LOWER") != "1":
+        log(f"WARNING: {day}: only {_sum(t):,} tokens are left in the session logs, tokens.json has "
+            f"{_sum(old):,}: the kept numbers stay (OCW_ART_TOKENS_LOWER=1 takes the lower count)")
+        return {k: v for k, v in old.items() if k != "co2"}
+    if old.get("video"):  # what the day's video shows (recount)
+        t["video"] = old["video"]
+    return t
+
+
 def tokens(day: str) -> dict:
-    t = tokens_of(day)
+    t = counted(day)
     # The CO2 footprint estimate of the tokens and the build (ART-PROJECT 2.4.1).
     from .co2 import for_day
     t["co2"] = for_day(day, t)

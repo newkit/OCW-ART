@@ -227,17 +227,19 @@ Longest runs:
 
 ## Token usage
 
-1.23 B tokens in 5,064 model messages (output 5.1 M, cache reads 1.11 B, cache writes 122.4 M, uncached input 12 k). Full breakdown: [tokens.json](tokens.json).
+1.27 B tokens in 5,233 model messages (output 5.4 M, cache reads 1.14 B, cache writes 125.4 M, uncached input 13 k). Full breakdown: [tokens.json](tokens.json).
+
+This day's video still shows the old numbers, which were too low: 1,235 million tokens and 47 kg CO2e.
 
 | Feature | Tokens | Output | Messages |
 |---|---|---|---|
-| Other | 827.9 M | 3.1 M | 3,314 |
+| Other | 849.4 M | 3.4 M | 3,421 |
 | Materials & look | 150.8 M | 709 k | 636 |
-| Planning & spec | 83.9 M | 452 k | 331 |
+| Planning & spec | 90.9 M | 551 k | 365 |
 | UI & menus | 57.3 M | 211 k | 241 |
 | Art project | 33.9 M | 96 k | 160 |
+| Worlds & terrain | 32.7 M | 183 k | 165 |
 | Sky, time & weather | 27.9 M | 196 k | 136 |
-| Worlds & terrain | 26.3 M | 127 k | 137 |
 | Multiplayer & server | 15.7 M | 99 k | 73 |
 | Riders & bikes | 7.8 M | 14 k | 25 |
 | Build, release & infra | 3.3 M | 11 k | 11 |
@@ -287,13 +289,13 @@ Longest runs:
 
 ## CO2 footprint (estimate)
 
-**≈ 47 kg CO2e (10–226)** – about as much as 1,780 hours of video streaming. 124 kWh (41–502). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
+**≈ 48 kg CO2e (11–232)** – about as much as 1,830 hours of video streaming. 127 kWh (42–517). An estimate with its range (low and high factors together), factors version `2026-12-07.1` (co2.toml, ART-PROJECT 2.4.1).
 
 | Part | kWh | kg CO2e | Range (kg) |
 |---|---|---|---|
-| Model work (tokens) | 112 | 43 | 8.6–217 |
+| Model work (tokens) | 115 | 44 | 8.9–223 |
 | Build machines and coordinator | 12 | 4.0 | 1.9–8.6 |
-| **Total** | 124 | 47 | 10–226 |
+| **Total** | 127 | 48 | 11–232 |
 
 | Machine | Hours | kWh | kg CO2e |
 |---|---|---|---|
@@ -307,11 +309,11 @@ Longest runs:
 
 | Feature | kg CO2e (model work) |
 |---|---|
-| Other | 27 (5.3–142) |
+| Other | 28 (5.5–146) |
 | Materials & look | 5.9 (1.3–28) |
-| Planning & spec | 2.7 (0.53–14) |
+| Planning & spec | 3.0 (0.58–16) |
 | UI & menus | 2.5 (0.58–12) |
-| Worlds & terrain | 1.2 (0.26–5.3) |
+| Worlds & terrain | 1.4 (0.30–6.4) |
 | Sky, time & weather | 1.1 (0.23–5.2) |
 | Art project | 0.83 (0.12–4.9) |
 | Multiplayer & server | 0.73 (0.17–3.3) |

@@ -14,9 +14,9 @@ from .agents import agents_path, branch_of
 from .archive import TIME_RE
 from .core import _next_day, AUDIO, day_number, git_lines, git_out, IMAGE, log, OCW_GH, run, VIDEO
 from .incidents import _jsonl, incidents_of, jsonl_rows
-from .mask import write_tracked
+from .mask import mask, write_tracked
 from . import co2 as CO2
-from .prompts import fmt_tokens, LEFT_OUT, prompts, tokens
+from .prompts import counted, fmt_tokens, kept_tokens, LEFT_OUT, prompts, tokens
 from . import private as P
 
 # ----------------------------------------------------------------- journal
@@ -195,6 +195,69 @@ def incident_text(j: dict, at: str, text: str | None = None) -> str:
     return "something went wrong"
 
 
+TOKEN_SECTION = "## Token usage"
+
+
+def token_lines(tk: dict) -> list[str]:
+    """The journal's "Token usage" section."""
+    if not (tk.get("total") or {}).get("total"):
+        return []
+    tt = tk["total"]
+    md = [TOKEN_SECTION, "",
+          f"{fmt_tokens(tt['total'])} tokens in {tt['messages']:,} model messages "
+          f"(output {fmt_tokens(tt['output'])}, cache reads {fmt_tokens(tt['cache_read'])}, "
+          f"cache writes {fmt_tokens(tt['cache_write'])}, uncached input {fmt_tokens(tt['input'])}). "
+          "Full breakdown: [tokens.json](tokens.json).", ""]
+    v = tk.get("video")
+    if v:
+        md += [f"This day's video still shows the old numbers, which were too low: {round(v['total'] / 1e6):,} million "
+               f"tokens and {round(v['kg'])} kg CO2e.", ""]
+    md += ["| Feature | Tokens | Output | Messages |", "|---|---|---|---|"]
+    for name, v in sorted(tk["features"].items(), key=lambda kv: -kv[1]["total"]):
+        md.append(f"| {name} | {fmt_tokens(v['total'])} | {fmt_tokens(v['output'])} | {v['messages']:,} |")
+    md += ["", "| Task | Feature | Tokens | Output |", "|---|---|---|---|"]
+    for name, v in sorted(tk["tasks"].items(), key=lambda kv: -kv[1]["total"])[:40]:
+        md.append(f"| {name.replace('|', '/')} | {v['feature']} | {fmt_tokens(v['total'])} | {fmt_tokens(v['output'])} |")
+    return md
+
+
+def recount(day: str) -> dict | None:
+    """Counts the tokens of a finished day again and corrects only them and
+    the CO2 estimate in tokens.json, journal.json and journal.md (2.4): all
+    other content stays byte for byte, also on a frozen day (3.27). The
+    day's video keeps its old numbers; the journal says so. Never lower."""
+    d = C.HIST / day
+    old = kept_tokens(day)
+    if not old or not (d / "journal.json").is_file() or not (d / "journal.md").is_file():
+        log(f"{day}: no tokens.json or journal to correct")
+        return None
+    new = json.loads(mask(json.dumps(counted(day), indent=1, ensure_ascii=False), day=day))
+    if new["total"] == old["total"]:
+        log(f"{day}: {old['total'].get('total', 0):,} tokens, nothing to correct")
+        return old
+
+    def main(t):
+        return {k: v for k, v in t["tasks"].items() if k.startswith("coordination")}
+    if sum(v["total"] for v in main(new).values()) == sum(v["total"] for v in main(old).values()):
+        # The main session's work is unchanged: its task names stay as published.
+        new["tasks"] = {**main(old), **{k: v for k, v in new["tasks"].items() if k not in main(new)}}
+    if "video" not in new:
+        new["video"] = {"total": old["total"]["total"], "kg": old["co2"]["total"]["kg"]["central"]}
+    new["co2"] = CO2.for_day(day, new)
+    new = json.loads(mask(json.dumps(new, indent=1, ensure_ascii=False), day=day))  # the machines' names too
+    j = json.loads((d / "journal.json").read_text())
+    j["tokens"] = {"total": new["total"], "features": new["features"], "co2": CO2.summary(new["co2"])}
+    md = (d / "journal.md").read_text()
+    for section, lines in ((TOKEN_SECTION, token_lines(new)), (CO2.SECTION, CO2.journal_lines(new["co2"]))):
+        md = CO2.replace_section(md, mask("\n".join(lines), day=day).split("\n"), section)
+    (d / "tokens.json").write_text(json.dumps(new, indent=1, ensure_ascii=False))
+    (d / "journal.json").write_text(json.dumps(j, indent=1, ensure_ascii=False))
+    (d / "journal.md").write_text(md)
+    log(f"{day}: {old['total']['total']:,} -> {new['total']['total']:,} tokens, "
+        f"{CO2.fmt_kg(old['co2']['total']['kg'])} -> {CO2.fmt_kg(new['co2']['total']['kg'])}")
+    return new
+
+
 def journal(day: str) -> dict:
     commits = commits_of(day)
     if P.on(day):  # a commit that mentions a private source is left out (3.18)
@@ -284,19 +347,8 @@ def journal(day: str) -> dict:
             md += ["", "Longest runs:", ""]
             md += [f"- {float(r.get('seconds') or 0) / 60:.0f} min on {r.get('machine')}: "
                    f"`{r.get('command', '')[:80]}`" for r in builds["longest"]]
-    if tk["total"].get("total"):
-        tt = tk["total"]
-        md += ["", "## Token usage", "",
-               f"{fmt_tokens(tt['total'])} tokens in {tt['messages']:,} model messages "
-               f"(output {fmt_tokens(tt['output'])}, cache reads {fmt_tokens(tt['cache_read'])}, "
-               f"cache writes {fmt_tokens(tt['cache_write'])}, uncached input {fmt_tokens(tt['input'])}). "
-               "Full breakdown: [tokens.json](tokens.json).", "",
-               "| Feature | Tokens | Output | Messages |", "|---|---|---|---|"]
-        for name, v in sorted(tk["features"].items(), key=lambda kv: -kv[1]["total"]):
-            md.append(f"| {name} | {fmt_tokens(v['total'])} | {fmt_tokens(v['output'])} | {v['messages']:,} |")
-        md += ["", "| Task | Feature | Tokens | Output |", "|---|---|---|---|"]
-        for name, v in sorted(tk["tasks"].items(), key=lambda kv: -kv[1]["total"])[:40]:
-            md.append(f"| {name.replace('|', '/')} | {v['feature']} | {fmt_tokens(v['total'])} | {fmt_tokens(v['output'])} |")
+    if token_lines(tk):
+        md += [""] + token_lines(tk)
     if CO2.journal_lines(tk["co2"]):
         md += [""] + CO2.journal_lines(tk["co2"])
     if ps:

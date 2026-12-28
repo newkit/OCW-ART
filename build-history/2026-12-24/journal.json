@@ -30636,21 +30636,21 @@
  "prompt_count": 13,
  "tokens": {
   "total": {
-   "input": 10266,
-   "cache_write": 96162432,
-   "cache_read": 883424011,
-   "output": 4426070,
-   "total": 984022779,
-   "messages": 4319
+   "input": 11148,
+   "cache_write": 112154631,
+   "cache_read": 958891999,
+   "output": 5202841,
+   "total": 1076260619,
+   "messages": 4756
   },
   "features": {
    "Other": {
-    "input": 6718,
-    "cache_write": 68547815,
-    "cache_read": 582986365,
-    "output": 2753523,
-    "total": 654294421,
-    "messages": 2849
+    "input": 7410,
+    "cache_write": 79819427,
+    "cache_read": 643507437,
+    "output": 3326326,
+    "total": 726660600,
+    "messages": 3192
    },
    "Art project": {
     "input": 378,
@@ -30669,12 +30669,12 @@
     "messages": 101
    },
    "Planning & spec": {
-    "input": 654,
-    "cache_write": 6420647,
-    "cache_read": 53669395,
-    "output": 211069,
-    "total": 60301765,
-    "messages": 267
+    "input": 740,
+    "cache_write": 8366147,
+    "cache_read": 58543848,
+    "output": 285272,
+    "total": 67196007,
+    "messages": 309
    },
    "Materials & look": {
     "input": 856,
@@ -30692,14 +30692,6 @@
     "total": 45767183,
     "messages": 201
    },
-   "Build, release & infra": {
-    "input": 148,
-    "cache_write": 1013393,
-    "cache_read": 14423509,
-    "output": 121391,
-    "total": 15558441,
-    "messages": 70
-   },
    "Sky, time & weather": {
     "input": 362,
     "cache_write": 5337176,
@@ -30715,6 +30707,14 @@
     "output": 249234,
     "total": 36331526,
     "messages": 168
+   },
+   "Build, release & infra": {
+    "input": 252,
+    "cache_write": 3788480,
+    "cache_read": 24495972,
+    "output": 251156,
+    "total": 28535860,
+    "messages": 122
    }
   },
   "co2": {
@@ -30722,52 +30722,52 @@
    "unit": "kg CO2e",
    "total": {
     "kwh": {
-     "low": 33.2471,
-     "central": 99.5441,
-     "high": 396.7592
+     "low": 37.7674,
+     "central": 111.83,
+     "high": 442.5989
     },
     "kg": {
-     "low": 8.6326,
-     "central": 37.73,
-     "high": 178.1096
+     "low": 9.7627,
+     "central": 42.4478,
+     "high": 198.7375
     }
    },
    "tokens": {
     "kwh": {
-     "low": 26.8306,
-     "central": 87.1722,
-     "high": 375.1573
+     "low": 31.3509,
+     "central": 99.4581,
+     "high": 420.997
     },
     "kg": {
-     "low": 6.7076,
-     "central": 33.4741,
-     "high": 168.8208
+     "low": 7.8377,
+     "central": 38.1919,
+     "high": 189.4487
     },
     "models": {
      "user-opus-5-6": {
       "factor": 1.0,
       "kwh": {
-       "low": 24.3323,
-       "central": 77.8389,
-       "high": 331.429
+       "low": 28.7455,
+       "central": 89.8682,
+       "high": 376.4331
       },
       "kg": {
-       "low": 6.0831,
-       "central": 29.8902,
-       "high": 149.1431
+       "low": 7.1864,
+       "central": 34.5094,
+       "high": 169.3949
       }
      },
      "user-fable-5-2": {
       "factor": 1.0,
       "kwh": {
-       "low": 1.1173,
-       "central": 4.7942,
-       "high": 24.0401
+       "low": 1.2244,
+       "central": 5.0508,
+       "high": 24.8757
       },
       "kg": {
-       "low": 0.2793,
-       "central": 1.841,
-       "high": 10.8181
+       "low": 0.3061,
+       "central": 1.9395,
+       "high": 11.1941
       }
      },
      "user-sonnet-5-6": {
@@ -30784,52 +30784,52 @@
       }
      }
     },
-    "model_factor": 0.9665,
+    "model_factor": 0.9705,
     "features": {
      "Other": {
-      "low": 4.6687,
-      "central": 22.8917,
-      "high": 114.0547
+      "low": 5.4701,
+      "central": 26.3393,
+      "high": 129.5465
      },
      "Art project": {
-      "low": 0.116,
-      "central": 0.6507,
-      "high": 3.5281
+      "low": 0.1165,
+      "central": 0.6534,
+      "high": 3.5428
      },
      "UI & menus": {
-      "low": 0.0629,
-      "central": 0.5144,
-      "high": 3.2818
+      "low": 0.0632,
+      "central": 0.5166,
+      "high": 3.2955
      },
      "Planning & spec": {
-      "low": 0.4264,
-      "central": 2.0966,
-      "high": 10.467
+      "low": 0.5551,
+      "central": 2.5848,
+      "high": 12.4001
      },
      "Materials & look": {
-      "low": 0.5639,
-      "central": 2.8999,
-      "high": 14.9177
+      "low": 0.5663,
+      "central": 2.9119,
+      "high": 14.9798
      },
      "Riders & bikes": {
-      "low": 0.2667,
-      "central": 1.4207,
-      "high": 7.4722
-     },
-     "Build, release & infra": {
-      "low": 0.0897,
-      "central": 0.4812,
-      "high": 2.5418
+      "low": 0.2678,
+      "central": 1.4266,
+      "high": 7.5033
      },
      "Sky, time & weather": {
-      "low": 0.3487,
-      "central": 1.5408,
-      "high": 7.0867
+      "low": 0.3501,
+      "central": 1.5472,
+      "high": 7.1162
      },
      "Audio & voice": {
-      "low": 0.1619,
-      "central": 0.978,
-      "high": 5.5153
+      "low": 0.1626,
+      "central": 0.9821,
+      "high": 5.5382
+     },
+     "Build, release & infra": {
+      "low": 0.2779,
+      "central": 1.23,
+      "high": 5.6644
      }
     }
    },
@@ -30961,8 +30961,8 @@
    },
    "comparison": {
     "key": "toaster",
-    "value": 109.68,
-    "text": "about as much as a toaster glowing for 110 hours"
+    "value": 123.39,
+    "text": "about as much as a toaster glowing for 123 hours"
    }
   }
  },

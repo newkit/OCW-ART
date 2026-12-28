@@ -17383,21 +17383,21 @@
  ],
  "tokens": {
   "total": {
-   "input": 12920,
-   "cache_write": 73206737,
-   "cache_read": 1111811484,
-   "output": 3620267,
-   "total": 1188651408,
-   "messages": 5757
+   "input": 13474,
+   "cache_write": 74420959,
+   "cache_read": 1148389342,
+   "output": 3805841,
+   "total": 1226629616,
+   "messages": 6033
   },
   "features": {
    "Other": {
-    "input": 5056,
-    "cache_write": 29980263,
-    "cache_read": 459932058,
-    "output": 1520382,
-    "total": 491437759,
-    "messages": 2297
+    "input": 5300,
+    "cache_write": 30642662,
+    "cache_read": 474029083,
+    "output": 1613286,
+    "total": 506290331,
+    "messages": 2418
    },
    "Art project": {
     "input": 410,
@@ -17408,12 +17408,12 @@
     "messages": 148
    },
    "Materials & look": {
-    "input": 528,
-    "cache_write": 4239156,
-    "cache_read": 44294439,
-    "output": 161110,
-    "total": 48695233,
-    "messages": 193
+    "input": 724,
+    "cache_write": 4529176,
+    "cache_read": 56338448,
+    "output": 226390,
+    "total": 61094738,
+    "messages": 291
    },
    "UI & menus": {
     "input": 1568,
@@ -17440,12 +17440,12 @@
     "messages": 257
    },
    "Planning & spec": {
-    "input": 1606,
-    "cache_write": 6903995,
-    "cache_read": 138518943,
-    "output": 470150,
-    "total": 145894694,
-    "messages": 765
+    "input": 1720,
+    "cache_write": 7165798,
+    "cache_read": 148955767,
+    "output": 497540,
+    "total": 156620825,
+    "messages": 822
    },
    "Build, release & infra": {
     "input": 1192,
@@ -17477,39 +17477,39 @@
    "unit": "kg CO2e",
    "total": {
     "kwh": {
-     "low": 25.9277,
-     "central": 91.7751,
-     "high": 415.8083
+     "low": 26.4455,
+     "central": 94.1617,
+     "high": 428.1416
     },
     "kg": {
-     "low": 6.6998,
-     "central": 34.9364,
-     "high": 186.8641
+     "low": 6.8293,
+     "central": 35.8529,
+     "high": 192.4141
     }
    },
    "tokens": {
     "kwh": {
-     "low": 21.5705,
-     "central": 84.1452,
-     "high": 403.3319
+     "low": 22.0883,
+     "central": 86.5318,
+     "high": 415.6652
     },
     "kg": {
-     "low": 5.3926,
-     "central": 32.3117,
-     "high": 181.4993
+     "low": 5.5221,
+     "central": 33.2282,
+     "high": 187.0493
     },
     "models": {
      "user-opus-5-5": {
       "factor": 1.0,
       "kwh": {
-       "low": 20.6832,
-       "central": 80.8998,
-       "high": 388.3018
+       "low": 21.201,
+       "central": 83.2864,
+       "high": 400.6351
       },
       "kg": {
-       "low": 5.1708,
-       "central": 31.0655,
-       "high": 174.7358
+       "low": 5.3002,
+       "central": 31.982,
+       "high": 180.2858
       }
      },
      "user-sonnet-5-5": {
@@ -17539,57 +17539,57 @@
       }
      }
     },
-    "model_factor": 0.9746,
+    "model_factor": 0.9753,
     "features": {
      "Other": {
-      "low": 2.2232,
-      "central": 13.3277,
-      "high": 74.8816
+      "low": 2.2891,
+      "central": 13.7328,
+      "high": 77.1858
      },
      "Art project": {
       "low": 0.0693,
-      "central": 0.5357,
-      "high": 3.3538
+      "central": 0.5361,
+      "high": 3.3561
      },
      "Materials & look": {
-      "low": 0.2928,
-      "central": 1.5416,
-      "high": 8.0505
+      "low": 0.3294,
+      "central": 1.8199,
+      "high": 9.7828
      },
      "UI & menus": {
-      "low": 0.7627,
-      "central": 4.3028,
-      "high": 23.4063
+      "low": 0.7632,
+      "central": 4.3058,
+      "high": 23.4227
      },
      "Multiplayer & server": {
-      "low": 0.2069,
-      "central": 1.3826,
-      "high": 8.175
+      "low": 0.207,
+      "central": 1.3836,
+      "high": 8.1808
      },
      "Riders & bikes": {
-      "low": 0.314,
-      "central": 1.7824,
-      "high": 9.7283
+      "low": 0.3143,
+      "central": 1.7837,
+      "high": 9.7351
      },
      "Planning & spec": {
-      "low": 0.5538,
-      "central": 3.6342,
-      "high": 21.3158
+      "low": 0.5797,
+      "central": 3.8575,
+      "high": 22.7653
      },
      "Build, release & infra": {
-      "low": 0.372,
-      "central": 2.2331,
-      "high": 12.5558
+      "low": 0.3723,
+      "central": 2.2347,
+      "high": 12.5645
      },
      "Worlds & terrain": {
-      "low": 0.3217,
-      "central": 1.7484,
-      "high": 9.3096
+      "low": 0.3219,
+      "central": 1.7496,
+      "high": 9.3161
      },
      "Sky, time & weather": {
-      "low": 0.2864,
-      "central": 1.8232,
-      "high": 10.5471
+      "low": 0.2866,
+      "central": 1.8245,
+      "high": 10.5544
      }
     }
    },
@@ -17693,8 +17693,8 @@
    },
    "comparison": {
     "key": "laptop",
-    "value": 3390.0,
-    "text": "about as much as 3,390 hours of a laptop"
+    "value": 3470.0,
+    "text": "about as much as 3,470 hours of a laptop"
    }
   }
  },

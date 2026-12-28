@@ -23818,12 +23818,12 @@
  "prompt_count": 4,
  "tokens": {
   "total": {
-   "input": 1272,
-   "cache_write": 5480702,
-   "cache_read": 114615079,
-   "output": 370755,
-   "total": 120467808,
-   "messages": 515
+   "input": 7804,
+   "cache_write": 198123980,
+   "cache_read": 631822827,
+   "output": 4269654,
+   "total": 834224265,
+   "messages": 3697
   },
   "features": {
    "Art project": {
@@ -23835,12 +23835,12 @@
     "messages": 273
    },
    "Other": {
-    "input": 510,
-    "cache_write": 3702123,
-    "cache_read": 43161497,
-    "output": 183882,
-    "total": 47048012,
-    "messages": 217
+    "input": 3790,
+    "cache_write": 105936987,
+    "cache_read": 276857258,
+    "output": 1874362,
+    "total": 384672397,
+    "messages": 1802
    },
    "UI & menus": {
     "input": 16,
@@ -23851,12 +23851,20 @@
     "messages": 5
    },
    "Build, release & infra": {
-    "input": 44,
-    "cache_write": 435581,
-    "cache_read": 2055561,
-    "output": 31841,
-    "total": 2523027,
-    "messages": 20
+    "input": 3048,
+    "cache_write": 84762428,
+    "cache_read": 263525416,
+    "output": 2074434,
+    "total": 350365326,
+    "messages": 1494
+   },
+   "Materials & look": {
+    "input": 248,
+    "cache_write": 6081567,
+    "cache_read": 22042132,
+    "output": 165826,
+    "total": 28289773,
+    "messages": 123
    }
   },
   "co2": {
@@ -23864,39 +23872,39 @@
    "unit": "kg CO2e",
    "total": {
     "kwh": {
-     "low": 7.4549,
-     "central": 18.7811,
-     "high": 57.3726
+     "low": 56.1228,
+     "central": 140.7832,
+     "high": 476.6784
     },
     "kg": {
-     "low": 2.1573,
-     "central": 6.7477,
-     "high": 25.407
+     "low": 14.3243,
+     "central": 53.5965,
+     "high": 214.0946
     }
    },
    "tokens": {
     "kwh": {
-     "low": 1.5822,
-     "central": 7.1748,
-     "high": 36.8364
+     "low": 50.2501,
+     "central": 129.1769,
+     "high": 456.1422
     },
     "kg": {
-     "low": 0.3955,
-     "central": 2.7551,
-     "high": 16.5764
+     "low": 12.5625,
+     "central": 49.6039,
+     "high": 205.264
     },
     "models": {
      "user-opus-5-6": {
       "factor": 1.0,
       "kwh": {
-       "low": 1.2394,
-       "central": 6.1087,
-       "high": 32.3877
+       "low": 49.9074,
+       "central": 128.1108,
+       "high": 451.6935
       },
       "kg": {
-       "low": 0.3098,
-       "central": 2.3457,
-       "high": 14.5745
+       "low": 12.4768,
+       "central": 49.1946,
+       "high": 203.2621
       }
      },
      "user-sonnet-5-6": {
@@ -23913,27 +23921,32 @@
       }
      }
     },
-    "model_factor": 0.9099,
+    "model_factor": 0.9945,
     "features": {
      "Art project": {
-      "low": 0.1304,
-      "central": 1.2582,
-      "high": 8.4316
+      "low": 0.1425,
+      "central": 1.3753,
+      "high": 9.2161
      },
      "Other": {
-      "low": 0.2497,
-      "central": 1.3475,
-      "high": 7.1435
+      "low": 6.5886,
+      "central": 25.3076,
+      "high": 101.6564
      },
      "UI & menus": {
-      "low": 0.0015,
-      "central": 0.0251,
-      "high": 0.1872
+      "low": 0.0017,
+      "central": 0.0275,
+      "high": 0.2046
      },
      "Build, release & infra": {
-      "low": 0.0303,
-      "central": 0.1242,
-      "high": 0.5344
+      "low": 5.4234,
+      "central": 21.3054,
+      "high": 87.6872
+     },
+     "Materials & look": {
+      "low": 0.3945,
+      "central": 1.5881,
+      "high": 6.7038
      }
     }
    },
@@ -24051,8 +24064,8 @@
    },
    "comparison": {
     "key": "cow",
-    "value": 17.39,
-    "text": "about as much as a dairy cow burping for 17 hours"
+    "value": 138.14,
+    "text": "about as much as a dairy cow burping for 138 hours"
    }
   }
  },

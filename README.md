@@ -22,7 +22,7 @@ growing diary video.
 [All files](https://ocw-files.newk.it/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**47 build days** · **3685** commits · **48179** pictures · **1275** videos · **46.58 billion** tokens · **≈ 1,106 kg CO2e (170–6,631) – about as much as 6,740 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
+**47 build days** · **3685** commits · **48179** pictures · **1275** videos · **48.80 billion** tokens · **≈ 1,237 kg CO2e (203–7,175) – about as much as 7,540 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
 
 ## How the game grew
 
@@ -50,7 +50,7 @@ growing diary video.
 
 Data: [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-27/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-27.zip) (431.7 MB)
 
-**108** commits · **44** merges · spec 12.19 → 12.34 · **3165** pictures · **21** videos · **120 million** tokens · **≈ 6.7 kg CO2e (2.2–25)** (estimate) · music: dub
+**108** commits · **44** merges · spec 12.19 → 12.34 · **3165** pictures · **21** videos · **834 million** tokens · **≈ 54 kg CO2e (14–214)** (estimate) · music: dub
 
 ### Day 46 · 2026-12-26 — Before you clip in
 
@@ -62,7 +62,7 @@ Data: [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-27/) · 
 
 Data: [day script](days/2026-12-26.toml) · [journal](build-history/2026-12-26/journal.md) · [journal (JSON)](build-history/2026-12-26/journal.json) · [tokens](build-history/2026-12-26/tokens.json) · [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-26/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-26.zip) (467.5 MB)
 
-**86** commits · **25** merges · spec 12.10 → 12.18 · **3933** pictures · **35** videos · **137 million** tokens · **≈ 8.2 kg CO2e (2.5–31)** (estimate) · music: synthwave
+**86** commits · **25** merges · spec 12.10 → 12.18 · **3933** pictures · **35** videos · **1.20 billion** tokens · **≈ 69 kg CO2e (18–287)** (estimate) · music: synthwave
 
 ### Day 45 · 2026-12-25 — One base per side
 
@@ -74,7 +74,7 @@ Data: [day script](days/2026-12-26.toml) · [journal](build-history/2026-12-26/j
 
 Data: [day script](days/2026-12-25.toml) · [journal](build-history/2026-12-25/journal.md) · [journal (JSON)](build-history/2026-12-25/journal.json) · [tokens](build-history/2026-12-25/tokens.json) · [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-25/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-25.zip) (135.5 MB)
 
-**96** commits · **36** merges · spec 11.93 → 12.09 · **1298** pictures · **24** videos · **292 million** tokens · **≈ 14 kg CO2e (3.7–60)** (estimate) · music: lofi
+**96** commits · **36** merges · spec 11.93 → 12.09 · **1298** pictures · **24** videos · **479 million** tokens · **≈ 27 kg CO2e (7.2–113)** (estimate) · music: lofi
 
 ### Day 44 · 2026-12-24 — Nothing in the road
 
@@ -86,7 +86,7 @@ Data: [day script](days/2026-12-25.toml) · [journal](build-history/2026-12-25/j
 
 Data: [day script](days/2026-12-24.toml) · [journal](build-history/2026-12-24/journal.md) · [journal (JSON)](build-history/2026-12-24/journal.json) · [tokens](build-history/2026-12-24/tokens.json) · [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-24/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-24.zip) (499.5 MB)
 
-**76** commits · **20** merges · spec 11.81 → 11.92 · **3875** pictures · **132** videos · **984 million** tokens · **≈ 38 kg CO2e (8.6–178)** (estimate) · music: garage
+**76** commits · **20** merges · spec 11.81 → 11.92 · **3875** pictures · **132** videos · **1.08 billion** tokens · **≈ 42 kg CO2e (9.8–199)** (estimate) · music: garage
 
 ### Day 43 · 2026-12-23 — Blink twice
 
@@ -98,7 +98,7 @@ Data: [day script](days/2026-12-24.toml) · [journal](build-history/2026-12-24/j
 
 Data: [day script](days/2026-12-23.toml) · [journal](build-history/2026-12-23/journal.md) · [journal (JSON)](build-history/2026-12-23/journal.json) · [tokens](build-history/2026-12-23/tokens.json) · [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-23/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-23.zip) (665.8 MB)
 
-**103** commits · **32** merges · spec 11.57 → 11.80 · **5457** pictures · **220** videos · **1.23 billion** tokens · **≈ 47 kg CO2e (10–226)** (estimate) · music: darkchip
+**103** commits · **32** merges · spec 11.57 → 11.80 · **5457** pictures · **220** videos · **1.27 billion** tokens · **≈ 48 kg CO2e (11–232)** (estimate) · music: darkchip
 
 ### Day 42 · 2026-12-22 — Stand on the road
 
@@ -110,7 +110,7 @@ Data: [day script](days/2026-12-23.toml) · [journal](build-history/2026-12-23/j
 
 Data: [day script](days/2026-12-22.toml) · [journal](build-history/2026-12-22/journal.md) · [journal (JSON)](build-history/2026-12-22/journal.json) · [tokens](build-history/2026-12-22/tokens.json) · [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-22/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-22.zip) (246.7 MB)
 
-**92** commits · **32** merges · spec 11.40 → 11.55 · **2061** pictures · **108** videos · **941 million** tokens · **≈ 32 kg CO2e (6.8–160)** (estimate) · music: liquid-dnb
+**92** commits · **32** merges · spec 11.40 → 11.55 · **2061** pictures · **108** videos · **1.03 billion** tokens · **≈ 34 kg CO2e (7.2–173)** (estimate) · music: liquid-dnb
 
 ### Day 41 · 2026-12-21 — Hats off
 
@@ -122,7 +122,7 @@ Data: [day script](days/2026-12-22.toml) · [journal](build-history/2026-12-22/j
 
 Data: [day script](days/2026-12-21.toml) · [journal](build-history/2026-12-21/journal.md) · [journal (JSON)](build-history/2026-12-21/journal.json) · [tokens](build-history/2026-12-21/tokens.json) · [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-21/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-21.zip) (109.1 MB)
 
-**140** commits · **38** merges · spec 11.12 → 11.39 · **946** pictures · **23** videos · **1.19 billion** tokens · **≈ 35 kg CO2e (6.7–187)** (estimate) · music: melodic-deep-house
+**140** commits · **38** merges · spec 11.12 → 11.39 · **946** pictures · **23** videos · **1.23 billion** tokens · **≈ 36 kg CO2e (6.8–192)** (estimate) · music: melodic-deep-house
 
 ### Day 40 · 2026-12-20 — No wall in the way
 
