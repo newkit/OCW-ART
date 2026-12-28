@@ -15,14 +15,14 @@ day becomes a short video (title, a time-lapse of the whole day, the story in
 chapters, today's features, the numbers), and the days are joined into one
 growing diary video.
 
-<p align="center"><a href="https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it/days/2026-12-26/w/041533-homepage-hero-teide-0.2.16.png.jpg" width="860" alt="The OCW Build Diary"></a></p>
+<p align="center"><a href="https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it/days/2026-12-27/w/212725-start-room-7-final-wall.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
 
 **[The OCW Build Diary's site](https://ocw-art.newk.it/)** (the diary video, a page per day with its video, pictures and journal) ·
 **▶ [Watch the whole diary](https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4)** ·
 [All files](https://ocw-files.newk.it/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**46 build days** · **3577** commits · **45014** pictures · **1254** videos · **46.46 billion** tokens · **≈ 1,099 kg CO2e (168–6,605) – about as much as 6,700 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
+**47 build days** · **3685** commits · **48179** pictures · **1275** videos · **46.58 billion** tokens · **≈ 1,106 kg CO2e (170–6,631) – about as much as 6,740 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
 
 ## How the game grew
 
@@ -39,6 +39,18 @@ growing diary video.
 <table><tr><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it/days/2026-12-02/#319"><img src="https://ocw-art.newk.it/days/2026-12-02/t/091930-393be9d0-shot-wayland-decor-a-photo-wall.jpg.jpg" width="200" alt="Day 22 – the photo wall: the rider&#x27;s own photos pinned like a pin board"></a><br><sub>Day 22 – the photo wall: the rider&#x27;s own photos pinned like a pin board</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it/days/2026-12-03/#9"><img src="https://ocw-art.newk.it/days/2026-12-03/t/024505-perf-leela-scenes-forest-graph.jpg.jpg" width="200" alt="Day 23 – frame-rate tests: the performance graph in the HUD on the Mummelsee forest scene"></a><br><sub>Day 23 – frame-rate tests: the performance graph in the HUD on the Mummelsee forest scene</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it/days/2026-12-05/#244"><img src="https://ocw-art.newk.it/days/2026-12-05/t/180704-76ad895e-dirty-shot-globe-blackforest.jpg.jpg" width="200" alt="Day 25 – the region picker&#x27;s own globe: the Black Forest&#x27;s built tiles, ready to download for offline rides"></a><br><sub>Day 25 – the region picker&#x27;s own globe: the Black Forest&#x27;s built tiles, ready to download for offline rides</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it/days/2026-12-06/#181"><img src="https://ocw-art.newk.it/days/2026-12-06/t/084047-f9ac72e1-dirty-shot-wayland-fv-globe-near-high.jpg.jpg" width="200" alt="Day 26 – the far view: coarser tiles draw the land beyond the loaded world, here the Alps from the globe&#x27;s near view"></a><br><sub>Day 26 – the far view: coarser tiles draw the land beyond the loaded world, here the Alps from the globe&#x27;s near view</sub></td></tr></table>
 
 ## The build days
+
+### Day 47 · 2026-12-27 — One surface
+
+*In which the roads stop lying on each other, the ground stops glaring and the wall gets a globe.*
+
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-47-2026-12-27.mp4"><img src="https://ocw-art.newk.it/days/2026-12-27/t/212725-start-room-7-final-wall.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-47-2026-12-27.mp4">day video</a> (52.2 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-27/#216"><img src="https://ocw-art.newk.it/days/2026-12-27/t/030645-release-0.3.0-realism.1-web-preview-hills.jpg.jpg" width="200" alt="release 0.3.0 realism.1 web preview hills"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-27/#2483"><img src="https://ocw-art.newk.it/days/2026-12-27/t/202556-seams-live-fork-2.png.jpg" width="200" alt="seams live fork 2"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-27/#3069"><img src="https://ocw-art.newk.it/days/2026-12-27/t/223758-old-map-page-no-earth.jpg.jpg" width="200" alt="old map page no earth"></a></td></tr></table>
+
+[Gallery](https://ocw-art.newk.it/days/2026-12-27/) · [▶ Day video](https://ocw-files.newk.it/art/videos/ocw-diary-day-47-2026-12-27.mp4) · [⇩ Day zip](https://ocw-files.newk.it/art/days/ocw-build-history-2026-12-27.zip) (2.3 GB)
+
+Data: [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-27/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-27.zip) (431.7 MB)
+
+**108** commits · **44** merges · spec 12.19 → 12.34 · **3165** pictures · **21** videos · **120 million** tokens · **≈ 6.7 kg CO2e (2.2–25)** (estimate) · music: dub
 
 ### Day 46 · 2026-12-26 — Before you clip in
 

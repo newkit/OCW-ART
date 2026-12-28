@@ -1,0 +1,124 @@
+# OCW Build Diary - day 47 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-27/.
+# Privacy check: every picture is the app's own render, its model editor, or the app in a test browser on a
+# build machine, with made-up riders. Withheld (build-history/withheld.txt): pictures with a reference
+# image that is not the app's own, pages with a home-folder path, a test address or a page log, and the
+# app logs of the diagnosis. Work that had not landed on main (the realism branch, the fix for the rider
+# sunk at the start, water edges) is captioned as such.
+
+title = "One surface"
+tagline = "In which the roads stop lying on each other, the ground stops glaring and the wall gets a globe."
+hero = "212725-start-room-7-final-wall.jpg"
+hero_subject = [0.3, 0.3, 0.95, 0.75]
+bpm = 74
+key = "D"
+style = "dub"                       # the last days: garage, lofi, synthwave
+outro = "One road where there were two, matt fields, and a room that shows where and when to ride."
+teaser = "NEXT TIME: the realism branch heads for main."
+skip_prompts = ["16:14", "16:19"]
+timelapse_skip = ["*compare*", "*before*", "*joined*", "*-joi*", "*target*", "*triptych*", "*.txt", "*.md", "*.json", "*log*", "*console*", "*iphone*", "*-diff-*", "*diag*", "*sunk*", "*seams*", "*first-screen*", "*phone-light*", "*devices*", "*release*", "*perf*", "*grade*", "*colour-fit*", "*card-saved*", "*old-map*", "*start-room-3*", "*realism-bikes-s3*", "*realism-bikes-s5-round*", "*realism-main-merge*"]
+
+[[chapter]]
+time = "03:22"
+title = "A realism preview"
+caption = "The first pre-release of the realism line goes out, for trying. It is not on main."
+shots = [
+  { card = true, seconds = 2.8, text = "v0.3.0-realism.1" },
+  { file = "030645-release-0.3.0-realism.1-web-preview-hills.jpg", seconds = 4.5, note = "its browser build", page = true },
+]
+
+[[chapter]]
+time = "06:57"
+title = "Matt ground"
+caption = "Dry sand, soil and grass no longer shine towards the sun. Wet ground still does."
+shots = [
+  { split = ["015422-marge-OCW-matt-ground-matt-before-A-towards.png", "015945-marge-OCW-matt-ground-matt-after-A-towards.png"], seconds = 5.2, note = "against the sun", subject = [0.3, 0.3, 0.7, 0.9] },
+]
+
+[[chapter]]
+time = "10:35"
+title = "A real derailleur"
+caption = "The rear derailleur gets its hanger, knuckles, cage and toothed pulleys. On the realism branch."
+shots = [
+  { split = ["075856-realism-bikes-derailleur-before-road-aero-dr-side.jpg", "084346-realism-bikes-derailleur-after1-road-aero-dr-side.jpg"], seconds = 5.2, note = "in the model editor", subject = [0.55, 0.45] },
+]
+
+[[chapter]]
+time = "14:30"
+title = "No more saw-teeth"
+caption = "Dark teeth along a terrace were in the light, not the ground. Very steep walls can still spike."
+shots = [
+  { split = ["072537-terrace-spikes-before-A-high-1501.jpg", "082343-terrace-spikes-after-A-high-1501.jpg"], seconds = 5.5, note = "the same wall", focus = [0.48, 0.3, 1.5], subject = [0.3, 0.2, 0.7, 0.45] },
+]
+
+[[chapter]]
+time = "15:58"
+title = "A darker night"
+caption = "Darker asphalt under the lamps, truer shade, and the colours called Tony by default. Realism branch."
+prompt = "yes, make tony the new default"
+shots = [
+  { split = ["150227-realism-dark-light-before-night-street-dry.jpg", "150227-realism-dark-light-after-night-street-dry.jpg"], seconds = 5.2, note = "a street at night", subject = [0.25, 0.4, 0.75, 0.95] },
+  { file = "182707-realism-dark-light-review-ride-town-night-after.mp4", seconds = 5.0, start = 0.5, speed = 1, note = "riding through", subject = [0.3, 0.35, 0.7, 0.9] },
+]
+
+[[chapter]]
+time = "17:48"
+title = "One road surface"
+caption = "Ways that touch are now one surface: road on road, from thousands of places down to none."
+shots = [
+  { file = "202556-seams-live-fork-2.png", seconds = 4.5, note = "one fork, one surface", subject = [0.25, 0.4, 0.75, 0.95] },
+  { file = "202604-seams-live-tracks-4.png", seconds = 4.5, note = "on the test page", subject = [0.3, 0.3, 0.7, 0.9] },
+]
+
+[[chapter]]
+time = "18:59"
+title = "Where to ride"
+caption = "The start room gets a globe. Pick a place and ride, alone or with others. Desktop app."
+prompt = "What about the new start menu? Is that already done?"
+shots = [
+  { file = "173937-start-room-6-wall-focus.jpg", seconds = 4.0, note = "a globe on the wall", page = true },
+  { file = "173949-start-room-6-page.jpg", seconds = 4.5, note = "choose a place", page = true },
+  { file = "174457-start-room-6-where-ride.mp4", seconds = 6.0, start = 3.0, speed = 2, note = "and go", subject = [0.2, 0.2, 0.8, 0.85] },
+]
+
+[[chapter]]
+time = "20:47"
+title = "No Mac today"
+caption = "GitHub often had no Mac to lend. Such a job now reads 'no runner', and our own Mac can stand in."
+shots = [
+  { card = true, seconds = 3.2, text = "no runner" },
+]
+
+[[chapter]]
+time = "22:06"
+title = "Sunk at the start"
+caption = "Found on the test page: the rider begins waist-deep in grass. Fixed on a branch, not landed."
+shots = [
+  { split = ["215940-start-on-the-road-before-webgpu-webgpu-crossing-0-0s.jpg", "220322-start-on-the-road-after-webgpu-webgpu-crossing-0-0s.jpg"], seconds = 5.2, note = "the first second", subject = [0.3, 0.3, 0.7, 0.9] },
+]
+
+[[chapter]]
+time = "23:57"
+title = "Bikes, up close"
+caption = "Cockpit, saddle and small parts, and carbon, alloy and rubber that look it. Realism branch."
+shots = [
+  { file = "134453-realism-bikes-s4-cockpit-road-endurance-dr-ride.jpg", seconds = 4.5, note = "on the road", subject = [0.35, 0.2, 0.95, 0.95] },
+  { file = "235753-realism-bikes-s5-materials-road-aero-r-side.jpg", seconds = 4.5, note = "new materials", subject = [0.2, 0.15, 0.8, 0.95] },
+]
+
+[[chapter]]
+time = "00:36"
+title = "A calendar"
+caption = "Just after midnight: a wall calendar of planned rides, with Join once a room is open."
+shots = [
+  { file = "212725-start-room-7-final-wall.jpg", seconds = 4.0, note = "on the wall", page = true },
+  { file = "212731-start-room-7-final-page.jpg", seconds = 4.8, note = "planned rides", page = true },
+]
+
+[[chapter]]
+time = "00:41"
+title = "Old maps retired"
+caption = "Also after midnight: one earth is the only published map. An old link says so."
+shots = [
+  { file = "223758-old-map-page-no-earth.jpg", seconds = 4.2, note = "an old link", page = true },
+]
