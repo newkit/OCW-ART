@@ -1,0 +1,114 @@
+# OCW Build Diary - day 48 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-28/.
+# Privacy check: every picture is the app's own render, or the app in a test browser on a build machine,
+# with made-up riders. Withheld (build-history/withheld.txt): pictures with a reference image that is not
+# the app's own (and the scores against it), page logs from browser test runs, and error panels that show
+# a test address, with the video that ends on one.
+
+title = "Realism comes home"
+tagline = "In which the realism line joins main, the start room learns to count down and a link finds its way."
+hero = "064416-realism-to-main-bridge-air-noon-main.jpg"
+hero_subject = [0.2, 0.2, 0.8, 0.85]
+bpm = 112
+key = "C"
+style = "chiptune"                  # the last days: garage, lofi, synthwave, dub
+outro = "New light, new bikes and new plants on main, and a ride that starts sooner."
+teaser = "NEXT TIME: more road."
+skip_prompts = ["22:10", "22:14", "22:16"]
+timelapse_skip = ["*edit*", "*compare*", "*before*", "*joined*", "*-joi*", "*-pair*", "*crop*", "*.txt", "*.md", "*.json", "*log*", "*c3f*", "*404*", "*503*", "*wait-*", "*ride-link*", "*pr11*", "*review*", "*report*", "*devices*", "*perf*", "*workshop-simple*", "*iphone*", "*diag*"]
+
+[[chapter]]
+time = "00:38"
+title = "Vivid color"
+caption = "A new slider, Vivid color mode, from nought to full. On the realism line, on main by afternoon."
+shots = [
+  { file = "013332-realism-colours-final-joined-coast.jpg", seconds = 4.8, note = "a coast road", page = true },
+  { file = "013332-realism-colours-final-joined-forest-road.jpg", seconds = 4.8, note = "in the forest", page = true },
+]
+
+[[chapter]]
+time = "01:45"
+title = "New bikes"
+caption = "Wheels, frames and drivetrain built like real parts, in three levels of detail."
+shots = [
+  { file = "014524-realism-bikes-s5-final-road-aero-w-front34.jpg", seconds = 4.2, note = "in the workshop", subject = [0.2, 0.2, 0.9, 0.95] },
+  { file = "014524-realism-bikes-s5-final-folding-w-front34.jpg", seconds = 3.6, note = "a folding bike", subject = [0.15, 0.3, 0.9, 0.95] },
+  { file = "123238-realism-to-main-one-tree-before-group.jpg", seconds = 4.2, note = "forty on the start line", subject = [0.25, 0.3, 0.75, 0.9] },
+]
+
+[[chapter]]
+time = "02:32"
+title = "A countdown"
+caption = "A planned ride's card counts down and joins by itself."
+shots = [
+  { file = "023325-start-room-8-video-2026-12-28-01-32-23.mp4", seconds = 7.0, start = 16.0, speed = 4, note = "and off", subject = [0.2, 0.2, 0.8, 0.85] },
+]
+
+[[chapter]]
+time = "04:20"
+title = "Out of the grass"
+caption = "Yesterday's find, the rider sunk into the verge at the start, is fixed."
+shots = [
+  { file = "032640-start-on-the-road-normal-webgpu-crossing-0-0s.jpg", seconds = 4.5, note = "the first second", subject = [0.3, 0.3, 0.7, 0.9] },
+]
+
+[[chapter]]
+time = "10:42"
+title = "Dense forest, faster"
+caption = "On Medium, the slowest frames in dense forest are back to where main was."
+shots = [
+  { split = ["102743-forest-medium-dense-medium-before.png", "102825-forest-medium-dense-medium-after.png"], seconds = 5.0, note = "same look", subject = [0.3, 0.3, 0.7, 0.9] },
+]
+
+[[chapter]]
+time = "11:17"
+title = "Subscribe"
+caption = "Subscribe to a planned ride, and a line tells you when its room opens, even mid-ride."
+shots = [
+  { file = "063630-start-room-9-raw-card-subscribe.jpg", seconds = 4.0, note = "a bell on the card", page = true },
+  { file = "075641-start-room-9-line-comes-in-a-ride.mp4", seconds = 6.0, start = 12.0, speed = 2, note = "the line comes in", subject = [0.2, 0.05, 0.8, 0.85] },
+]
+
+[[chapter]]
+time = "12:07"
+title = "Not water"
+caption = "Dry ground beside a forest road turned water blue in shade. It stays dry now."
+shots = [
+  { split = ["114547-blue-ground-km7-before.jpg", "114547-blue-ground-km7-after.jpg"], seconds = 5.2, note = "kilometre seven", subject = [0.05, 0.5, 0.45, 0.95] },
+]
+
+[[chapter]]
+time = "16:19"
+title = "Realism on main"
+caption = "Textures, measured light, new plants and bikes: the whole realism line lands."
+shots = [
+  { card = true, seconds = 2.6, text = "realism on main" },
+  { file = "064446-realism-to-main-ride-forest-head.mp4", seconds = 5.0, start = 2.0, speed = 1, note = "a gravel track", subject = [0.3, 0.2, 0.75, 0.9] },
+  { file = "124840-realism-to-main-one-tree-after-shadow-trees-evening.jpg", seconds = 4.0, note = "evening shade", subject = [0.4, 0.3, 0.8, 0.85] },
+  { file = "125019-realism-to-main-one-tree-after-ride-town-after.mp4", seconds = 5.0, start = 2.0, speed = 1, note = "through town", subject = [0.2, 0.2, 0.7, 0.9] },
+  { file = "064418-realism-to-main-moonlight-night-main.jpg", seconds = 4.0, note = "moonlight on snow", subject = [0.3, 0.3, 0.7, 0.9] },
+]
+
+[[chapter]]
+time = "16:20"
+title = "Four faults gone"
+caption = "With it: no olive ring in the tunnel, no white band under bridges, no sparkling stone."
+shots = [
+  { file = "090900-realism-to-main-portal-afternoon-pair.jpg", seconds = 5.0, note = "before and after", subject = [0.3, 0.15, 0.7, 0.8] },
+]
+
+[[chapter]]
+time = "20:35"
+title = "Sooner on the road"
+caption = "The first ride is prepared while you choose, and its clock starts with the first picture."
+shots = [
+  { file = "194627-start-room-10-free-ride-vaduz-press-to-ride-after.mp4", seconds = 7.0, start = 0.0, speed = 1.5, note = "press to ride", subject = [0.2, 0.2, 0.8, 0.85] },
+]
+
+[[chapter]]
+time = "23:11"
+title = "A link to a place"
+caption = "A link naming only a place used to fail. Now it starts a free ride there."
+shots = [
+  { split = ["205255-ride-link-place-before-webkit-vaduz-place-only.png", "211758-ride-link-place-after-webkit-vaduz-place-only.png"], seconds = 5.5, note = "the same link" },
+]

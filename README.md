@@ -15,14 +15,14 @@ day becomes a short video (title, a time-lapse of the whole day, the story in
 chapters, today's features, the numbers), and the days are joined into one
 growing diary video.
 
-<p align="center"><a href="https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it/days/2026-12-27/w/212725-start-room-7-final-wall.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
+<p align="center"><a href="https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it/days/2026-12-28/w/064416-realism-to-main-bridge-air-noon-main.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
 
 **[The OCW Build Diary's site](https://ocw-art.newk.it/)** (the diary video, a page per day with its video, pictures and journal) ·
 **▶ [Watch the whole diary](https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4)** ·
 [All files](https://ocw-files.newk.it/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**47 build days** · **3685** commits · **48179** pictures · **1275** videos · **48.80 billion** tokens · **≈ 1,237 kg CO2e (203–7,175) – about as much as 7,540 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
+**48 build days** · **3763** commits · **49179** pictures · **1283** videos · **49.41 billion** tokens · **≈ 1,274 kg CO2e (213–7,324) – about as much as 7,770 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
 
 ## How the game grew
 
@@ -40,6 +40,18 @@ growing diary video.
 
 ## The build days
 
+### Day 48 · 2026-12-28 — Realism comes home
+
+*In which the realism line joins main, the start room learns to count down and a link finds its way.*
+
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-48-2026-12-28.mp4"><img src="https://ocw-art.newk.it/days/2026-12-28/t/064416-realism-to-main-bridge-air-noon-main.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-48-2026-12-28.mp4">day video</a> (79.8 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-28/#123"><img src="https://ocw-art.newk.it/days/2026-12-28/t/013332-realism-colours-final-joined-coast.jpg.jpg" width="200" alt="realism colours final joined coast"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-28/#428"><img src="https://ocw-art.newk.it/days/2026-12-28/t/063630-start-room-9-raw-card-subscribe.jpg.jpg" width="200" alt="start room 9 raw card subscribe"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-28/#933"><img src="https://ocw-art.newk.it/days/2026-12-28/t/211758-ride-link-place-after-webkit-vaduz-place-only.png.jpg" width="200" alt="ride link place after webkit vaduz place only"></a></td></tr></table>
+
+[Gallery](https://ocw-art.newk.it/days/2026-12-28/) · [▶ Day video](https://ocw-files.newk.it/art/videos/ocw-diary-day-48-2026-12-28.mp4) · [⇩ Day zip](https://ocw-files.newk.it/art/days/ocw-build-history-2026-12-28.zip) (529.1 MB)
+
+Data: [day script](days/2026-12-28.toml) · [journal](build-history/2026-12-28/journal.md) · [journal (JSON)](build-history/2026-12-28/journal.json) · [tokens](build-history/2026-12-28/tokens.json) · [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-28/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-28.zip) (145.8 MB)
+
+**78** commits · **30** merges · spec 12.35 → 13.14 · **1000** pictures · **8** videos · **608 million** tokens · **≈ 37 kg CO2e (10.0–149)** (estimate) · music: chiptune
+
 ### Day 47 · 2026-12-27 — One surface
 
 *In which the roads stop lying on each other, the ground stops glaring and the wall gets a globe.*
@@ -48,7 +60,7 @@ growing diary video.
 
 [Gallery](https://ocw-art.newk.it/days/2026-12-27/) · [▶ Day video](https://ocw-files.newk.it/art/videos/ocw-diary-day-47-2026-12-27.mp4) · [⇩ Day zip](https://ocw-files.newk.it/art/days/ocw-build-history-2026-12-27.zip) (2.3 GB)
 
-Data: [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-27/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-27.zip) (431.7 MB)
+Data: [day script](days/2026-12-27.toml) · [journal](build-history/2026-12-27/journal.md) · [journal (JSON)](build-history/2026-12-27/journal.json) · [tokens](build-history/2026-12-27/tokens.json) · [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-27/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-27.zip) (431.7 MB)
 
 **108** commits · **44** merges · spec 12.19 → 12.34 · **3165** pictures · **21** videos · **834 million** tokens · **≈ 54 kg CO2e (14–214)** (estimate) · music: dub
 
