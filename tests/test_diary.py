@@ -250,6 +250,8 @@ class MachinesConfTest(Fixture):
             secrets = mask._secrets()
             self.assertEqual(mask.mask("a new container box9 (box9-real.lan)", secrets),
                              "a new container <machine> (<machine>)")
+            # Written in any case (a report said the name in capitals, day 49).
+            self.assertEqual(mask.mask("built on BOX9 and Box9", secrets), "built on <machine> and <machine>")
 
     def test_placeholder_machines_are_not_masked(self):
         """Placeholder values of a machine not set up yet (TODO, *.invalid,

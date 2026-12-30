@@ -285,7 +285,7 @@ def _mask_steps(secrets):
     """(kind, function) of every masking step, in order: hosts and home
     directories first (a user name is part of both), then the users, then
     the generic patterns."""
-    hosts = [("build-machine host", lambda t, v=v, r=r: t.replace(v, r))
+    hosts = [("build-machine host", lambda t, v=v, r=r: re.sub(re.escape(v), lambda _m: r, t, flags=re.I))
              for v, r in secrets if r not in ("user", "~", NAME_REP, SECRET_REP, BRAND_REP)]
     keys = [("a token or key", lambda t, rx=_secret_re(v): rx.sub(SECRET_REP, t))
             for v, r in secrets if r == SECRET_REP]
