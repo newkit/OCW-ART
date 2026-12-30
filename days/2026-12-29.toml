@@ -1,0 +1,114 @@
+# OCW Build Diary - day 49 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-29/; the tunnel and pond pictures were made in the night
+# before and sit in 2026-12-27/.
+# Privacy check: every picture is the app's own render, or the app in a test browser on a build machine,
+# with made-up riders. Withheld (build-history/withheld.txt): browser error panels of invalid frame-rate
+# runs, the join page with a test address, and page logs from browser test runs.
+
+title = "Water you can see"
+tagline = "In which the streams finally show up, then get told to keep off the road."
+hero = "225637-water-detail-ready-08-pond-bendern-close-after.jpg"
+hero_subject = [0.15, 0.2, 0.85, 0.85]
+bpm = 126
+key = "A"
+mode = "minor"
+style = "acid"                      # the last days: garage, lofi, synthwave, dub, chiptune
+outro = "Streams on the map, bikes back in the workshop, and the GPS knows where it is again."
+teaser = "NEXT TIME: somebody asked for a release."
+timelapse_skip = ["*edit*", "*compare*", "*before*", "*joined*", "*-joi*", "*-pair*", "*crop*", "*graph*", "*console*", "*join*", "*perf-web*", "*perf-n*"]
+
+[[chapter]]
+time = "01:27"
+title = "One installer"
+caption = "One Windows installer in two languages: game, Studio and, if you like, a server. Not released yet."
+shots = [
+  { card = true, seconds = 4.0, text = "uninstall asks first: rides, settings, routes, maps" },
+]
+
+[[chapter]]
+time = "06:35"
+title = "Behind the portal"
+caption = "Bare concrete tubes lay on the hillside. Now earth covers them, and ponds end at a shore."
+shots = [
+  { split = ["../2026-12-27/224935-ground-water-tidy-final-li-steg-side-before.jpg", "../2026-12-27/224935-ground-water-tidy-final-li-steg-side-after.jpg"], seconds = 5.2, note = "a tunnel, tucked in", subject = [0.3, 0.3, 0.75, 0.85] },
+  { split = ["../2026-12-27/224935-ground-water-tidy-final-li-pond-before.jpg", "../2026-12-27/224935-ground-water-tidy-final-li-pond-after.jpg"], seconds = 5.0, note = "a pond with edges", subject = [0.3, 0.3, 0.7, 0.95] },
+]
+
+[[chapter]]
+time = "11:06"
+title = "An empty stand"
+caption = "The workshop showed a repair stand, a mirror and empty tiles. The bikes are back."
+shots = [
+  { split = ["101046-workshop-app-shaders-webgpu-stand-before.jpg", "101046-workshop-app-shaders-webgpu-stand-after.jpg"], seconds = 5.5, note = "where did it go?", subject = [0.25, 0.2, 0.9, 0.9] },
+]
+
+[[chapter]]
+time = "13:58"
+title = "There's a river"
+caption = "Streams were built face down and never drawn. Turned over, they are on every map."
+shots = [
+  { split = ["112604-pr15-bf-rennbach-before.jpg", "112604-pr15-bf-rennbach-after.jpg"], seconds = 5.2, note = "same spot, now wet", subject = [0.2, 0.3, 0.8, 0.9] },
+  { file = "112604-pr15-li-rhine-fault-found-in-review-crop.jpg", seconds = 4.5, note = "review: drawn twice, fixed", page = true },
+  { file = "112604-pr15-devices-webkit-control.png", seconds = 4.5, note = "Safari Bluetooth, via extension", page = true },
+]
+
+[[chapter]]
+time = "15:41"
+title = "Where am I?"
+caption = "The GPS line is back under the profile, and the performance graph keeps to one width."
+shots = [
+  { split = ["115208-hud-gps-perf-graph-raw-before-desktop-1280x720.jpg", "135745-hud-gps-perf-graph-desktop-1280x720-after.jpg"], seconds = 5.5, note = "bottom left, and top right", page = true },
+]
+
+[[chapter]]
+time = "18:01"
+title = "Now and then"
+caption = "A Windows test failed now and then: it waited 60 s, a busy machine needed longer."
+shots = [
+  { card = true, seconds = 4.0, text = "wait by the app's clock, not the machine's" },
+]
+
+[[chapter]]
+time = "19:06"
+title = "Off the shoulder"
+caption = "Streams lay on the gravel beside roads and broke into dashes on steep ground. No longer."
+shots = [
+  { split = ["165914-stream-off-shoulders-li-cross-a-before.jpg", "165914-stream-off-shoulders-li-cross-a-after.jpg"], seconds = 5.0, note = "off the gravel", subject = [0.2, 0.1, 0.6, 0.9] },
+  { split = ["165914-stream-off-shoulders-li-stream-steep-before.jpg", "165914-stream-off-shoulders-li-stream-steep-after.jpg"], seconds = 5.0, note = "one stream, not dashes", subject = [0.2, 0.15, 0.7, 0.85] },
+]
+
+[[chapter]]
+time = "20:43"
+title = "Simpler workshop"
+caption = "Tabs and a list, no dots to hunt for. On its own branch for now."
+shots = [
+  { file = "095141-workshop-s3-list-bike-wide.jpg", seconds = 4.2, note = "Bike, Clothes, Rider", page = true },
+  { file = "095237-workshop-s3-list-clothes-wide.jpg", seconds = 4.2, note = "the rider faces you", page = true },
+  { file = "100942-workshop-s3-list-bike-phone.jpg", seconds = 3.8, note = "on a phone", page = true },
+]
+
+[[chapter]]
+time = "21:01"
+title = "Water with a bed"
+caption = "A first Liechtenstein test build with real beds and gravel banks. Not published."
+shots = [
+  { file = "210144-li-water-detail-check-V40-pond-video.mp4", seconds = 4.5, note = "a pond that moves", subject = [0.2, 0.2, 0.8, 0.85] },
+  { file = "210144-li-water-detail-check-V41-stream-video.mp4", seconds = 4.5, note = "a stream with a bed", subject = [0.3, 0.1, 0.7, 0.95] },
+]
+
+[[chapter]]
+time = "22:56"
+title = "Hard ends, softened"
+caption = "Its detailed stretches stopped with a hard end. The second try lets them fade into the stream."
+shots = [
+  { split = ["225638-water-detail-ready-13-end-of-detail-schaan-close-before.jpg", "225638-water-detail-ready-13-end-of-detail-schaan-close-after.jpg"], labels = ["FIRST BUILD", "SECOND TRY"], seconds = 5.5, note = "where the detail ends", subject = [0.2, 0.2, 0.5, 0.9] },
+  { split = ["225637-water-detail-ready-08-pond-bendern-close-before.jpg", "225637-water-detail-ready-08-pond-bendern-close-after.jpg"], labels = ["FIRST BUILD", "SECOND TRY"], seconds = 4.6, note = "rounder shores", subject = [0.2, 0.2, 0.8, 0.9] },
+]
+
+[[chapter]]
+time = "22:27"
+title = "Smoother flight"
+caption = "The last pull request: tiles and trees are prepared earlier, so a flight stutters less."
+shots = [
+  { card = true, seconds = 3.6, text = "pull request 16: fewer long frames" },
+]

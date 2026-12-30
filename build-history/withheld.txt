@@ -1315,3 +1315,44 @@
 2026-12-28/233645-ocw-test-c0b5-webgl2-vaduz-0-10s.jpg
 2026-12-28/233645-ocw-test-c0b5-webgpu-vaduz-0-0s.jpg
 2026-12-28/233645-ocw-test-c0b5-webgpu-vaduz-0-10s.jpg
+
+# Day 49: browser error panels of the invalid frame-rate runs (world signing key, address of the run), and the join page with a test address:
+2026-12-29/184621-li-water-detail-perf-web1-web-chromium-webgl2-li-plain-graph-graph.jpg
+2026-12-29/184621-li-water-detail-perf-web1-web-chromium-webgl2-li-wd-graph-graph.jpg
+2026-12-29/184621-li-water-detail-perf-web1-web-chromium-webgpu-li-plain-graph-graph.jpg
+2026-12-29/184621-li-water-detail-perf-web1-web-chromium-webgpu-li-wd-graph-graph.jpg
+2026-12-29/184621-li-water-detail-perf-web2-web-chromium-webgl2-li-plain-graph-graph.jpg
+2026-12-29/184621-li-water-detail-perf-web2-web-chromium-webgl2-li-wd-graph-graph.jpg
+2026-12-29/184621-li-water-detail-perf-web2-web-chromium-webgpu-li-plain-graph-graph.jpg
+2026-12-29/184621-li-water-detail-perf-web2-web-chromium-webgpu-li-wd-graph-graph.jpg
+2026-12-29/132707-hud-gps-perf-graph-raw-web-after-web-join.jpg
+# Day 49: page logs from browser test runs (test server address, browser and graphics details):
+2026-12-29/logs/083744-macos-OCW-pr15-landing-web-web-ble-fake-.browser.log
+2026-12-29/logs/083845-macos-OCW-pr15-landing-web-web-ble-hr-.browser.log
+2026-12-29/logs/085823-marge-OCW-pr15-landing-web-web-ble-fake-.browser.log
+2026-12-29/logs/085932-marge-OCW-pr15-landing-web-web-ble-hr-.browser.log
+2026-12-29/logs/090012-marge-OCW-pr15-landing-web-web-ble-emulation-.browser.log
+2026-12-29/logs/045443-workshop-simple-2-web-after-touch-390x844.log
+2026-12-29/logs/045641-workshop-simple-2-web-after-mouse-1280x720.log
+2026-12-29/logs/050220-workshop-simple-2-web-after-keys-1280x720.log
+2026-12-29/logs/052301-workshop-simple-2-web-after-keys-1280x720.log
+2026-12-29/logs/063639-workshop-simple-2-web-workshop-web.log
+2026-12-29/logs/064511-workshop-simple-2-web-after-mouse-1280x800.log
+2026-12-29/logs/070150-workshop-simple-2-web-after-keys-1280x800.log
+2026-12-29/logs/071330-workshop-simple-2-web-phone-mouse-390x844.log
+2026-12-29/logs/072043-workshop-simple-2-web-after-touch-390x844.log
+2026-12-29/logs/083744-macos-OCW-pr15-landing-web-web-ble-fake.log
+2026-12-29/logs/083845-macos-OCW-pr15-landing-web-web-ble-hr.log
+2026-12-29/logs/085823-marge-OCW-pr15-landing-web-web-ble-fake.log
+2026-12-29/logs/085932-marge-OCW-pr15-landing-web-web-ble-hr.log
+2026-12-29/logs/090012-marge-OCW-pr15-landing-web-web-ble-emulation.log
+2026-12-29/logs/111944-workshop-web-workshop-web.log
+2026-12-29/logs/113838-workshop-web-workshop-web.log
+2026-12-29/logs/132707-hud-gps-perf-graph-raw-web-after-web.log
+2026-12-29/logs/133304-hud-gps-perf-graph-raw-web-before-web.log
+2026-12-29/logs/134244-workshop-web-workshop-web.log
+2026-12-29/logs/193337-li-water-detail-perf-webt1-web-chromium-webgl2-browser.log
+2026-12-29/logs/193337-li-water-detail-perf-webt2-web-chromium-webgl2-browser.log
+# Day 49: world build reports naming a build machine:
+2026-12-29/162046-bf-two-pass-run-li-plain-20261229-pieces.md
+2026-12-29/162045-bf-two-pass-run-li-wd-20261229-pieces.md
