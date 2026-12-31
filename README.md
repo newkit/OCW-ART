@@ -723,6 +723,9 @@ Needs Python 3.11+, ffmpeg with libass, git-lfs, `zip`, the Lato font and
 `gh` (logged in); publishing needs the OCW checkout's deploy kit with the
 deploy server's entry (`scripts/deploy-server.sh`, OCW's spec 11.6). `make deps` checks them, installs ffmpeg, git-lfs and zip
 (apt or dnf; on macOS it prints the `brew` line) and runs `git lfs install`.
+For the new instrument sounds and stereo mix from Day 51 onwards, install
+NumPy for the Python used on each render machine (e.g. `python3-numpy` on
+Debian). Without it the renderer warns and uses the original mono band.
 The tool reads OCW from a checkout next to this one (`../OCW`; `OCW_REPO` or
 `ocw_repo` in a git-ignored `ocw-art.toml` point elsewhere).
 

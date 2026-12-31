@@ -991,10 +991,15 @@ def soundtrack(ctx: Ctx, total: float) -> Path:
         sections = [(ctx.starts[i], ctx.segs[i][2]) for i in range(len(ctx.segs))]
     band = ctx.music_band()
     music = ctx.module.music(ctx, total, sections) if ctx.hook("music") else None
-    plan = None
+    plan = side = None
     if music is None:
         log(f"{ctx.day}: music {band.describe()}")
-        music = band.render(total, sections, ctx.duck)
+        if band.new_mix and ctx.sc.get("music_stereo", True):
+            from .ensemble import mix
+
+            music, side = mix(band, total, sections, ctx.duck, stereo=True)
+        else:
+            music = band.render(total, sections, ctx.duck)
         plan = band.plan(total, sections)
     music = list(music)
     design = SFX.SoundDesign(band, plan, seed=ctx.num)
@@ -1013,7 +1018,12 @@ def soundtrack(ctx: Ctx, total: float) -> Path:
             if s + i < len(music):
                 music[s + i] += v * gain
     track_path = ctx.work / "soundtrack.wav"
-    write_wav(track_path, music)
+    if side is None:
+        write_wav(track_path, music)
+    else:
+        from .stereo import write_wav as write_stereo
+
+        write_stereo(track_path, music, side)
     if placed:
         write_wav(ctx.work / "sfx.wav", track)
     (ctx.work / "sound.json").write_text(json.dumps(ctx.sound, indent=1) + "\n")
