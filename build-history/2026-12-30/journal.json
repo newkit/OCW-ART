@@ -1,0 +1,152 @@
+{
+  "number": 50,
+  "date": "2026-12-30",
+  "commits": [
+    {
+      "time": "09:52:02",
+      "commit": "7a4230334725dc7c3601722361bd6ba129968079",
+      "subject": "Keep narrow streams continuous across fitted beds and tile changes",
+      "merge": false
+    },
+    {
+      "time": "10:59:27",
+      "commit": "1352d721acd23119fb91ade0edac08ff613abd04",
+      "subject": "Integrate upstream riverbed and tunnel changes with continuous streams",
+      "merge": true
+    },
+    {
+      "time": "11:46:35",
+      "commit": "1db5381cb63be334e4ce725ffc00b07b8ae51d49",
+      "subject": "Keep the full riverbed along diagonal and off-centre stream lines",
+      "merge": false
+    },
+    {
+      "time": "15:18:24",
+      "commit": "85f4d7dfc32ef59509cb167be5bf3cdc61a94d10",
+      "subject": "Read long capture logs to the end when checking the loaded world",
+      "merge": false
+    },
+    {
+      "time": "15:27:42",
+      "commit": "9c85cfa01ff00b578b9a180e1315dfcf8b280399",
+      "subject": "Require drawn ground in browser benchmarks that select a world",
+      "merge": false
+    },
+    {
+      "time": "17:31:35",
+      "commit": "10e8bfabfea3d1990337071ad1c95dbbfd52ae7c",
+      "subject": "Cover both installer crates in the merge plan and isolate the check suite",
+      "merge": false
+    },
+    {
+      "time": "17:43:51",
+      "commit": "6f7959b94c03bfb754727483d1fa06552adbb96c",
+      "subject": "Use the uncovered merge list for Windows status and catch-up runs",
+      "merge": false
+    },
+    {
+      "time": "17:48:56",
+      "commit": "88db4a8e157d13dfbb700404727c70dc56a3713e",
+      "subject": "Apply terrain tint before seasonal recolouring and check it on the GPU",
+      "merge": false
+    },
+    {
+      "time": "18:47:45",
+      "commit": "10c55a10f768987f4e6f4374c7b21b45b235ad8c",
+      "subject": "Merge codex/drive-map-check (#18) into the OCW review batch",
+      "merge": true
+    },
+    {
+      "time": "18:47:47",
+      "commit": "14edcc1efa3772ea469f800dcc136cc7f4635dcd",
+      "subject": "Merge codex/web-perf-map (#19) into the OCW review batch",
+      "merge": true
+    },
+    {
+      "time": "18:47:48",
+      "commit": "7e06a55f974959f532d2a330010011cd290daabd",
+      "subject": "Merge codex/merge-check-coverage (#20) into the OCW review batch",
+      "merge": true
+    },
+    {
+      "time": "18:47:51",
+      "commit": "d8090221c0300118e6e40a8e81ce9efd4c0c346e",
+      "subject": "Merge codex/windows-catchup-status (#21) into the OCW review batch",
+      "merge": true
+    },
+    {
+      "time": "18:47:52",
+      "commit": "24f910438fc86f28f60f9516f8107c388bf5dece",
+      "subject": "Merge codex/web-grass-colour (#22) into the OCW review batch",
+      "merge": true
+    },
+    {
+      "time": "18:50:25",
+      "commit": "33b2249c8c30011b031368777fffbb1eb84e3959",
+      "subject": "Merge codex/water-stream-continuity (#17) into the OCW review batch",
+      "merge": true
+    },
+    {
+      "time": "18:50:26",
+      "commit": "22cbcee97f34810adaf3762a8bc8cf73b149bc0e",
+      "subject": "Order the six specification entries by pull request number",
+      "merge": false
+    },
+    {
+      "time": "20:26:24",
+      "commit": "074a39a9108a2655ae81c7d29b8f03c1a25b7a6a",
+      "subject": "Spec: version numbers at landing (13.29, 13.28, 13.27, 13.26, 13.25, 13.24)",
+      "merge": false
+    },
+    {
+      "time": "20:27:09",
+      "commit": "3cf22509edbccfec67a20aeb48f441366935bf3e",
+      "subject": "Draw stream edges only while their supporting ground is visible",
+      "merge": false
+    },
+    {
+      "time": "22:21:24",
+      "commit": "2a3b43541101714eae6499579e10ef7fd1d56ccf",
+      "subject": "Merge pull request #23 from newkit/codex/17-22-batch",
+      "merge": true
+    }
+  ],
+  "merges": 8,
+  "images": 27,
+  "videos": 1,
+  "lines_added": 3868,
+  "tests": 8151,
+  "features": [
+    {
+      "version": "13.24",
+      "commit": "2a3b43541101714eae6499579e10ef7fd1d56ccf",
+      "title": "Continuous streams at the end of a carved bed"
+    },
+    {
+      "version": "13.25",
+      "commit": "2a3b43541101714eae6499579e10ef7fd1d56ccf",
+      "title": "Full log checks for long desktop recordings"
+    },
+    {
+      "version": "13.26",
+      "commit": "2a3b43541101714eae6499579e10ef7fd1d56ccf",
+      "title": "Proof of visible terrain for browser benchmarks"
+    },
+    {
+      "version": "13.27",
+      "commit": "2a3b43541101714eae6499579e10ef7fd1d56ccf",
+      "title": "Installer tools included in the merge tests"
+    },
+    {
+      "version": "13.28",
+      "commit": "2a3b43541101714eae6499579e10ef7fd1d56ccf",
+      "title": "Windows test backlog counts pending merges"
+    },
+    {
+      "version": "13.29",
+      "commit": "2a3b43541101714eae6499579e10ef7fd1d56ccf",
+      "title": "Winter grass keeps its straw colour"
+    }
+  ],
+  "scope": "Selected stills and the continuous flight used by the film. The code review covers changes landed through pull request #23."
+}
