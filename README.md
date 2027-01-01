@@ -15,14 +15,14 @@ day becomes a short video (title, a time-lapse of the whole day, the story in
 chapters, today's features, the numbers), and the days are joined into one
 growing diary video.
 
-<p align="center"><a href="https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it/days/2026-12-29/w/225637-water-detail-ready-08-pond-bendern-close-after.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
+<p align="center"><a href="https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it/days/2026-12-31/w/085521-codex-bank.png.jpg" width="860" alt="The OCW Build Diary"></a></p>
 
 **[The OCW Build Diary's site](https://ocw-art.newk.it/)** (the diary video, a page per day with its video, pictures and journal) ·
 **▶ [Watch the whole diary](https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4)** ·
 [All files](https://ocw-files.newk.it/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**49 build days** · **3810** commits · **50548** pictures · **1286** videos · **49.86 billion** tokens · **≈ 1,302 kg CO2e (221–7,437) – about as much as 7,940 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
+**51 build days** · **3858** commits · **50601** pictures · **1293** videos · **53.88 billion** tokens · **≈ 1,302 kg CO2e (221–7,437) – about as much as 7,940 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
 
 ## How the game grew
 
@@ -38,7 +38,34 @@ growing diary video.
 <table><tr><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it/days/2026-11-30/#1023"><img src="https://ocw-art.newk.it/days/2026-11-30/t/205740-web-web-account-signed-in.jpg.jpg" width="200" alt="Day 20 – accounts: the made-up Ada Rider signed in with Google"></a><br><sub>Day 20 – accounts: the made-up Ada Rider signed in with Google</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it/days/2026-12-01/#1024"><img src="https://ocw-art.newk.it/days/2026-12-01/t/141512-scenes-2026-12-01-home-andorra-r2-home-andorra-grau-roig-wide.jpg.jpg" width="200" alt="Day 21 – Andorra for the home page: riders below Grau Roig, the snowy Pyrenees behind"></a><br><sub>Day 21 – Andorra for the home page: riders below Grau Roig, the snowy Pyrenees behind</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it/days/2026-12-01/#1125"><img src="https://ocw-art.newk.it/days/2026-12-01/t/164203-dc6caacc-shot-wayland-dressing-room-newkit-jersey.jpg.jpg" width="200" alt="Day 21 – the dressing room&#x27;s character editor: the newk it kit chosen right on the body"></a><br><sub>Day 21 – the dressing room&#x27;s character editor: the newk it kit chosen right on the body</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it/days/2026-12-02/#315"><img src="https://ocw-art.newk.it/days/2026-12-02/t/091830-393be9d0-shot-wayland-decor-a-right.jpg.jpg" width="200" alt="Day 22 – the workshop decorated: posters of made-up races and brands by the bench"></a><br><sub>Day 22 – the workshop decorated: posters of made-up races and brands by the bench</sub></td></tr></table>
 <table><tr><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it/days/2026-12-02/#319"><img src="https://ocw-art.newk.it/days/2026-12-02/t/091930-393be9d0-shot-wayland-decor-a-photo-wall.jpg.jpg" width="200" alt="Day 22 – the photo wall: the rider&#x27;s own photos pinned like a pin board"></a><br><sub>Day 22 – the photo wall: the rider&#x27;s own photos pinned like a pin board</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it/days/2026-12-03/#9"><img src="https://ocw-art.newk.it/days/2026-12-03/t/024505-perf-leela-scenes-forest-graph.jpg.jpg" width="200" alt="Day 23 – frame-rate tests: the performance graph in the HUD on the Mummelsee forest scene"></a><br><sub>Day 23 – frame-rate tests: the performance graph in the HUD on the Mummelsee forest scene</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it/days/2026-12-05/#244"><img src="https://ocw-art.newk.it/days/2026-12-05/t/180704-76ad895e-dirty-shot-globe-blackforest.jpg.jpg" width="200" alt="Day 25 – the region picker&#x27;s own globe: the Black Forest&#x27;s built tiles, ready to download for offline rides"></a><br><sub>Day 25 – the region picker&#x27;s own globe: the Black Forest&#x27;s built tiles, ready to download for offline rides</sub></td><td align="center" valign="top" width="25%"><a href="https://ocw-art.newk.it/days/2026-12-06/#181"><img src="https://ocw-art.newk.it/days/2026-12-06/t/084047-f9ac72e1-dirty-shot-wayland-fv-globe-near-high.jpg.jpg" width="200" alt="Day 26 – the far view: coarser tiles draw the land beyond the loaded world, here the Alps from the globe&#x27;s near view"></a><br><sub>Day 26 – the far view: coarser tiles draw the land beyond the loaded world, here the Alps from the globe&#x27;s near view</sub></td></tr></table>
 
+Days 50 and 51 include the selected footage and aggregate token counts in UTC.
+The energy estimate excludes these two days because their machine logs are incomplete.
+
 ## The build days
+
+### Day 51 · 2026-12-31 — Under the road
+
+*Two lanes, a mountain brook and a last ride before midnight.*
+
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-51-2026-12-31.mp4"><img src="https://ocw-art.newk.it/days/2026-12-31/t/085521-codex-bank.png.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-51-2026-12-31.mp4">day video</a> (71.8 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-31/#1"><img src="https://ocw-art.newk.it/days/2026-12-31/t/012854-codex-meadow.png.jpg" width="200" alt="codex meadow"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-31/#17"><img src="https://ocw-art.newk.it/days/2026-12-31/t/090921-codex-overhead.png.jpg" width="200" alt="codex overhead"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-31/#32"><img src="https://ocw-art.newk.it/days/2026-12-31/t/203120-codex-town.png.jpg" width="200" alt="codex town"></a></td></tr></table>
+
+[Gallery](https://ocw-art.newk.it/days/2026-12-31/) · [▶ Day video](https://ocw-files.newk.it/art/videos/ocw-diary-day-51-2026-12-31.mp4) · [⇩ Day zip](https://ocw-files.newk.it/art/days/ocw-build-history-2026-12-31.zip) (58.9 MB)
+
+Data: [day script](days/2026-12-31.toml) · [journal](build-history/2026-12-31/journal.md) · [journal (JSON)](build-history/2026-12-31/journal.json) · [tokens](build-history/2026-12-31/tokens.json) · [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-31/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-31.zip) (4.8 MB)
+
+**30** commits · **23** merges · spec 13.30 → 13.50 · **26** pictures · **6** videos · **1.75 billion** tokens · music: lofi
+
+### Day 50 · 2026-12-30 — Where the stream went
+
+*A path cuts a brook in two. A winter meadow turns pink. We ride back.*
+
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-50-2026-12-30.mp4"><img src="https://ocw-art.newk.it/days/2026-12-30/t/193251-codex-meadow-new.png.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-50-2026-12-30.mp4">day video</a> (35.5 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-30/#3"><img src="https://ocw-art.newk.it/days/2026-12-30/t/155220-codex-safari-new.jpg.jpg" width="200" alt="codex safari new"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-30/#17"><img src="https://ocw-art.newk.it/days/2026-12-30/t/212018-codex-cross0.png.jpg" width="200" alt="codex cross0"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-30/#28"><img src="https://ocw-art.newk.it/days/2026-12-30/t/222844-codex-masca.png.jpg" width="200" alt="codex masca"></a></td></tr></table>
+
+[Gallery](https://ocw-art.newk.it/days/2026-12-30/) · [▶ Day video](https://ocw-files.newk.it/art/videos/ocw-diary-day-50-2026-12-30.mp4) · [⇩ Day zip](https://ocw-files.newk.it/art/days/ocw-build-history-2026-12-30.zip) (24.7 MB)
+
+Data: [day script](days/2026-12-30.toml) · [journal](build-history/2026-12-30/journal.md) · [journal (JSON)](build-history/2026-12-30/journal.json) · [tokens](build-history/2026-12-30/tokens.json) · [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-30/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-30.zip) (3.2 MB)
+
+**18** commits · **8** merges · spec 13.24 → 13.29 · **27** pictures · **1** video · **2.27 billion** tokens · music: melodic-deep-house
 
 ### Day 49 · 2026-12-29 — Water you can see
 
@@ -723,6 +750,9 @@ Needs Python 3.11+, ffmpeg with libass, git-lfs, `zip`, the Lato font and
 `gh` (logged in); publishing needs the OCW checkout's deploy kit with the
 deploy server's entry (`scripts/deploy-server.sh`, OCW's spec 11.6). `make deps` checks them, installs ffmpeg, git-lfs and zip
 (apt or dnf; on macOS it prints the `brew` line) and runs `git lfs install`.
+For the new instrument sounds and stereo mix from Day 51 onwards, install
+NumPy for the Python used on each render machine (e.g. `python3-numpy` on
+Debian). Without it the renderer warns and uses the original mono band.
 The tool reads OCW from a checkout next to this one (`../OCW`; `OCW_REPO` or
 `ocw_repo` in a git-ignored `ocw-art.toml` point elsewhere).
 

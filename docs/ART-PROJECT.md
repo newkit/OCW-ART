@@ -697,6 +697,18 @@ One calm style for every text of the video (`ocwart/look.py`; since 3.24):
 - **Music** (`music.py`): synthesised by the tool itself (no samples, no
   licences), deterministic from the day's seed. The same seed gives the same
   samples, in every process.
+- **Performance from Day 51** (`ensemble.py`, `instruments.py`, `stereo.py`).
+  The lo-fi and funk bands use velocity-sensitive electric keys, plucked
+  strings with body resonances, and percussion with separate attack and decay.
+  The other twelve styles keep their existing instruments. A seed per part
+  and bar varies touch, note length and timing without moving the beat grid
+  used for pictures and captions. The shared mix adds room reflections and
+  stereo width while keeping effects centred and preserving the mono sum.
+  Set `music_stereo = false` in the day script to render the mix in mono.
+  Render with NumPy installed in the selected Python interpreter. Without
+  NumPy a warning identifies the fallback to the original mono band. Use
+  the same dependency versions on each renderer for reproducible output.
+  Days 1–50 retain their original code path without loading NumPy.
 - **A style per day** (decided by the user 2026-11-14: "make different music
   for different days"). Each day has its own musical identity: a band
   (timbres), a mode, a groove (swing), a drum kit and its own chord

@@ -51,12 +51,15 @@ segment that holds its middle.
 
 from __future__ import annotations
 
+from importlib.util import find_spec
 import math
+import warnings
 import random
 import zlib
 from array import array
 
 RATE = 44100
+NEW_MIX_FROM = 51
 
 NOTE = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6,
         "G": 7, "G#": 8, "Ab": 8, "A": 9, "A#": 10, "Bb": 10, "B": 11}
@@ -535,6 +538,14 @@ class Music:
     def __init__(self, bpm=108, key="C", seed=1, style=None, mode=None):
         self.bpm, self.seed = bpm, seed
         self.style_name = style_for(seed, style)
+        # render.Ctx passes the day number as seed. Keep archived mixes
+        # on their original code path without importing NumPy.
+        self.new_mix = isinstance(seed, int) and seed >= NEW_MIX_FROM
+        if self.new_mix and find_spec("numpy") is None:
+            warnings.warn("NumPy is unavailable. Rendering with the original mono band.",
+                          RuntimeWarning, stacklevel=2)
+            self.new_mix = False
+        self._played = self.new_mix and self.style_name in ("lofi", "funk")
         self.st = STYLES[self.style_name]
         self.mode_name = mode or self.st["mode"]
         if self.mode_name not in MODES:
@@ -563,6 +574,11 @@ class Music:
 
     # ---------------------------------------------------------- sounds
     def tone(self, wave, semi, n, vib=0.0):
+        if self._played:
+            from .ensemble import VOICES, cue
+
+            if wave in VOICES[self.style_name]:
+                return cue(self, wave, semi, n, vib)
         key = (wave, semi, n, vib)
         t = self._tones.get(key)
         if t is not None:
@@ -1017,6 +1033,10 @@ class Music:
         return round((s + sw) * self.step)
 
     def bar(self, spec) -> list:
+        if self._played:
+            from .ensemble import Bar
+
+            return Bar(self, 0).play(spec).tolist()
         got = self._bars.get(spec)
         if got is not None:
             return got
@@ -1105,6 +1125,10 @@ class Music:
     def render(self, seconds, segments, duck=()):
         """The soundtrack, `seconds` long: an array of floats, loudness
         normalised (RMS about −19 dBFS, peaks at most −2.5 dBFS)."""
+        if self.new_mix:
+            from .ensemble import render
+
+            return render(self, seconds, segments, duck)
         n = round(seconds * RATE)
         out = [0.0] * (n + self.TAIL)
         for b, spec in enumerate(self.plan(seconds, segments)):

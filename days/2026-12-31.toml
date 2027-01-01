@@ -1,0 +1,134 @@
+title = "Under the road"
+tagline = "Two lanes, a mountain brook and a last ride before midnight."
+hero = "085521-codex-bank.png"
+hero_subject = "right"
+style = "lofi"
+mode = "major"
+key = "F"
+bpm = 92
+mood = "paper"
+pace = "script"
+layout = "left"
+timelapse = false
+features_roll = true
+music_stereo = true
+tests = 8370
+outro = "Version 0.2.18 went live at 20:11 UTC. See you in the new year."
+stats = [[21, "SPEC CHANGES"], [16, "PRS TESTED TOGETHER"], [8370, "LINUX TESTS PASSED"], [6, "CAMERA FLIGHTS"]]
+
+[[chapter]]
+time = "01:28"
+title = "Follow the gravel"
+caption = "From the air, a thin line of gravel traces the bends of a mountain brook."
+shots = [
+  {file="012854-codex-meadow.png", seconds=4.2, subject=[0.49,0.43]},
+  {file="012906-codex-gravel.png", seconds=3.0, subject=[0.60,0.51]},
+  {file="012912-codex-stream-bend.png", seconds=4.1, subject=[0.65,0.50]}
+]
+
+[[chapter]]
+time = "03:47"
+title = "A step between lanes"
+caption = "At the Túnel de la Tàpia, the biggest step between lanes shrank from 1.61 m to 3.6 cm in the test build."
+shots = [
+  {file="034706-codex-old-approach.png", seconds=3.5, subject=[0.57,0.49]},
+  {split=["034736-codex-old-lanes.png","034849-codex-new-lanes.png"], seconds=8.5, subject=[0.54,0.51]}
+]
+
+[[chapter]]
+time = "07:30"
+title = "Two blue lines"
+caption = "We fly over Andorra. On either side of the road, the same stream ends in the grass."
+shots = [
+  {file="073027-codex-pine-trees.mp4", seconds=5.8, start=0.36, subject=[0.54,0.48]},
+  {file="073057-codex-flight.mp4", seconds=7.1, start=0.2, subject=[0.49,0.5]}
+]
+
+[[chapter]]
+time = "08:31"
+title = "A way through"
+caption = "Our first prototype puts a tall concrete wall around the pipe. Here is the same spot with the wall removed."
+panel = "top-right"
+shots = [
+  {file="083143-codex-cement.png", seconds=5.4, subject=[0.51,0.67]},
+  {file="083404-codex-verge.png", seconds=5.0, subject=[0.51,0.67]}
+]
+
+[[chapter]]
+time = "08:54"
+title = "Ribs and ripples"
+caption = "Black plastic has tight ribs. Concrete has a smooth lip. The wider ridges of steel catch the sun."
+panel = "top-left"
+shots = [
+  {file="085434-codex-black.png", seconds=4.0, subject=[0.58,0.69]},
+  {file="085521-codex-bank.png", seconds=4.0, subject=[0.59,0.69]},
+  {file="085608-codex-metal.png", seconds=4.0, subject=[0.58,0.69]}
+]
+
+[[chapter]]
+time = "08:58"
+title = "Around the bend"
+caption = "The road curves away from the brook. On the outside of the bend, the bank reaches farther to meet the pipe."
+shots = [
+  {file="085846-codex-slope.mp4", seconds=6.9, start=0.25, subject=[0.5,0.48]},
+  {file="085926-codex-turn.mp4", seconds=7.1, start=0.2, subject=[0.5,0.48]}
+]
+
+[[chapter]]
+time = "09:09"
+title = "From bank to bank"
+caption = "From directly above, the two openings line up. Drop down and you can see how far the water sits below the road."
+shots = [
+  {file="090921-codex-overhead.png", seconds=5.0, subject=[0.50,0.53]},
+  {file="091003-codex-inlet.png", seconds=5.5, subject=[0.50,0.63]}
+]
+
+[[chapter]]
+time = "10:38"
+title = "At the waterline"
+caption = "Stones fill the gap up to the verge. The rim stays just above the water."
+panel = "top-left"
+shots = [
+  {file="103854-codex-crossing.png", seconds=3.9, subject=[0.51,0.54]},
+  {file="103926-codex-plastic.png", seconds=3.9, subject=[0.54,0.63]},
+  {file="104013-codex-stones.png", seconds=3.9, subject=[0.54,0.63]}
+]
+
+[[chapter]]
+time = "10:42"
+title = "One last pass"
+caption = "Two more flights over the test crossings. The pipe mouths stay visible as the camera turns."
+shots = [
+  {file="104255-codex-road-curve.mp4", seconds=6.8, start=0.32, subject=[0.50,0.53]},
+  {file="104335-codex-mountain-road.mp4", seconds=6.8, start=0.32, subject=[0.50,0.53]}
+]
+
+[[chapter]]
+time = "19:14"
+title = "Lights on"
+caption = "By evening the Linux builds are ready. A red tail light marks the first metres of each test ride."
+shots = [
+  {file="191445-codex-headlight.png", seconds=4.6, subject=[0.47,0.59]},
+  {file="191503-codex-night-ride.png", seconds=4.6, subject=[0.47,0.59]}
+]
+
+[[chapter]]
+time = "19:54"
+title = "Pick a jersey"
+caption = "In the WebKit test the rider stays in view as the jerseys change. The wide screen leaves room for the mirror."
+panel = "bottom-left"
+shots = [
+  {file="195455-codex-blue.jpg", seconds=2.7, page=true},
+  {file="195614-codex-red.jpg", seconds=2.7, page=true},
+  {file="195727-codex-green.jpg", seconds=2.7, page=true},
+  {file="195845-codex-orange.jpg", seconds=2.7, page=true},
+  {file="200007-codex-workshop.jpg", seconds=4.2, page=true}
+]
+
+[[chapter]]
+time = "20:31"
+title = "Back on the bike"
+caption = "After the release, a final ride in the mobile browser takes us up to the crossing."
+shots = [
+  {file="203120-codex-town.png", seconds=7.8, page=true}
+]

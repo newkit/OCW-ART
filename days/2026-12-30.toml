@@ -1,0 +1,106 @@
+title = "Where the stream went"
+tagline = "A path cuts a brook in two. A winter meadow turns pink. We ride back."
+hero = "193251-codex-meadow-new.png"
+hero_subject = "right"
+style = "melodic-deep-house"
+mode = "dorian"
+key = "D"
+bpm = 112
+mood = "night"
+pace = "script"
+layout = "left"
+timelapse = false
+features_roll = true
+outro = "Six fixes reached main. The new maps are still in the lab."
+stats = [[6, "PULL REQUESTS"], [8151, "LINUX TESTS PASSED"], [16, "BROWSER FLIGHTS"], [33, "ROUTE CHECKS"]]
+
+[[chapter]]
+time = "03:48"
+title = "The brook meets a path"
+caption = "In Malbun the detailed riverbed stopped at the trail. The water kept going."
+shots = [
+  {file="034821-codex-water-flight.mp4", seconds=5.5, start=0.25, subject=[0.5, 0.45]},
+  {file="034821-codex-water-flight.mp4", seconds=5.5, start=12.25, subject=[0.5, 0.45]},
+  {file="034821-codex-water-flight.mp4", seconds=5.5, start=24.12, speed=0.80, subject=[0.5, 0.45]}
+]
+
+[[chapter]]
+time = "15:49"
+title = "An empty jersey"
+caption = "WebKit lost the rider in the fitting room. With the workaround, the rider stayed for a full minute."
+shots = [
+  {split=["154914-codex-safari-old.jpg","155220-codex-safari-new.jpg"], seconds=7.6, page=true},
+  {file="190028-codex-gear.jpg", seconds=3.6, page=true},
+  {file="190735-codex-hills.jpg", seconds=3.8}
+]
+
+[[chapter]]
+time = "16:06"
+title = "Pink grass in Bad Herrenalb"
+caption = "The local tint amplified blue in the winter straw. Now the season sets the final colour."
+shots = [
+  {split=["160607-codex-grass-before.png","160631-codex-grass-after.png"], seconds=8.5, subject="left"}
+]
+
+[[chapter]]
+time = "19:32"
+title = "Follow the bank"
+caption = "A short taper carries the water across the join. The camera can follow it all the way upstream."
+shots = [
+  {split=["193219-codex-meadow-old.png","193251-codex-meadow-new.png"], seconds=7.5, subject="right"},
+  {file="193256-codex-source.png", seconds=4.5, subject="right"}
+]
+
+[[chapter]]
+time = "20:49"
+title = "Turn towards Vaduz"
+caption = "Simulated phone sensors turn the view from the steeple towards the mountains. The camera stays off."
+shots = [
+  {file="204916-codex-south.png", seconds=4.3, page=true},
+  {file="204920-codex-west.png", seconds=4.3, page=true},
+  {file="212309-codex-pin.png", seconds=4.4, page=true}
+]
+
+[[chapter]]
+time = "21:20"
+title = "Sixteen flights at 60 Hz"
+caption = "Both views held 60 fps with the same tiles loaded. Detailed banks took 20 to 26% more map data."
+shots = [
+  {split=["212053-codex-cross1.png","212018-codex-cross0.png"], seconds=6.4, labels=["PLAIN","DETAILED"]},
+  {split=["212208-codex-cross3.png","212134-codex-cross2.png"], seconds=6.4, labels=["PLAIN","DETAILED"]}
+]
+
+[[chapter]]
+time = "22:09"
+title = "A roof across the road"
+caption = "On Tenerife the tunnel arch poked through the path. The test build leaves room to ride above it."
+shots = [
+  {split=["192146-codex-portal-old.png","220951-codex-portal-new.png"], seconds=7.0},
+  {split=["192136-codex-street-old.png","220941-codex-street-new.png"], seconds=6.4}
+]
+
+[[chapter]]
+time = "22:16"
+title = "One rail too many"
+caption = "Two barriers squeezed the path on an Andorran bridge. Watch the left edge of the deck."
+shots = [
+  {split=["194111-codex-rail-old.png","221637-codex-rail-new.png"], seconds=7.5, subject="left"}
+]
+
+[[chapter]]
+time = "22:23"
+title = "Try it on"
+caption = "In the workshop preview you can inspect a wheel, change gears and pick a jersey before you buy."
+shots = [
+  {file="222327-codex-wheels.png", seconds=4, page=true},
+  {file="222350-codex-gears.png", seconds=4, page=true},
+  {file="222546-codex-jersey.png", seconds=4, page=true}
+]
+
+[[chapter]]
+time = "22:28"
+title = "The missing turn at Masca"
+caption = "The bike stopped advancing at a junction. After the fix, all 33 route checks passed."
+shots = [
+  {file="222844-codex-masca.png", seconds=8.4, page=true}
+]
