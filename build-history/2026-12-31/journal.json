@@ -1,0 +1,310 @@
+{
+  "number": 51,
+  "date": "2026-12-31",
+  "commits": [
+    {
+      "time": "01:29:34",
+      "commit": "2043232c73d44c1ca925a48cf48f76a4e964eca3",
+      "subject": "Bring the verified purchase correction from #24 into the workshop",
+      "merge": true
+    },
+    {
+      "time": "01:29:37",
+      "commit": "4937fb406c467ab5d77993456bcaba1eb80f83d3",
+      "subject": "Name the workshop picture node query",
+      "merge": false
+    },
+    {
+      "time": "01:30:06",
+      "commit": "80c3ea998fe5fe005ef5f2462a8d76f59976d460",
+      "subject": "Pause ride tips while the browser workshop is open",
+      "merge": false
+    },
+    {
+      "time": "02:00:36",
+      "commit": "1bd41e3f85d99199b525c4e4dd09fd9b292b564c",
+      "subject": "Prepare junction rules in parallel within each road block",
+      "merge": false
+    },
+    {
+      "time": "03:10:22",
+      "commit": "c106fd27ec7af713057c88e68f7310fdc7281e94",
+      "subject": "Level overlapping one-way tunnel lanes without moving the surrounding roads",
+      "merge": false
+    },
+    {
+      "time": "03:10:57",
+      "commit": "b652fa370efb76defd95101bd54738774ad7e9a6",
+      "subject": "Merge main after #23 into tunnel lane levels",
+      "merge": true
+    },
+    {
+      "time": "04:04:41",
+      "commit": "0d35a20294b8abdfe7766abdac6210fd17505af1",
+      "subject": "Keep tunnel sections and layers attached to streamed road pieces",
+      "merge": false
+    },
+    {
+      "time": "04:38:09",
+      "commit": "c64afef1912be7b3e408b6b404ddb0228f6068a9",
+      "subject": "Keep grass between the ruts of unpaved tracks only",
+      "merge": false
+    },
+    {
+      "time": "08:00:49",
+      "commit": "a1fcb48d61e34a0e197cf6d2d128306267e9a964",
+      "subject": "Assign spec versions for #27 at landing: 13.31, 13.30",
+      "merge": false
+    },
+    {
+      "time": "10:08:51",
+      "commit": "28637acbdf8115141005bd490799ba001c6f9ef3",
+      "subject": "Merge pull request #27 from newkit/codex/web-location-ar",
+      "merge": true
+    },
+    {
+      "time": "10:09:42",
+      "commit": "17bcdd8ffc517ab8a798bea27804648080ee3315",
+      "subject": "Merge main into #24 and assign spec 13.32",
+      "merge": true
+    },
+    {
+      "time": "10:11:24",
+      "commit": "ef39bdafa839bc3702f8370f04cf031b67a765a9",
+      "subject": "Check #25 on top of #24 and assign spec 13.33",
+      "merge": true
+    },
+    {
+      "time": "10:11:45",
+      "commit": "5c741d21662d16c32d466cba2cf1a468b308e4ab",
+      "subject": "Check #26 on top of #25 and assign spec 13.34",
+      "merge": true
+    },
+    {
+      "time": "11:12:46",
+      "commit": "17c895f0eac5b394d744281cc0b58b4c8eb875f8",
+      "subject": "Merge #24 (codex/purchase-one-intent) into the joint integration branch",
+      "merge": true
+    },
+    {
+      "time": "11:12:47",
+      "commit": "1853d3e9e76eeeb70947324d23a035989724e9d8",
+      "subject": "Merge #25 (codex/vr-junction) into the joint integration branch",
+      "merge": true
+    },
+    {
+      "time": "11:12:47",
+      "commit": "469965dfd2568c29348c1290bdc2eed3ae9559c4",
+      "subject": "Merge #26 (codex/road-place-levels) into the joint integration branch",
+      "merge": true
+    },
+    {
+      "time": "11:12:49",
+      "commit": "b4819fd22415b60c8dd3a0d328bad67bd3cc9d98",
+      "subject": "Merge #28 (codex/water-detail-builds) into the joint integration branch",
+      "merge": true
+    },
+    {
+      "time": "11:12:51",
+      "commit": "9dc083b27ab9af6d905ba01adacf82d24fc9cea5",
+      "subject": "Merge #29 (codex/webkit-dressing-room) into the joint integration branch",
+      "merge": true
+    },
+    {
+      "time": "11:12:53",
+      "commit": "fc7d5b646c1b25db3ef01afe2689cb9a2a6ee2b2",
+      "subject": "Merge #30 (codex/bridge-parapets) into the joint integration branch",
+      "merge": true
+    },
+    {
+      "time": "11:12:55",
+      "commit": "0f667a1161404de903c658aca32c94f745c905c4",
+      "subject": "Merge #31 (codex/tenerife-steep-roads) into the joint integration branch",
+      "merge": true
+    },
+    {
+      "time": "11:12:57",
+      "commit": "f9bbbd91f982ccd9dee7a4772b2f46322e35a259",
+      "subject": "Merge #32 (codex/web-forget-power) into the joint integration branch",
+      "merge": true
+    },
+    {
+      "time": "11:12:59",
+      "commit": "52ed872f1886b38275912ed29413d817c723eec7",
+      "subject": "Merge #33 (codex/junction-preview-check) into the joint integration branch",
+      "merge": true
+    },
+    {
+      "time": "11:13:01",
+      "commit": "031bbda8660ff4c2076573eb93c33cd2c4d94167",
+      "subject": "Merge #34 (codex/dashboard-workflow-reviewers) into the joint integration branch",
+      "merge": true
+    },
+    {
+      "time": "11:13:03",
+      "commit": "0f3d981463187752e981a99c5a48abe360231aa4",
+      "subject": "Merge #35 (codex/masca-ride-check) into the joint integration branch",
+      "merge": true
+    },
+    {
+      "time": "11:13:05",
+      "commit": "c79717ff2e389a773c7d992abd2cd4107535dcf7",
+      "subject": "Merge #36 (codex/map-junction-workers) into the joint integration branch",
+      "merge": true
+    },
+    {
+      "time": "11:13:23",
+      "commit": "056be27f15981342f33eb38cfdf0289c1beb12b2",
+      "subject": "Merge #37 (codex/workshop-stage-5) into the joint integration branch",
+      "merge": true
+    },
+    {
+      "time": "11:13:25",
+      "commit": "d012e152f704011121c89536d503d6314b0c1db2",
+      "subject": "Merge #38 (codex/tunnel-lane-levels) into the joint integration branch",
+      "merge": true
+    },
+    {
+      "time": "11:13:27",
+      "commit": "c6610a12eb8e0c24daa5e24170f8f10394040163",
+      "subject": "Merge #39 (codex/tunnel-block-sections) into the joint integration branch",
+      "merge": true
+    },
+    {
+      "time": "11:13:28",
+      "commit": "5bb3f79e047ec99810b0a90df8a26333167f80eb",
+      "subject": "Merge #40 (codex/track-grass) into the joint integration branch",
+      "merge": true
+    },
+    {
+      "time": "15:16:57",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+      "merge": true
+    }
+  ],
+  "merges": 23,
+  "images": 26,
+  "videos": 6,
+  "lines_added": 2286,
+  "tests": 8370,
+  "features": [
+    {
+      "version": "13.30",
+      "commit": "28637acbdf8115141005bd490799ba001c6f9ef3",
+      "title": "Show the rider's location on the browser map"
+    },
+    {
+      "version": "13.31",
+      "commit": "28637acbdf8115141005bd490799ba001c6f9ef3",
+      "title": "Look around the world by turning a phone"
+    },
+    {
+      "version": "13.32",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Prevent double charges on workshop retries"
+    },
+    {
+      "version": "13.33",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Leave room for junction arrows in VR"
+    },
+    {
+      "version": "13.34",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Keep a returning ramp above its tunnel"
+    },
+    {
+      "version": "13.35",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Build detailed water for a whole region"
+    },
+    {
+      "version": "13.36",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Blend the ends of detailed stream banks"
+    },
+    {
+      "version": "13.37",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Keep the rider and floor visible in Safari"
+    },
+    {
+      "version": "13.38",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Fit one rail between the road and the footway"
+    },
+    {
+      "version": "13.39",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Flag steep sections of the ridden road"
+    },
+    {
+      "version": "13.40",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Clear stale watts after a sensor disconnects"
+    },
+    {
+      "version": "13.41",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Catch browser errors during junction checks"
+    },
+    {
+      "version": "13.42",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Count dashboard reviewers separately"
+    },
+    {
+      "version": "13.43",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Keep saved rides moving through road joins"
+    },
+    {
+      "version": "13.44",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Prepare junctions on several CPU cores"
+    },
+    {
+      "version": "13.45",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Group workshop choices in three tabs"
+    },
+    {
+      "version": "13.46",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Show whole wheels and gears in the workshop"
+    },
+    {
+      "version": "13.47",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Pause riding tips while the workshop is open"
+    },
+    {
+      "version": "13.48",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Level the two lanes inside a shared tunnel"
+    },
+    {
+      "version": "13.49",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Carry road markings to the tunnel entrance"
+    },
+    {
+      "version": "13.50",
+      "commit": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+      "title": "Keep grass off paved tracks"
+    }
+  ],
+  "scope": "Selected game footage from 31 December. Commits by author date in UTC through pull request #41, including integration merges. Lines added count non-merge commits. The culverts are a separate prototype.",
+  "day": "2026-12-31",
+  "tokens": {
+    "total": {
+      "cache_read": 1734098216,
+      "cache_write": 0,
+      "input": 15680362,
+      "messages": 11457,
+      "output": 3335910,
+      "total": 1753114488
+    }
+  }
+}
