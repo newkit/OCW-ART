@@ -1,0 +1,100 @@
+# OCW Build Diary - day 50 (docs/ART-PROJECT.md 4 describes every field).
+# Shots are files in build-history/2026-12-30/.
+# Privacy check: every picture is the app's own render, or the app in a test browser on a build machine,
+# with made-up riders and test places. Withheld (build-history/withheld.txt): page logs of the
+# workshop browser tests.
+
+title = "Held back"
+tagline = "In which a release is ready, and then Safari loses the rider."
+hero = "131519-water-detail-fixes-after-and-gap0-above.jpg"
+hero_subject = [0.05, 0.4, 0.95, 0.75]
+bpm = 172
+key = "D"
+mode = "minor"
+style = "liquid-dnb"                # the last days: lofi, synthwave, dub, chiptune, acid
+outro = "Day 50. Much of it was still on branches, and somebody else picked it up."
+teaser = "NEXT TIME: 0.2.18 goes out."
+timelapse_skip = ["*edit*", "*compare*", "*before*", "*joined*", "*-joi*", "*-pair*", "*crop*", "*graph*", "*console*", "*join*", "*perf-web*", "*ws5-dump*"]
+
+[[chapter]]
+time = "00:55"
+title = "My bikes"
+caption = "The workshop learns to buy, try and sell a bike. Still on its branch."
+shots = [
+  { file = "005501-2026-12-29-workshop-my-bikes-sell-bike-wide.jpg", seconds = 4.6, note = "sell it, wheels and all", page = true },
+  { file = "054551-2026-12-30-workshop-stage4-review-webgpu-wide-01-my-bikes.jpg", seconds = 4.2, note = "one page for the garage", page = true },
+  { file = "054600-2026-12-30-workshop-stage4-review-webgpu-wide-04-asked.jpg", seconds = 4.6, note = "it asks before you pay", page = true },
+]
+
+[[chapter]]
+time = "01:39"
+title = "0.2.18, almost"
+caption = "The release is built and its files go on test, from Linux to Windows and the browser."
+shots = [
+  { card = true, seconds = 4.5, text = "13.22: no more dark blocks on the floor in WebGL 2" },
+  { file = "033903-2026-12-30-release-0.2.18-appimage-wayland-start-room.jpg", seconds = 4.4, note = "the start room", page = true },
+  { file = "033903-2026-12-30-release-0.2.18-appimage-wayland-ride-vaduz.jpg", seconds = 4.4, note = "a ride from the AppImage" },
+]
+
+[[chapter]]
+time = "06:04"
+title = "Found wanting"
+caption = "Two browser faults: no Enter VR button at junctions, and half a rider in Safari's engine."
+shots = [
+  { file = "060440-2026-12-30-release-0.2.18-web-vr-enter-hidden-at-junction.jpg", seconds = 4.6, note = "where is Enter VR?" },
+  { file = "060440-2026-12-30-release-0.2.18-web-webkit-mac-dressing-room-window-0.2.17.jpg", seconds = 4.6, note = "where is the rest? (0.2.17 too)", page = true },
+]
+
+[[chapter]]
+time = "09:21"
+title = "One railing"
+caption = "Road and footway on one bridge share one whole barrier, or none. On its branch for now."
+shots = [
+  { file = "092135-bridge-side-parapet-fix-join-a5-above.jpg", seconds = 5.0, note = "left: a block on the road", page = true },
+]
+
+[[chapter]]
+time = "10:18"
+title = "The rider returns"
+caption = "A WebKit compiler fault kept half of some wide numbers. Padding the code works around it."
+shots = [
+  { split = ["101850-webkit-dressing-room-before-run4-mirror.jpg", "101850-webkit-dressing-room-after-run4-mirror.jpg"], seconds = 5.6, note = "legs, head, everything", subject = [0.3, 0.15, 0.7, 0.95] },
+  { split = ["101850-webkit-dressing-room-before-run4-small-pictures.jpg", "101850-webkit-dressing-room-after-run4-small-pictures.jpg"], seconds = 5.0, note = "the little tiles too" },
+]
+
+[[chapter]]
+time = "10:39"
+title = "Enter VR, always"
+caption = "The button now stays on the VR page, junction or not, and the trainer box folds away."
+shots = [
+  { split = ["103931-vr-enter-at-junction-before-desktop.jpg", "103931-vr-enter-at-junction-after-desktop.jpg"], seconds = 5.6, note = "top left", subject = [0.3, 0.45, 0.75, 0.95] },
+]
+
+[[chapter]]
+time = "11:42"
+title = "Before the rebuild"
+caption = "13.23 clears the way for new maps. On a branch, detailed streams get calmer ends."
+shots = [
+  { card = true, seconds = 5.0, text = "13.23: no tunnel wall on another way's lane, dry ground not blue" },
+  { file = "131519-water-detail-fixes-after-and-gap0-above.jpg", seconds = 4.4, note = "a stream, in one piece" },
+  { file = "131519-water-detail-fixes-after-and-gap0-rider.jpg", seconds = 4.4, note = "seen from the saddle" },
+]
+
+[[chapter]]
+time = "14:51"
+title = "Where am I?"
+caption = "Begun: a button that puts you on the road nearest to where you really are."
+shots = [
+  { file = "150807-web-my-location-chromium-ride-1-off.png", seconds = 4.4, note = "a new button, top right", page = true },
+  { file = "150807-web-my-location-chromium-ride-3-on.png", seconds = 4.4, note = "a test location", page = true },
+  { file = "150807-web-my-location-chromium-outside-asked.png", seconds = 4.6, note = "no map there yet? it asks", page = true },
+]
+
+[[chapter]]
+time = "15:08"
+title = "Out of tokens"
+caption = "The weekly limit arrives. The coordinator's jobs stop where they stand."
+shots = [
+  { card = true, seconds = 5.0, incident = "15:08" },
+  { card = true, seconds = 6.0, text = "23:21 another agent lands 13.24 to 13.29 through a pull request" },
+]

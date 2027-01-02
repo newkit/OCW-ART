@@ -15,14 +15,14 @@ day becomes a short video (title, a time-lapse of the whole day, the story in
 chapters, today's features, the numbers), and the days are joined into one
 growing diary video.
 
-<p align="center"><a href="https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it/days/2026-12-29/w/225637-water-detail-ready-08-pond-bendern-close-after.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
+<p align="center"><a href="https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4"><img src="https://ocw-art.newk.it/days/2026-12-30/w/131519-water-detail-fixes-after-and-gap0-above.jpg.jpg" width="860" alt="The OCW Build Diary"></a></p>
 
 **[The OCW Build Diary's site](https://ocw-art.newk.it/)** (the diary video, a page per day with its video, pictures and journal) ·
 **▶ [Watch the whole diary](https://ocw-files.newk.it/art/videos/ocw-build-diary.mp4)** ·
 [All files](https://ocw-files.newk.it/art/) (day zips, videos, gallery zips, every picture and video, with checksums) ·
 [The brief and the rules](docs/ART-PROJECT.md)
 
-**49 build days** · **3810** commits · **50548** pictures · **1286** videos · **49.86 billion** tokens · **≈ 1,302 kg CO2e (221–7,437) – about as much as 7,940 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
+**52 build days** · **3916** commits · **51952** pictures · **1288** videos · **50.26 billion** tokens · **≈ 1,330 kg CO2e (228–7,544) – about as much as 8,110 km by car** (estimate, the days since it is kept) · the diary video: 1.5 GB
 
 ## How the game grew
 
@@ -40,6 +40,38 @@ growing diary video.
 
 ## The build days
 
+### Day 52 · 2027-01-01 — House rules
+
+*One set of project rules for both coding tools, and dashboard questions get unique numbers.*
+
+[⇩ Day zip](https://ocw-files.newk.it/art/days/ocw-build-history-2027-01-01.zip) (81.5 kB)
+
+Data: [pictures and videos](https://ocw-files.newk.it/art/media/2027-01-01/)
+
+**10** commits · **2** merges · spec 13.51 · **0** pictures · **0** videos · **≈ 0.21 kg CO2e (0.072–0.46)** (estimate) · music: funk
+
+### Day 51 · 2026-12-31 — Out it goes
+
+*Another coding agent joins 16 pull requests, and 0.2.18 is released.*
+
+[⇩ Day zip](https://ocw-files.newk.it/art/days/ocw-build-history-2026-12-31.zip) (92 kB)
+
+Data: [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-31/)
+
+**33** commits · **24** merges · spec 13.30 → 13.50 · **0** pictures · **0** videos · **≈ 0.21 kg CO2e (0.072–0.46)** (estimate) · music: synthwave
+
+### Day 50 · 2026-12-30 — Held back
+
+*In which a release is ready, and then Safari loses the rider.*
+
+<table><tr><td align="center" valign="top"><a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-50-2026-12-30.mp4"><img src="https://ocw-art.newk.it/days/2026-12-30/t/131519-water-detail-fixes-after-and-gap0-above.jpg.jpg" width="200" alt="the day video"></a><br>▶ <a href="https://ocw-files.newk.it/art/videos/ocw-diary-day-50-2026-12-30.mp4">day video</a> (30.6 MB)</td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-30/#1"><img src="https://ocw-art.newk.it/days/2026-12-30/t/005501-2026-12-29-workshop-my-bikes-sell-bike-wide.jpg.jpg" width="200" alt="2026 12 29 workshop my bikes sell bike wide"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-30/#759"><img src="https://ocw-art.newk.it/days/2026-12-30/t/101850-webkit-dressing-room-after-run4-mirror.jpg.jpg" width="200" alt="webkit dressing room after run4 mirror"></a></td><td align="center" valign="top"><a href="https://ocw-art.newk.it/days/2026-12-30/#1167"><img src="https://ocw-art.newk.it/days/2026-12-30/t/150807-web-my-location-chromium-ride-1-off.png.jpg" width="200" alt="web my location chromium ride 1 off"></a></td></tr></table>
+
+[Gallery](https://ocw-art.newk.it/days/2026-12-30/) · [▶ Day video](https://ocw-files.newk.it/art/videos/ocw-diary-day-50-2026-12-30.mp4) · [⇩ Day zip](https://ocw-files.newk.it/art/days/ocw-build-history-2026-12-30.zip) (350.5 MB)
+
+Data: [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-30/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-30.zip) (142 MB)
+
+**63** commits · **23** merges · spec 13.22 → 13.29 · **1404** pictures · **2** videos · **404 million** tokens · **≈ 27 kg CO2e (7.4–106)** (estimate) · music: liquid-dnb
+
 ### Day 49 · 2026-12-29 — Water you can see
 
 *In which the streams finally show up, then get told to keep off the road.*
@@ -48,7 +80,7 @@ growing diary video.
 
 [Gallery](https://ocw-art.newk.it/days/2026-12-29/) · [▶ Day video](https://ocw-files.newk.it/art/videos/ocw-diary-day-49-2026-12-29.mp4) · [⇩ Day zip](https://ocw-files.newk.it/art/days/ocw-build-history-2026-12-29.zip) (574.2 MB)
 
-Data: [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-29/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-29.zip) (188.2 MB)
+Data: [day script](days/2026-12-29.toml) · [journal](build-history/2026-12-29/journal.md) · [journal (JSON)](build-history/2026-12-29/journal.json) · [tokens](build-history/2026-12-29/tokens.json) · [pictures and videos](https://ocw-files.newk.it/art/media/2026-12-29/) · [⇩ gallery zip](https://ocw-files.newk.it/art/gallery/gallery-2026-12-29.zip) (188.2 MB)
 
 **47** commits · **16** merges · spec 13.15 → 13.21 · **1369** pictures · **3** videos · **453 million** tokens · **≈ 28 kg CO2e (7.8–113)** (estimate) · music: acid
 

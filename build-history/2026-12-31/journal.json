@@ -1,0 +1,699 @@
+{
+ "day": "2026-12-31",
+ "number": 51,
+ "commits": [
+  {
+   "sha": "87dd9735",
+   "time": "00:01:15",
+   "merge": false,
+   "subject": "Keep one continuous barrier on shared bridges and leave road surfaces clear",
+   "added": 3271,
+   "removed": 173
+  },
+  {
+   "sha": "add039d8",
+   "time": "00:02:21",
+   "merge": true,
+   "subject": "Merge main after #23 into bridge parapets",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "4bb31026",
+   "time": "00:41:43",
+   "merge": false,
+   "subject": "Exercise seven available workshop pages on each test bike",
+   "added": 11,
+   "removed": 3
+  },
+  {
+   "sha": "2043232c",
+   "time": "02:29:34",
+   "merge": true,
+   "subject": "Bring the verified purchase correction from #24 into the workshop",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "4937fb40",
+   "time": "02:29:37",
+   "merge": false,
+   "subject": "Name the workshop picture node query",
+   "added": 11,
+   "removed": 9
+  },
+  {
+   "sha": "80c3ea99",
+   "time": "02:30:06",
+   "merge": false,
+   "subject": "Pause ride tips while the browser workshop is open",
+   "added": 160,
+   "removed": 0
+  },
+  {
+   "sha": "1bd41e3f",
+   "time": "03:00:36",
+   "merge": false,
+   "subject": "Prepare junction rules in parallel within each road block",
+   "added": 180,
+   "removed": 1
+  },
+  {
+   "sha": "c106fd27",
+   "time": "04:10:22",
+   "merge": false,
+   "subject": "Level overlapping one-way tunnel lanes without moving the surrounding roads",
+   "added": 1251,
+   "removed": 49
+  },
+  {
+   "sha": "b652fa37",
+   "time": "04:10:57",
+   "merge": true,
+   "subject": "Merge main after #23 into tunnel lane levels",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "0d35a202",
+   "time": "05:04:41",
+   "merge": false,
+   "subject": "Keep tunnel sections and layers attached to streamed road pieces",
+   "added": 514,
+   "removed": 26
+  },
+  {
+   "sha": "c64afef1",
+   "time": "05:38:09",
+   "merge": false,
+   "subject": "Keep grass between the ruts of unpaved tracks only",
+   "added": 165,
+   "removed": 31
+  },
+  {
+   "sha": "a1fcb48d",
+   "time": "09:00:49",
+   "merge": false,
+   "subject": "Assign spec versions for #27 at landing: 13.31, 13.30",
+   "added": 5,
+   "removed": 5
+  },
+  {
+   "sha": "28637acb",
+   "time": "11:08:51",
+   "merge": true,
+   "subject": "Merge pull request #27 from newkit/codex/web-location-ar",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "17bcdd8f",
+   "time": "11:09:42",
+   "merge": true,
+   "subject": "Merge main into #24 and assign spec 13.32",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "ef39bdaf",
+   "time": "11:11:24",
+   "merge": true,
+   "subject": "Check #25 on top of #24 and assign spec 13.33",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "5c741d21",
+   "time": "11:11:45",
+   "merge": true,
+   "subject": "Check #26 on top of #25 and assign spec 13.34",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "17c895f0",
+   "time": "12:12:46",
+   "merge": true,
+   "subject": "Merge #24 (codex/purchase-one-intent) into the joint integration branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "1853d3e9",
+   "time": "12:12:47",
+   "merge": true,
+   "subject": "Merge #25 (codex/vr-junction) into the joint integration branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "469965df",
+   "time": "12:12:47",
+   "merge": true,
+   "subject": "Merge #26 (codex/road-place-levels) into the joint integration branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "b4819fd2",
+   "time": "12:12:49",
+   "merge": true,
+   "subject": "Merge #28 (codex/water-detail-builds) into the joint integration branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "9dc083b2",
+   "time": "12:12:51",
+   "merge": true,
+   "subject": "Merge #29 (codex/webkit-dressing-room) into the joint integration branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "fc7d5b64",
+   "time": "12:12:53",
+   "merge": true,
+   "subject": "Merge #30 (codex/bridge-parapets) into the joint integration branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "0f667a11",
+   "time": "12:12:55",
+   "merge": true,
+   "subject": "Merge #31 (codex/tenerife-steep-roads) into the joint integration branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "f9bbbd91",
+   "time": "12:12:57",
+   "merge": true,
+   "subject": "Merge #32 (codex/web-forget-power) into the joint integration branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "52ed872f",
+   "time": "12:12:59",
+   "merge": true,
+   "subject": "Merge #33 (codex/junction-preview-check) into the joint integration branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "031bbda8",
+   "time": "12:13:01",
+   "merge": true,
+   "subject": "Merge #34 (codex/dashboard-workflow-reviewers) into the joint integration branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "0f3d9814",
+   "time": "12:13:03",
+   "merge": true,
+   "subject": "Merge #35 (codex/masca-ride-check) into the joint integration branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "c79717ff",
+   "time": "12:13:05",
+   "merge": true,
+   "subject": "Merge #36 (codex/map-junction-workers) into the joint integration branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "056be27f",
+   "time": "12:13:23",
+   "merge": true,
+   "subject": "Merge #37 (codex/workshop-stage-5) into the joint integration branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "d012e152",
+   "time": "12:13:25",
+   "merge": true,
+   "subject": "Merge #38 (codex/tunnel-lane-levels) into the joint integration branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "c6610a12",
+   "time": "12:13:27",
+   "merge": true,
+   "subject": "Merge #39 (codex/tunnel-block-sections) into the joint integration branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "5bb3f79e",
+   "time": "12:13:28",
+   "merge": true,
+   "subject": "Merge #40 (codex/track-grass) into the joint integration branch",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "5764d1ec",
+   "time": "16:16:57",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "added": 0,
+   "removed": 0
+  }
+ ],
+ "merges": 24,
+ "lines_added": 5568,
+ "lines_removed": 297,
+ "spec_versions": [
+  "13.32",
+  "13.33",
+  "13.34"
+ ],
+ "tests": null,
+ "media": [],
+ "images": 0,
+ "videos": 0,
+ "sounds": 0,
+ "builds": {
+  "runs": 0,
+  "seconds": 0,
+  "cargo_s": 0,
+  "compiled": 0,
+  "wait_s": 0,
+  "failed": [],
+  "machines": {},
+  "online": {
+   "leela": 0.6135097493036211,
+   "paris": 1.0,
+   "marge": 1.0,
+   "<machine>": 1.0,
+   "ocw-ibg-build": 0.0,
+   "Weela": 0.0,
+   "Win11Builder": 0.9979108635097493,
+   "macos": 1.0
+  },
+  "samples": 1436
+ },
+ "prompts": [
+  {
+   "time": "15:42:49",
+   "iso": "2026-12-31T15:42:49+01:00",
+   "text": "how can i get more hearts"
+  }
+ ],
+ "prompt_count": 1,
+ "tokens": {
+  "total": {
+   "input": 0,
+   "cache_write": 0,
+   "cache_read": 0,
+   "output": 0,
+   "total": 0,
+   "messages": 1
+  },
+  "features": {
+   "Other": {
+    "input": 0,
+    "cache_write": 0,
+    "cache_read": 0,
+    "output": 0,
+    "total": 0,
+    "messages": 1
+   }
+  },
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 0.24,
+     "central": 0.6,
+     "high": 1.08
+    },
+    "kg": {
+     "low": 0.072,
+     "central": 0.2064,
+     "high": 0.4644
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 0.0,
+     "central": 0.0,
+     "high": 0.0
+    },
+    "kg": {
+     "low": 0.0,
+     "central": 0.0,
+     "high": 0.0
+    },
+    "models": {
+     "<synthetic>": {
+      "factor": 1.0,
+      "kwh": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "kg": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      }
+     }
+    },
+    "model_factor": 1.0,
+    "features": {
+     "Other": {
+      "low": 0.0,
+      "central": 0.0,
+      "high": 0.0
+     }
+    }
+   },
+   "machines": {
+    "kwh": {
+     "low": 0.24,
+     "central": 0.6,
+     "high": 1.08
+    },
+    "kg": {
+     "low": 0.072,
+     "central": 0.2064,
+     "high": 0.4644
+    },
+    "per_machine": {
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "phone",
+    "value": 31.58,
+    "text": "about as much as charging a phone 32 times"
+   }
+  }
+ },
+ "incidents": {
+  "auto": [
+   {
+    "time": "00:00:47",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "ocw-ibg-build",
+    "text": "ocw-ibg-build unreachable (no route to host)"
+   },
+   {
+    "time": "00:00:47",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Weela",
+    "text": "Weela unreachable (no route to host)"
+   },
+   {
+    "time": "02:41:07",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "02:44:07",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "14:44:20",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (timeout)"
+   }
+  ],
+  "notes": "",
+  "noted": []
+ },
+ "features": [
+  {
+   "version": "13.30",
+   "title": "Show where I am in the browser",
+   "commit": "28637acb",
+   "sha": "28637acbdf8115141005bd490799ba001c6f9ef3",
+   "time": "2026-12-31T10:08:51Z",
+   "merge": true,
+   "subject": "Merge pull request #27 from newkit/codex/web-location-ar",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.31",
+   "title": "Look around with the phone",
+   "commit": "28637acb",
+   "sha": "28637acbdf8115141005bd490799ba001c6f9ef3",
+   "time": "2026-12-31T10:08:51Z",
+   "merge": true,
+   "subject": "Merge pull request #27 from newkit/codex/web-location-ar",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.32",
+   "title": "With an account, a purchase, sale or repair whose answer was lost is not booked a second time when the rider presses again",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.33",
+   "title": "The VR page keeps *Enter VR* clear of the junction arrows and puts the trainer panel behind a *Pair trainer* button",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.34",
+   "title": "A ramp crossing back over its own tunnel stays on the upper level",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.35",
+   "title": "The region build can make the detailed water",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.36",
+   "title": "Detailed water runs out into the plain stream without an edge, covers five times as much, and nothing grown stands in it",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.37",
+   "title": "Safari keeps the rider and the floor in the workshop's dressing room",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.38",
+   "title": "One barrier between a road and a footway on a bridge",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.39",
+   "title": "The world check lists where the ridden road is unusually steep",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.40",
+   "title": "Stopping the browser's sensor bridge releases the last measured watts",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.41",
+   "title": "The browser junction check fails on uncaught page errors",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.42",
+   "title": "The build dashboard keeps workflow reviewers separate",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.43",
+   "title": "Saved routes continue across road joins even when the stored distances round down",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.44",
+   "title": "Build junction rules on several cores within one road block",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.45",
+   "title": "The workshop has three tabs and one page per choice",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.46",
+   "title": "The workshop shows wheels and gears in full and turns each part or outfit to show what differs",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.47",
+   "title": "Ride tips wait while the workshop is open",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.48",
+   "title": "Keep opposite lanes in one tunnel at one height",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.49",
+   "title": "Road markings reach the tunnel mouth across a block boundary",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  },
+  {
+   "version": "13.50",
+   "title": "Paved tracks keep their surface between the wheel ruts",
+   "commit": "5764d1ec",
+   "sha": "5764d1ec1bf3189658a4de35583fb9c3d5f054e0",
+   "time": "2026-12-31T15:16:57Z",
+   "merge": true,
+   "subject": "Merge pull request #41 from newkit/codex/24-40-merge",
+   "branch": null,
+   "check": null
+  }
+ ],
+ "deploys": [],
+ "releases": [
+  {
+   "tag": "v0.2.18",
+   "name": "Open Cycling World 0.2.18 (development build)",
+   "time": "2026-12-31T21:11:52+01:00",
+   "prerelease": true
+  }
+ ],
+ "agent_jobs": []
+}

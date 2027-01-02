@@ -1,0 +1,326 @@
+{
+ "day": "2027-01-01",
+ "number": 52,
+ "commits": [
+  {
+   "sha": "b1fb2519",
+   "time": "12:05:05",
+   "merge": false,
+   "subject": "Share OCW project rules across coding tools and load guides by task",
+   "added": 632,
+   "removed": 177
+  },
+  {
+   "sha": "36844fef",
+   "time": "14:43:07",
+   "merge": true,
+   "subject": "Merge pull request #44 from newkit/codex/shared-agent-guidance",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "d90c742f",
+   "time": "14:49:03",
+   "merge": false,
+   "subject": "Keep Phase 4 workshop questions distinct from earlier dashboard answers",
+   "added": 140,
+   "removed": 55
+  },
+  {
+   "sha": "4e5421fd",
+   "time": "14:52:51",
+   "merge": false,
+   "subject": "Show each dashboard question’s own spec section next to its number",
+   "added": 11,
+   "removed": 3
+  },
+  {
+   "sha": "1fb5f3af",
+   "time": "19:24:47",
+   "merge": false,
+   "subject": "Spec: version numbers at landing (13.51)",
+   "added": 2,
+   "removed": 2
+  },
+  {
+   "sha": "49b340fa",
+   "time": "20:36:10",
+   "merge": true,
+   "subject": "Merge pull request #45 from newkit/codex/dashboard-question-ids",
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "049ee7ed",
+   "time": "21:45:30",
+   "merge": false,
+   "subject": "Suspend the route in Wild mode and require event hosts to opt in",
+   "added": 1986,
+   "removed": 306
+  },
+  {
+   "sha": "0e2d7b15",
+   "time": "22:36:54",
+   "merge": false,
+   "subject": "Keep Wild efforts out of course records and remove the last navigation cues",
+   "added": 146,
+   "removed": 12
+  },
+  {
+   "sha": "7d3f3e6b",
+   "time": "23:04:03",
+   "merge": false,
+   "subject": "Clear hidden browser directions and omit course distance in Wild event status",
+   "added": 54,
+   "removed": 3
+  },
+  {
+   "sha": "4843a514",
+   "time": "23:55:28",
+   "merge": false,
+   "subject": "Verify that unresolved ride links preserve an active Wild session",
+   "added": 11,
+   "removed": 2
+  }
+ ],
+ "merges": 2,
+ "lines_added": 2982,
+ "lines_removed": 560,
+ "spec_versions": [],
+ "tests": null,
+ "media": [],
+ "images": 0,
+ "videos": 0,
+ "sounds": 0,
+ "builds": {
+  "runs": 0,
+  "seconds": 0,
+  "cargo_s": 0,
+  "compiled": 0,
+  "wait_s": 0,
+  "failed": [],
+  "machines": {},
+  "online": {
+   "leela": 0.18928322894919972,
+   "paris": 0.9846903270702854,
+   "marge": 0.6659707724425887,
+   "<machine>": 1.0,
+   "ocw-ibg-build": 0.0,
+   "Weela": 0.0953375086986778,
+   "Win11Builder": 0.9784272790535838,
+   "macos": 0.9972164231036882
+  },
+  "samples": 1437
+ },
+ "prompts": [],
+ "prompt_count": 0,
+ "tokens": {
+  "total": {},
+  "features": {},
+  "co2": {
+   "factors_version": "2026-12-07.1",
+   "unit": "kg CO2e",
+   "total": {
+    "kwh": {
+     "low": 0.24,
+     "central": 0.6,
+     "high": 1.08
+    },
+    "kg": {
+     "low": 0.072,
+     "central": 0.2064,
+     "high": 0.4644
+    }
+   },
+   "tokens": {
+    "kwh": {
+     "low": 0.0,
+     "central": 0.0,
+     "high": 0.0
+    },
+    "kg": {
+     "low": 0.0,
+     "central": 0.0,
+     "high": 0.0
+    },
+    "models": {},
+    "model_factor": 1.0,
+    "features": {}
+   },
+   "machines": {
+    "kwh": {
+     "low": 0.24,
+     "central": 0.6,
+     "high": 1.08
+    },
+    "kg": {
+     "low": 0.072,
+     "central": 0.2064,
+     "high": 0.4644
+    },
+    "per_machine": {
+     "deb": {
+      "hours": 24.0,
+      "all_day": true,
+      "kwh": {
+       "low": 0.24,
+       "central": 0.6,
+       "high": 1.08
+      },
+      "kg": {
+       "low": 0.072,
+       "central": 0.2064,
+       "high": 0.4644
+      }
+     }
+    }
+   },
+   "comparison": {
+    "key": "shower",
+    "value": 0.63,
+    "text": "about as much as 0.63 hot five-minute showers"
+   }
+  }
+ },
+ "incidents": {
+  "auto": [
+   {
+    "time": "00:00:23",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (no route to host)"
+   },
+   {
+    "time": "00:00:23",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "ocw-ibg-build",
+    "text": "ocw-ibg-build unreachable (no route to host)"
+   },
+   {
+    "time": "00:00:23",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Weela",
+    "text": "Weela unreachable (no route to host)"
+   },
+   {
+    "time": "00:19:25",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos unreachable (timeout)"
+   },
+   {
+    "time": "00:23:26",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "macos",
+    "text": "macos back online"
+   },
+   {
+    "time": "00:57:29",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "paris",
+    "text": "paris unreachable (no route to host)"
+   },
+   {
+    "time": "00:57:29",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder unreachable (timeout)"
+   },
+   {
+    "time": "01:19:32",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "paris",
+    "text": "paris back online"
+   },
+   {
+    "time": "01:28:32",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Win11Builder",
+    "text": "Win11Builder back online"
+   },
+   {
+    "time": "01:59:36",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge unreachable (connection refused)"
+   },
+   {
+    "time": "10:00:28",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "marge",
+    "text": "marge back online"
+   },
+   {
+    "time": "10:23:31",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela back online"
+   },
+   {
+    "time": "14:55:00",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (no route to host)"
+   },
+   {
+    "time": "14:56:00",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela back online"
+   },
+   {
+    "time": "14:57:00",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "leela",
+    "text": "leela unreachable (timeout)"
+   },
+   {
+    "time": "14:58:00",
+    "kind": "machine-online",
+    "source": "dashboard",
+    "machine": "Weela",
+    "text": "Weela back online"
+   },
+   {
+    "time": "17:15:16",
+    "kind": "machine-offline",
+    "source": "dashboard",
+    "machine": "Weela",
+    "text": "Weela unreachable (no route to host)"
+   }
+  ],
+  "notes": "",
+  "noted": []
+ },
+ "features": [
+  {
+   "version": "13.51",
+   "title": "Keep workshop answers separate from earlier Phase 4 decisions",
+   "commit": "49b340fa",
+   "sha": "49b340fa7562de27885999f0252e1543c33cc06b",
+   "time": "2027-01-01T19:36:10Z",
+   "merge": true,
+   "subject": "Merge pull request #45 from newkit/codex/dashboard-question-ids",
+   "branch": null,
+   "check": null
+  }
+ ],
+ "deploys": [],
+ "releases": [],
+ "agent_jobs": []
+}

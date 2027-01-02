@@ -1356,3 +1356,18 @@
 # Day 49: world build reports naming a build machine:
 2026-12-29/162046-bf-two-pass-run-li-plain-20261229-pieces.md
 2026-12-29/162045-bf-two-pass-run-li-wd-20261229-pieces.md
+# Day 50: page logs from the workshop browser tests (test server address, browser and graphics details):
+2026-12-30/logs/080932-workshop-web-workshop-web.log
+2026-12-30/logs/101147-workshop-web-final-workshop-web.log
+2026-12-30/logs/114149-webkit-dressing-room-chromium-workshop-web-workshop-web.log
+2026-12-30/logs/114250-workshop-web-workshop-web.log
+2026-12-30/logs/115925-workshop-web-workshop-web.log
+# Day 50: a build log naming a checkout that is not part of the public project (by path and, for the zip, by name):
+2026-12-30/logs/build-log/034359-macos-3351368.log
+2026-12-30/034359-macos-3351368.log
+# Day 50: the page logs above once more by name, which is what the zip compares:
+2026-12-30/080932-workshop-web-workshop-web.log
+2026-12-30/101147-workshop-web-final-workshop-web.log
+2026-12-30/114149-webkit-dressing-room-chromium-workshop-web-workshop-web.log
+2026-12-30/114250-workshop-web-workshop-web.log
+2026-12-30/115925-workshop-web-workshop-web.log
