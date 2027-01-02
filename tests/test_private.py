@@ -51,6 +51,8 @@ LEAKS = [
     f"| 06:34 | janitor-delete | marge | janitor delete {NAME}-web-compress/target (3.7 GB) |",
     f'"path": "{NAME}-workshop-redirect/target", "bytes": 3658473472',
     rf"deleted {NAME}-old\\target",
+    f"checking in ~/src/{NAME}-one-road",  # day 50: a build log's line, nothing after it
+    f"cd /home/ada/src/{NAME}-one-road",
     f"no checkout {NAME}-one-road",  # day 45's clean-up logs: nothing after the name
     f'"task": "{NAME} workshop redirect", "event": "merged"',
     f"| {NAME} workshop redirect | workshop | 10:59 | 11:04 | merged |",
