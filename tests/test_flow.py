@@ -83,10 +83,12 @@ def events(ctx) -> list[tuple[float, float, str, str]]:
 
 
 def plain_scripts() -> list[str]:
-    """Day scripts and variants without a concept of their own."""
+    """Day scripts and variants without a concept of their own; a day without
+    a video (a title and a tagline only, days 51 and 52) has nothing to lay out."""
     out = []
     for p in sorted((REPO / "days").glob("*.toml")):
-        if "concept" not in R.tomllib.loads(p.read_text()):
+        sc = R.tomllib.loads(p.read_text())
+        if "concept" not in sc and set(sc) - {"title", "tagline"}:
             out.append(p.stem)
     return out
 
